@@ -253,6 +253,26 @@ it('draws the background the municipality chose, with its key', async () => {
   expect(tile.style.width).toBe('512px')
 })
 
+it('asks for CORS on the images of a background whose server allows it, so the map can be exported', async () => {
+  renderMap()
+  const frame = await mapFrame(LABEL)
+  await within(frame).findByRole('link', { name: /OpenStreetMap/ })
+
+  expect(frame.querySelector('img.leaflet-tile')!.getAttribute('crossorigin')).toBe('anonymous')
+})
+
+it('does not ask for CORS on the images of a server that does not send it', async () => {
+  mockApi('get', '/map-background', {
+    background: { ...STANDARD_MAP.background, cors: false },
+    api_key: null,
+  })
+  renderMap()
+  const frame = await mapFrame(LABEL)
+  await within(frame).findByRole('link', { name: /OpenStreetMap/ })
+
+  expect(frame.querySelector('img.leaflet-tile')!.hasAttribute('crossorigin')).toBe(false)
+})
+
 it('shows zones and records when the choice of background cannot be read', async () => {
   mockApiError('get', '/map-background', 500, 'boom')
   renderMap({ features: { total: 1, features: [point('a-1', 'Panadería')] } })

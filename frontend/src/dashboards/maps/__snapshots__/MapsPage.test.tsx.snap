@@ -21,6 +21,7 @@ Cursos de agua
 [Quitar Cursos de agua]
 Áreas quemadas 2025
 [Quitar Áreas quemadas 2025]
+Descargar imagen
 Vistas guardadas
 Cursos de agua: no se pudo traer. IDECOR no respondió o mandó algo que no se puede usar. Probá más tarde.
 Áreas quemadas 2025: sin elementos en la zona que se ve.
@@ -62,6 +63,7 @@ Cursos de agua
 [Quitar Cursos de agua]
 Cuartel de bomberos voluntarios
 [Quitar Cuartel de bomberos voluntarios]
+Descargar imagen
 Vistas guardadas
 Cuartel de bomberos voluntarios: sin elementos en la zona que se ve.
 [Mapa del municipio con las zonas y capas elegidas]
@@ -100,6 +102,7 @@ Norte
 [Quitar Norte]
 Cuartel de bomberos voluntarios
 [Quitar Cuartel de bomberos voluntarios]
+Descargar imagen
 Vistas guardadas
 [Mapa del municipio con las zonas y capas elegidas]
 [Cuartel de bomberos voluntarios: Cuartel de bomberos voluntarios]
@@ -146,6 +149,7 @@ Cursos de agua
 [Quitar Cursos de agua]
 Cuartel de bomberos voluntarios
 [Quitar Cuartel de bomberos voluntarios]
+Descargar imagen
 Vistas guardadas
 Cursos de agua: sin elementos en la zona que se ve.
 [Mapa del municipio con las zonas y capas elegidas]
@@ -184,6 +188,7 @@ Cursos de agua
 Cuartel de bomberos voluntarios
 Centro
 [Quitar Centro]
+Descargar imagen
 Vistas guardadas
 [Mapa del municipio con las zonas y capas elegidas]
 Centro
@@ -198,6 +203,42 @@ CyclOSM | Map data © OpenStreetMap contributors"
 `;
 
 exports[`shows the municipality background and zones > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the picture is taken of the map of this municipality > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Descargar imagen
+Vistas guardadas
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`the picture is taken of the map of this municipality > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`the stale notice appears when the copy is old > screen at the end 1`] = `
 "Qué mostrar en el mapa
@@ -218,6 +259,7 @@ Norte
 [Quitar Norte]
 Cuartel de bomberos voluntarios
 [Quitar Cuartel de bomberos voluntarios]
+Descargar imagen
 Vistas guardadas
 Cuartel de bomberos voluntarios: no se pudo traer. Ocupa más que el espacio reservado para las capas guardadas. Un administrador puede ampliarlo en Configuración.
 Cuartel de bomberos voluntarios: es una copia antigua, del 20/11/2026 12:00.
@@ -258,6 +300,7 @@ Centro
 [Quitar Centro]
 Norte
 [Quitar Norte]
+Descargar imagen
 Vistas guardadas
 [Mapa del municipio con las zonas y capas elegidas]
 Centro

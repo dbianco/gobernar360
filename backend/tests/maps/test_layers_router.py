@@ -360,6 +360,7 @@ def test_backgrounds_offered_are_those_usable_without_or_with_the_key(client):
         "provider",
         "tile_size",
         "zoom_offset",
+        "cors",
     }
 
 

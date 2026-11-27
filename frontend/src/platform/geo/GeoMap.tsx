@@ -45,6 +45,9 @@ function BackgroundLayer(props: {
       zoomOffset: background.zoom_offset,
       attribution: background.attribution,
       apiKey: encodeURIComponent(apiKey ?? ''),
+      // Without it the browser will not let the map be exported as a picture. Asked of a server
+      // that sends no CORS headers, the images would not load at all.
+      crossOrigin: background.cors ? 'anonymous' : false,
     } as L.TileLayerOptions)
       .on('tileerror', () => onLoaded(false))
       .on('tileload', () => onLoaded(true))

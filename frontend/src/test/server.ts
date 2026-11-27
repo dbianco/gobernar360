@@ -11,6 +11,7 @@ export const STANDARD_MAP = {
     provider: null,
     tile_size: 256,
     zoom_offset: 0,
+    cors: true,
   },
   api_key: null,
 }

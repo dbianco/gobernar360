@@ -16,6 +16,22 @@ contributors
 0 registros en el área visible."
 `;
 
+exports[`asks for CORS on the images of a background whose server allows it, so the map can be exported > screen at the end 1`] = `
+"[Mapa de actores]
+Centro
+[Acercar]
++
+[Alejar]
+−
+20 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors
+0 registros en el área visible."
+`;
+
 exports[`asks only for what is inside the visible area, with the filters > screen at the end 1`] = `
 "[Mapa de actores]
 Centro
@@ -30,6 +46,22 @@ Leaflet
 OpenStreetMap
 contributors
 3 registros en el área visible."
+`;
+
+exports[`does not ask for CORS on the images of a server that does not send it > screen at the end 1`] = `
+"[Mapa de actores]
+Centro
+[Acercar]
++
+[Alejar]
+−
+20 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors
+0 registros en el área visible."
 `;
 
 exports[`draws lines, which open their record as well > screen at the end 1`] = `

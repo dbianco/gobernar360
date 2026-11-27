@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 
 import { mapFrame, mark, square } from '../../platform/geo/testData'
 import { formatDateTime } from '../../platform/format'
@@ -9,6 +9,7 @@ import { renderApp, t } from '../../test/render'
 import { mockApi, mockApiError } from '../../test/server'
 import { BASE, POLL_MS } from './api'
 import { LAYER_COLOURS } from './colours'
+import { capture } from './capture'
 import { MapsPage } from './MapsPage'
 import {
   BURNT,
@@ -22,6 +23,11 @@ import {
   WATER,
 } from './testData'
 import type { LayerFeatures, LayerState } from './types'
+
+vi.mock('./capture', async (original) => ({
+  ...(await original<typeof import('./capture')>()),
+  capture: vi.fn(async () => new Blob(['png'], { type: 'image/png' })),
+}))
 
 const NOTHING: LayerFeatures = { features: [], truncated: false }
 
@@ -290,4 +296,18 @@ it('says when what the map needs cannot be read', async () => {
   renderApp(<MapsPage />, { me: makeMe({ dashboards: { maps: 'viewer' } }) })
   expect(await screen.findByRole('alert')).toHaveTextContent(t('errors.not_found'))
   expect(screen.queryByRole('region', { name: t('maps.label') })).toBeNull()
+})
+
+it('the picture is taken of the map of this municipality', async () => {
+  URL.createObjectURL = vi.fn(() => 'blob:capture')
+  URL.revokeObjectURL = vi.fn()
+  const { user } = renderMaps()
+  await frame()
+
+  await user.click(screen.getByRole('button', { name: t('maps.capture.button') }))
+
+  await waitFor(() => expect(capture).toHaveBeenCalledTimes(1))
+  const [map, options] = vi.mocked(capture).mock.calls[0]
+  expect(map.getContainer()).toBe(document.querySelector('.leaflet-container'))
+  expect(options).toMatchObject({ title: '', municipality: 'Noetinger', withBackground: true })
 })

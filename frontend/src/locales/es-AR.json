@@ -2351,6 +2351,12 @@
     "title": "Mapas",
     "label": "Mapa del municipio con las zonas y capas elegidas",
     "attribution": "Capas: IDECOR",
+    "capture": {
+      "button": "Descargar imagen",
+      "blocked": "El mapa de fondo elegido no permite que se lo guarde como imagen.",
+      "withoutBackground": "Descargar sin fondo",
+      "failed": "No se pudo generar la imagen del mapa. Probá de nuevo."
+    },
     "picker": {
       "label": "Qué mostrar en el mapa",
       "placeholder": "Buscá un mapa de fondo, una zona o una capa",

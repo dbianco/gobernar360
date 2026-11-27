@@ -18,6 +18,7 @@ class BackgroundOut(OrmModel):
     provider: str | None
     tile_size: int
     zoom_offset: int
+    cors: bool
 
 
 class ChosenBackground(BaseModel):

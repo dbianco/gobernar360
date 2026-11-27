@@ -146,6 +146,8 @@ export interface MapBackground {
   provider: string | null
   tile_size: number
   zoom_offset: number
+  /** Its server lets the images be read from here (CORS), so the map can be exported. */
+  cors: boolean
 }
 
 export interface ChosenBackground {

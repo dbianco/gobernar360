@@ -289,6 +289,7 @@ def test_the_satellite_image_is_offered_only_where_there_is_one(client):
         "provider": None,
         "tile_size": 256,
         "zoom_offset": 0,
+        "cors": True,
     }
     assert client.put("/api/admin/settings/map", json=save).json()["map_background"] == "satellite"
     chosen = client.get("/api/map-background").json()

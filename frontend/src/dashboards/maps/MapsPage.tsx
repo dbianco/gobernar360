@@ -10,6 +10,8 @@ import { boundsOfZones } from '../../platform/geo/geometry'
 import { MapLoader } from '../../platform/geo/MapLoader'
 import { useBackgrounds, useLayerFeatures, useLayerStates, useLoadLayer } from './api'
 import { assignSlots, colourOf, type Slots } from './colours'
+import { useAuth } from '../../platform/authContext'
+import { CaptureButton } from './CaptureButton'
 import { MapPicker } from './MapPicker'
 import type { LayerState, MapSelection, Skipped, ViewOut, ViewState } from './types'
 import { ViewsMenu } from './ViewsMenu'
@@ -62,6 +64,10 @@ function SkippedNotice({ skipped }: { skipped: Skipped }) {
 export function MapsPage(props: { view?: ViewOut }) {
   const { t } = useTranslation()
   const opened = props.view
+  const { me } = useAuth()
+  const municipalityName =
+    me?.memberships.find(({ municipality }) => municipality.id === me.active_municipality_id)
+      ?.municipality.name ?? ''
   const place = opened && { centre: opened.state.center, zoom: opened.state.zoom }
   const zones = useZones()
   const municipality = useMapBackground()
@@ -157,6 +163,7 @@ export function MapsPage(props: { view?: ViewOut }) {
         colours={Object.fromEntries(layers.map(({ layer, colour }) => [layer.key, colour]))}
       />
         </div>
+        <CaptureButton map={leaflet} title={opened?.name ?? ''} municipality={municipalityName} />
         <ViewsMenu capture={capture} />
       </Group>
       {load.isError && <Alert color="red">{errorMessage(load.error)}</Alert>}

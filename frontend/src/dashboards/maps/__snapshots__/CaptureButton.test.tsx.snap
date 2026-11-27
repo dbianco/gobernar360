@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a tainted canvas offers the capture without background > screen at the end 1`] = `"Descargar imagen"`;
+
+exports[`a tainted canvas offers the capture without background > screen at the start 1`] = `"Descargar imagen"`;
+
+exports[`another failure is told as such, without the offer > screen at the end 1`] = `
+"Descargar imagen
+No se pudo generar la imagen del mapa. Probá de nuevo."
+`;
+
+exports[`another failure is told as such, without the offer > screen at the start 1`] = `"Descargar imagen"`;
+
+exports[`downloads the picture with the municipality and the date in its name > screen at the end 1`] = `"Descargar imagen"`;
+
+exports[`downloads the picture with the municipality and the date in its name > screen at the start 1`] = `"Descargar imagen"`;

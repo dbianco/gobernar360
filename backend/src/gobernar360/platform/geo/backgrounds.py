@@ -31,6 +31,10 @@ class Background:
     provider: str | None = None
     tile_size: int = 256
     zoom_offset: int = 0
+    # Whether its server lets other sites read its images (Access-Control-Allow-Origin). Only
+    # then can the maps be exported as a picture; asking one that does not for CORS makes its
+    # images fail to load, so those are shown without asking.
+    cors: bool = True
 
 
 DEFAULT = "standard"
@@ -73,6 +77,7 @@ BACKGROUNDS = (
         '<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, '
         f"map data {OSM}",
         18,
+        cors=False,
     ),
     Background(
         "cycle",
