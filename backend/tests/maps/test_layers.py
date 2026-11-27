@@ -9,7 +9,7 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import undefer
 
-from gobernar360.core.db import tenant_session
+from gobernar360.core.db import get_engine, tenant_session
 from gobernar360.core.errors import ApiError
 from gobernar360.dashboards.maps import catalogue, layers
 from gobernar360.dashboards.maps.models import MapLayer, MapLayerFeature
@@ -393,22 +393,76 @@ def test_two_requests_start_one_fetch():
     assert len(_features(municipality)) == 1
 
 
-def test_a_fetch_while_another_runs_does_nothing():
+def test_no_connection_is_held_while_idecor_answers():
+    municipality = _municipality()
+    assert _request(municipality).started
+    held: list[int] = []
+
+    class Watching(FakeSource):
+        def layer(self, name, box):
+            held.append(get_engine().pool.checkedout())
+            return super().layer(name, box)
+
+    layers.fetch(municipality.id, SUBDIVISIONS, Watching(), NOW)
+
+    assert held == [0]
+    assert _row(municipality).status == "ready"
+
+
+def test_the_fetch_that_finishes_second_discards_its_answer():
     municipality = _municipality()
     assert _request(municipality).started
     meanwhile = FakeSource()
 
     class Slow(FakeSource):
         def layer(self, name, box):
-            # The first fetch holds the lock while IDECOR answers.
+            # Another fetch stores the layer while IDECOR answers this one.
             layers.fetch(municipality.id, SUBDIVISIONS, meanwhile, NOW)
+            return super().layer(name, box)
+
+    slow = Slow({"expedientes": []})
+    layers.fetch(municipality.id, SUBDIVISIONS, slow, NOW)
+
+    assert len(meanwhile.asked) == len(slow.asked) == 1
+    assert (_row(municipality).status, _row(municipality).feature_count) == ("ready", 1)
+    assert [f.source_id for f in _features(municipality)] == ["expedientes.440"]
+
+
+def test_an_answer_for_a_layer_marked_again_meanwhile_is_discarded():
+    municipality = _municipality()
+    assert _request(municipality).started
+    later = NOW + layers.LOADING_TIMEOUT + timedelta(seconds=1)
+
+    class Slow(FakeSource):
+        def layer(self, name, box):
+            # So slow that a request takes the layer as left by a fetch that died.
+            assert _request(municipality, now=later).started
+            return super().layer(name, box)
+
+    layers.fetch(municipality.id, SUBDIVISIONS, Slow(failure="late"), NOW)
+
+    row = _row(municipality)
+    assert (row.status, row.error, row.last_used_at) == ("loading", "", later)
+    assert _features(municipality) == []
+    # The fetch the second request started stores its answer.
+    layers.fetch(municipality.id, SUBDIVISIONS, FakeSource(), later)
+    assert _row(municipality).status == "ready"
+
+
+def test_an_answer_is_stored_when_the_mark_did_not_change():
+    municipality = _municipality()
+    assert _request(municipality).started
+
+    class Slow(FakeSource):
+        def layer(self, name, box):
+            # Another member asks meanwhile: the layer is being loaded, the mark stays.
+            assert not _request(municipality, now=NOW + timedelta(minutes=1)).started
             return super().layer(name, box)
 
     layers.fetch(municipality.id, SUBDIVISIONS, Slow(), NOW)
 
-    assert meanwhile.asked == []
-    assert _row(municipality).status == "ready"
-    assert len(_features(municipality)) == 1
+    row = _row(municipality)
+    assert (row.status, row.last_used_at, row.feature_count) == ("ready", NOW, 1)
 
 
 def test_a_fetch_of_a_layer_nobody_asked_for_does_nothing():

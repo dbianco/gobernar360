@@ -5,9 +5,10 @@ only marked as used; otherwise the layer is marked `loading`, and once that is c
 caller runs `fetch` after answering. `fetch` reads IDECOR for the municipality's area and
 replaces the stored copy in one transaction, or keeps the old one and says why it failed.
 
-Two advisory locks per municipality and layer keep it to one fetch at a time: one orders the
-requests that mark a layer, the other is held by the fetch while IDECOR answers, so a request
-never waits for IDECOR.
+No connection is held while IDECOR answers: `fetch` reads what it needs in one short
+transaction, asks IDECOR with no session open, and stores the answer in another, only if the
+layer is still marked as it was (`last_used_at` is the mark). Two advisory locks per
+municipality and layer order the requests that mark a layer and the fetches that store one.
 """
 
 import json
@@ -237,32 +238,51 @@ def _replace(ctx: RequestContext, layer: Layer, answer: idecor.Answer) -> tuple[
     return len(found), int(size)
 
 
+def _fail(row: MapLayer, error: Exception) -> None:
+    # The copy stored before, if any, stays as it was.
+    row.status, row.error = FAILED, str(error)
+
+
 def fetch(municipality_id: uuid.UUID, layer: Layer, source: idecor.Source, now: datetime) -> None:
     """Read the layer from IDECOR and store it, for a layer `request` marked loading.
 
-    Runs outside any request, in its own transaction. Does nothing when another fetch of the
-    layer is running or nobody asked for it.
+    Runs outside any request. Does nothing when nobody asked for the layer, and discards the
+    answer when, meanwhile, another fetch stored the layer or a request marked it again.
     """
     with tenant_session(municipality_id) as db:
-        running = not db.scalar(
-            select(
-                func.pg_try_advisory_xact_lock(
-                    func.hashtextextended(_lock_key(municipality_id, layer, "fetch"), 0)
-                )
-            )
-        )
         ctx = system_context(db, municipality_id)
-        row = None if running else state(ctx, layer)
+        row = state(ctx, layer)
         if row is None or row.status != LOADING:
             return
+        mark = row.last_used_at
         try:
-            answer = source.layer(layer.idecor_name, area_box(ctx))
+            box = area_box(ctx)
+        except ApiError as error:
+            _fail(row, error)
+            return
+
+    try:
+        answer: idecor.Answer | IdecorError = source.layer(layer.idecor_name, box)
+    except IdecorError as error:
+        answer = error
+
+    with tenant_session(municipality_id) as db:
+        db.execute(
+            text("SELECT pg_advisory_xact_lock(hashtextextended(:key, 0))"),
+            {"key": _lock_key(municipality_id, layer, "fetch")},
+        )
+        ctx = system_context(db, municipality_id)
+        row = state(ctx, layer)
+        if row is None or row.status != LOADING or row.last_used_at != mark:
+            return
+        try:
+            if isinstance(answer, IdecorError):
+                raise answer
             with db.begin_nested():
                 count, size = _replace(ctx, layer, answer)
                 make_room(ctx, size, replacing=layer.key)
         except (IdecorError, ApiError) as error:
-            # The copy stored before, if any, stays as it was.
-            row.status, row.error = FAILED, str(error)
+            _fail(row, error)
             return
         row.status, row.error = READY, ""
         row.fetched_at, row.expires_at = now, now + TTL
