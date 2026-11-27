@@ -1,0 +1,109 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "recetas_fitosanitarias_2025.69975-399483",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        4562165.4886,
+        6420761.3631
+       ],
+       [
+        4562461.2756,
+        6422207.0246
+       ],
+       [
+        4562945.482,
+        6422103.4865
+       ],
+       [
+        4562641.5237,
+        6420653.8824
+       ],
+       [
+        4562165.4886,
+        6420761.3631
+       ]
+      ]
+     ]
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": "69975-399483",
+    "estado": "ABIERTA",
+    "localidad": "NOETINGER",
+    "departamento": "UNION",
+    "tipo_aplicacion": "AEREA 500-1500 M",
+    "posible_aplicacion": "2025-09-21",
+    "cultivo": "TRIGO (TRITICUM SPP.)",
+    "diagnostico": "ENFERMEDADES",
+    "tratamiento": "FUNGICIDA",
+    "sup_unidad_de_uso": 142,
+    "fecha_cierre": null,
+    "fecha_emision": "2025-09-21",
+    "fecha_actualizacion_estado": "2025-09-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "recetas_fitosanitarias_2025.7330-429086",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        4562707.3413,
+        6420944.0322
+       ],
+       [
+        4563399.2909,
+        6420800.9934
+       ],
+       [
+        4563342.9478,
+        6420513.8826
+       ],
+       [
+        4562642.938,
+        6420656.9641
+       ],
+       [
+        4562707.3413,
+        6420944.0322
+       ]
+      ]
+     ]
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": "7330-429086",
+    "estado": "ABIERTA",
+    "localidad": "NOETINGER",
+    "departamento": "MARCOS JUAREZ",
+    "tipo_aplicacion": "TERRESTRE 0-500 M",
+    "posible_aplicacion": "2026-05-13",
+    "cultivo": "BARBECHO QUÍMICO",
+    "diagnostico": "MALEZAS",
+    "tratamiento": "HERBICIDA",
+    "sup_unidad_de_uso": 21,
+    "fecha_cierre": null,
+    "fecha_emision": "2026-05-13",
+    "fecha_actualizacion_estado": "2026-05-13"
+   }
+  }
+ ],
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::22174"
+  }
+ }
+}

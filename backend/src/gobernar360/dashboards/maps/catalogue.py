@@ -4,9 +4,9 @@ Layers are public, but some carry personal data (producers' names, businesses' c
 Every layer lists what is kept; `keep` drops the rest on arrival, so it never reaches the
 browser or our database. Spanish titles and labels are what people read.
 
-Property names come from the IDECOR answers saved under `docs/idecor/samples` where there is
-one (health and schools); for the others they are those named in the design, and the ones
-marked "unverified" in `source_note` could not be checked against a real answer.
+Property names and kinds are those of real IDECOR answers for Noetinger's box, saved under
+`docs/idecor/samples` (health and schools) and `backend/tests/maps/samples` (the rest, asked
+for on 2026-11-27); `tests/maps/test_catalogue.py` checks every rule against them.
 """
 
 from dataclasses import dataclass, field
@@ -45,7 +45,7 @@ def _rules(**rules: tuple[str, tuple[str, ...]] | tuple[str, str]) -> dict[str, 
 
 
 _VERIFIED_NOTE = "IDECOR; the properties checked against the answer for Noetinger"
-_UNVERIFIED_NOTE = "IDECOR; the properties are those of the design (unverified against an answer)"
+_ELSEWHERE_NOTE = "Empty for Noetinger; the properties checked against the answer for another town"
 
 LAYERS: tuple[Layer, ...] = (
     Layer(
@@ -55,12 +55,13 @@ LAYERS: tuple[Layer, ...] = (
         "Urbanismo",
         "polygon",
         _rules(
-            vacant_share=("Tierra vacante (%)", "prom_baldiom_2022"),
+            # A share between 0 and 1.
+            vacant_share=("Proporción de tierra vacante", "prom_baldiom_2022"),
             built_parcels=("Parcelas edificadas", "parcelas_edificadas"),
             vacant_parcels=("Parcelas baldías", "parcelas_baldias"),
             parcels=("Parcelas", "n_parcelas"),
         ),
-        "IDECOR, Tierra Urbana Vacante 2022. " + _UNVERIFIED_NOTE,
+        "IDECOR, Tierra Urbana Vacante 2022. " + _VERIFIED_NOTE,
     ),
     Layer(
         "ocupacion_suelo",
@@ -69,11 +70,12 @@ LAYERS: tuple[Layer, ...] = (
         "Urbanismo",
         "polygon",
         _rules(
-            occupation=("Factor de ocupación (%)", "perc_edif_2022"),
+            # A share between 0 and 1.
+            occupation=("Factor de ocupación", "perc_edif_2022"),
             built_parcels=("Parcelas edificadas", "parcelas_edificadas"),
             parcels=("Parcelas", "n_parcelas"),
         ),
-        "IDECOR, Ocupación del Suelo Urbano 2022. " + _UNVERIFIED_NOTE,
+        "IDECOR, Ocupación del Suelo Urbano 2022. " + _VERIFIED_NOTE,
     ),
     Layer(
         "subdivisiones",
@@ -88,8 +90,8 @@ LAYERS: tuple[Layer, ...] = (
             lots=("Cantidad de lotes", "cant_lotes"),
             entered=("Ingreso", "ingreso"),
         ),
-        "IDECOR, Parcelario: Expedientes en MEUL. The owner's name (razon_social) is dropped. "
-        + _UNVERIFIED_NOTE,
+        "IDECOR, Parcelario: Expedientes en MEUL. The owner's name (razon_social) and the "
+        "cadastral accounts (nro_cuenta_*) are dropped. " + _VERIFIED_NOTE,
     ),
     Layer(
         "rutas_provinciales",
@@ -102,20 +104,17 @@ LAYERS: tuple[Layer, ...] = (
             surface=("Superficie", "rst"),
             category=("Categoría", "hct"),
         ),
-        "IDECOR, Vialidad: Red Provincial. " + _UNVERIFIED_NOTE,
+        "IDECOR, Vialidad: Red Provincial. " + _VERIFIED_NOTE,
     ),
     Layer(
+        # Not roads: the areas each regional office of Vialidad looks after.
         "rutas_regionales",
         "regionales",
-        "Red vial regional",
+        "Regionales de Vialidad",
         "Vialidad",
-        "line",
-        _rules(
-            name=("Nombre", "fna"),
-            surface=("Superficie", "rst"),
-            category=("Categoría", "hct"),
-        ),
-        "IDECOR, Vialidad: Regionales. " + _UNVERIFIED_NOTE,
+        "polygon",
+        _rules(name=("Regional", "nombre")),
+        "IDECOR, Vialidad: Regionales (areas, numbered). " + _VERIFIED_NOTE,
     ),
     Layer(
         "cursos_agua",
@@ -123,8 +122,8 @@ LAYERS: tuple[Layer, ...] = (
         "Cursos de agua",
         "Agua",
         "line",
-        _rules(name=("Nombre", "nombre")),
-        "IDECOR, Hidrografía: Cursos de Agua. " + _UNVERIFIED_NOTE,
+        _rules(name=("Nombre", "ncompleto"), type=("Tipo", "tipo")),
+        "IDECOR, Hidrografía: Cursos de Agua. " + _VERIFIED_NOTE,
     ),
     Layer(
         "consorcios_canaleros",
@@ -133,7 +132,7 @@ LAYERS: tuple[Layer, ...] = (
         "Agua",
         "polygon",
         _rules(name=("Nombre", "nombre")),
-        "IDECOR, Hidrografía: Consorcios Canaleros. " + _UNVERIFIED_NOTE,
+        "IDECOR, Hidrografía: Consorcios Canaleros. " + _VERIFIED_NOTE,
     ),
     Layer(
         "unidades_gestion_hidrica",
@@ -141,8 +140,8 @@ LAYERS: tuple[Layer, ...] = (
         "Unidades de gestión hídrica",
         "Agua",
         "polygon",
-        _rules(name=("Nombre", "nombre")),
-        "IDECOR, Hidrografía: Unidades de Gestión Hídrica. " + _UNVERIFIED_NOTE,
+        _rules(name=("Sistema", "sistema"), basin=("Cuenca", "cuenca")),
+        "IDECOR, Hidrografía: Unidades de Gestión Hídrica. " + _VERIFIED_NOTE,
     ),
     Layer(
         "cuartel_bomberos",
@@ -152,7 +151,7 @@ LAYERS: tuple[Layer, ...] = (
         "point",
         _rules(name=("Nombre", "nombre"), phone=("Teléfono", "telefono")),
         "IDECOR, Bomberos Voluntarios: Cuarteles. Only the station's name and phone are kept. "
-        + _UNVERIFIED_NOTE,
+        + _VERIFIED_NOTE,
     ),
     Layer(
         "zonas_riesgo_incendio",
@@ -160,8 +159,8 @@ LAYERS: tuple[Layer, ...] = (
         "Zonas de riesgo de incendio",
         "Emergencias",
         "polygon",
-        _rules(risk=("Riesgo", "riesgo"), name=("Cuartel", "nombre")),
-        "IDECOR, Bomberos Voluntarios: Zonificación de Riesgo de Incendio. " + _UNVERIFIED_NOTE,
+        _rules(risk=("Zona de riesgo", "zona_riesgo")),
+        "IDECOR, Bomberos Voluntarios: Zonificación de Riesgo de Incendio. " + _VERIFIED_NOTE,
     ),
     Layer(
         "area_quemada_2025",
@@ -169,8 +168,11 @@ LAYERS: tuple[Layer, ...] = (
         "Áreas quemadas 2025",
         "Ambiente",
         "polygon",
-        _rules(date=("Fecha", "fecha"), area=("Superficie (ha)", "superficie")),
-        "IDECOR, Áreas Afectadas por Incendios 2025. Empty for Noetinger. " + _UNVERIFIED_NOTE,
+        _rules(
+            date=("Fecha de detección", "fecha_deteccion"),
+            area=("Superficie detectada", "area_deteccion"),
+        ),
+        "IDECOR, Áreas Afectadas por Incendios 2025. " + _ELSEWHERE_NOTE,
     ),
     Layer(
         "area_quemada_2026",
@@ -178,8 +180,11 @@ LAYERS: tuple[Layer, ...] = (
         "Áreas quemadas 2026",
         "Ambiente",
         "polygon",
-        _rules(date=("Fecha", "fecha"), area=("Superficie (ha)", "superficie")),
-        "IDECOR, Áreas Afectadas por Incendios 2026. Empty for Noetinger. " + _UNVERIFIED_NOTE,
+        _rules(
+            date=("Fecha de detección", "fecha_deteccion"),
+            area=("Superficie detectada", "area_deteccion"),
+        ),
+        "IDECOR, Áreas Afectadas por Incendios 2026. " + _ELSEWHERE_NOTE,
     ),
     Layer(
         "recetas_fitosanitarias",
@@ -192,11 +197,11 @@ LAYERS: tuple[Layer, ...] = (
             application=("Tipo de aplicación", "tipo_aplicacion"),
             crop=("Cultivo", "cultivo"),
             treatment=("Tratamiento", "tratamiento"),
-            possible=("Posible aplicación", "posible_aplicacion"),
+            possible=("Fecha posible de aplicación", "posible_aplicacion"),
             area=("Superficie de la unidad de uso", "sup_unidad_de_uso"),
         ),
-        "IDECOR, Recetas Fitosanitarias campaña 2025/2026. The producer (razon_social), the "
-        "prescription number and contact data are dropped. " + _UNVERIFIED_NOTE,
+        "IDECOR, Recetas Fitosanitarias campaña 2025/2026. The prescription number "
+        "(nroreceta) is dropped, and so would be a producer or contact data. " + _VERIFIED_NOTE,
     ),
     Layer(
         "health",

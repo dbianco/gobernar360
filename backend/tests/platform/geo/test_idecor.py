@@ -77,6 +77,27 @@ def test_facilities_are_asked_for_by_their_box_latitude_first():
     assert answer.features == []
 
 
+def test_any_layer_is_asked_for_by_its_box_in_metres_with_retries():
+    server = Server(EXCEPTION, _collection({"id": "cursos_agua.1"}))
+
+    answer = server.wfs().layer("cursos_agua", (-62.3407, -32.3794, -62.2839, -32.3392))
+
+    first, second = server.requests
+    assert first.url == second.url
+    assert dict(second.url.params) == {
+        "service": "WFS",
+        "version": "2.0.0",
+        "request": "GetFeature",
+        "typeNames": "idecor:cursos_agua",
+        "outputFormat": "application/json",
+        "srsName": "EPSG:22174",
+        "BBOX": "-32.3794,-62.3407,-32.3392,-62.2839,urn:ogc:def:crs:EPSG::4326",
+    }
+    assert second.headers["user-agent"] == "gobernar360"
+    assert (answer.features, answer.srid) == ([{"id": "cursos_agua.1"}], 22174)
+    assert server.waits == [1]
+
+
 def test_without_a_client_of_the_callers_one_with_a_time_limit_is_opened():
     assert Wfs()._http.timeout == httpx2.Timeout(30)
 
@@ -164,6 +185,15 @@ def test_a_directory_gives_the_file_in_metres_first():
     assert radius.source == str(SAMPLES / "noetinger_radios_urbanos_epsg22174.json")
     assert (schools.srid, len(schools.features)) == (4326, 11)
     assert schools.source == str(SAMPLES / "noetinger_establecimientos_educativos.geojson")
+
+
+def test_a_directory_gives_any_layer_by_its_name(tmp_path):
+    (tmp_path / "saira_cursos_agua_epsg22174.json").write_bytes(_collection({"id": 3}))
+
+    answer = Directory(tmp_path, "saira").layer("cursos_agua", (0, 0, 1, 1))
+
+    assert (answer.features, answer.srid) == ([{"id": 3}], 22174)
+    assert answer.source == str(tmp_path / "saira_cursos_agua_epsg22174.json")
 
 
 def test_a_collection_without_features_is_named(tmp_path):

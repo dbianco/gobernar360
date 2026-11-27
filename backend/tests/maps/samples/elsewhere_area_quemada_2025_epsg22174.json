@@ -1,0 +1,80 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "area_quemada_2025.354",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        4302672.8487,
+        6285321.7264
+       ],
+       [
+        4302655.2482,
+        6285240.2303
+       ],
+       [
+        4302641.8938,
+        6285250.5029
+       ],
+       [
+        4302607.7203,
+        6285260.3646
+       ],
+       [
+        4302590.4096,
+        6285299.4477
+       ],
+       [
+        4302614.7214,
+        6285396.0103
+       ],
+       [
+        4302684.5595,
+        6285545.8065
+       ],
+       [
+        4302688.874,
+        6285478.829
+       ],
+       [
+        4302672.8487,
+        6285321.7264
+       ]
+      ]
+     ]
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "fid": 354,
+    "id_sicc": "10815",
+    "area_deteccion": 2,
+    "fecha_deteccion": "2025-08-26Z",
+    "localidad_proxima": "CHAJAN",
+    "departamento": "RÍO CUARTO",
+    "sitio_referencia": "Chajan",
+    "cuenca_hidr": "Río Carcarañá",
+    "cobertura1": "Pastura natural manejada (38%)",
+    "cobertura2": "Pastura implantada (33%)",
+    "cobertura3": "Cultivo extensivo anual (29%)",
+    "cobertura4": null,
+    "pend_median": 1.8,
+    "altitud_mean": 592,
+    "orientacion": "Oeste",
+    "grilla": "126 DM 6",
+    "reporte": "tercer_trimestre"
+   }
+  }
+ ],
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::22174"
+  }
+ }
+}

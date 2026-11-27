@@ -117,6 +117,8 @@
     "zone_file_invalid": "El archivo no se importó porque algunas zonas tienen problemas.",
     "map_api_key_required": "Ese mapa necesita una clave de su proveedor.",
     "zone_file_too_large": "El archivo es demasiado grande: el máximo es 10 MB.",
+    "map_layer_too_large": "La capa ocupa más que el espacio que el municipio reserva para las capas guardadas. Un administrador puede ampliarlo en Configuración.",
+    "map_area_unknown": "No se sabe qué parte del mapa pedir: el municipio no tiene cargado su radio urbano ni zonas. Un administrador puede cargarlas en Configuración.",
     "cidi_level_in_person": "Un trámite que solo se hace en persona no tiene ingreso con CiDi: cambiá el canal o quitá el nivel.",
     "cuil_exists": "Otra persona ya tiene ese CUIL.",
     "cuil_dni_mismatch": "El CUIL no corresponde a ese DNI.",

@@ -129,6 +129,41 @@ def test_keep_trims_and_drops_empty():
     assert catalogue.keep(layer, {source: "  Arroyo  "})[name] == "Arroyo"
 
 
+MAPS_SAMPLES = Path(__file__).parent / "samples"
+KINDS = {
+    "point": {"Point", "MultiPoint"},
+    "line": {"LineString", "MultiLineString"},
+    "polygon": {"Polygon", "MultiPolygon"},
+}
+
+
+def _real_answer(layer: catalogue.Layer) -> list[dict]:
+    """The features IDECOR sent for Noetinger's box, or, when there are none (fires), for
+    another town."""
+    for name in (
+        f"noetinger_{layer.idecor_name}_epsg22174.json",
+        f"noetinger_{layer.idecor_name}.geojson",
+    ):
+        for directory in (MAPS_SAMPLES, SAMPLES):
+            if (directory / name).is_file():
+                features = json.loads((directory / name).read_text())["features"]
+                if features:
+                    return features
+    return json.loads((MAPS_SAMPLES / f"elsewhere_{layer.idecor_name}_epsg22174.json").read_text())[
+        "features"
+    ]
+
+
+@pytest.mark.parametrize("layer", catalogue.LAYERS, ids=lambda layer: layer.key)
+def test_every_property_and_the_kind_are_those_of_a_real_answer(layer):
+    features = _real_answer(layer)
+    assert features
+    for name, rule in layer.properties.items():
+        assert any(source in f["properties"] for f in features for source in rule.sources), name
+    assert {f["geometry"]["type"] for f in features} <= KINDS[layer.kind]
+    assert "unverified" not in layer.source_note
+
+
 @pytest.mark.parametrize("layer", catalogue.LAYERS, ids=lambda layer: layer.key)
 def test_property_names_are_plain_identifiers(layer):
     for name in layer.properties:
