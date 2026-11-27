@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-gobernar360 is a multi-tenant workspace of management dashboards for Argentine local governments. A FastAPI + SQLAlchemy + PostgreSQL backend (`backend/`, managed with uv, Python 3.12) and a React 19 + Mantine + TanStack Query web app (`frontend/`, Vite, npm). Each dashboard (projects, environment, economic, social, procedures, complaints, cabinet) is an independent module, enabled per municipality by the platform operator and granted per user.
+gobernar360 is a multi-tenant workspace of management dashboards for Argentine local governments. A FastAPI + SQLAlchemy + PostgreSQL backend (`backend/`, managed with uv, Python 3.12) and a React 19 + Mantine + TanStack Query web app (`frontend/`, Vite, npm). Each dashboard (projects, environment, economic, social, procedures, complaints, cabinet, maps) is an independent module, enabled per municipality by the platform operator and granted per user.
 
 `README.md` documents demo accounts, roles, and per-dashboard domain rules. Each feature has a design and a plan under `docs/superpowers/specs/` and `docs/superpowers/plans/`; `tableros-de-gestion-portal-ril.md` is the functional reference (Spanish). `docs/tasks/NN-*.md` are briefs for larger pieces of work (a title ending in `- DONE` is built: 01 email and invitations, 02 indicator history and targets, 03 complaints, 04 cabinet commitments, 05 monthly report and public page, 07 geographic layer, 20 digitalization of procedures, 21 official provincial geography; 19 notices to residents has only its phase A, the real CiDi connection waits for the Province; 08 municipality lifecycle has only suspend/resume; the rest are not: bulk import, deployment...), each with a task description, how completion is judged, and notes; read the relevant one before starting such a task. `docs/tasks/todo.md` lists what is pending, the review fixes and the proposals; `docs/cidi/` and `docs/idecor/` hold everything known about those external services, so work on them needs no internet: **CiDi has no public technical specification**, never invent its endpoints (read `docs/cidi/README.md`).
 
@@ -25,6 +25,7 @@ uv run gobernar360 import-idecor <slug> --radius --layers health,schools [--from
 uv run gobernar360 assign-zones                  # work out again the zones of every located record
 uv run gobernar360 notify [--no-send]            # queue notification emails (run on a schedule)
 uv run gobernar360 snapshot-indicators           # this month's indicators (run daily); --from 2026-01 rebuilds
+uv run gobernar360 purge-map-layers              # delete map layers expired 30+ days ago (run daily)
 uv run uvicorn gobernar360.main:create_app --factory --reload --port 8000
 uv run pytest                                    # runs against gobernar360_test, migrates it itself;
                                                  # tests/test_architecture.py shells out to `uv run lint-imports`
@@ -168,6 +169,14 @@ Any member gives one to any other, with or without a meeting; `platform/commitme
 - **Past days.** `aggregates.by_zone` with a past `as_of` leaves out records created later, and whoever gets only counts has `as_of` moved to the end of its month (`_whole_month`).
 - **Zone edits** must send `base_version` (422 without it, 409 when stale). The GeoJSON import reads at most `MAX_IMPORT_BYTES` of the body, before parsing it.
 - **Leaflet takes strings for HTML**: labels and marks are built from elements with `textContent` (`platform/geo/layers.tsx`), because names are typed by people. Map components are lazy-loaded.
+
+### Maps dashboard (`dashboards/maps`)
+
+- A context tool: background, zones and official IDECOR layers on one map, saved views and a PNG capture. No indicators (empty summary) and no located records of other dashboards; VIEWER is all it needs.
+- **Catalogue** (`catalogue.py`, global for now): each layer lists the properties kept (`PropertyRule`, with its Spanish label); `keep` drops everything else on arrival (producers' names, contact data), so it never reaches the database or the browser. `tests/maps/test_catalogue.py` checks the rules against the saved answers in `backend/tests/maps/samples`, and a test keeps `maps.properties.*` in the frontend locale in step. `health` and `schools` stay the reference layers of `import-idecor` (no expiry).
+- **Layers** (`layers.py`, tenant tables `map_layers`, `map_layer_features`) are fetched the first time a member turns one on (`POST .../layers/{key}/load`, the job runs after the request commits and never holds a connection while IDECOR answers), over the urban radius box or the zones' box, and expire after 30 days (`TTL`); an expired or failed one keeps its old copy (`stale`). `municipality_settings.map_cache_limit_mb` (null: no limit; 0: nothing stored) evicts the least recently used; a layer larger than the limit is refused (`map_layer_too_large`). It is saved by `PUT .../settings/map-layers`, apart from the rest of Configuración, and the *Capas* tab (`LayersCacheForm`) shows it to the municipality's own administrators. `gobernar360 purge-map-layers` deletes layers expired for more than 30 days.
+- `GOBERNAR360_IDECOR_MODE=fake` reads the saved samples instead of IDECOR (the e2e suite uses it); production refuses it.
+- **Views** (`map_views`, `views_router.py`): owned by `ctx.user`, private unless `shared`; one the caller may not see is 404 (`_seen`), and without the Maps grant the dashboard route refuses first. Zone ids go through `tenant_crud.resolve`, layer and background keys are checked against the catalogue and the usable backgrounds; on open, what no longer exists is skipped and counted. The link is `/d/maps/v/<id>`, looked up in the receiver's active municipality.
 
 ### Migrations
 

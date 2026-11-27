@@ -64,6 +64,27 @@ Decisions taken by the product owner on 2026-11-25 (C5 and C6 later):
   publication URL and the contact (confirmed on 2026-11-26). The secrets join the list when the
   Province's specification says which ones there are.
 
+### Maps dashboard (proof of concept with Noetinger) - DONE
+
+Built on 2026-11-27 (design `docs/superpowers/specs/2026-11-27-maps-dashboard-design.md`, plan
+`docs/superpowers/plans/2026-11-27-maps-dashboard.md`): the `maps` dashboard with the IDECOR layer
+catalogue, layers fetched on first use and kept 30 days, the *Capas* tab, saved views with a
+private or shared link, PNG capture, help, e2e. Follow-ups found in its reviews, not done:
+
+- **Product owner to confirm:** `desarrollista` of *Loteos en trámite* may be a person's name
+  (kept today); `rutas_regionales` is the areas of Vialidad's regional offices, not roads (title
+  says so; the design text calls it roads).
+- A fetch job that raises an unexpected exception (not an IDECOR or API error) leaves the layer
+  `loading` until the 10-minute timeout: catch it in the job wrapper, mark it failed and log it.
+- The *Capas* tab shows the UTC day of the dates (a layer fetched at 22:00 shows the next day);
+  sizes under about 5 KB show "0 MB"; the limit's hint says that empty means the platform's
+  limit, while empty means no limit and 0 stores nothing (the guide says the latter).
+- Capture: the band's text is not scaled for high-density screens, and a long view name runs
+  over the date.
+- A failed poll of the layers' state replaces the whole maps screen with an error, even with
+  data already shown (show a notice instead).
+- The CONAE tiles of the satellite background are still fetched without a cache of ours.
+
 For task 09 (noted in its brief on 2026-11-26):
 - **C3. The content-security policy of task 09** must allow `geotematico01.conae.gov.ar` for tiles
   (task 21) and the OpenStreetMap tile hosts already used; add both to 09's hardening checklist.
