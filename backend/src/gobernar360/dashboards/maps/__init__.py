@@ -5,11 +5,12 @@ The layers come from IDECOR (`catalogue`); only the properties each one lists ar
 
 from fastapi import APIRouter
 
-from gobernar360.dashboards.maps import summary
+from gobernar360.dashboards.maps import layers_router, summary
 from gobernar360.dashboards.maps.access import KEY
 from gobernar360.dashboards.registry import DashboardModule
 
 router = APIRouter()
+router.include_router(layers_router.router)
 
 module = DashboardModule(
     key=KEY,

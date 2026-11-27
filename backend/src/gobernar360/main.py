@@ -63,11 +63,16 @@ def register_dashboards() -> None:
 
 def check_production(settings: Settings) -> None:
     """Refuse to serve people with what is only for development: passwords that are in the
-    repository, or a CiDi that tells employees notices were handed over and hands over none."""
+    repository, a CiDi that tells employees notices were handed over and hands over none, or
+    an IDECOR that answers with saved samples."""
     if not settings.is_production:
         return
     if settings.cidi_mode == "fake":
         raise RuntimeError("GOBERNAR360_CIDI_MODE is fake: residents would be told nothing.")
+    if settings.idecor_mode == "fake":
+        raise RuntimeError(
+            "GOBERNAR360_IDECOR_MODE is fake: the maps would show saved samples, not IDECOR."
+        )
     known = settings.known_passwords()
     if known:
         raise RuntimeError(

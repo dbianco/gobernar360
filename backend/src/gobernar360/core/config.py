@@ -69,6 +69,10 @@ class Settings(BaseSettings):
     cidi_mode: Literal["off", "fake", "live"] = "off"
     cidi_fake_inbox: str = "./cidi-fake-inbox.jsonl"
 
+    # IDECOR, the province's map server (maps dashboard): "fake" answers from the saved samples
+    # under tests/maps/samples, so the API runs without the internet (end-to-end tests).
+    idecor_mode: Literal["live", "fake"] = "live"
+
     # Fernet key that encrypts the secrets municipalities save. Without it none is accepted.
     secrets_key: str = ""
 
