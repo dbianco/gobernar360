@@ -4,6 +4,7 @@ Reading a state or the features never fetches anything: only `POST .../load` doe
 `layers.request` has marked the layer loading and that has been committed.
 """
 
+import uuid
 from collections.abc import Callable, Iterator
 from datetime import datetime
 from functools import partial
@@ -270,14 +271,22 @@ def layer_features(key: str, ctx: Viewer, bbox: str) -> FeaturesOut:
     return FeaturesOut(features=found[:MAX_FEATURES], truncated=len(found) > MAX_FEATURES)
 
 
-@router.get("/backgrounds")
-def list_backgrounds(ctx: Viewer) -> list[BackgroundOut]:
+def usable_backgrounds(db: Session, municipality_id: uuid.UUID) -> list[backgrounds.Background]:
     """The backgrounds the municipality can use: those that need no key, those whose provider
     it has a key for, and its satellite image when it has one."""
-    row = municipality_settings.find(ctx.db, ctx.municipality_id)
+    row = municipality_settings.find(db, municipality_id)
     has_key = bool(row and row.map_api_key)
     return [
-        BackgroundOut.model_validate(background)
+        background
         for background in backgrounds.offered(row.conae_layer if row else None)
         if has_key or not background.provider
+    ]
+
+
+@router.get("/backgrounds")
+def list_backgrounds(ctx: Viewer) -> list[BackgroundOut]:
+    """The backgrounds the municipality can use (see `usable_backgrounds`)."""
+    return [
+        BackgroundOut.model_validate(background)
+        for background in usable_backgrounds(ctx.db, ctx.municipality_id)
     ]

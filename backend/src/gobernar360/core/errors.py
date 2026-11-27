@@ -252,6 +252,10 @@ def map_layer_too_large(megabytes: float, limit_mb: int) -> ApiError:
     )
 
 
+def map_views_limit(limit: int) -> ApiError:
+    return ApiError(409, "map_views_limit", f"A member can keep at most {limit} saved views.")
+
+
 def map_area_unknown() -> ApiError:
     return ApiError(
         409,
