@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy import select
 
 from gobernar360.core.config import Settings
-from gobernar360.dashboards.maps import catalogue, layers_router
+from gobernar360.dashboards.maps import catalogue, layers, layers_router
 from gobernar360.dashboards.maps.models import MapLayer
 from gobernar360.platform.clock import get_now
 from gobernar360.platform.geo import backgrounds
@@ -220,6 +220,52 @@ def test_failed_with_an_old_copy_is_stale(client):
 
     assert (state["status"], state["stale"]) == ("failed", True)
     assert len(_features(client).json()["features"]) == 1
+
+
+def _left_loading(municipality, marked):
+    """The layer stays loading, as a fetch lost with its process leaves it; the reason of an
+    earlier failure, if any, stays as `request` leaves it."""
+    with admin_session() as session, session.begin():
+        row = session.scalar(select(MapLayer).where(MapLayer.municipality_id == municipality.id))
+        row.status, row.last_used_at = "loading", marked
+
+
+def test_a_layer_left_loading_too_long_is_listed_as_failed_and_loads_again(client):
+    municipality, source = _setup(client)
+    client.post(f"{BASE}/layers/{SUBDIVISIONS}/load")
+    _left_loading(municipality, NOW - layers.LOADING_TIMEOUT - timedelta(seconds=1))
+
+    state = _states(client)[SUBDIVISIONS]
+
+    assert (state["status"], state["error_code"], state["stale"]) == ("failed", "unknown", True)
+    # Listing it writes nothing.
+    assert _row(municipality).status == "loading"
+    # Chosen again, it is fetched again.
+    again = client.post(f"{BASE}/layers/{SUBDIVISIONS}/load")
+    assert (again.status_code, again.json()["status"]) == (202, "loading")
+    assert len(source.asked) == 2
+    assert _states(client)[SUBDIVISIONS]["status"] == "ready"
+
+
+def test_a_first_load_left_loading_too_long_is_failed_with_nothing_stale(client):
+    municipality, _ = _setup(client, FakeSource(failure="down"))
+    client.post(f"{BASE}/layers/{SUBDIVISIONS}/load")
+    assert _row(municipality).error == "down"
+    _left_loading(municipality, NOW - layers.LOADING_TIMEOUT - timedelta(seconds=1))
+
+    state = _states(client)[SUBDIVISIONS]
+
+    assert (state["status"], state["error_code"], state["stale"]) == ("failed", "unknown", False)
+
+
+def test_a_layer_loading_for_less_than_the_timeout_is_still_loading(client):
+    municipality, _ = _setup(client)
+    client.post(f"{BASE}/layers/{SUBDIVISIONS}/load")
+    _left_loading(municipality, NOW - layers.LOADING_TIMEOUT)
+
+    state = _states(client)[SUBDIVISIONS]
+
+    assert (state["status"], state["error_code"], state["stale"]) == ("loading", None, False)
 
 
 @pytest.mark.parametrize(

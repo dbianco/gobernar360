@@ -1,6 +1,7 @@
 """Fetching public layers on first use, keeping them 30 days, and the space they take."""
 
 import json
+import logging
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
@@ -488,6 +489,66 @@ def test_a_loading_layer_left_by_a_fetch_that_died_can_start_again():
     again = _request(municipality, now=later)
     assert again.started
     assert (again.layer.status, again.layer.last_used_at) == ("loading", later)
+
+
+def test_a_fetch_that_breaks_unexpectedly_fails_keeps_the_old_copy_and_is_logged(caplog):
+    municipality = _municipality()
+    _load(municipality)
+    before = _row(municipality)
+    later = NOW + layers.TTL + timedelta(days=1)
+    assert _request(municipality, now=later).started
+
+    class Broken(FakeSource):
+        def layer(self, name, box):
+            raise RuntimeError("the connection to the database was dropped")
+
+    with caplog.at_level(logging.ERROR, logger="gobernar360.dashboards.maps.layers"):
+        layers.fetch(municipality.id, SUBDIVISIONS, Broken(), later)
+
+    row = _row(municipality)
+    assert (row.status, row.error, row.last_used_at) == ("failed", "", later)
+    assert (row.fetched_at, row.expires_at) == (NOW, NOW + layers.TTL)
+    assert (row.feature_count, row.bytes) == (before.feature_count, before.bytes)
+    assert [f.source_id for f in _features(municipality)] == ["expedientes.440"]
+    [record] = caplog.records
+    assert record.getMessage() == (
+        f"Fetching the map layer subdivisiones of municipality {municipality.id} failed."
+    )
+    assert record.exc_info[0] is RuntimeError
+
+
+def test_a_fetch_that_breaks_while_storing_fails_and_rolls_the_store_back(monkeypatch):
+    municipality = _municipality()
+    _load(municipality)
+    later = NOW + layers.TTL + timedelta(days=1)
+    assert _request(municipality, now=later).started
+
+    def run_out_of_memory(*args, **kwargs):
+        raise MemoryError
+
+    monkeypatch.setattr(layers, "make_room", run_out_of_memory)
+    layers.fetch(municipality.id, SUBDIVISIONS, FakeSource({"expedientes": []}), later)
+
+    row = _row(municipality)
+    assert (row.status, row.error, row.feature_count) == ("failed", "", 1)
+    assert [f.source_id for f in _features(municipality)] == ["expedientes.440"]
+
+
+def test_a_broken_fetch_leaves_a_layer_marked_again_meanwhile_alone():
+    municipality = _municipality()
+    assert _request(municipality).started
+    later = NOW + layers.LOADING_TIMEOUT + timedelta(seconds=1)
+
+    class Broken(FakeSource):
+        def layer(self, name, box):
+            # A request takes the layer as left by a fetch that died, then this one breaks.
+            assert _request(municipality, now=later).started
+            raise RuntimeError("statement timeout")
+
+    layers.fetch(municipality.id, SUBDIVISIONS, Broken(), NOW)
+
+    row = _row(municipality)
+    assert (row.status, row.error, row.last_used_at) == ("loading", "", later)
 
 
 def test_a_fetch_touches_only_its_municipality():

@@ -12,6 +12,7 @@ municipality and layer order the requests that mark a layer and the fetches that
 """
 
 import json
+import logging
 import math
 import uuid
 from datetime import datetime, timedelta
@@ -32,6 +33,8 @@ from gobernar360.platform.geo.idecor import IdecorError
 from gobernar360.platform.geo.models import Zone, ZoneVersion
 from gobernar360.platform.geo.reference_import import RADIUS_ZONE
 from gobernar360.platform.geo.types import PRECISION, SRID
+
+logger = logging.getLogger(__name__)
 
 TTL = timedelta(days=30)
 # A layer still loading after this was left by a fetch that died, and may be started again.
@@ -110,6 +113,12 @@ def _being_loaded(row: MapLayer, now: datetime) -> bool:
         and row.last_used_at is not None
         and now - row.last_used_at <= LOADING_TIMEOUT
     )
+
+
+def stuck(row: MapLayer, now: datetime) -> bool:
+    """Loading for longer than a fetch can take: the fetch died with its process, and the
+    layer is shown failed until a request starts it again."""
+    return row.status == LOADING and not _being_loaded(row, now)
 
 
 def _settled(ctx: RequestContext, row: MapLayer | None, now: datetime) -> Requested | None:
@@ -262,18 +271,45 @@ def fetch(municipality_id: uuid.UUID, layer: Layer, source: idecor.Source, now: 
             return
 
     try:
+        _fetch_and_store(municipality_id, layer, source, now, box, mark)
+    except Exception:
+        # Anything else (a dropped connection, a statement timeout, an answer too large to
+        # hold) would leave the layer loading: it fails, with the reason only in the log.
+        logger.exception(
+            "Fetching the map layer %s of municipality %s failed.", layer.key, municipality_id
+        )
+        _give_up(municipality_id, layer, mark)
+
+
+def _lock_fetch(db: Session, municipality_id: uuid.UUID, layer: Layer) -> None:
+    db.execute(
+        text("SELECT pg_advisory_xact_lock(hashtextextended(:key, 0))"),
+        {"key": _lock_key(municipality_id, layer, "fetch")},
+    )
+
+
+def _still_marked(row: MapLayer | None, mark: datetime | None) -> bool:
+    return row is not None and row.status == LOADING and row.last_used_at == mark
+
+
+def _fetch_and_store(
+    municipality_id: uuid.UUID,
+    layer: Layer,
+    source: idecor.Source,
+    now: datetime,
+    box: idecor.Box,
+    mark: datetime | None,
+) -> None:
+    try:
         answer: idecor.Answer | IdecorError = source.layer(layer.idecor_name, box)
     except IdecorError as error:
         answer = error
 
     with tenant_session(municipality_id) as db:
-        db.execute(
-            text("SELECT pg_advisory_xact_lock(hashtextextended(:key, 0))"),
-            {"key": _lock_key(municipality_id, layer, "fetch")},
-        )
+        _lock_fetch(db, municipality_id, layer)
         ctx = system_context(db, municipality_id)
         row = state(ctx, layer)
-        if row is None or row.status != LOADING or row.last_used_at != mark:
+        if not _still_marked(row, mark):
             return
         try:
             if isinstance(answer, IdecorError):
@@ -287,6 +323,16 @@ def fetch(municipality_id: uuid.UUID, layer: Layer, source: idecor.Source, now: 
         row.status, row.error = READY, ""
         row.fetched_at, row.expires_at = now, now + TTL
         row.feature_count, row.bytes = count, size
+
+
+def _give_up(municipality_id: uuid.UUID, layer: Layer, mark: datetime | None) -> None:
+    """Mark failed, keeping the copy stored before, a layer a fetch could not finish."""
+    with tenant_session(municipality_id) as db:
+        _lock_fetch(db, municipality_id, layer)
+        row = state(system_context(db, municipality_id), layer)
+        if _still_marked(row, mark):
+            # No message: it may say more than the browser should know, and it is logged.
+            row.status, row.error = FAILED, ""
 
 
 # Space

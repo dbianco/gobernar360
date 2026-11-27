@@ -130,10 +130,17 @@ def error_code(stored: str) -> ErrorCode:
     return "source_unavailable"
 
 
-def _stale(row: MapLayer, now: datetime) -> bool:
+def _stale(row: MapLayer, status: Status, now: datetime) -> bool:
     if row.fetched_at is None:
         return False
-    return row.status == layers.FAILED or row.expires_at is None or row.expires_at <= now
+    return status == layers.FAILED or row.expires_at is None or row.expires_at <= now
+
+
+def _error_code(row: MapLayer, stuck: bool) -> ErrorCode | None:
+    # A layer left loading may still hold the reason of an earlier failure: not this one's.
+    if stuck:
+        return "unknown"
+    return error_code(row.error) if row.status == layers.FAILED else None
 
 
 def _state(layer: Layer, row: MapLayer | None, now: datetime) -> LayerStateOut:
@@ -152,12 +159,15 @@ def _state(layer: Layer, row: MapLayer | None, now: datetime) -> LayerStateOut:
             error_code=None,
             feature_count=0,
         )
+    # A layer left loading is shown failed, without writing: reading stays side-effect free.
+    stuck = layers.stuck(row, now)
+    status = layers.FAILED if stuck else row.status
     return LayerStateOut(
         **shown,
-        status=row.status,
-        stale=_stale(row, now),
+        status=status,
+        stale=_stale(row, status, now),
         fetched_at=row.fetched_at,
-        error_code=error_code(row.error) if row.status == layers.FAILED else None,
+        error_code=_error_code(row, stuck),
         feature_count=row.feature_count,
     )
 

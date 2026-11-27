@@ -74,8 +74,11 @@ private or shared link, PNG capture, help, e2e. Follow-ups found in its reviews,
 - **Product owner to confirm:** `desarrollista` of *Loteos en trámite* may be a person's name
   (kept today); `rutas_regionales` is the areas of Vialidad's regional offices, not roads (title
   says so; the design text calls it roads).
-- A fetch job that raises an unexpected exception (not an IDECOR or API error) leaves the layer
-  `loading` until the 10-minute timeout: catch it in the job wrapper, mark it failed and log it.
+- A fetch lost with its process (the API restarted or was redeployed during a fetch of up to about
+  2 minutes) leaves the row `loading`; `GET .../layers` shows it `failed` (`unknown`) only once
+  `LOADING_TIMEOUT` (10 minutes) has passed, so until then the page keeps polling every 2 s. An
+  exception inside the fetch is no longer one of these: it is logged and the layer marked failed
+  at once. A shorter timeout, or a job queue that survives restarts, would close the gap.
 - The *Capas* tab shows the UTC day of the dates (a layer fetched at 22:00 shows the next day);
   sizes under about 5 KB show "0 MB".
 - Capture: the band's text is not scaled for high-density screens, and a long view name runs
