@@ -20,4 +20,6 @@ module = DashboardModule(
     router=router,
     get_summary=summary.get_summary,
     indicators=(),
+    # Nothing to judge month by month: a map has no status light and no report section.
+    monthly=False,
 )

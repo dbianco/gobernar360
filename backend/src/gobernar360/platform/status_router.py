@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from sqlalchemy.exc import IntegrityError
 
 from gobernar360.core.errors import forbidden, future_month
+from gobernar360.dashboards import registry
 from gobernar360.platform import status
 from gobernar360.platform.access import AccessLevel, Context, RequestContext, effective_level
 from gobernar360.platform.api_types import OrmModel, Year
@@ -31,8 +32,12 @@ class StatusIn(BaseModel):
 
 
 def _require(ctx: RequestContext, dashboard_key: str, level: AccessLevel) -> None:
-    # Unknown and disabled dashboards have no level, so they are refused the same way.
-    if effective_level(ctx.db, ctx.membership, dashboard_key) < level:
+    # Unknown and disabled dashboards have no level, so they are refused the same way, as is
+    # one that has no monthly light (maps).
+    if (
+        not registry.monthly_keys({dashboard_key})
+        or effective_level(ctx.db, ctx.membership, dashboard_key) < level
+    ):
         raise forbidden()
 
 

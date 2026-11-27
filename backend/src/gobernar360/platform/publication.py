@@ -104,7 +104,7 @@ def public_evolution(evolution: IndicatorEvolution, threshold: int) -> dict[str,
 def _published_modules(ctx: RequestContext) -> list[registry.DashboardModule]:
     """Published dashboards that are still enabled and installed, in install order."""
     published = set(ctx.db.scalars(select(PublishedDashboard.dashboard_key)))
-    enabled = enabled_dashboard_keys(ctx.db, ctx.municipality_id)
+    enabled = registry.monthly_keys(enabled_dashboard_keys(ctx.db, ctx.municipality_id))
     return [m for m in registry.all_modules() if m.key in published and m.key in enabled]
 
 

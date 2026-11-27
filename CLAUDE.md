@@ -81,6 +81,7 @@ Each backend dashboard package exposes `module = DashboardModule(key, router, ge
 - Optional `alert_kinds` and `get_alerts(db, today) -> list[Alert]` feed email notifications (projects raises `milestone_overdue` in `dashboards/projects/alerts.py`).
 - Optional `linkable` declares records other modules may point at, and `get_commitment_origins` tells where the commitments it recorded were taken (see Commitments).
 - Optional `located` declares records with a place: they get maps, zones and breakdowns by zone from the platform (see *Located records*).
+- `monthly=False` (maps) says the dashboard has no monthly status light: `registry.monthly_keys` leaves it out of the missing-light emails, the status routes, the monthly report, the public page and the cabinet's count of lights not looked at. Anything new that iterates dashboards for their light goes through it.
 
 Inside a dashboard package the convention is: `access.py` (the `KEY` plus `Viewer`/`Editor`/`Admin` annotated dependencies), `models.py`, `schemas.py`, one `*_router.py` per resource, `summary.py`, `export.py` (CSV).
 

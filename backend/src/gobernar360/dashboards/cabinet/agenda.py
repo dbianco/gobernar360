@@ -134,7 +134,8 @@ def propose(ctx: RequestContext, meeting_date: date, today: date) -> list[Propos
 
 
 def dashboards_not_considered(ctx: RequestContext) -> int:
-    enabled = enabled_dashboard_keys(ctx.db, ctx.municipality_id)
+    # Only dashboards with a monthly light: one without (maps) has none to look at.
+    enabled = registry.monthly_keys(enabled_dashboard_keys(ctx.db, ctx.municipality_id))
     return len(enabled - set(effective_levels(ctx.db, ctx.membership)))
 
 

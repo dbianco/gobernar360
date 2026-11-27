@@ -168,6 +168,13 @@ def test_lights_of_dashboards_the_member_cannot_open_are_not_proposed(client):
     assert "environment" not in str(answer)
 
 
+def test_a_dashboard_without_a_monthly_light_is_not_counted_as_not_considered(client):
+    cabinet_member(client, others={"projects": "viewer"}, enable=("cabinet", "projects", "maps"))
+
+    # Maps has no light to look at, whether the member can open it or not.
+    assert proposal(client)["dashboards_not_considered"] == 0
+
+
 def test_the_dashboard_s_own_light_and_only_this_municipality_s_count(client):
     other, _ = cabinet_member(client, email="beto@saira.test", municipality_name="Saira")
     make_light(other, "cabinet", 2026, 2, "red")

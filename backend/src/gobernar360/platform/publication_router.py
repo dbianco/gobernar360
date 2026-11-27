@@ -77,7 +77,7 @@ def _state(ctx: RequestContext) -> PublicationOut:
     settings = publication.settings_of(ctx)
     dashboards = set(ctx.db.scalars(select(PublishedDashboard.dashboard_key)))
     chosen = set(ctx.db.scalars(select(PublishedIndicator.indicator_key)))
-    enabled = enabled_dashboard_keys(ctx.db, ctx.municipality_id)
+    enabled = registry.monthly_keys(enabled_dashboard_keys(ctx.db, ctx.municipality_id))
     return PublicationOut(
         enabled=settings.enabled if settings else False,
         slug=settings.slug if settings else ctx.db.get(Municipality, ctx.municipality_id).slug,
@@ -128,8 +128,9 @@ def set_settings(ctx: Admin, today: Today, body: SettingsIn) -> PublicationOut:
 
 
 def _enabled_module(ctx: RequestContext, key: str) -> registry.DashboardModule:
+    # A dashboard without a monthly light (maps) has nothing to publish.
     module = registry.get_module(key)
-    if module is None or key not in enabled_dashboard_keys(ctx.db, ctx.municipality_id):
+    if key not in registry.monthly_keys(enabled_dashboard_keys(ctx.db, ctx.municipality_id)):
         raise not_found("The municipality has no such dashboard.")
     return module
 
