@@ -23,6 +23,7 @@ import gobernar360.dashboards.cabinet.models  # noqa: E402, F401
 import gobernar360.dashboards.complaints.models  # noqa: E402, F401
 import gobernar360.dashboards.economic.models  # noqa: E402, F401
 import gobernar360.dashboards.environment.models  # noqa: E402, F401
+import gobernar360.dashboards.maps.models  # noqa: E402, F401
 import gobernar360.dashboards.procedures.models  # noqa: E402, F401
 import gobernar360.dashboards.projects.models  # noqa: E402, F401
 import gobernar360.dashboards.social.models  # noqa: E402, F401
