@@ -56,6 +56,7 @@ def test_settings_start_empty_with_single_sign_on_off(admin_client):
         "map_backgrounds": MAP_BACKGROUNDS,
         "idecor_key": None,
         "conae_layer": None,
+        "map_cache_limit_mb": None,
     }
 
 
@@ -385,6 +386,7 @@ def test_the_operator_reads_and_changes_the_configuration_of_a_municipality(
         "map_backgrounds": MAP_BACKGROUNDS,
         "idecor_key": None,
         "conae_layer": None,
+        "map_cache_limit_mb": None,
     }
     theirs = {t["key"]: t for t in operator_client.get(f"{url}/email-templates").json()}
     assert theirs["invitation"]["subject"] == INVITATION["subject"]

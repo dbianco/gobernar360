@@ -9,3 +9,4 @@ from gobernar360.platform.access import AccessLevel, RequestContext, require_das
 KEY = "maps"
 
 Viewer = Annotated[RequestContext, Depends(require_dashboard(KEY, AccessLevel.VIEWER))]
+Admin = Annotated[RequestContext, Depends(require_dashboard(KEY, AccessLevel.ADMIN))]

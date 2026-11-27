@@ -253,6 +253,24 @@ def snapshot_indicators(
 
 
 @app.command()
+def purge_map_layers() -> None:
+    """Delete the stored map layers that expired more than 30 days ago, in every municipality.
+
+    Run it on a schedule, e.g. daily. Safe to repeat.
+    """
+    from sqlalchemy.orm import Session
+
+    from gobernar360.core.db import get_admin_engine
+    from gobernar360.dashboards.maps import purge
+    from gobernar360.platform.clock import get_now
+
+    # The owner role: it bypasses row-level security, so it sees every municipality.
+    with Session(get_admin_engine()) as session, session.begin():
+        deleted = purge.run(session, get_now())
+    typer.echo(f"Stored map layers deleted: {deleted}.")
+
+
+@app.command()
 def assign_zones() -> None:
     """Work out again the zones of every record of every municipality.
 
