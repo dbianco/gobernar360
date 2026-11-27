@@ -1,19 +1,23 @@
 import { Accordion, Badge, Group, Stack, Text, Title } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 
-import { activeMembership } from './access'
+import { activeMembership, hasLevel } from './access'
 import { useAuth } from './authContext'
 
 type Audience = 'admin' | 'operator'
 
-/** The topics, in reading order. Their texts are under `guide.sections` in the locale. */
-const SECTIONS: { key: string; audience?: Audience }[] = [
+/**
+ * The topics, in reading order. Their texts are under `guide.sections` in the locale. A topic
+ * with a `dashboard` is read only by whoever can open that dashboard.
+ */
+const SECTIONS: { key: string; audience?: Audience; dashboard?: string }[] = [
   { key: 'start' },
   { key: 'levels' },
   { key: 'overview' },
   { key: 'dashboards' },
   { key: 'commitments' },
-  { key: 'maps' },
+  { key: 'zones' },
+  { key: 'maps', dashboard: 'maps' },
   { key: 'notifications' },
   { key: 'settings', audience: 'admin' },
   { key: 'reports', audience: 'admin' },
@@ -28,8 +32,9 @@ export function HelpPage() {
   const isAdmin = me ? activeMembership(me)?.is_admin === true : false
   const isOperator = me?.user.is_platform_operator === true
   const visible = SECTIONS.filter(
-    ({ audience }) =>
-      !audience || (audience === 'admin' && isAdmin) || (audience === 'operator' && isOperator),
+    ({ audience, dashboard }) =>
+      (!audience || (audience === 'admin' && isAdmin) || (audience === 'operator' && isOperator)) &&
+      (!dashboard || hasLevel(me, dashboard, 'viewer')),
   )
 
   return (

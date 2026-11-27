@@ -34,6 +34,12 @@ export async function openZones(page: Page) {
   await page.getByRole('tab', { name: 'Mapas y zonas' }).click()
 }
 
+/** The Mapas dashboard, from the menu. */
+export async function openMaps(page: Page) {
+  await sidebar(page).getByRole('link', { name: 'Mapas', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Mapas', level: 2 })).toBeVisible()
+}
+
 /** The number shown in a headline card, found by its label. */
 export async function statValue(page: Page, label: string): Promise<number> {
   const card = page.locator('[data-indicator]').filter({ hasText: label }).first()

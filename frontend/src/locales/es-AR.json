@@ -2952,6 +2952,7 @@
           "Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.",
           "Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.",
           "Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.",
+          "Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.",
           "En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna."
         ]
       },
@@ -2964,13 +2965,25 @@
           "La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina."
         ]
       },
-      "maps": {
+      "zones": {
         "title": "Mapas y zonas",
         "body": [
           "Los registros con ubicación (proyectos, reclamos, hogares y otros) aparecen en un mapa dentro de su tablero. Para ubicar uno, usá el panel de ubicación de su pantalla.",
           "Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia de límites se guarda una versión nueva, así los períodos pasados conservan sus límites. Un punto exactamente sobre el borde entre dos zonas cuenta en las dos.",
           "En el mapa, el interruptor \"Equipamiento\" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.",
           "El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas."
+        ]
+      },
+      "maps": {
+        "title": "El tablero Mapas",
+        "body": [
+          "Sirve para mirar el territorio del municipio y entender un proyecto o un problema: elegís un mapa de fondo, zonas y capas oficiales de IDECOR (tierra vacante, rutas, cursos de agua, zonas de riesgo de incendio y otras) y las ves juntas. No cambia nada ni muestra los registros de los otros tableros, que tienen sus propios mapas.",
+          "Todo se prende y se apaga desde una sola lista, \"Qué mostrar en el mapa\": escribí parte del nombre para buscar, sin importar los acentos, y elegí. Mapa de fondo hay uno a la vez; zonas y capas pueden ser varias. Cada zona o capa elegida aparece debajo como una etiqueta, y su cruz la quita.",
+          "Al abrir la pantalla están elegidas todas las zonas del municipio: sacá las que no necesites. Puede haber hasta 8 capas prendidas a la vez; para sumar otra, quitá una.",
+          "La primera vez que alguien del municipio prende una capa, la plataforma la trae de IDECOR y la guarda por 30 días; mientras la trae, lo dice debajo de la lista. Las veces siguientes aparece enseguida. Pasados los 30 días se vuelve a traer cuando alguien la usa, y si IDECOR no responde se muestra la copia anterior con un aviso.",
+          "Tocá un elemento del mapa para ver sus datos. De cada capa se guardan solo los datos que sirven para leer el mapa: los de personas y los de contacto de comercios se descartan al llegar.",
+          "Vistas guardadas: guardan con un nombre el mapa de fondo, las zonas, las capas y el lugar del mapa, y cada una tiene su link. Son privadas: solo las ve quien las guardó, salvo que active \"Compartir con el municipio\"; entonces las ven y las abren todos los que tienen acceso a Mapas. Quien no tiene acceso a Mapas no puede abrir el link, aunque la vista esté compartida.",
+          "\"Descargar imagen\" baja una imagen PNG del mapa tal como se ve, con el nombre del municipio, el de la vista y la fecha. Si el mapa de fondo no permite guardarlo como imagen, se ofrece bajarla sin el fondo."
         ]
       },
       "notifications": {
@@ -2983,11 +2996,12 @@
       "settings": {
         "title": "Configuración",
         "body": [
-          "Está en el menú. Tiene cuatro pestañas:",
+          "Está en el menú y se ordena en pestañas:",
           "Correos: a quién llegan los avisos, los textos de los correos que manda la plataforma y los avisos a vecinos. Los textos se pueden editar; las palabras entre llaves dobles las completa la plataforma.",
           "Acceso: si el municipio permite ingresar con el ingreso único con un proveedor de identidad. Solo entran cuentas que ya existen.",
           "Usuarios: agregar personas, darles un nivel por tablero, hacer administrador a alguien, reenviar una invitación o quitar a alguien. También se puede cargar una lista desde un archivo CSV: se revisan todas las filas antes de aplicar ninguna, y tiene que quedar al menos un administrador. Al quitar a una persona se te muestran los compromisos que deja, para reasignarlos.",
-          "Mapas y zonas: arriba, el tipo de mapa de fondo y el umbral de cantidades chicas que se ocultan; abajo, las zonas: dibujarlas, importarlas desde un archivo GeoJSON, editarlas (queda una versión nueva) y ver su historia."
+          "Mapas y zonas: arriba, el tipo de mapa de fondo y el umbral de cantidades chicas que se ocultan; abajo, las zonas: dibujarlas, importarlas desde un archivo GeoJSON, editarlas (queda una versión nueva) y ver su historia.",
+          "Capas, si el municipio tiene el tablero Mapas: las capas de IDECOR guardadas, con el espacio que ocupa cada una, cuándo se bajó, cuándo vence y cuándo se usó por última vez. Se puede borrar una o todas; se vuelven a bajar cuando alguien las pide. También se fija un límite de espacio en MB: si una capa nueva no entra, se borran primero las que hace más tiempo que no se usan, y una capa más grande que el límite no se guarda. Con 0 no se guarda ninguna capa; con el campo vacío no hay límite."
         ],
         "audience": "admin"
       },

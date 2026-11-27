@@ -129,6 +129,18 @@ def test_seeded_accounts_can_sign_in_with_their_roles(client):
     assert operator["memberships"] == []
 
 
+def test_seeded_noetinger_has_maps_for_a_viewer_and_an_editor_and_not_for_everyone(client):
+    """What the maps end-to-end test needs: two members who see the dashboard, one who does not."""
+    seed_demo()
+    levels = {}
+    for name in ("admin", "carga", "lectura", "sinacceso"):
+        dashboards = login(client, f"{name}@noetinger.test", DEMO_PASSWORD).json()["dashboards"]
+        levels[name] = next((row["level"] for row in dashboards if row["key"] == "maps"), None)
+        client.post("/api/auth/logout")
+
+    assert levels == {"admin": "admin", "carga": "editor", "lectura": "viewer", "sinacceso": None}
+
+
 def test_seeded_summary_shows_a_mix_of_statuses(client):
     seed_demo()
     login(client, "lectura@noetinger.test", DEMO_PASSWORD)

@@ -23,6 +23,7 @@ Social: personas, grupos familiares, prestaciones e intervenciones, con reserva 
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -65,6 +66,7 @@ Social: personas, grupos familiares, prestaciones e intervenciones, con reserva 
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -104,6 +106,7 @@ Social: personas, grupos familiares, prestaciones e intervenciones, con reserva 
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -120,11 +123,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 En "Mi cuenta" podés apagar cada tipo de aviso por email.
 Configuración
 Para administradores del municipio
-Está en el menú. Tiene cuatro pestañas:
+Está en el menú y se ordena en pestañas:
 Correos: a quién llegan los avisos, los textos de los correos que manda la plataforma y los avisos a vecinos. Los textos se pueden editar; las palabras entre llaves dobles las completa la plataforma.
 Acceso: si el municipio permite ingresar con el ingreso único con un proveedor de identidad. Solo entran cuentas que ya existen.
 Usuarios: agregar personas, darles un nivel por tablero, hacer administrador a alguien, reenviar una invitación o quitar a alguien. También se puede cargar una lista desde un archivo CSV: se revisan todas las filas antes de aplicar ninguna, y tiene que quedar al menos un administrador. Al quitar a una persona se te muestran los compromisos que deja, para reasignarlos.
 Mapas y zonas: arriba, el tipo de mapa de fondo y el umbral de cantidades chicas que se ocultan; abajo, las zonas: dibujarlas, importarlas desde un archivo GeoJSON, editarlas (queda una versión nueva) y ver su historia.
+Capas, si el municipio tiene el tablero Mapas: las capas de IDECOR guardadas, con el espacio que ocupa cada una, cuándo se bajó, cuándo vence y cuándo se usó por última vez. Se puede borrar una o todas; se vuelven a bajar cuando alguien las pide. También se fija un límite de espacio en MB: si una capa nueva no entra, se borran primero las que hace más tiempo que no se usan, y una capa más grande que el límite no se guarda. Con 0 no se guarda ninguna capa; con el campo vacío no hay límite.
 Informes y página pública
 Para administradores del municipio
 Informes: al terminar un mes se cierra su informe, que queda congelado. Si hay que corregirlo, se reabre y se crea una versión nueva como borrador.
@@ -159,6 +163,7 @@ Social: personas, grupos familiares, prestaciones e intervenciones, con reserva 
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -198,6 +203,7 @@ Social: personas, grupos familiares, prestaciones e intervenciones, con reserva 
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -237,6 +243,95 @@ Social: personas, grupos familiares, prestaciones e intervenciones, con reserva 
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
+En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
+Compromisos
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
+Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
+La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
+Mapas y zonas
+Los registros con ubicación (proyectos, reclamos, hogares y otros) aparecen en un mapa dentro de su tablero. Para ubicar uno, usá el panel de ubicación de su pantalla.
+Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia de límites se guarda una versión nueva, así los períodos pasados conservan sus límites. Un punto exactamente sobre el borde entre dos zonas cuenta en las dos.
+En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
+El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
+Avisos y correos
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+En "Mi cuenta" podés apagar cada tipo de aviso por email."
+`;
+
+exports[`explains the maps dashboard to whoever can open it > screen at the end 1`] = `
+"Ayuda
+Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
+Primeros pasos
+Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
+Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
+El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Qué puedo hacer en cada tablero
+Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
+Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
+Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
+Resumen general
+Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
+El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Los tableros
+Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
+Económico: actores económicos, personas y las asignaciones que reciben.
+Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
+Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
+Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
+En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
+Compromisos
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
+Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
+La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
+Mapas y zonas
+Los registros con ubicación (proyectos, reclamos, hogares y otros) aparecen en un mapa dentro de su tablero. Para ubicar uno, usá el panel de ubicación de su pantalla.
+Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia de límites se guarda una versión nueva, así los períodos pasados conservan sus límites. Un punto exactamente sobre el borde entre dos zonas cuenta en las dos.
+En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
+El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
+El tablero Mapas
+Sirve para mirar el territorio del municipio y entender un proyecto o un problema: elegís un mapa de fondo, zonas y capas oficiales de IDECOR (tierra vacante, rutas, cursos de agua, zonas de riesgo de incendio y otras) y las ves juntas. No cambia nada ni muestra los registros de los otros tableros, que tienen sus propios mapas.
+Todo se prende y se apaga desde una sola lista, "Qué mostrar en el mapa": escribí parte del nombre para buscar, sin importar los acentos, y elegí. Mapa de fondo hay uno a la vez; zonas y capas pueden ser varias. Cada zona o capa elegida aparece debajo como una etiqueta, y su cruz la quita.
+Al abrir la pantalla están elegidas todas las zonas del municipio: sacá las que no necesites. Puede haber hasta 8 capas prendidas a la vez; para sumar otra, quitá una.
+La primera vez que alguien del municipio prende una capa, la plataforma la trae de IDECOR y la guarda por 30 días; mientras la trae, lo dice debajo de la lista. Las veces siguientes aparece enseguida. Pasados los 30 días se vuelve a traer cuando alguien la usa, y si IDECOR no responde se muestra la copia anterior con un aviso.
+Tocá un elemento del mapa para ver sus datos. De cada capa se guardan solo los datos que sirven para leer el mapa: los de personas y los de contacto de comercios se descartan al llegar.
+Vistas guardadas: guardan con un nombre el mapa de fondo, las zonas, las capas y el lugar del mapa, y cada una tiene su link. Son privadas: solo las ve quien las guardó, salvo que active "Compartir con el municipio"; entonces las ven y las abren todos los que tienen acceso a Mapas. Quien no tiene acceso a Mapas no puede abrir el link, aunque la vista esté compartida.
+"Descargar imagen" baja una imagen PNG del mapa tal como se ve, con el nombre del municipio, el de la vista y la fecha. Si el mapa de fondo no permite guardarlo como imagen, se ofrece bajarla sin el fondo.
+Avisos y correos
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+En "Mi cuenta" podés apagar cada tipo de aviso por email."
+`;
+
+exports[`explains the maps dashboard to whoever can open it > screen at the start 1`] = `
+"Ayuda
+Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
+Primeros pasos
+Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
+Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
+El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Qué puedo hacer en cada tablero
+Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
+Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
+Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
+Resumen general
+Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
+El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Los tableros
+Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
+Económico: actores económicos, personas y las asignaciones que reciben.
+Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
+Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
+Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -276,6 +371,7 @@ Social: personas, grupos familiares, prestaciones e intervenciones, con reserva 
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -315,6 +411,7 @@ Social: personas, grupos familiares, prestaciones e intervenciones, con reserva 
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
