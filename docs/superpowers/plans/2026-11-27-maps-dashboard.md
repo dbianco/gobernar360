@@ -94,9 +94,9 @@
 
 **Interfaces:**
 - Consumes: `layers.request`, `layers.state`, catalogue, `ReferenceFeature`.
-- Produces under `/api/dashboards/maps`: `GET /layers -> list[LayerStateOut]` (`key`, `title`, `group`, `kind`, `status: "not_loaded"|"loading"|"ready"|"failed"`, `stale: bool`, `fetched_at`, `error`, `feature_count`); `POST /layers/{key}/load -> LayerStateOut` (202 when loading, starts `layers.fetch` as a `BackgroundTasks` job); `GET /layers/{key}/features?bbox=west,south,east,north -> {features: [{id, properties, geometry}], truncated: bool}` (cap 1000; `health`/`schools` served from `geo_reference_features`); all `Viewer`.
+- Produces under `/api/dashboards/maps`: `GET /layers -> list[LayerStateOut]` (`key`, `title`, `group`, `kind`, `status: "not_loaded"|"loading"|"ready"|"failed"`, `stale: bool`, `fetched_at`, `error`, `feature_count`); `POST /layers/{key}/load -> LayerStateOut` (202 when loading, starts `layers.fetch` as a `BackgroundTasks` job); `GET /layers/{key}/features?bbox=west,south,east,north -> {features: [{id, properties, geometry}], truncated: bool}` (cap 1000; `health`/`schools` served from `geo_reference_features`); `GET /backgrounds -> list[BackgroundOut]` (the backgrounds the municipality can use: those without a provider, and those whose provider key it has set; the satellite only with its layer; from `geo/backgrounds.py` and `municipality_settings`); all `Viewer`.
 
-- [ ] **Step 1: Write the failing tests:** `test_catalogue_is_listed_with_states`; `test_load_starts_and_then_features_are_served`; `test_unknown_layer_is_404`; `test_features_are_capped_and_flagged`; `test_stale_copy_is_served_with_stale_true`; `test_health_and_schools_are_listed_and_served`; `test_requires_grant_on_maps` (no grant 403, viewer 200); `test_layers_of_other_municipality_are_not_seen`.
+- [ ] **Step 1: Write the failing tests:** `test_backgrounds_offered_are_those_usable_without_or_with_the_key`; `test_catalogue_is_listed_with_states`; `test_load_starts_and_then_features_are_served`; `test_unknown_layer_is_404`; `test_features_are_capped_and_flagged`; `test_stale_copy_is_served_with_stale_true`; `test_health_and_schools_are_listed_and_served`; `test_requires_grant_on_maps` (no grant 403, viewer 200); `test_layers_of_other_municipality_are_not_seen`.
 - [ ] **Step 2: Run** `uv run pytest tests/maps/test_layers_router.py -v` → Expected: FAIL.
 - [ ] **Step 3: Implement** the router; the `Source` comes from a `get_idecor_source` dependency so tests put `FakeSource` behind it.
 - [ ] **Step 4: Run** `uv run pytest tests/maps -v` → Expected: PASS.
@@ -148,7 +148,7 @@
 
 - [ ] **Step 1: Write the failing tests:** `MapPicker.test.tsx`: `typing filters across groups ignoring accents`; `a background replaces the previous one while zones and layers add chips`; `removing a chip turns it off`. `MapsPage.test.tsx`: `shows the municipality background and zones`; `choosing a layer asks the server to load it and shows its loading, failed and empty states`; `the stale notice appears when the copy is old`. Each ends with the screen snapshot.
 - [ ] **Step 2: Run** `cd frontend && npm test -- --run src/dashboards/maps` → Expected: FAIL.
-- [ ] **Step 3: Implement.** Backgrounds offered come from a new `GET /api/dashboards/maps/backgrounds` (`Viewer`, the municipality's available ones: those with no provider or with its key) added to `layers_router.py`; its backend test goes with Task 4's file.
+- [ ] **Step 3: Implement.** Backgrounds offered come from `GET /api/dashboards/maps/backgrounds`, built in Task 4.
 - [ ] **Step 4: Run** `npm test -- --run src/dashboards/maps && npm run lint && npm run build` → Expected: PASS.
 - [ ] **Step 5: Commit** `feat(maps): the maps screen`.
 
