@@ -5,11 +5,14 @@ import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 
 import { api } from '../../api/client'
+import { hasLevel } from '../access'
+import { useAuth } from '../authContext'
 import { errorMessage } from '../errorMessage'
 import { MapLoader } from '../geo/MapLoader'
 import { UsersAdminPage } from '../UsersAdminPage'
 import { EmailTemplatesPanel } from './EmailTemplatesPanel'
 import { GeographyForm } from './GeographyForm'
+import { LayersCacheForm } from './LayersCacheForm'
 import { MapSettingsForm } from './MapSettingsForm'
 import { NoticesForm } from './NoticesForm'
 import { RecipientsForm } from './RecipientsForm'
@@ -22,11 +25,15 @@ import type { MunicipalitySettings } from './types'
  * first, which is the address of the screen. Something that fits none goes in a "general"
  * tab, to be added before the rest when there is such a thing.
  */
-const ALL_TABS = ['emails', 'access', 'users', 'maps'] as const
+const ALL_TABS = ['emails', 'access', 'users', 'maps', 'layers'] as const
 type Tab = (typeof ALL_TABS)[number]
 
-/** The users and the zones belong to the municipality's own administrators. */
-const tabsFor = (own: boolean): Tab[] => ALL_TABS.filter((tab) => own || tab !== 'users')
+/**
+ * The users and the zones belong to the municipality's own administrators, and so do the
+ * stored map layers, which exist only where the Maps dashboard is enabled.
+ */
+const tabsFor = (own: boolean, maps: boolean): Tab[] =>
+  ALL_TABS.filter((tab) => (own || tab !== 'users') && (tab !== 'layers' || (own && maps)))
 
 // Loaded on demand: it brings the map.
 const ZonesPage = lazy(() =>
@@ -51,6 +58,7 @@ function TabContent({
   own: boolean
 }) {
   if (tab === 'users') return <UsersAdminPage />
+  if (tab === 'layers') return <LayersCacheForm />
   if (tab === 'emails') {
     return (
       <>
@@ -104,7 +112,9 @@ export function SettingsPage() {
   const { '*': rest = '' } = useParams()
   const navigate = useNavigate()
   const { base, path, settingsKey, own } = useSettingsScope()
-  const tabs = tabsFor(own)
+  const { me } = useAuth()
+  // A municipality's administrator has admin level on every dashboard it has enabled.
+  const tabs = tabsFor(own, hasLevel(me, 'maps', 'admin'))
   const settings = useQuery({
     queryKey: settingsKey,
     queryFn: () => api<MunicipalitySettings>(`${base}/settings`),

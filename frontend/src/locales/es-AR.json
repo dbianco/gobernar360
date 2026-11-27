@@ -708,7 +708,38 @@
       "emails": "Correos",
       "access": "Acceso",
       "users": "Usuarios",
-      "maps": "Mapas y zonas"
+      "maps": "Mapas y zonas",
+      "layers": "Capas"
+    },
+    "layers": {
+      "title": "Capas guardadas",
+      "intro": "Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.",
+      "total": "Espacio ocupado: {{size}} MB",
+      "size": "{{size}} MB",
+      "empty": "Todavía no hay capas guardadas.",
+      "searchHint": "Nombre de la capa",
+      "deleteAll": "Borrar todo",
+      "deleteNamed": "Borrar {{name}}",
+      "confirmDelete": "Se borra la capa {{name}}. Se vuelve a bajar cuando alguien la pida.",
+      "confirmDeleteAll": "Se borran todas las capas guardadas. Se vuelven a bajar cuando alguien las pida.",
+      "columns": {
+        "title": "Capa",
+        "features": "Elementos",
+        "size": "Tamaño",
+        "fetched": "Descargada",
+        "expires": "Vence",
+        "lastUsed": "Último uso",
+        "status": "Estado"
+      },
+      "statuses": {
+        "loading": "Descargando",
+        "ready": "Lista",
+        "failed": "Con error"
+      },
+      "limit": "Límite de espacio (MB)",
+      "limitHint": "Entre 0 y {{max}} MB. Vacío: vale el límite de la plataforma.",
+      "limitInvalid": "Tiene que ser un número entero de 0 a {{max}}.",
+      "save": "Guardar límite"
     },
     "recipients": {
       "title": "Avisos por email",

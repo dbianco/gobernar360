@@ -573,3 +573,25 @@ it('names every address that is not one', async () => {
     await screen.findByText(t('settings.recipients.invalid', { emails: 'uno, dos' })),
   ).toBeInTheDocument()
 })
+
+it('has the stored layers in a tab when Maps is enabled', async () => {
+  mockApi('get', '/admin/settings', SETTINGS)
+  mockApi('get', '/admin/email-templates', [])
+  mockApi('get', '/dashboards/maps/cache', { total_bytes: 0, limit_mb: null, layers: [] })
+  renderApp(<App />, {
+    me: makeMe({ isAdmin: true, dashboards: { maps: 'admin' } }),
+    route: '/admin/settings',
+  })
+  const user = userEvent.setup()
+
+  await user.click(await screen.findByRole('tab', { name: t('settings.tabs.layers') }))
+
+  expect(await screen.findByText(t('settings.layers.empty'))).toBeInTheDocument()
+})
+
+it('has no tab of layers without the Maps dashboard', async () => {
+  renderSettings()
+
+  await screen.findByRole('tab', { name: t('settings.tabs.maps') })
+  expect(screen.queryByRole('tab', { name: t('settings.tabs.layers') })).toBeNull()
+})

@@ -1,0 +1,340 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`delete all > screen at the end 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.
+Espacio ocupado: 0 MB
+Todavía no hay capas guardadas.
+Límite de espacio (MB)
+Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Guardar límite"
+`;
+
+exports[`delete all > screen at the start 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita."
+`;
+
+exports[`deleting one layer asks to confirm and refreshes > screen at the end 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.
+Espacio ocupado: 7,3 MB
+Borrar todo
+Capa
+Elementos
+Tamaño
+Descargada
+Vence
+Último uso
+Estado
+Health centres
+1.500
+7,3 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Health centres]
+Eliminar
+Límite de espacio (MB)
+Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Guardar límite"
+`;
+
+exports[`deleting one layer asks to confirm and refreshes > screen at the start 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita."
+`;
+
+exports[`keeps the layer when the confirmation is cancelled > screen at the end 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.
+Espacio ocupado: 12,3 MB
+Borrar todo
+Capa
+Elementos
+Tamaño
+Descargada
+Vence
+Último uso
+Estado
+Schools
+120
+5 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Schools]
+Eliminar
+Health centres
+1.500
+7,3 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Health centres]
+Eliminar
+Límite de espacio (MB)
+Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Guardar límite"
+`;
+
+exports[`keeps the layer when the confirmation is cancelled > screen at the start 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita."
+`;
+
+exports[`refuses a limit out of range > screen at the end 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.
+Espacio ocupado: 12,3 MB
+Borrar todo
+Capa
+Elementos
+Tamaño
+Descargada
+Vence
+Último uso
+Estado
+Schools
+120
+5 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Schools]
+Eliminar
+Health centres
+1.500
+7,3 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Health centres]
+Eliminar
+Límite de espacio (MB)
+Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Tiene que ser un número entero de 0 a 100000.
+Guardar límite"
+`;
+
+exports[`refuses a limit out of range > screen at the start 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita."
+`;
+
+exports[`saving and clearing the limit > screen at the end 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.
+Espacio ocupado: 12,3 MB
+Borrar todo
+Capa
+Elementos
+Tamaño
+Descargada
+Vence
+Último uso
+Estado
+Schools
+120
+5 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Schools]
+Eliminar
+Health centres
+1.500
+7,3 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Health centres]
+Eliminar
+Cambios guardados.
+Límite de espacio (MB)
+Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Guardar límite"
+`;
+
+exports[`saving and clearing the limit > screen at the start 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita."
+`;
+
+exports[`says so when no layer is stored > screen at the end 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.
+Espacio ocupado: 0 MB
+Todavía no hay capas guardadas.
+Límite de espacio (MB)
+Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Guardar límite"
+`;
+
+exports[`says so when no layer is stored > screen at the start 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita."
+`;
+
+exports[`searches and pages once there are more than ten layers > screen at the end 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.
+Espacio ocupado: 12 MB
+Borrar todo
+Buscar
+(Nombre de la capa)
+[Borrar la búsqueda]
+Capa
+Elementos
+Tamaño
+Descargada
+Vence
+Último uso
+Estado
+Capa 11
+120
+1 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Capa 11]
+Eliminar
+Límite de espacio (MB)
+Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Guardar límite"
+`;
+
+exports[`searches and pages once there are more than ten layers > screen at the start 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita."
+`;
+
+exports[`shows the error when a deletion fails > screen at the end 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.
+No se encontró el registro.
+Espacio ocupado: 12,3 MB
+Borrar todo
+Capa
+Elementos
+Tamaño
+Descargada
+Vence
+Último uso
+Estado
+Schools
+120
+5 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Schools]
+Eliminar
+Health centres
+1.500
+7,3 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Health centres]
+Eliminar
+Límite de espacio (MB)
+Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Guardar límite"
+`;
+
+exports[`shows the error when a deletion fails > screen at the start 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita."
+`;
+
+exports[`shows the error when the limit cannot be saved > screen at the end 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.
+Espacio ocupado: 12,3 MB
+Borrar todo
+Capa
+Elementos
+Tamaño
+Descargada
+Vence
+Último uso
+Estado
+Schools
+120
+5 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Schools]
+Eliminar
+Health centres
+1.500
+7,3 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Health centres]
+Eliminar
+Revisá los datos ingresados.
+Límite de espacio (MB)
+Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Guardar límite"
+`;
+
+exports[`shows the error when the limit cannot be saved > screen at the start 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita."
+`;
+
+exports[`shows total and per-layer size > screen at the end 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.
+Espacio ocupado: 12,3 MB
+Borrar todo
+Capa
+Elementos
+Tamaño
+Descargada
+Vence
+Último uso
+Estado
+Schools
+120
+5 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Schools]
+Eliminar
+Health centres
+1.500
+7,3 MB
+01/11/2026
+01/12/2026
+20/11/2026
+Lista
+[Borrar Health centres]
+Eliminar
+Límite de espacio (MB)
+Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Guardar límite"
+`;
+
+exports[`shows total and per-layer size > screen at the start 1`] = `
+"Capas guardadas
+Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita."
+`;
