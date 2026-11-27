@@ -2344,6 +2344,9 @@
       "hidden_other": "Hay {{count}} más que no podés ver: quienes los asignaron ya fueron avisados y son quienes pueden reasignarlos."
     }
   },
+  "maps": {
+    "title": "Mapas"
+  },
   "cabinet": {
     "title": "Gabinete",
     "tabs": {

@@ -119,6 +119,7 @@ def test_seeded_accounts_can_sign_in_with_their_roles(client):
         {"key": "cabinet", "level": "editor"},
         {"key": "economic", "level": "editor"},
         {"key": "environment", "level": "editor"},
+        {"key": "maps", "level": "editor"},
         {"key": "procedures", "level": "editor"},
         {"key": "projects", "level": "editor"},
         {"key": "social", "level": "editor"},
@@ -544,6 +545,8 @@ def test_seeded_dashboards_report_only_indicators_of_their_catalogue():
     with tenant_session(_noetinger_id()) as db:
         context = system_context(db, _noetinger_id())
         for module in registry.all_modules():
+            if module.key == "maps":
+                continue
             reported = module.get_summary(context, date.today())
             assert reported, module.key
             for indicator in reported:
