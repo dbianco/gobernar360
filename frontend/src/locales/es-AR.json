@@ -2348,7 +2348,66 @@
     }
   },
   "maps": {
-    "title": "Mapas"
+    "title": "Mapas",
+    "label": "Mapa del municipio con las zonas y capas elegidas",
+    "attribution": "Capas: IDECOR",
+    "picker": {
+      "label": "Qué mostrar en el mapa",
+      "placeholder": "Buscá un mapa de fondo, una zona o una capa",
+      "backgrounds": "Mapas de fondo",
+      "zones": "Zonas",
+      "layers": "Capas",
+      "nothing": "Nada coincide con lo que escribiste.",
+      "layersLimit": "Hasta {{count}} capas a la vez: quitá una para sumar otra.",
+      "remove": "Quitar {{name}}"
+    },
+    "layer": {
+      "loading": "{{name}}: trayendo la capa de IDECOR…",
+      "failed": "{{name}}: no se pudo traer. {{reason}}",
+      "empty": "{{name}}: sin elementos en la zona que se ve.",
+      "stale": "{{name}}: es una copia antigua, del {{date}}.",
+      "truncated": "{{name}}: hay más elementos de los que se muestran. Acercá el mapa para verlos todos."
+    },
+    "errors": {
+      "source_unavailable": "IDECOR no respondió o mandó algo que no se puede usar. Probá más tarde.",
+      "too_large": "Ocupa más que el espacio reservado para las capas guardadas. Un administrador puede ampliarlo en Configuración.",
+      "area_unknown": "No se sabe qué parte del mapa pedir: el municipio no tiene cargado su radio urbano ni zonas.",
+      "unknown": "Algo falló al traerla. Probá de nuevo más tarde."
+    },
+    "popup": {
+      "mark": "{{layer}}: {{name}}",
+      "property": "{{label}}: {{value}}",
+      "source": "Fuente: IDECOR"
+    },
+    "properties": {
+      "address": "Domicilio",
+      "application": "Tipo de aplicación",
+      "area": "Superficie",
+      "basin": "Cuenca",
+      "built_parcels": "Parcelas edificadas",
+      "category": "Categoría",
+      "crop": "Cultivo",
+      "date": "Fecha de detección",
+      "developer": "Desarrollista",
+      "entered": "Ingreso",
+      "file_number": "Expediente",
+      "level": "Nivel",
+      "lots": "Cantidad de lotes",
+      "name": "Nombre",
+      "occupation": "Factor de ocupación",
+      "parcels": "Parcelas",
+      "phone": "Teléfono",
+      "possible": "Fecha posible de aplicación",
+      "risk": "Zona de riesgo",
+      "sector": "Sector",
+      "stage": "Etapa vigente",
+      "status": "Estado",
+      "surface": "Superficie",
+      "treatment": "Tratamiento",
+      "type": "Tipo",
+      "vacant_parcels": "Parcelas baldías",
+      "vacant_share": "Proporción de tierra vacante"
+    }
   },
   "cabinet": {
     "title": "Gabinete",

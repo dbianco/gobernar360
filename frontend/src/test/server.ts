@@ -74,6 +74,9 @@ export const server = setupServer(
   http.get('*/api/geo/reference-layers', () => HttpResponse.json([])),
   http.get('*/api/zones', () => HttpResponse.json([])),
   http.get('*/api/admin/zones/overlaps', () => HttpResponse.json([])),
+  // The maps dashboard: nothing in its catalogue, no backgrounds of its own.
+  http.get('*/api/dashboards/maps/layers', () => HttpResponse.json([])),
+  http.get('*/api/dashboards/maps/backgrounds', () => HttpResponse.json([])),
   http.get('*/api/dashboards/:key/geo/:record/zones', () => HttpResponse.json(NO_BREAKDOWN)),
   http.get('*/api/dashboards/:key/geo/:record/unzoned', () =>
     HttpResponse.json({ items: [], total: 0 }),

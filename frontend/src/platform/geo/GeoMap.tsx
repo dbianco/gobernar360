@@ -92,7 +92,7 @@ export function GeoMap(props: {
   height?: number
   /** Whether a click marks a place rather than moving the map. */
   drawing?: boolean
-  /** Tries a background instead of the municipality's own. */
+  /** Shows this background instead of the municipality's own (tried, or chosen on the screen). */
   background?: ChosenBackground
   /** Shown over a corner of the map. */
   card?: ReactNode

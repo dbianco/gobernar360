@@ -1,0 +1,153 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a background replaces the previous one while zones and layers add chips > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+San Martín
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Norte
+[Quitar Norte]
+San Martín
+[Quitar San Martín]
+Cursos de agua
+[Quitar Cursos de agua]
+Cuartel de bomberos voluntarios
+[Quitar Cuartel de bomberos voluntarios]"
+`;
+
+exports[`a background replaces the previous one while zones and layers add chips > screen at the start 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+San Martín
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios"
+`;
+
+exports[`removing a chip turns it off > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+San Martín
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios"
+`;
+
+exports[`removing a chip turns it off > screen at the start 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+San Martín
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios"
+`;
+
+exports[`takes no more layers than it has colours for > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+San Martín
+Capas
+Capa 1
+Capa 2
+Capa 3
+Capa 4
+Capa 5
+Capa 6
+Capa 7
+Capa 8
+Capa 9
+Capa 2
+[Quitar Capa 2]
+Capa 3
+[Quitar Capa 3]
+Capa 4
+[Quitar Capa 4]
+Capa 5
+[Quitar Capa 5]
+Capa 6
+[Quitar Capa 6]
+Capa 7
+[Quitar Capa 7]
+Capa 8
+[Quitar Capa 8]"
+`;
+
+exports[`takes no more layers than it has colours for > screen at the start 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+San Martín
+Capas
+Capa 1
+Capa 2
+Capa 3
+Capa 4
+Capa 5
+Capa 6
+Capa 7
+Capa 8
+Capa 9"
+`;
+
+exports[`typing filters across groups ignoring accents > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Nada coincide con lo que escribiste."
+`;
+
+exports[`typing filters across groups ignoring accents > screen at the start 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+San Martín
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios"
+`;
