@@ -737,7 +737,7 @@
         "failed": "Con error"
       },
       "limit": "Límite de espacio (MB)",
-      "limitHint": "Entre 0 y {{max}} MB. Vacío: vale el límite de la plataforma.",
+      "limitHint": "Entre 0 y {{max}} MB. Vacío: sin límite; 0: no se guarda ninguna capa.",
       "limitInvalid": "Tiene que ser un número entero de 0 a {{max}}.",
       "save": "Guardar límite"
     },
@@ -2982,7 +2982,7 @@
           "Al abrir la pantalla están elegidas todas las zonas del municipio: sacá las que no necesites. Puede haber hasta 8 capas prendidas a la vez; para sumar otra, quitá una.",
           "La primera vez que alguien del municipio prende una capa, la plataforma la trae de IDECOR y la guarda por 30 días; mientras la trae, lo dice debajo de la lista. Las veces siguientes aparece enseguida. Pasados los 30 días se vuelve a traer cuando alguien la usa, y si IDECOR no responde se muestra la copia anterior con un aviso.",
           "Tocá un elemento del mapa para ver sus datos. De cada capa se guardan solo los datos que sirven para leer el mapa: los de personas y los de contacto de comercios se descartan al llegar.",
-          "Vistas guardadas: guardan con un nombre el mapa de fondo, las zonas, las capas y el lugar del mapa, y cada una tiene su link. Son privadas: solo las ve quien las guardó, salvo que active \"Compartir con el municipio\"; entonces las ven y las abren todos los que tienen acceso a Mapas. Quien no tiene acceso a Mapas no puede abrir el link, aunque la vista esté compartida.",
+          "Vistas guardadas: guardan con un nombre el mapa de fondo, las zonas, las capas y el lugar del mapa, y cada una tiene su enlace. Son privadas: solo las ve quien las guardó, salvo que active \"Compartir con el municipio\"; entonces las ven y las abren todos los que tienen acceso a Mapas. Quien no tiene acceso a Mapas no puede abrir el enlace, aunque la vista esté compartida.",
           "\"Descargar imagen\" baja una imagen PNG del mapa tal como se ve, con el nombre del municipio, el de la vista y la fecha. Si el mapa de fondo no permite guardarlo como imagen, se ofrece bajarla sin el fondo."
         ]
       },

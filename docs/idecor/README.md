@@ -124,7 +124,7 @@ were checked against real answers saved in `backend/tests/maps/samples/` (EPSG:2
 | `cuartel_bomberos` | `cuarteles_bbvv` | Cuartel de bomberos voluntarios | point | `nombre`, `telefono` (the station's) |
 | `zonas_riesgo_incendio` | `zonas_riesgo_cuarteles` | Zonas de riesgo de incendio | polygon | `zona_riesgo` |
 | `area_quemada_2025`, `_2026` | `area_quemada_2025`, `_2026` | Áreas quemadas | polygon | `fecha_deteccion`, `area_deteccion` (empty for Noetinger; checked with another town's answer) |
-| `recetas_fitosanitarias` | `recetas_fitosanitarias_2025` | Recetas fitosanitarias 2025/2026 | polygon | `estado`, `tipo_aplicacion`, `cultivo`, `tratamiento`, `posible_aplicacion`, `sup_unidad_de_uso` (not `razon_social`) |
+| `recetas_fitosanitarias` | `recetas_fitosanitarias_2025` | Recetas fitosanitarias 2025/2026 (the catalogue's title; the only layer is `_2025`) | polygon | `estado`, `tipo_aplicacion`, `cultivo`, `tratamiento`, `posible_aplicacion`, `sup_unidad_de_uso` (not `razon_social`) |
 | `health`, `schools` | `Centros_Salud`, `establecimientos_educativos` | as imported by `import-idecor` | point | see *How the app uses it* |
 
 **Cache decided on 2026-11-27:** a layer is fetched the first time a member of a municipality

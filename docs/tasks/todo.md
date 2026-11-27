@@ -77,8 +77,7 @@ private or shared link, PNG capture, help, e2e. Follow-ups found in its reviews,
 - A fetch job that raises an unexpected exception (not an IDECOR or API error) leaves the layer
   `loading` until the 10-minute timeout: catch it in the job wrapper, mark it failed and log it.
 - The *Capas* tab shows the UTC day of the dates (a layer fetched at 22:00 shows the next day);
-  sizes under about 5 KB show "0 MB"; the limit's hint says that empty means the platform's
-  limit, while empty means no limit and 0 stores nothing (the guide says the latter).
+  sizes under about 5 KB show "0 MB".
 - Capture: the band's text is not scaled for high-density screens, and a long view name runs
   over the date.
 - A failed poll of the layers' state replaces the whole maps screen with an error, even with

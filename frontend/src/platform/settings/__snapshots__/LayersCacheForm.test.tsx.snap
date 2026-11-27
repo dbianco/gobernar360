@@ -6,7 +6,7 @@ Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá
 Espacio ocupado: 0 MB
 Todavía no hay capas guardadas.
 Límite de espacio (MB)
-Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Entre 0 y 100000 MB. Vacío: sin límite; 0: no se guarda ninguna capa.
 Guardar límite"
 `;
 
@@ -37,7 +37,7 @@ Lista
 [Borrar Health centres]
 Eliminar
 Límite de espacio (MB)
-Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Entre 0 y 100000 MB. Vacío: sin límite; 0: no se guarda ninguna capa.
 Guardar límite"
 `;
 
@@ -77,7 +77,7 @@ Lista
 [Borrar Health centres]
 Eliminar
 Límite de espacio (MB)
-Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Entre 0 y 100000 MB. Vacío: sin límite; 0: no se guarda ninguna capa.
 Guardar límite"
 `;
 
@@ -117,7 +117,7 @@ Lista
 [Borrar Health centres]
 Eliminar
 Límite de espacio (MB)
-Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Entre 0 y 100000 MB. Vacío: sin límite; 0: no se guarda ninguna capa.
 Tiene que ser un número entero de 0 a 100000.
 Guardar límite"
 `;
@@ -159,7 +159,7 @@ Lista
 Eliminar
 Cambios guardados.
 Límite de espacio (MB)
-Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Entre 0 y 100000 MB. Vacío: sin límite; 0: no se guarda ninguna capa.
 Guardar límite"
 `;
 
@@ -174,7 +174,7 @@ Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá
 Espacio ocupado: 0 MB
 Todavía no hay capas guardadas.
 Límite de espacio (MB)
-Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Entre 0 y 100000 MB. Vacío: sin límite; 0: no se guarda ninguna capa.
 Guardar límite"
 `;
 
@@ -208,7 +208,7 @@ Lista
 [Borrar Capa 11]
 Eliminar
 Límite de espacio (MB)
-Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Entre 0 y 100000 MB. Vacío: sin límite; 0: no se guarda ninguna capa.
 Guardar límite"
 `;
 
@@ -249,7 +249,7 @@ Lista
 [Borrar Health centres]
 Eliminar
 Límite de espacio (MB)
-Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Entre 0 y 100000 MB. Vacío: sin límite; 0: no se guarda ninguna capa.
 Guardar límite"
 `;
 
@@ -290,7 +290,7 @@ Lista
 Eliminar
 Revisá los datos ingresados.
 Límite de espacio (MB)
-Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Entre 0 y 100000 MB. Vacío: sin límite; 0: no se guarda ninguna capa.
 Guardar límite"
 `;
 
@@ -330,7 +330,7 @@ Lista
 [Borrar Health centres]
 Eliminar
 Límite de espacio (MB)
-Entre 0 y 100000 MB. Vacío: vale el límite de la plataforma.
+Entre 0 y 100000 MB. Vacío: sin límite; 0: no se guarda ninguna capa.
 Guardar límite"
 `;
 
