@@ -40,3 +40,37 @@ export interface MapSelection {
   zoneIds: string[]
   layers: string[]
 }
+
+/** What a saved view keeps of the screen; `center` is latitude then longitude. */
+export interface ViewState {
+  version: 1
+  background: string | null
+  zone_ids: string[]
+  layers: string[]
+  center: [number, number]
+  zoom: number
+}
+
+export interface ViewSummary {
+  id: string
+  name: string
+  shared: boolean
+  owner_id: string
+  owner_name: string
+  /** Whoever asks saved it. */
+  mine: boolean
+  created_at: string
+  updated_at: string
+}
+
+/** What the view pointed at that no longer exists, left out when it was opened. */
+export interface Skipped {
+  zones: number
+  layers: number
+  background: boolean
+}
+
+export interface ViewOut extends ViewSummary {
+  state: ViewState
+  skipped: Skipped
+}

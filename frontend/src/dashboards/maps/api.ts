@@ -1,7 +1,14 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { api } from '../../api/client'
-import type { LayerFeatures, LayerState, UsableBackground } from './types'
+import type {
+  LayerFeatures,
+  LayerState,
+  UsableBackground,
+  ViewOut,
+  ViewState,
+  ViewSummary,
+} from './types'
 
 export const BASE = '/dashboards/maps'
 export const BASE_PATH = '/d/maps'
@@ -62,5 +69,57 @@ export function useBackgrounds() {
     queryKey: [KEY, 'backgrounds'],
     queryFn: () => api<UsableBackground[]>(`${BASE}/backgrounds`),
     staleTime: Infinity,
+  })
+}
+
+const VIEWS = [KEY, 'views']
+
+/** The member's own views and the shared ones; asked for only once somebody opens the list. */
+export function useViews(enabled: boolean) {
+  return useQuery({
+    queryKey: VIEWS,
+    queryFn: () => api<ViewSummary[]>(`${BASE}/views`),
+    enabled,
+  })
+}
+
+/** One view with what no longer exists left out. */
+export function useView(id: string) {
+  return useQuery({
+    queryKey: [KEY, 'view', id],
+    queryFn: () => api<ViewOut>(`${BASE}/views/${id}`),
+    // What was opened is a record of that moment.
+    staleTime: Infinity,
+    retry: false,
+  })
+}
+
+export function useSaveView() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (body: { name: string; shared: boolean; state: ViewState }) =>
+      api<ViewOut>(`${BASE}/views`, { method: 'POST', body }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: VIEWS }),
+  })
+}
+
+export function useUpdateView() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string; name?: string; shared?: boolean }) =>
+      api<ViewSummary>(`${BASE}/views/${id}`, { method: 'PATCH', body }),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: VIEWS }),
+        queryClient.invalidateQueries({ queryKey: [KEY, 'view'] }),
+      ]),
+  })
+}
+
+export function useDeleteView() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => api<void>(`${BASE}/views/${id}`, { method: 'DELETE' }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: VIEWS }),
   })
 }

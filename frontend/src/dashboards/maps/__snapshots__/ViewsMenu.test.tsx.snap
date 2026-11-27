@@ -1,0 +1,248 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a maps administrator can delete a shared view > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Vistas guardadas
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`a maps administrator can delete a shared view > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`copy link copies the address > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Vistas guardadas
+Guardar vista
+Link copiado.
+[Abrir Mi recorrido]
+Mi recorrido
+[Compartir Mi recorrido con el municipio]
+Compartida
+[Copiar link de Mi recorrido]
+[Renombrar Mi recorrido]
+[Eliminar Mi recorrido]
+[Abrir Zonas de riesgo]
+Zonas de riesgo
+de Luis Pérez
+[Copiar link de Zonas de riesgo]
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`copy link copies the address > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`only the owner sees rename, share and delete > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Vistas guardadas
+Guardar vista
+[Abrir Mi recorrido]
+Mi recorrido
+[Compartir Mi recorrido con el municipio]
+Compartida
+[Copiar link de Mi recorrido]
+[Renombrar Mi recorrido]
+[Eliminar Mi recorrido]
+[Abrir Zonas de riesgo]
+Zonas de riesgo
+de Luis Pérez
+[Copiar link de Zonas de riesgo]
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`only the owner sees rename, share and delete > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`renames, shares and deletes after asking > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Vistas guardadas
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`renames, shares and deletes after asking > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`saving captures background, zones, layers, centre and zoom > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Cursos de agua
+[Quitar Cursos de agua]
+Vistas guardadas
+Guardar vista
+Todavía no hay vistas guardadas.
+Cursos de agua: sin elementos en la zona que se ve.
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+CyclOSM | Map data © OpenStreetMap contributors, Capas: IDECOR"
+`;
+
+exports[`saving captures background, zones, layers, centre and zoom > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows the limit error when saving is refused > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Vistas guardadas
+Guardar vista
+Todavía no hay vistas guardadas.
+Guardar vista
+Nombre de la vista
+Compartir con el municipio
+Quienes tienen acceso a Mapas la ven en su lista y la pueden abrir.
+Ya tenés el máximo de 200 vistas guardadas. Borrá alguna para guardar otra.
+Cancelar
+Guardar
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`shows the limit error when saving is refused > screen at the start 1`] = `"[Cargando…]"`;

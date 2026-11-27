@@ -1,5 +1,6 @@
-import { Alert, Stack, Text } from '@mantine/core'
-import { lazy, Suspense, useState } from 'react'
+import { Alert, Group, Stack, Text } from '@mantine/core'
+import type { Map as LeafletMap } from 'leaflet'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { errorMessage } from '../../platform/errorMessage'
@@ -10,7 +11,8 @@ import { MapLoader } from '../../platform/geo/MapLoader'
 import { useBackgrounds, useLayerFeatures, useLayerStates, useLoadLayer } from './api'
 import { assignSlots, colourOf, type Slots } from './colours'
 import { MapPicker } from './MapPicker'
-import type { LayerState, MapSelection } from './types'
+import type { LayerState, MapSelection, Skipped, ViewOut, ViewState } from './types'
+import { ViewsMenu } from './ViewsMenu'
 
 const MapsMap = lazy(() => import('./MapsMap'))
 
@@ -40,13 +42,41 @@ function LayerNotes(props: { layer: LayerState; bbox: string | null; asking: boo
   ))
 }
 
-/** The municipality's map, with the backgrounds, zones and public layers it can show. */
-export function MapsPage() {
+/** What an opened view pointed at that is no longer there. */
+function SkippedNotice({ skipped }: { skipped: Skipped }) {
   const { t } = useTranslation()
+  const lines = [
+    skipped.zones > 0 && t('maps.views.skippedZones', { count: skipped.zones }),
+    skipped.layers > 0 && t('maps.views.skippedLayers', { count: skipped.layers }),
+    skipped.background && t('maps.views.skippedBackground'),
+  ].filter(Boolean)
+  if (lines.length === 0) return null
+  return (
+    <Alert color="yellow" role="status" aria-label={t('maps.views.skippedLabel')}>
+      {lines.join(' ')}
+    </Alert>
+  )
+}
+
+/** The municipality's map, with the backgrounds, zones and public layers it can show. */
+export function MapsPage(props: { view?: ViewOut }) {
+  const { t } = useTranslation()
+  const opened = props.view
+  const place = opened && { centre: opened.state.center, zoom: opened.state.zoom }
   const zones = useZones()
   const municipality = useMapBackground()
   const backgrounds = useBackgrounds()
-  const [chosen, setChosen] = useState<MapSelection | null>(null)
+  // An opened view brings its own choice: the default must not take its place.
+  const [chosen, setChosen] = useState<MapSelection | null>(
+    opened
+      ? {
+          background: opened.state.background,
+          zoneIds: opened.state.zone_ids,
+          layers: opened.state.layers,
+        }
+      : null,
+  )
+  const [leaflet, setLeaflet] = useState<LeafletMap | null>(null)
   const [slots, setSlots] = useState<Slots>({})
   const [view, setView] = useState<View | null>(null)
   // At first, the municipality's background and all of its zones.
@@ -58,6 +88,17 @@ export function MapsPage() {
   const states = useLayerStates(selection.layers)
   const load = useLoadLayer()
   const [asking, setAsking] = useState<string[]>([])
+
+  // The layers of an opened view are asked for once, as when they are chosen by hand.
+  const asked = useRef(false)
+  useEffect(() => {
+    if (asked.current || !opened || !states.data) return
+    asked.current = true
+    for (const layer of states.data) {
+      if (opened.state.layers.includes(layer.key) && layer.status === 'not_loaded')
+        load.mutate(layer.key)
+    }
+  }, [opened, states.data, load])
 
   const nextSlots = assignSlots(selection.layers, slots)
   if (nextSlots !== slots) setSlots(nextSlots)
@@ -89,8 +130,24 @@ export function MapsPage() {
     setChosen(next)
   }
 
+  const capture = (): ViewState => {
+    const centre = leaflet?.getCenter()
+    return {
+      version: 1,
+      background: selection.background,
+      zone_ids: selection.zoneIds,
+      layers: selection.layers,
+      center: [centre?.lat ?? 0, centre?.lng ?? 0],
+      zoom: leaflet?.getZoom() ?? 0,
+    }
+  }
+
   return (
     <Stack>
+      {opened && <Text fw={500}>{opened.name}</Text>}
+      {opened && <SkippedNotice skipped={opened.skipped} />}
+      <Group align="flex-end" wrap="nowrap">
+        <div style={{ flex: 1 }}>
       <MapPicker
         backgrounds={backgrounds.data}
         zones={zones.data}
@@ -99,6 +156,9 @@ export function MapsPage() {
         onChange={change}
         colours={Object.fromEntries(layers.map(({ layer, colour }) => [layer.key, colour]))}
       />
+        </div>
+        <ViewsMenu capture={capture} />
+      </Group>
       {load.isError && <Alert color="red">{errorMessage(load.error)}</Alert>}
       {layers.length > 0 && (
         <Stack gap={2} role="status">
@@ -121,6 +181,8 @@ export function MapsPage() {
           layers={layers}
           bbox={bbox}
           onView={setView}
+          onMap={setLeaflet}
+          place={place}
         />
       </Suspense>
     </Stack>

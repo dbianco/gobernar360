@@ -1,7 +1,7 @@
-import { makeZone, NORTE, square, boundary } from '../../platform/geo/testData'
+import { CENTRO, makeZone, NORTE, square, boundary } from '../../platform/geo/testData'
 import type { MapBackground } from '../../platform/geo/types'
 import { STANDARD_MAP } from '../../test/server'
-import type { LayerState } from './types'
+import type { LayerState, ViewOut, ViewSummary } from './types'
 
 export { CENTRO, NORTE } from '../../platform/geo/testData'
 export const SAN_MARTIN = makeZone({
@@ -51,3 +51,39 @@ export const FIRE_STATIONS = makeLayer({
 export const LAYERS = [WATER, BURNT, FIRE_STATIONS]
 
 export const FETCHED = '2026-11-20T15:00:00Z'
+
+export const MINE: ViewSummary = {
+  id: 'v-1',
+  name: 'Mi recorrido',
+  shared: false,
+  owner_id: 'u-1',
+  owner_name: 'Ana Gómez',
+  mine: true,
+  created_at: '2026-11-20T15:00:00Z',
+  updated_at: '2026-11-20T15:00:00Z',
+}
+export const SHARED: ViewSummary = {
+  ...MINE,
+  id: 'v-2',
+  name: 'Zonas de riesgo',
+  shared: true,
+  owner_id: 'u-2',
+  owner_name: 'Luis Pérez',
+  mine: false,
+}
+
+export function makeViewOut(overrides: Partial<ViewOut> = {}): ViewOut {
+  return {
+    ...MINE,
+    state: {
+      version: 1,
+      background: 'cyclosm',
+      zone_ids: [CENTRO.id],
+      layers: ['cursos_agua'],
+      center: [-31.5, -61.5],
+      zoom: 11,
+    },
+    skipped: { zones: 0, layers: 0, background: false },
+    ...overrides,
+  }
+}
