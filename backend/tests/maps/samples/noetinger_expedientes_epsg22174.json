@@ -1,0 +1,58 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "expedientes.440",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        4565571.8717,
+        6419428.1471
+       ],
+       [
+        4565963.0342,
+        6419347.1099
+       ],
+       [
+        4566011.15,
+        6419575.18
+       ],
+       [
+        4566013.0685,
+        6419583.9588
+       ],
+       [
+        4565621.2744,
+        6419665.3224
+       ],
+       [
+        4565571.8717,
+        6419428.1471
+       ]
+      ]
+     ]
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 440,
+    "nro_expediente": "5694-000467/2025",
+    "desarrollista": "GRANJA 2",
+    "ingreso": "2025-09-04Z",
+    "etapa_vigente": "Factibilidad",
+    "cant_lotes": "30",
+    "mas_info": "https://www.catastrocordoba.gob.ar/escrituraciondeloteos/"
+   }
+  }
+ ],
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::22174"
+  }
+ }
+}

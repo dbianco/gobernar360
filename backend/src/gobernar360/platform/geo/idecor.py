@@ -54,6 +54,10 @@ class Source(Protocol):
 
     def facilities(self, layer: str, box: Box) -> Answer: ...
 
+    def layer(self, name: str, box: Box) -> Answer:
+        """Any layer, what it has in the box (the maps dashboard)."""
+        ...
+
 
 def _collection(content: bytes) -> dict[str, Any]:
     """The GeoJSON collection in an answer, which may be an XML exception instead."""
@@ -93,10 +97,13 @@ class Wfs:
         return self._get(RADIUS, cql_filter=f"key='{key}'")
 
     def facilities(self, layer: str, box: Box) -> Answer:
+        return self.layer(layer, box)
+
+    def layer(self, name: str, box: Box) -> Answer:
         west, south, east, north = box
         # With this name of the system, latitude goes first.
         bbox = f"{south},{west},{north},{east},urn:ogc:def:crs:EPSG::{DEGREES_SRID}"
-        return self._get(layer, BBOX=bbox)
+        return self._get(name, BBOX=bbox)
 
     def _get(self, layer: str, **narrowed: str) -> Answer:
         params = {
@@ -138,6 +145,9 @@ class Directory:
 
     def facilities(self, layer: str, box: Box) -> Answer:
         return self._read(layer)
+
+    def layer(self, name: str, box: Box) -> Answer:
+        return self._read(name)
 
     def _read(self, layer: str) -> Answer:
         names = [

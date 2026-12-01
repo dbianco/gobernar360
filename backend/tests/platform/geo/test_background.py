@@ -70,6 +70,12 @@ def test_every_background_is_complete_and_credited(background):
     assert (background.tile_size, background.zoom_offset) in {(256, 0), (512, -1)}
 
 
+def test_only_the_server_without_cors_headers_is_asked_without_them():
+    # Checked with `curl -sI -H 'Origin: ...'` on 2026-11-27: memomaps.de sends no
+    # Access-Control-Allow-Origin, so the maps cannot be exported with its images.
+    assert [b.key for b in backgrounds.BACKGROUNDS if not b.cors] == ["public_transport"]
+
+
 def test_the_default_needs_no_key_and_keys_do_not_repeat():
     assert backgrounds.find(backgrounds.DEFAULT).provider is None
     assert len({b.key for b in backgrounds.BACKGROUNDS}) == len(backgrounds.BACKGROUNDS)

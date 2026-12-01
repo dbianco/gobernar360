@@ -83,3 +83,15 @@ def test_the_app_is_not_built_at_all(monkeypatch):
 
     with pytest.raises(RuntimeError, match="password of the development database"):
         main.create_app()
+
+
+@pytest.mark.parametrize("production", [{"environment": "production"}, {"cookie_secure": True}])
+def test_production_does_not_start_with_the_fake_idecor(production):
+    with pytest.raises(RuntimeError) as raised:
+        main.check_production(_settings(**production, idecor_mode="fake"))
+
+    assert str(raised.value) == (
+        "GOBERNAR360_IDECOR_MODE is fake: the maps would show saved samples, not IDECOR."
+    )
+    main.check_production(_settings(**production, idecor_mode="live"))
+    main.check_production(_settings(idecor_mode="fake"))

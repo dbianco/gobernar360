@@ -35,6 +35,9 @@ def get_overview(ctx: Context, today: Today) -> list[DashboardOverview]:
         if level < AccessLevel.VIEWER:
             continue
         module = registry.get_module(key)
+        if not module.indicators:
+            # A dashboard with no figures (maps) has nothing to show here.
+            continue
         reported = module.get_summary(ctx, today)
         values = {indicator.key: indicator.value for indicator in reported}
         overview.append(

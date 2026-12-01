@@ -57,6 +57,8 @@ class SettingsOut(BaseModel):
     # Where the municipality is in the official services. Only the operator changes them.
     idecor_key: str | None
     conae_layer: str | None
+    # How much stored map layers may take, in megabytes; null: the platform's default.
+    map_cache_limit_mb: int | None
 
 
 class MapSettingsIn(BaseModel):
@@ -68,6 +70,15 @@ class MapSettingsIn(BaseModel):
     map_background: str
     # Only what keys are made of: it becomes part of an address.
     map_api_key: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9._-]{1,100}$")] | None = None
+
+
+MAX_MAP_CACHE_LIMIT_MB = 100_000
+
+
+class MapLayersSettingsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    map_cache_limit_mb: Annotated[int, Field(ge=0, le=MAX_MAP_CACHE_LIMIT_MB, strict=True)] | None
 
 
 class SettingsIn(BaseModel):
@@ -87,6 +98,7 @@ def settings_out(row: MunicipalitySettings | None) -> SettingsOut:
         map_backgrounds=[BackgroundOut.model_validate(b) for b in backgrounds.offered(conae_layer)],
         idecor_key=row.idecor_key if row else None,
         conae_layer=conae_layer,
+        map_cache_limit_mb=row.map_cache_limit_mb if row else None,
     )
 
 
@@ -208,6 +220,15 @@ def build_router(context: Callable[..., RequestContext]) -> APIRouter:
                 "map_api_key_set": row.map_api_key is not None,
             },
         )
+
+    @router.put("/settings/map-layers")
+    def update_map_layers_settings(
+        payload: MapLayersSettingsIn, ctx: SettingsContext
+    ) -> SettingsOut:
+        """How much space stored map layers may take."""
+        row = own_row(ctx)
+        row.map_cache_limit_mb = payload.map_cache_limit_mb
+        return save_settings(ctx, row, {"map_cache_limit_mb": row.map_cache_limit_mb})
 
     @router.get("/settings/notices")
     def read_notice_settings(ctx: SettingsContext) -> NoticeSettingsOut:

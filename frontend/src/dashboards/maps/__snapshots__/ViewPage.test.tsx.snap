@@ -1,0 +1,117 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a view that is not found says so without a name > screen at the end 1`] = `
+"No se encontró la vista. Puede que se haya eliminado o que ya no esté compartida con vos.
+Volver al mapa"
+`;
+
+exports[`a view that is not found says so without a name > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`has no notice when nothing was skipped > screen at the end 1`] = `
+"Mi recorrido
+Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Cursos de agua
+[Quitar Cursos de agua]
+Descargar imagen
+Vistas guardadas
+Cursos de agua: sin elementos en la zona que se ve.
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+[Acercar]
++
+[Alejar]
+−
+5 km
+Leaflet
+|
+CyclOSM | Map data © OpenStreetMap contributors, Capas: IDECOR"
+`;
+
+exports[`has no notice when nothing was skipped > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`opening a link applies the state and notes what was skipped > screen at the end 1`] = `
+"Mi recorrido
+[Lo que ya no está en la vista]
+Se omitieron 2 zonas que ya no existen. Se omitió 1 capa que ya no existe. El mapa de fondo de la vista ya no está disponible: se usa el del municipio.
+Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Cursos de agua
+[Quitar Cursos de agua]
+Descargar imagen
+Vistas guardadas
+Cursos de agua: sin elementos en la zona que se ve.
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+[Acercar]
++
+[Alejar]
+−
+5 km
+Leaflet
+|
+CyclOSM | Map data © OpenStreetMap contributors, Capas: IDECOR"
+`;
+
+exports[`opening a link applies the state and notes what was skipped > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`puts the map where the view left it > screen at the end 1`] = `
+"Mi recorrido
+Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Cursos de agua
+[Quitar Cursos de agua]
+Descargar imagen
+Vistas guardadas
+Guardar vista
+Todavía no hay vistas guardadas.
+Cursos de agua: sin elementos en la zona que se ve.
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+[Acercar]
++
+[Alejar]
+−
+5 km
+Leaflet
+|
+CyclOSM | Map data © OpenStreetMap contributors, Capas: IDECOR"
+`;
+
+exports[`puts the map where the view left it > screen at the start 1`] = `"[Cargando…]"`;

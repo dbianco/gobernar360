@@ -73,7 +73,8 @@ names are not uniform; search `layers-wfs.tsv` by town.
   must-revalidate`: every view downloads the tiles again. Do not point heavy traffic at it without
   asking; a municipality may prefer us to cache. **Decided on 2026-11-26: for now these maps will
   see little use, so tiles are fetched straight from CONAE with no cache of ours; revisit it if
-  traffic grows or CONAE objects.**
+  traffic grows or CONAE objects.** Still true after the maps dashboard (2026-11-27): the CONAE
+  *tiles* are not cached by us; the IDECOR *vector layers* of the maps dashboard are (below).
 - Capabilities of all layers: `https://geotematico01.conae.gov.ar/geoserver/gwc/service/wmts?REQUEST=GetCapabilities`
   (16 MB). Other localities have layers named `Localidades:Cordoba_<Town>_<year>`.
 
@@ -102,6 +103,36 @@ answers instead: `<slug>_<layer>_epsg22174.json` or, failing that, `<slug>_<laye
 Of each facility only the name and these are kept: type (`categoria`, or `tipo`), address
 (`domicilio`), sector (`dependencia`) of health centres; level (`nivel`), address (`est_domicilio`)
 and sector (`est_sector`) of schools.
+
+## Layers of the maps dashboard (verified for Noetinger's box on 2026-11-27)
+
+The maps dashboard (`backend/src/gobernar360/dashboards/maps/catalogue.py`) offers these WFS
+layers. Only the properties listed are kept; everything else is dropped on arrival. The names
+were checked against real answers saved in `backend/tests/maps/samples/` (EPSG:22174), which
+`GOBERNAR360_IDECOR_MODE=fake` and the tests read.
+
+| Key | IDECOR layer | Title | Geometry | Properties kept |
+|---|---|---|---|---|
+| `tierra_vacante` | `prom_baldiom_manzana_2022` | Tierra urbana vacante 2022 | polygon | `prom_baldiom_2022`, `parcelas_edificadas`, `parcelas_baldias`, `n_parcelas` |
+| `ocupacion_suelo` | `perc_edif_2022` | Factor de ocupación por manzana 2022 | polygon | `perc_edif_2022`, `parcelas_edificadas`, `n_parcelas` |
+| `subdivisiones` | `expedientes` | Loteos en trámite | polygon | `nro_expediente`, `desarrollista`, `etapa_vigente`, `cant_lotes`, `ingreso` (not `razon_social`) |
+| `rutas_provinciales` | `red_vial_provincial` | Red vial provincial | line | `fna`, `rst`, `hct` |
+| `rutas_regionales` | `regionales` | Regionales de Vialidad | polygon | `nombre` (the areas of Vialidad's regional offices, not roads) |
+| `cursos_agua` | `cursos_agua` | Cursos de agua | line | `ncompleto`, `tipo` |
+| `consorcios_canaleros` | `consorcios_canaleros` | Consorcios canaleros | polygon | `nombre` |
+| `unidades_gestion_hidrica` | `unidades_gestion_hidrica` | Unidades de gestión hídrica | polygon | `sistema`, `cuenca` |
+| `cuartel_bomberos` | `cuarteles_bbvv` | Cuartel de bomberos voluntarios | point | `nombre`, `telefono` (the station's) |
+| `zonas_riesgo_incendio` | `zonas_riesgo_cuarteles` | Zonas de riesgo de incendio | polygon | `zona_riesgo` |
+| `area_quemada_2025`, `_2026` | `area_quemada_2025`, `_2026` | Áreas quemadas | polygon | `fecha_deteccion`, `area_deteccion` (empty for Noetinger; checked with another town's answer) |
+| `recetas_fitosanitarias` | `recetas_fitosanitarias_2025` | Recetas fitosanitarias 2025/2026 (the catalogue's title; the only layer is `_2025`) | polygon | `estado`, `tipo_aplicacion`, `cultivo`, `tratamiento`, `posible_aplicacion`, `sup_unidad_de_uso` (not `razon_social`) |
+| `health`, `schools` | `Centros_Salud`, `establecimientos_educativos` | as imported by `import-idecor` | point | see *How the app uses it* |
+
+**Cache decided on 2026-11-27:** a layer is fetched the first time a member of a municipality
+turns it on, over the box of its urban radius (or of its zones) with a margin, stored per
+municipality and kept 30 days; afterwards the next use fetches it again, and a failed fetch keeps
+the old copy. Copies expired for more than 30 days are deleted by `gobernar360 purge-map-layers`.
+Each municipality may set a size limit (*Configuración*, tab *Capas*). `health` and `schools` are
+not part of this cache: they stay imported, with no expiry.
 
 ## Pending (a person must answer)
 

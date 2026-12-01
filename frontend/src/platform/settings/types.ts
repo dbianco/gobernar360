@@ -15,6 +15,8 @@ export interface MunicipalitySettings {
   /** Where the municipality is in the official services. Only the operator sets them. */
   idecor_key: string | null
   conae_layer: string | null
+  /** Megabytes the stored map layers may take; null: the platform's default. */
+  map_cache_limit_mb: number | null
 }
 
 export type Geography = Pick<MunicipalitySettings, 'idecor_key' | 'conae_layer'>
@@ -59,4 +61,23 @@ export interface EmailTemplate {
   customized: boolean
   variables: string[]
   required: string[]
+}
+
+/** One stored map layer and what it takes. */
+export interface CachedLayer {
+  key: string
+  title: string
+  feature_count: number
+  bytes: number
+  fetched_at: string | null
+  expires_at: string | null
+  last_used_at: string | null
+  status: 'loading' | 'ready' | 'failed'
+}
+
+/** The space the stored layers take, against the municipality's limit (null: the default). */
+export interface CachedLayers {
+  total_bytes: number
+  limit_mb: number | null
+  layers: CachedLayer[]
 }

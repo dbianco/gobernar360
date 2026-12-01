@@ -113,6 +113,7 @@ SOCIAL = "social"
 PROCEDURES = "procedures"
 COMPLAINTS = "complaints"
 CABINET = "cabinet"
+MAPS = "maps"
 
 # Status lights of the current month and the five before it, newest first.
 STATUS_LIGHTS = {
@@ -1562,6 +1563,13 @@ def _seed_newer_dashboard(key: str, seed_noetinger, today: date) -> bool:
     return added
 
 
+def _enable_noetinger_maps() -> bool:
+    """Turn the maps dashboard on in Noetinger (it has no demo records of its own)."""
+    with platform_session() as db:
+        noetinger = db.scalar(select(Municipality).where(Municipality.slug == "noetinger"))
+        return noetinger is not None and _enable_dashboard(db, noetinger, MAPS)
+
+
 def _add_lights(db: Session, municipality_id, key: str, today: date) -> None:
     """The dashboard's light for the current month and the five before it."""
     for months_ago, color in enumerate(STATUS_LIGHTS[key]):
@@ -2168,6 +2176,7 @@ def _seed_newer_dashboards(today: date) -> bool:
         # After the dashboards: its commitments point at projects and at the lights of the rest.
         _seed_newer_dashboard(CABINET, _seed_noetinger_cabinet, today),
         _seed_noetinger_commitments(today),
+        _enable_noetinger_maps(),
         # Last: it records what every dashboard above holds.
         _seed_noetinger_history(today),
         # From that history.

@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`shows the map at its address and sends any other back to it > screen at the end 1`] = `
+"Mapas
+Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Nada coincide con lo que escribiste.
+Descargar imagen
+Vistas guardadas
+[Mapa del municipio con las zonas y capas elegidas]
+[Acercar]
++
+[Alejar]
+−
+500 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors
+/d/maps"
+`;
+
+exports[`shows the map at its address and sends any other back to it > screen at the start 1`] = `
+"Mapas
+[Cargando…]
+/d/maps"
+`;

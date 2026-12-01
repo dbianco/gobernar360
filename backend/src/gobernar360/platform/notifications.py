@@ -66,7 +66,7 @@ def _status_alerts(db: Session, keys: set[str], today: date) -> list[tuple[str, 
                 params={"dashboard": dashboard_name(key), "link": settings.app_link(f"/d/{key}")},
             ),
         )
-        for key in sorted(keys - lit)
+        for key in sorted(registry.monthly_keys(keys) - lit)
     ]
 
 

@@ -1,0 +1,33 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "cuarteles_bbvv.92",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      4564629.7742,
+      6419190.7173
+     ]
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 92,
+    "número": 38,
+    "codigo": "038 FB",
+    "nombre": "NOETINGER",
+    "departamento": "MARCOS JUAREZ",
+    "telefono": "03472-470346"
+   }
+  }
+ ],
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::22174"
+  }
+ }
+}

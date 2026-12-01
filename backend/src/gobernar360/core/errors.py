@@ -243,6 +243,27 @@ def zone_file_too_large(limit: int) -> ApiError:
     )
 
 
+def map_layer_too_large(megabytes: float, limit_mb: int) -> ApiError:
+    return ApiError(
+        409,
+        "map_layer_too_large",
+        f"The layer takes {megabytes:.1f} MB, more than the {limit_mb} MB the municipality "
+        "allows for stored layers.",
+    )
+
+
+def map_views_limit(limit: int) -> ApiError:
+    return ApiError(409, "map_views_limit", f"A member can keep at most {limit} saved views.")
+
+
+def map_area_unknown() -> ApiError:
+    return ApiError(
+        409,
+        "map_area_unknown",
+        "The municipality has neither its urban radius nor zones: there is no area to ask for.",
+    )
+
+
 def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def handle_api_error(request: Request, exc: ApiError) -> JSONResponse:

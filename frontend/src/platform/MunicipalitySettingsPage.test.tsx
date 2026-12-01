@@ -122,3 +122,10 @@ it('leaves the users and the zones to the municipality, which has its own screen
   expect(await screen.findByRole('heading', { name: t('settings.map.title') })).toBeVisible()
   expect(screen.queryByRole('heading', { name: t('geo.zones.title') })).toBeNull()
 })
+
+it('never shows the stored layers to the operator, even with the Maps dashboard', async () => {
+  renderPage({ me: makeMe({ isOperator: true, dashboards: { maps: 'admin' } }) })
+
+  await screen.findByRole('tab', { name: t('settings.tabs.maps') })
+  expect(screen.queryByRole('tab', { name: t('settings.tabs.layers') })).toBeNull()
+})

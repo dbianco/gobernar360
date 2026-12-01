@@ -5,7 +5,7 @@ communes). Each dashboard is an independent module, enabled per municipality
 and granted per user. Today it ships the platform base (municipalities, users,
 per-dashboard access, people registry, monthly status lights, accounts by email with
 notifications and single sign-on, zones and maps), the Projects, Environment, Economic, Social,
-Procedures, Complaints and Cabinet dashboards, and a general overview.
+Procedures, Complaints, Cabinet and Maps dashboards, and a general overview.
 
 - Platform and Projects: design `docs/superpowers/specs/2026-11-18-gobernar360-platform-design.md`,
   plan `docs/superpowers/plans/2026-11-18-platform-base-and-projects-dashboard.md`
@@ -42,6 +42,9 @@ Procedures, Complaints and Cabinet dashboards, and a general overview.
 - Digitalization of procedures: task `docs/tasks/20-procedures-digitalization.md`
 - Official provincial geography: task `docs/tasks/21-idecor-official-layers.md`; the services,
   `docs/idecor/README.md`
+- Maps (proof of concept with Noetinger): design
+  `docs/superpowers/specs/2026-11-27-maps-dashboard-design.md`, plan
+  `docs/superpowers/plans/2026-11-27-maps-dashboard.md`
 - Functional reference: `tableros-de-gestion-portal-ril.md`
 
 ## Quick start
@@ -56,6 +59,7 @@ cp .env.example .env                    # local email and single sign-on setting
 uv run alembic upgrade head             # create the schema
 uv run gobernar360 seed-demo            # demo municipalities, users and dashboard data
 uv run gobernar360 snapshot-indicators  # record this month's indicators (schedule it daily)
+uv run gobernar360 purge-map-layers     # delete map layers expired 30+ days ago (schedule it daily)
 uv run uvicorn gobernar360.main:create_app --factory --reload --port 8000
 
 # in another terminal, from backend/: delivers emails as they are queued
@@ -94,9 +98,9 @@ database is reachable by others.
 |---|---|
 | `operador@gobernar360.test` | Platform operator (super-admin): creates and configures municipalities |
 | `admin@noetinger.test` | Administrator of Noetinger: manages its users and every dashboard |
-| `carga@noetinger.test` | Every dashboard of Noetinger, data entry |
-| `lectura@noetinger.test` | Every dashboard of Noetinger, read only |
-| `sinacceso@noetinger.test` | Member of Noetinger with no dashboard access |
+| `carga@noetinger.test` | Every dashboard of Noetinger, data entry (Mapas included) |
+| `lectura@noetinger.test` | Every dashboard of Noetinger, read only (Mapas included) |
+| `sinacceso@noetinger.test` | Member of Noetinger with no dashboard access (not even Mapas) |
 | `admin@comuna-demo.test` | Administrator of a second municipality (Comuna Demo) |
 
 The local sign-on provider knows the same demo emails with the same password, plus
@@ -110,6 +114,10 @@ The demo loads several hundred made-up complaints for Noetinger but leaves the C
 its administrator grants it to other users. A resident already in the registry, for trying the
 document lookup: DNI 33.123.456 (Lucía Fernández). Comuna Demo has the dashboard enabled with a
 few complaints of its own.
+
+Mapas (maps) is enabled only in Noetinger; it has no demo records, its layers are fetched from
+IDECOR the first time someone turns them on (`GOBERNAR360_IDECOR_MODE=fake` reads the saved
+samples instead, with no internet).
 
 For a real installation create the first operator with
 `uv run gobernar360 create-operator --email ... --full-name ...`.
@@ -282,6 +290,28 @@ dashboard can give its records a location.
 
 The database needs PostGIS; migration 0019 enables it, which takes a superuser (the local
 container's owner role is one).
+
+### Maps dashboard
+
+A map to look at the municipality's territory: a background, its zones and official layers
+of the Province's IDECOR (vacant urban land, occupation factor, subdivisions in process,
+provincial roads, Vialidad's regional areas, water courses, canal consortia, water management
+units, the fire brigade and its risk zones, burned areas, phytosanitary prescriptions, health
+centres and schools), turned on and off from one searchable list. It edits nothing.
+
+- **Layers** are fetched from IDECOR the first time someone in the municipality turns one on,
+  stored with only the properties the catalogue allows (`dashboards/maps/catalogue.py`: no
+  names of producers, no contact data of businesses) and kept 30 days; then the next use
+  fetches them again, and if IDECOR fails the old copy is shown with a notice. Up to 8 at once.
+- **Space.** Administrators see what the stored layers take in *Configuración*, tab *Capas*,
+  delete them and set a limit in MB (empty: none; 0: nothing is stored). Over the limit the
+  least recently used go first; a layer larger than the limit is refused.
+  `uv run gobernar360 purge-map-layers` (daily) deletes layers expired for more than 30 days.
+- **Saved views** keep the background, zones, layers and place under a name, with a link
+  (`/d/maps/v/<id>`). They are private unless shared with the municipality; a member without
+  access to Mapas cannot open one, and one they may not see is "not found".
+- **Capture.** *Descargar imagen* downloads a PNG of the map with the municipality, the view's
+  name and the date; a background that does not allow it is left out on request.
 
 ### Procedures dashboard
 

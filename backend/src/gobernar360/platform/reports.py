@@ -28,8 +28,9 @@ def has_ended(year: int, month: int, today: date) -> bool:
 
 
 def installed_dashboards(ctx: RequestContext) -> list[DashboardModule]:
-    """The municipality's enabled dashboards, in the order the application installs them."""
-    enabled = enabled_dashboard_keys(ctx.db, ctx.municipality_id)
+    """The municipality's enabled dashboards that have a monthly light, in the order the
+    application installs them: one without (maps) has nothing to report."""
+    enabled = registry.monthly_keys(enabled_dashboard_keys(ctx.db, ctx.municipality_id))
     return [module for module in registry.all_modules() if module.key in enabled]
 
 

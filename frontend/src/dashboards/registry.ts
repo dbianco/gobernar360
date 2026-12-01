@@ -5,6 +5,7 @@ import {
   IconGavel,
   IconHeartHandshake,
   IconLeaf,
+  IconMap,
   IconMessageReport,
   type Icon,
 } from '@tabler/icons-react'
@@ -83,6 +84,13 @@ export const dashboards: DashboardEntry[] = [
     icon: IconGavel,
     basePath: '/d/cabinet',
     routes: lazy(() => import('./cabinet/routes')),
+  },
+  {
+    key: 'maps',
+    labelKey: 'maps.title',
+    icon: IconMap,
+    basePath: '/d/maps',
+    routes: lazy(() => import('./maps/routes')),
   },
 ]
 

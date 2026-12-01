@@ -1,0 +1,128 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "area_quemada_2026.74",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        4410414.1658,
+        6531177.414
+       ],
+       [
+        4410354.1416,
+        6531237.438
+       ],
+       [
+        4410344.1377,
+        6531267.4497
+       ],
+       [
+        4410348.639,
+        6531283.9553
+       ],
+       [
+        4410354.1416,
+        6531297.462
+       ],
+       [
+        4410394.1578,
+        6531337.478
+       ],
+       [
+        4410444.1777,
+        6531437.5182
+       ],
+       [
+        4410464.1859,
+        6531457.526
+       ],
+       [
+        4410484.1937,
+        6531447.5221
+       ],
+       [
+        4410499.6994,
+        6531433.0167
+       ],
+       [
+        4410514.2058,
+        6531417.51
+       ],
+       [
+        4410524.2097,
+        6531397.5022
+       ],
+       [
+        4410504.2015,
+        6531377.494
+       ],
+       [
+        4410493.1982,
+        6531345.9846
+       ],
+       [
+        4410474.1898,
+        6531237.438
+       ],
+       [
+        4410454.1816,
+        6531197.422
+       ],
+       [
+        4410444.1777,
+        6531227.4343
+       ],
+       [
+        4410464.1857,
+        6531277.4542
+       ],
+       [
+        4410444.1775,
+        6531297.462
+       ],
+       [
+        4410424.1697,
+        6531237.4386
+       ],
+       [
+        4410414.1658,
+        6531177.414
+       ]
+      ]
+     ]
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "fid": 74,
+    "id_sicc": null,
+    "area_deteccion": 2,
+    "fecha_deteccion": "2026-06-17Z",
+    "localidad_proxima": "MONTE CRISTO",
+    "departamento": "RÍO PRIMERO",
+    "sitio_referencia": null,
+    "cuenca_hidr": "Laguna Mar Chiquita (Mar de Ansenuza)",
+    "cobertura1": "Urbano compacidad muy baja o abierto (100%)",
+    "cobertura2": null,
+    "cobertura3": null,
+    "cobertura4": null,
+    "pend_median": 5.3,
+    "altitud_mean": 348,
+    "orientacion": "Sur",
+    "grilla": "104 DY 5",
+    "reporte": "segundo_trimestre"
+   }
+  }
+ ],
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::22174"
+  }
+ }
+}

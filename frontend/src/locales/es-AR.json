@@ -117,6 +117,9 @@
     "zone_file_invalid": "El archivo no se importó porque algunas zonas tienen problemas.",
     "map_api_key_required": "Ese mapa necesita una clave de su proveedor.",
     "zone_file_too_large": "El archivo es demasiado grande: el máximo es 10 MB.",
+    "map_layer_too_large": "La capa ocupa más que el espacio que el municipio reserva para las capas guardadas. Un administrador puede ampliarlo en Configuración.",
+    "map_area_unknown": "No se sabe qué parte del mapa pedir: el municipio no tiene cargado su radio urbano ni zonas. Un administrador puede cargarlas en Configuración.",
+    "map_views_limit": "Ya tenés el máximo de 200 vistas guardadas. Borrá alguna para guardar otra.",
     "cidi_level_in_person": "Un trámite que solo se hace en persona no tiene ingreso con CiDi: cambiá el canal o quitá el nivel.",
     "cuil_exists": "Otra persona ya tiene ese CUIL.",
     "cuil_dni_mismatch": "El CUIL no corresponde a ese DNI.",
@@ -705,7 +708,38 @@
       "emails": "Correos",
       "access": "Acceso",
       "users": "Usuarios",
-      "maps": "Mapas y zonas"
+      "maps": "Mapas y zonas",
+      "layers": "Capas"
+    },
+    "layers": {
+      "title": "Capas guardadas",
+      "intro": "Las capas de mapas que se consultaron se guardan para no pedirlas de nuevo. Acá ves el espacio que ocupan y podés borrarlas: se vuelven a bajar cuando alguien las necesita.",
+      "total": "Espacio ocupado: {{size}} MB",
+      "size": "{{size}} MB",
+      "empty": "Todavía no hay capas guardadas.",
+      "searchHint": "Nombre de la capa",
+      "deleteAll": "Borrar todo",
+      "deleteNamed": "Borrar {{name}}",
+      "confirmDelete": "Se borra la capa {{name}}. Se vuelve a bajar cuando alguien la pida.",
+      "confirmDeleteAll": "Se borran todas las capas guardadas. Se vuelven a bajar cuando alguien las pida.",
+      "columns": {
+        "title": "Capa",
+        "features": "Elementos",
+        "size": "Tamaño",
+        "fetched": "Descargada",
+        "expires": "Vence",
+        "lastUsed": "Último uso",
+        "status": "Estado"
+      },
+      "statuses": {
+        "loading": "Descargando",
+        "ready": "Lista",
+        "failed": "Con error"
+      },
+      "limit": "Límite de espacio (MB)",
+      "limitHint": "Entre 0 y {{max}} MB. Vacío: sin límite; 0: no se guarda ninguna capa.",
+      "limitInvalid": "Tiene que ser un número entero de 0 a {{max}}.",
+      "save": "Guardar límite"
     },
     "recipients": {
       "title": "Avisos por email",
@@ -2344,6 +2378,101 @@
       "hidden_other": "Hay {{count}} más que no podés ver: quienes los asignaron ya fueron avisados y son quienes pueden reasignarlos."
     }
   },
+  "maps": {
+    "title": "Mapas",
+    "label": "Mapa del municipio con las zonas y capas elegidas",
+    "attribution": "Capas: IDECOR",
+    "capture": {
+      "button": "Descargar imagen",
+      "blocked": "El mapa de fondo elegido no permite que se lo guarde como imagen.",
+      "withoutBackground": "Descargar sin fondo",
+      "failed": "No se pudo generar la imagen del mapa. Probá de nuevo."
+    },
+    "picker": {
+      "label": "Qué mostrar en el mapa",
+      "placeholder": "Buscá un mapa de fondo, una zona o una capa",
+      "backgrounds": "Mapas de fondo",
+      "zones": "Zonas",
+      "layers": "Capas",
+      "nothing": "Nada coincide con lo que escribiste.",
+      "layersLimit": "Hasta {{count}} capas a la vez: quitá una para sumar otra.",
+      "remove": "Quitar {{name}}"
+    },
+    "views": {
+      "menu": "Vistas guardadas",
+      "save": "Guardar vista",
+      "name": "Nombre de la vista",
+      "share": "Compartir con el municipio",
+      "shareHint": "Quienes tienen acceso a Mapas la ven en su lista y la pueden abrir.",
+      "sharedShort": "Compartida",
+      "shareNamed": "Compartir {{name}} con el municipio",
+      "empty": "Todavía no hay vistas guardadas.",
+      "by": "de {{owner}}",
+      "open": "Abrir {{name}}",
+      "rename": "Renombrar {{name}}",
+      "renameTitle": "Renombrar la vista",
+      "remove": "Eliminar {{name}}",
+      "confirmDelete": "Se elimina la vista \"{{name}}\". Esto no se puede deshacer.",
+      "copy": "Copiar link de {{name}}",
+      "copied": "Link copiado.",
+      "copyFailed": "No se pudo copiar. Copialo a mano: {{link}}",
+      "skippedLabel": "Lo que ya no está en la vista",
+      "skippedZones_one": "Se omitió {{count}} zona que ya no existe.",
+      "skippedZones_other": "Se omitieron {{count}} zonas que ya no existen.",
+      "skippedLayers_one": "Se omitió {{count}} capa que ya no existe.",
+      "skippedLayers_other": "Se omitieron {{count}} capas que ya no existen.",
+      "skippedBackground": "El mapa de fondo de la vista ya no está disponible: se usa el del municipio.",
+      "notFound": "No se encontró la vista. Puede que se haya eliminado o que ya no esté compartida con vos.",
+      "back": "Volver al mapa"
+    },
+    "layer": {
+      "loading": "{{name}}: trayendo la capa de IDECOR…",
+      "failed": "{{name}}: no se pudo traer. {{reason}}",
+      "empty": "{{name}}: sin elementos en la zona que se ve.",
+      "stale": "{{name}}: es una copia antigua, del {{date}}.",
+      "truncated": "{{name}}: hay más elementos de los que se muestran. Acercá el mapa para verlos todos."
+    },
+    "errors": {
+      "source_unavailable": "IDECOR no respondió o mandó algo que no se puede usar. Probá más tarde.",
+      "too_large": "Ocupa más que el espacio reservado para las capas guardadas. Un administrador puede ampliarlo en Configuración.",
+      "area_unknown": "No se sabe qué parte del mapa pedir: el municipio no tiene cargado su radio urbano ni zonas.",
+      "unknown": "Algo falló al traerla. Probá de nuevo más tarde."
+    },
+    "popup": {
+      "mark": "{{layer}}: {{name}}",
+      "property": "{{label}}: {{value}}",
+      "source": "Fuente: IDECOR"
+    },
+    "properties": {
+      "address": "Domicilio",
+      "application": "Tipo de aplicación",
+      "area": "Superficie",
+      "basin": "Cuenca",
+      "built_parcels": "Parcelas edificadas",
+      "category": "Categoría",
+      "crop": "Cultivo",
+      "date": "Fecha de detección",
+      "developer": "Desarrollista",
+      "entered": "Ingreso",
+      "file_number": "Expediente",
+      "level": "Nivel",
+      "lots": "Cantidad de lotes",
+      "name": "Nombre",
+      "occupation": "Factor de ocupación",
+      "parcels": "Parcelas",
+      "phone": "Teléfono",
+      "possible": "Fecha posible de aplicación",
+      "risk": "Zona de riesgo",
+      "sector": "Sector",
+      "stage": "Etapa vigente",
+      "status": "Estado",
+      "surface": "Superficie",
+      "treatment": "Tratamiento",
+      "type": "Tipo",
+      "vacant_parcels": "Parcelas baldías",
+      "vacant_share": "Proporción de tierra vacante"
+    }
+  },
   "cabinet": {
     "title": "Gabinete",
     "tabs": {
@@ -2823,6 +2952,7 @@
           "Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.",
           "Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.",
           "Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.",
+          "Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.",
           "En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna."
         ]
       },
@@ -2835,13 +2965,25 @@
           "La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina."
         ]
       },
-      "maps": {
+      "zones": {
         "title": "Mapas y zonas",
         "body": [
           "Los registros con ubicación (proyectos, reclamos, hogares y otros) aparecen en un mapa dentro de su tablero. Para ubicar uno, usá el panel de ubicación de su pantalla.",
           "Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia de límites se guarda una versión nueva, así los períodos pasados conservan sus límites. Un punto exactamente sobre el borde entre dos zonas cuenta en las dos.",
           "En el mapa, el interruptor \"Equipamiento\" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.",
           "El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas."
+        ]
+      },
+      "maps": {
+        "title": "El tablero Mapas",
+        "body": [
+          "Sirve para mirar el territorio del municipio y entender un proyecto o un problema: elegís un mapa de fondo, zonas y capas oficiales de IDECOR (tierra vacante, rutas, cursos de agua, zonas de riesgo de incendio y otras) y las ves juntas. No cambia nada ni muestra los registros de los otros tableros, que tienen sus propios mapas.",
+          "Todo se prende y se apaga desde una sola lista, \"Qué mostrar en el mapa\": escribí parte del nombre para buscar, sin importar los acentos, y elegí. Mapa de fondo hay uno a la vez; zonas y capas pueden ser varias. Cada zona o capa elegida aparece debajo como una etiqueta, y su cruz la quita.",
+          "Al abrir la pantalla están elegidas todas las zonas del municipio: sacá las que no necesites. Puede haber hasta 8 capas prendidas a la vez; para sumar otra, quitá una.",
+          "La primera vez que alguien del municipio prende una capa, la plataforma la trae de IDECOR y la guarda por 30 días; mientras la trae, lo dice debajo de la lista. Las veces siguientes aparece enseguida. Pasados los 30 días se vuelve a traer cuando alguien la usa, y si IDECOR no responde se muestra la copia anterior con un aviso.",
+          "Tocá un elemento del mapa para ver sus datos. De cada capa se guardan solo los datos que sirven para leer el mapa: los de personas y los de contacto de comercios se descartan al llegar.",
+          "Vistas guardadas: guardan con un nombre el mapa de fondo, las zonas, las capas y el lugar del mapa, y cada una tiene su enlace. Son privadas: solo las ve quien las guardó, salvo que active \"Compartir con el municipio\"; entonces las ven y las abren todos los que tienen acceso a Mapas. Quien no tiene acceso a Mapas no puede abrir el enlace, aunque la vista esté compartida.",
+          "\"Descargar imagen\" baja una imagen PNG del mapa tal como se ve, con el nombre del municipio, el de la vista y la fecha. Si el mapa de fondo no permite guardarlo como imagen, se ofrece bajarla sin el fondo."
         ]
       },
       "notifications": {
@@ -2854,11 +2996,12 @@
       "settings": {
         "title": "Configuración",
         "body": [
-          "Está en el menú. Tiene cuatro pestañas:",
+          "Está en el menú y se ordena en pestañas:",
           "Correos: a quién llegan los avisos, los textos de los correos que manda la plataforma y los avisos a vecinos. Los textos se pueden editar; las palabras entre llaves dobles las completa la plataforma.",
           "Acceso: si el municipio permite ingresar con el ingreso único con un proveedor de identidad. Solo entran cuentas que ya existen.",
           "Usuarios: agregar personas, darles un nivel por tablero, hacer administrador a alguien, reenviar una invitación o quitar a alguien. También se puede cargar una lista desde un archivo CSV: se revisan todas las filas antes de aplicar ninguna, y tiene que quedar al menos un administrador. Al quitar a una persona se te muestran los compromisos que deja, para reasignarlos.",
-          "Mapas y zonas: arriba, el tipo de mapa de fondo y el umbral de cantidades chicas que se ocultan; abajo, las zonas: dibujarlas, importarlas desde un archivo GeoJSON, editarlas (queda una versión nueva) y ver su historia."
+          "Mapas y zonas: arriba, el tipo de mapa de fondo y el umbral de cantidades chicas que se ocultan; abajo, las zonas: dibujarlas, importarlas desde un archivo GeoJSON, editarlas (queda una versión nueva) y ver su historia.",
+          "Capas, si el municipio tiene el tablero Mapas: las capas de IDECOR guardadas, con el espacio que ocupa cada una, cuándo se bajó, cuándo vence y cuándo se usó por última vez. Se puede borrar una o todas; se vuelven a bajar cuando alguien las pide. También se fija un límite de espacio en MB: si una capa nueva no entra, se borran primero las que hace más tiempo que no se usan, y una capa más grande que el límite no se guarda. Con 0 no se guarda ninguna capa; con el campo vacío no hay límite."
         ],
         "audience": "admin"
       },

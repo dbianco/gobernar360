@@ -392,6 +392,10 @@ def test_combined_indicators_need_a_signed_in_member(client):
 def test_every_dashboard_declares_its_catalogue(client):
     for module in registry.all_modules():
         keys = [definition.key for definition in module.indicators]
+        if module.key == "maps":
+            # It has figures for nobody: a map, not a record keeper.
+            assert keys == []
+            continue
         assert keys, module.key
         assert len(keys) == len(set(keys)), module.key
         assert all(key.startswith(f"{module.key}.") for key in keys), module.key

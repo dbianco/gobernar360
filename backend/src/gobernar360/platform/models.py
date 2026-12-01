@@ -356,6 +356,7 @@ class MunicipalitySettings(Base):
             _in("resident_notice_channel", RESIDENT_NOTICE_CHANNELS),
             name="resident_notice_channel_valid",
         ),
+        CheckConstraint("map_cache_limit_mb >= 0", name="map_cache_limit_not_negative"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
@@ -385,6 +386,8 @@ class MunicipalitySettings(Base):
     # its satellite image in CONAE's. Only the platform operator sets them.
     idecor_key: Mapped[str | None] = mapped_column(String(6), nullable=True)
     conae_layer: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    # How much stored layers may take, in megabytes. None: the platform's default.
+    map_cache_limit_mb: Mapped[int | None] = mapped_column(Integer, nullable=True)
     resident_notice_channel: Mapped[str] = mapped_column(
         String(20), nullable=False, default=EMAIL_ONLY, server_default=EMAIL_ONLY
     )

@@ -17,15 +17,27 @@ it('explains the basics to any member, and only that', async () => {
   renderApp(<HelpPage />, { me: makeMe() })
 
   expect(await screen.findByRole('heading', { name: t('guide.title') })).toBeVisible()
-  await screen.findByRole('button', { name: topic('maps') })
+  await screen.findByRole('button', { name: topic('zones') })
   const text = shown().join('|')
   expect(text).toContain(topic('start'))
-  expect(text).toContain(topic('maps'))
+  expect(text).toContain(topic('zones'))
+  expect(text).not.toContain(topic('maps'))
   expect(text).not.toContain(topic('settings'))
   expect(text).not.toContain(topic('reports'))
   expect(text).not.toContain(topic('operator'))
   // The first topic is open; the rest are one click away.
   expect(screen.getByText(t('guide.sections.start.body.0'))).toBeVisible()
+})
+
+it('explains the maps dashboard to whoever can open it', async () => {
+  renderApp(<HelpPage />, { me: makeMe({ dashboards: { maps: 'viewer' } }) })
+  const user = userEvent.setup()
+
+  await user.click(await screen.findByRole('button', { name: topic('maps') }))
+
+  await waitFor(() => expect(screen.getByText(t('guide.sections.maps.body.0'))).toBeVisible())
+  expect(screen.getByText(t('guide.sections.maps.body.2'))).toBeVisible()
+  expect(shown().join('|')).not.toContain(topic('settings'))
 })
 
 it('adds what only the administrators of a municipality do', async () => {

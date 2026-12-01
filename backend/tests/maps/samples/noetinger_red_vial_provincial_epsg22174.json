@@ -1,0 +1,123 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "red_vial_provincial.fid--1b66bc7b_1a21d130732_6cc3",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       4562444.0979,
+       6419292.5007
+      ],
+      [
+       4562413.7972,
+       6419303.9027
+      ],
+      [
+       4562396.616,
+       6419308.224
+      ],
+      [
+       4562391.497,
+       6419309.8566
+      ],
+      [
+       4562388.3227,
+       6419312.3204
+      ],
+      [
+       4562385.3159,
+       6419315.4832
+      ],
+      [
+       4562382.3094,
+       6419318.8039
+      ],
+      [
+       4562380.4136,
+       6419322.438
+      ],
+      [
+       4562378.9914,
+       6419324.9663
+      ],
+      [
+       4562377.8906,
+       6419329.5457
+      ],
+      [
+       4562376.6362,
+       6419336.6508
+      ],
+      [
+       4562376.5207,
+       6419336.4814
+      ]
+     ]
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 6877,
+    "fna": "Ruta Provincial 2",
+    "gna": "Ruta Provincial",
+    "rtn": "RP2",
+    "fun": "6",
+    "rst": "Pavimento",
+    "hct": "Provincial Primaria",
+    "ccn": "No aplica",
+    "ccc": "No aplica",
+    "rcc": "",
+    "lzn": 0.087,
+    "red": "Primaria"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "red_vial_provincial.fid--1b66bc7b_1a21d130732_6cc4",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       4564749.9246,
+       6418457.0418
+      ],
+      [
+       4564760.1394,
+       6418454.8462
+      ],
+      [
+       4564768.0658,
+       6418453.2143
+      ]
+     ]
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "id": 4817,
+    "fna": "Ruta Provincial 2",
+    "gna": "Ruta Provincial",
+    "rtn": "RP2",
+    "fun": "6",
+    "rst": "Pavimento",
+    "hct": "Provincial Primaria",
+    "ccn": "No aplica",
+    "ccc": "No aplica",
+    "rcc": "",
+    "lzn": 0.019,
+    "red": "Primaria"
+   }
+  }
+ ],
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::22174"
+  }
+ }
+}

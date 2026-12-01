@@ -64,6 +64,52 @@ Decisions taken by the product owner on 2026-11-25 (C5 and C6 later):
   publication URL and the contact (confirmed on 2026-11-26). The secrets join the list when the
   Province's specification says which ones there are.
 
+### Maps dashboard (proof of concept with Noetinger) - DONE
+
+Built on 2026-11-27 (design `docs/superpowers/specs/2026-11-27-maps-dashboard-design.md`, plan
+`docs/superpowers/plans/2026-11-27-maps-dashboard.md`): the `maps` dashboard with the IDECOR layer
+catalogue, layers fetched on first use and kept 30 days, the *Capas* tab, saved views with a
+private or shared link, PNG capture, help, e2e. Follow-ups found in its reviews, not done:
+
+- **Product owner to confirm:** `desarrollista` of *Loteos en trámite* may be a person's name
+  (kept today); `rutas_regionales` is the areas of Vialidad's regional offices, not roads (title
+  says so; the design text calls it roads).
+- A fetch lost with its process (the API restarted or was redeployed during a fetch of up to about
+  2 minutes) leaves the row `loading`; `GET .../layers` shows it `failed` (`unknown`) only once
+  `LOADING_TIMEOUT` (10 minutes) has passed, so until then the page keeps polling every 2 s. An
+  exception inside the fetch is no longer one of these: it is logged and the layer marked failed
+  at once. A shorter timeout, or a job queue that survives restarts, would close the gap.
+- The *Capas* tab shows the UTC day of the dates (a layer fetched at 22:00 shows the next day);
+  sizes under about 5 KB show "0 MB".
+- Capture: the band's text is not scaled for high-density screens, and a long view name runs
+  over the date.
+- A failed poll of the layers' state replaces the whole maps screen with an error, even with
+  data already shown (show a notice instead).
+- The CONAE tiles of the satellite background are still fetched without a cache of ours.
+
+- **More IDECOR layers to add to the catalogue (probed against Noetinger's box on 2026-11-27;
+  the layer list is `docs/idecor/layers-wfs.tsv`).** Also: hide from the list the layers that
+  come back with 0 features for the municipality (today `area_quemada_2025` and `_2026`); the
+  1 MB size cut was rejected because almost every layer is under it and has data.
+  - First batch (light, no personal data): `valor_tierra_rural_2025` (990 polygons),
+    `rendimiento_soja_2526` (990), `bolsa_precipitaciones` (1 station, monthly rain),
+    `lineas_interurbanas` (23 lines).
+  - Heavy, later: `valor_tierra_urbana_2025` (3,474 parcels, cadastral key only),
+    `valor_arrendamiento_rural_2024` (990).
+  - Minor: `bolsa_*_historico` crops (12), `cultivos_por_dpto_mapa`, `stock_pedania` (totals by
+    zone, 2022), `extraccion_miel`, `e_avicola_pedania`.
+  - **Drop the personal data if ever added:** `bpa2025` carries the farm's name and account
+    number; `stock_veterinaria` carries email and mobile phone.
+  - Empty for Noetinger (useful elsewhere): `alquileres_parcela_urbano_2026`, `mineria_canteras`,
+    `est_faenadores_transito_provincial`, `usos_del_suelo_iplam`, `salinas`, `anp_defensa`.
+  - Towns that published their own layers (barrios, zoning, water, sewers, gas, street lighting,
+    green areas, street axes: Bell Ville, Morteros, Monte Buey, Colonia Caroya, Villa General
+    Belgrano...) need a per-municipality catalogue, not yet built; Noetinger has none.
+- **Businesses and establishments layer (idea, 2026-11-27):** Google Maps data cannot be stored
+  or drawn on our map under its terms (see the answer given in the session); the candidate
+  source is OpenStreetMap through Overpass (ODbL: attribution, and the stored copy is open data).
+  Coverage in Noetinger was not measured (Overpass was at capacity); measure it before building.
+
 For task 09 (noted in its brief on 2026-11-26):
 - **C3. The content-security policy of task 09** must allow `geotematico01.conae.gov.ar` for tiles
   (task 21) and the OpenStreetMap tile hosts already used; add both to 09's hardening checklist.

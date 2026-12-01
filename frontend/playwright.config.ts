@@ -24,6 +24,8 @@ export const backendEnv = {
   GOBERNAR360_CIDI_MODE: 'fake',
   GOBERNAR360_CIDI_FAKE_INBOX: path.resolve(import.meta.dirname, 'test-results/cidi-inbox.jsonl'),
   GOBERNAR360_SECRETS_KEY: 'ZTJlLW9ubHkta2V5LWUyZS1vbmx5LWtleS1lMmUtMDE=',
+  // Map layers come from the IDECOR answers saved for Noetinger, not from the network.
+  GOBERNAR360_IDECOR_MODE: 'fake',
   GOBERNAR360_PUBLIC_DATABASE_URL: `postgresql+psycopg://gobernar360_public:gobernar360_public@${DATABASE}`,
 }
 

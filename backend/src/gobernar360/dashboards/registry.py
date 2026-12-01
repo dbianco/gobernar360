@@ -169,6 +169,9 @@ class DashboardModule:
     ) = None
     # Records with a place: they get maps, zones and breakdowns by zone from the platform.
     located: tuple[LocatedRecord, ...] = ()
+    # Whether its administrators set a status light each month. One that does not (maps) has
+    # no light, no section in the monthly report and nothing to show on the public page.
+    monthly: bool = True
 
 
 _modules: dict[str, DashboardModule] = {}
@@ -188,6 +191,11 @@ def clear() -> None:
 
 def all_modules() -> list[DashboardModule]:
     return list(_modules.values())
+
+
+def monthly_keys(keys: Collection[str]) -> set[str]:
+    """Those of the keys whose installed dashboard has a monthly light, report and page."""
+    return {key for key in keys if (module := _modules.get(key)) is not None and module.monthly}
 
 
 def get_module(key: str) -> DashboardModule | None:

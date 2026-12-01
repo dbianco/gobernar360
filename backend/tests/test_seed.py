@@ -119,6 +119,7 @@ def test_seeded_accounts_can_sign_in_with_their_roles(client):
         {"key": "cabinet", "level": "editor"},
         {"key": "economic", "level": "editor"},
         {"key": "environment", "level": "editor"},
+        {"key": "maps", "level": "editor"},
         {"key": "procedures", "level": "editor"},
         {"key": "projects", "level": "editor"},
         {"key": "social", "level": "editor"},
@@ -126,6 +127,18 @@ def test_seeded_accounts_can_sign_in_with_their_roles(client):
     assert no_access["dashboards"] == []
     assert operator["user"]["is_platform_operator"] is True
     assert operator["memberships"] == []
+
+
+def test_seeded_noetinger_has_maps_for_a_viewer_and_an_editor_and_not_for_everyone(client):
+    """What the maps end-to-end test needs: two members who see the dashboard, one who does not."""
+    seed_demo()
+    levels = {}
+    for name in ("admin", "carga", "lectura", "sinacceso"):
+        dashboards = login(client, f"{name}@noetinger.test", DEMO_PASSWORD).json()["dashboards"]
+        levels[name] = next((row["level"] for row in dashboards if row["key"] == "maps"), None)
+        client.post("/api/auth/logout")
+
+    assert levels == {"admin": "admin", "carga": "editor", "lectura": "viewer", "sinacceso": None}
 
 
 def test_seeded_summary_shows_a_mix_of_statuses(client):
@@ -544,6 +557,8 @@ def test_seeded_dashboards_report_only_indicators_of_their_catalogue():
     with tenant_session(_noetinger_id()) as db:
         context = system_context(db, _noetinger_id())
         for module in registry.all_modules():
+            if module.key == "maps":
+                continue
             reported = module.get_summary(context, date.today())
             assert reported, module.key
             for indicator in reported:

@@ -1,0 +1,320 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`choosing a layer asks the server to load it and shows its loading, failed and empty states > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Cursos de agua
+[Quitar Cursos de agua]
+Áreas quemadas 2025
+[Quitar Áreas quemadas 2025]
+Descargar imagen
+Vistas guardadas
+Cursos de agua: no se pudo traer. IDECOR no respondió o mandó algo que no se puede usar. Probá más tarde.
+Áreas quemadas 2025: sin elementos en la zona que se ve.
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors, Capas: IDECOR"
+`;
+
+exports[`choosing a layer asks the server to load it and shows its loading, failed and empty states > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`draws lines and areas in the colour of their chip, and a failure without a reason > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Cursos de agua
+[Quitar Cursos de agua]
+Cuartel de bomberos voluntarios
+[Quitar Cuartel de bomberos voluntarios]
+Descargar imagen
+Vistas guardadas
+Cuartel de bomberos voluntarios: sin elementos en la zona que se ve.
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors, Capas: IDECOR"
+`;
+
+exports[`draws lines and areas in the colour of their chip, and a failure without a reason > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`opens a mark from the keyboard > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Cuartel de bomberos voluntarios
+[Quitar Cuartel de bomberos voluntarios]
+Descargar imagen
+Vistas guardadas
+[Mapa del municipio con las zonas y capas elegidas]
+[Cuartel de bomberos voluntarios: Cuartel de bomberos voluntarios]
+Cuartel de bomberos voluntarios
+Fuente: IDECOR
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors, Capas: IDECOR"
+`;
+
+exports[`opens a mark from the keyboard > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says when what the map needs cannot be read > screen at the end 1`] = `"No se encontró el registro."`;
+
+exports[`says when what the map needs cannot be read > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why a layer could not be asked for, and names a property it has no label for > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Cursos de agua
+[Quitar Cursos de agua]
+Cuartel de bomberos voluntarios
+[Quitar Cuartel de bomberos voluntarios]
+Descargar imagen
+Vistas guardadas
+Cursos de agua: sin elementos en la zona que se ve.
+[Mapa del municipio con las zonas y capas elegidas]
+[Cuartel de bomberos voluntarios: Cuartel de bomberos voluntarios]
+Cuartel de bomberos voluntarios
+Opening hours: 24 h
+Fuente: IDECOR
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors, Capas: IDECOR"
+`;
+
+exports[`says why a layer could not be asked for, and names a property it has no label for > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows the municipality background and zones > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Descargar imagen
+Vistas guardadas
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+CyclOSM | Map data © OpenStreetMap contributors"
+`;
+
+exports[`shows the municipality background and zones > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the picture is taken of the map of this municipality > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Descargar imagen
+Vistas guardadas
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`the picture is taken of the map of this municipality > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the stale notice appears when the copy is old > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Cuartel de bomberos voluntarios
+[Quitar Cuartel de bomberos voluntarios]
+Descargar imagen
+Vistas guardadas
+Cuartel de bomberos voluntarios: no se pudo traer. Ocupa más que el espacio reservado para las capas guardadas. Un administrador puede ampliarlo en Configuración.
+Cuartel de bomberos voluntarios: es una copia antigua, del 20/11/2026 12:00.
+Cuartel de bomberos voluntarios: hay más elementos de los que se muestran. Acercá el mapa para verlos todos.
+[Mapa del municipio con las zonas y capas elegidas]
+[Cuartel de bomberos voluntarios: Cuartel <b>Noetinger</b>]
+Cuartel de bomberos voluntarios
+Nombre: Cuartel <b>Noetinger</b>
+Teléfono: 03472 470000
+Fuente: IDECOR
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors, Capas: IDECOR"
+`;
+
+exports[`the stale notice appears when the copy is old > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`uses the municipality background when it is not among those offered > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Descargar imagen
+Vistas guardadas
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`uses the municipality background when it is not among those offered > screen at the start 1`] = `"[Cargando…]"`;
