@@ -87,6 +87,29 @@ private or shared link, PNG capture, help, e2e. Follow-ups found in its reviews,
   data already shown (show a notice instead).
 - The CONAE tiles of the satellite background are still fetched without a cache of ours.
 
+- **More IDECOR layers to add to the catalogue (probed against Noetinger's box on 2026-11-27;
+  the layer list is `docs/idecor/layers-wfs.tsv`).** Also: hide from the list the layers that
+  come back with 0 features for the municipality (today `area_quemada_2025` and `_2026`); the
+  1 MB size cut was rejected because almost every layer is under it and has data.
+  - First batch (light, no personal data): `valor_tierra_rural_2025` (990 polygons),
+    `rendimiento_soja_2526` (990), `bolsa_precipitaciones` (1 station, monthly rain),
+    `lineas_interurbanas` (23 lines).
+  - Heavy, later: `valor_tierra_urbana_2025` (3,474 parcels, cadastral key only),
+    `valor_arrendamiento_rural_2024` (990).
+  - Minor: `bolsa_*_historico` crops (12), `cultivos_por_dpto_mapa`, `stock_pedania` (totals by
+    zone, 2022), `extraccion_miel`, `e_avicola_pedania`.
+  - **Drop the personal data if ever added:** `bpa2025` carries the farm's name and account
+    number; `stock_veterinaria` carries email and mobile phone.
+  - Empty for Noetinger (useful elsewhere): `alquileres_parcela_urbano_2026`, `mineria_canteras`,
+    `est_faenadores_transito_provincial`, `usos_del_suelo_iplam`, `salinas`, `anp_defensa`.
+  - Towns that published their own layers (barrios, zoning, water, sewers, gas, street lighting,
+    green areas, street axes: Bell Ville, Morteros, Monte Buey, Colonia Caroya, Villa General
+    Belgrano...) need a per-municipality catalogue, not yet built; Noetinger has none.
+- **Businesses and establishments layer (idea, 2026-11-27):** Google Maps data cannot be stored
+  or drawn on our map under its terms (see the answer given in the session); the candidate
+  source is OpenStreetMap through Overpass (ODbL: attribution, and the stored copy is open data).
+  Coverage in Noetinger was not measured (Overpass was at capacity); measure it before building.
+
 For task 09 (noted in its brief on 2026-11-26):
 - **C3. The content-security policy of task 09** must allow `geotematico01.conae.gov.ar` for tiles
   (task 21) and the OpenStreetMap tile hosts already used; add both to 09's hardening checklist.
