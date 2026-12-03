@@ -1,3 +1,5 @@
+<p align="center"><img src="frontend/public/logo.png" alt="gobernar360" width="220" /></p>
+
 # gobernar360
 
 Workspace of management dashboards for local governments (municipalities and

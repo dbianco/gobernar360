@@ -93,9 +93,10 @@ export function AppShell() {
               aria-label={t('nav.openMenu')}
             />
             {/* On a phone the room goes to what is useful. */}
-            <Title order={4} visibleFrom="sm">
-              {t('app.name')}
-            </Title>
+            <Group gap="xs" wrap="nowrap" visibleFrom="sm">
+              <img src="/favicon-32.png" alt="" width={28} height={28} />
+              <Title order={4}>{t('app.name')}</Title>
+            </Group>
             {me.memberships.length > 1 && membership ? (
               <MunicipalitySwitcher />
             ) : (

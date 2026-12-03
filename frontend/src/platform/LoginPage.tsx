@@ -73,7 +73,13 @@ export function LoginPage() {
     <PublicCard>
       <form onSubmit={submit}>
         <Stack>
-          <Title order={2}>{t('login.title')}</Title>
+          <img
+            src="/logo.png"
+            alt=""
+            width={160}
+            style={{ alignSelf: 'center', height: 'auto' }}
+          />
+          <Title order={2} ta="center">{t('login.title')}</Title>
           {state.notice === 'passwordSet' && !error && (
             <Alert color="green">{t('login.passwordSet')}</Alert>
           )}

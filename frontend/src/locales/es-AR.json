@@ -127,7 +127,7 @@
     "secrets_key_missing": "Esta instalación no puede guardar claves: quien opera la plataforma tiene que configurar GOBERNAR360_SECRETS_KEY."
   },
   "login": {
-    "title": "Ingresar a gobernar360",
+    "title": "Ingresar a la plataforma",
     "email": "Email",
     "password": "Contraseña",
     "submit": "Ingresar",

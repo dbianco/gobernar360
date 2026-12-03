@@ -77,7 +77,7 @@ test('notifications go to the list of recipients the administrator saved', async
 test('single sign-on is offered only once the administrator allows it', async ({ page }) => {
   await configureNoetinger(page, { sso_enabled: false })
   await page.goto('/login')
-  await expect(page.getByRole('heading', { name: 'Ingresar a gobernar360' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Ingresar a la plataforma' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Ingresar con inicio de sesión único' })).toHaveCount(
     0,
   )

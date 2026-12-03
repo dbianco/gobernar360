@@ -17,7 +17,7 @@ export async function login(page: Page, email: string, password = PASSWORD) {
 
 export async function logout(page: Page) {
   await page.getByRole('button', { name: 'Cerrar sesión' }).click()
-  await expect(page.getByRole('heading', { name: 'Ingresar a gobernar360' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Ingresar a la plataforma' })).toBeVisible()
 }
 
 export const sidebar = (page: Page) => page.getByRole('navigation')

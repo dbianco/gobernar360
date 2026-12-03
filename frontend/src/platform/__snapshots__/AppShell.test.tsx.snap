@@ -306,7 +306,7 @@ exports[`opens /admin/reports for a municipality administrator > screen at the s
 exports[`opens the configuration at /admin, and the old addresses of users and zones in it > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`returns to the login page when the session has expired > screen at the end 1`] = `
-"Ingresar a gobernar360
+"Ingresar a la plataforma
 Email
 Contraseña
 [Toggle password visibility]
@@ -450,7 +450,7 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`signs out from an icon that says what it does on hover > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`signs out locally even when the request fails > screen at the end 1`] = `
-"Ingresar a gobernar360
+"Ingresar a la plataforma
 Email
 Contraseña
 [Toggle password visibility]
@@ -461,7 +461,7 @@ Ingresar
 exports[`signs out locally even when the request fails > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`signs the user out > screen at the end 1`] = `
-"Ingresar a gobernar360
+"Ingresar a la plataforma
 Email
 Contraseña
 [Toggle password visibility]

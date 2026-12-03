@@ -109,5 +109,5 @@ test('single sign-on does not let in an email the provider has not verified', as
   await page.getByRole('button', { name: 'Ingresar' }).click()
 
   await expect(page.getByText('no confirmó que el email sea tuyo')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Ingresar a gobernar360' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Ingresar a la plataforma' })).toBeVisible()
 })
