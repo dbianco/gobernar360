@@ -110,6 +110,13 @@ private or shared link, PNG capture, help, e2e. Follow-ups found in its reviews,
   source is OpenStreetMap through Overpass (ODbL: attribution, and the stored copy is open data).
   Coverage in Noetinger was not measured (Overpass was at capacity); measure it before building.
 
+- **IPPL (2026-12-03):** `docs/ippl/analysis.md` and `questions.tsv` compare the 39 distinct
+  IPPL self-diagnostics (2,251 questions) with what the platform answers: 5 % derived, 87 %
+  declared by staff, 8 % gaps (budget execution, open data, fleet and street-lighting inventories,
+  road accidents, resident channels). Open: **ask the RIL portal's publisher whether the questions
+  may be reused inside the product** before any self-assessment module; then decide the module
+  (see the analysis' recommendation).
+
 For task 09 (noted in its brief on 2026-11-26):
 - **C3. The content-security policy of task 09** must allow `geotematico01.conae.gov.ar` for tiles
   (task 21) and the OpenStreetMap tile hosts already used; add both to 09's hardening checklist.
