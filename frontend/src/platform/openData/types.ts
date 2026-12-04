@@ -26,6 +26,11 @@ export interface DatasetChanges {
   rows_before: number | null
   columns_added: string[]
   columns_removed: string[]
+  /** Of the parts it is made of (the scale of each month, the ordinance of each year);
+   *  versions from before there were parts have none. */
+  parts_added?: string[]
+  parts_changed?: string[]
+  parts_removed?: string[]
 }
 
 export interface DatasetItem {
@@ -38,6 +43,8 @@ export interface DatasetItem {
   origin: 'platform' | 'file'
   /** Created by the municipality, which can delete it. */
   own: boolean
+  /** The screen where its data is kept, if it has one of its own. */
+  kept_in: '' | 'transparency'
   periodicity: string
   columns: string[]
   /** What would go out today; with none it is not in the catalogue, shown or not. */

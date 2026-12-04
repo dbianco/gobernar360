@@ -51,6 +51,13 @@ it('shows of each dataset its version, who made it and what it has', async () =>
   expect(purchases.getByRole('switch')).not.toBeChecked()
 })
 
+it('leads to the screen of transparencia activa', async () => {
+  renderPage()
+
+  const section = within(await screen.findByRole('region', { name: t('transparency.title') }))
+  expect(section.getByRole('link')).toHaveAttribute('href', '/open-data/transparency')
+})
+
 it('says what an empty dataset is waiting for', async () => {
   const [history, , purchases] = makeOpenData().datasets
   renderPage(

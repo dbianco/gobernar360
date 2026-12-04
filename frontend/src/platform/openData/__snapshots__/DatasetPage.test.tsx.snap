@@ -226,6 +226,9 @@ Nuevo conjunto de datos
 El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
 Ver el catálogo público
 Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -434,6 +437,107 @@ Todavía no tiene versiones publicadas."
 `;
 
 exports[`has nothing to upload of what comes out of the dashboards > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`leads to the screen where the data of transparencia activa is kept > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Lo arma la plataforma
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los arma la plataforma con lo que se carga en Transparencia activa.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Ir a Transparencia activa
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización: 31/10/2026
+.
+La sabe la plataforma, porque los datos son suyos.
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados"
+`;
+
+exports[`leads to the screen where the data of transparencia activa is kept > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`leaves the day of the data alone when nobody changed it, and says why it did not save > screen at the end 1`] = `
 "[Abrir menú]

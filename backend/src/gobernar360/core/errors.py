@@ -231,6 +231,45 @@ def dataset_not_uploadable() -> ApiError:
     )
 
 
+def table_changed() -> ApiError:
+    return ApiError(
+        409, "table_changed", "Somebody else changed it in the meantime. Load it again."
+    )
+
+
+def table_names_someone(details: list[dict]) -> ApiError:
+    return ApiError(
+        422,
+        "table_names_someone",
+        "Some texts name a person: an official or somebody of the registry.",
+        details,
+    )
+
+
+def not_a_pdf() -> ApiError:
+    return ApiError(422, "not_a_pdf", "The document has to be a PDF.")
+
+
+def document_too_large(limit: int) -> ApiError:
+    return ApiError(
+        413, "document_too_large", f"The document is larger than {limit // (1024 * 1024)} MB."
+    )
+
+
+def ordinance_needs_document() -> ApiError:
+    return ApiError(
+        422, "ordinance_needs_document", "Attach the ordinance or say where it is published."
+    )
+
+
+def nothing_published() -> ApiError:
+    return ApiError(
+        409,
+        "nothing_published",
+        "None of the four datasets is published: there is nothing to give.",
+    )
+
+
 def version_is_current() -> ApiError:
     return ApiError(
         409,

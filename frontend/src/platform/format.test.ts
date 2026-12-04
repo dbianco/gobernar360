@@ -42,6 +42,11 @@ it('writes money of another currency, and with its cents when they matter', () =
   expect(formatMoney('1234.5', 'ARS', 2)).toMatch(/^\$\s?1\.234,50$/)
 })
 
+it('writes money with its two cents when they are asked for', () => {
+  expect(formatMoney(2520977.5, 'ARS', 2)).toMatch(/^\$\s?2\.520\.977,50$/)
+  expect(formatMoney(1680200, 'ARS', 2)).toMatch(/^\$\s?1\.680\.200,00$/)
+})
+
 it('writes ISO dates as day/month/year', () => {
   expect(formatDate('2026-03-09')).toBe('09/03/2026')
   expect(formatDate(null)).toBe('—')

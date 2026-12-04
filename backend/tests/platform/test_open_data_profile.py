@@ -1,23 +1,13 @@
-"""The catalogue file against the schemas of the national metadata profile.
-
-The schemas are those of pydatajson, saved in docs/standards/schemas/ar-metadata-profile.
-"""
+"""The catalogue file against the schemas of the national metadata profile."""
 
 import copy
-import json
 import re
-from datetime import datetime
-from urllib.parse import urlsplit
 
 import pytest
 from fastapi.testclient import TestClient
-from jsonschema import Draft4Validator, FormatChecker
-from referencing import Registry, Resource
-from referencing.jsonschema import DRAFT4
 
 from gobernar360.platform.clock import get_today
 from gobernar360.platform.open_data.vocabulary import PERIODICITIES, THEMES
-from tests.factories import REPOSITORY
 from tests.platform.open_data import (
     HEALTH,
     HISTORY,
@@ -32,51 +22,7 @@ from tests.platform.open_data import (
     publish_indicator,
     snapshot,
 )
-
-PROFILE = REPOSITORY / "docs/standards/schemas/ar-metadata-profile"
-
-
-def load(name):
-    """One of the profile's files. Its references are written the old way, `file#name`; the
-    standard one, which today's validators follow, is `file#/name`."""
-    text = re.sub(r"(mixed-types\.json#)(?=\w)", r"\1/", (PROFILE / name).read_text("utf-8"))
-    return json.loads(text)
-
-
-formats = FormatChecker(formats=("date", "email"))
-
-
-@formats.checks("uri")
-def is_uri(value):
-    parts = urlsplit(value)
-    return bool(parts.scheme and parts.netloc) and " " not in value
-
-
-@formats.checks("date-time", raises=ValueError)
-def is_moment(value):
-    return "T" in value and datetime.fromisoformat(value).tzinfo is not None
-
-
-@pytest.fixture(scope="module")
-def errors_in():
-    """The problems the profile's schemas find in a catalogue, as where and what."""
-    names = ("dataset.json", "distribution.json", "field.json", "theme.json", "mixed-types.json")
-    schemas = Registry().with_resources(
-        [(name, Resource(contents=load(name), specification=DRAFT4)) for name in names]
-    )
-    validators = [
-        Draft4Validator(load(name), registry=schemas, format_checker=formats)
-        for name in ("catalog.json", "required_fields_schema.json")
-    ]
-
-    def check(catalog):
-        return [
-            ("/".join(map(str, error.absolute_path)), error.message)
-            for validator in validators
-            for error in validator.iter_errors(catalog)
-        ]
-
-    return check
+from tests.platform.profile_schemas import errors_in, load
 
 
 @pytest.fixture
@@ -99,7 +45,7 @@ def catalog(client, demo_dashboard):
     return response.json()
 
 
-def test_the_catalogue_follows_the_national_profile(catalog, errors_in):
+def test_the_catalogue_follows_the_national_profile(catalog):
     assert [dataset["identifier"] for dataset in catalog["dataset"]] == [
         HISTORY,
         HEALTH,
@@ -124,7 +70,7 @@ def test_the_catalogue_follows_the_national_profile(catalog, errors_in):
          "dataset/0/distribution/0/field/0/title"),
     ],
 )  # fmt: skip
-def test_the_check_finds_what_the_profile_refuses(catalog, errors_in, break_it, where):
+def test_the_check_finds_what_the_profile_refuses(catalog, break_it, where):
     broken = copy.deepcopy(catalog)
     break_it(broken)
 

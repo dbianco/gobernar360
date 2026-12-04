@@ -202,7 +202,7 @@ it('opens the open data for whoever was given them, and for nobody else', async 
   expect(nav.queryByRole('link', { name: t('nav.publication') })).not.toBeInTheDocument()
 })
 
-it.each(['/open-data', '/open-data/compras'])(
+it.each(['/open-data', '/open-data/compras', '/open-data/transparency/staff'])(
   'sends a member without the permission from %s to the overview',
   async (route) => {
     renderApp(<App />, { me: makeMe({ dashboards: { projects: 'admin' } }), route })

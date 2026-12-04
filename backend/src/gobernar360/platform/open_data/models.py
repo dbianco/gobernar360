@@ -176,7 +176,8 @@ class PublicDataset(Base):
     data_modified_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     # The files, small counts and names of people already out. Read one at a time.
     csv: Mapped[bytes] = mapped_column(LargeBinary, nullable=False, deferred=True)
-    json: Mapped[bytes] = mapped_column(LargeBinary, nullable=False, deferred=True)
+    json: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
+    xlsx: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
 
 
 class PublicDatasetVersion(Base):
@@ -199,6 +200,29 @@ class PublicDatasetVersion(Base):
     # Of versions before the last one; None when its files are not kept or were taken out.
     csv: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
     json: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
+    xlsx: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
+    # What its data was of, when it is one of several: sept-26.
+    label: Mapped[str] = mapped_column(String(40), nullable=False, default="", server_default="")
     # SHA-256 of the version its files were made from and the rules they follow (small counts,
     # the people registry): while neither changes, they are not made again.
     made_from: Mapped[str | None] = mapped_column(String(64), nullable=True)
+
+
+class PublicDatasetFile(Base):
+    """A file of a dataset besides its data: the scale of another month, an ordinance.
+
+    Apart from the site row, unlike the other copies, because ordinances are large: `catalogue`
+    adds the missing ones and takes out the rest instead of writing them all again.
+    """
+
+    __tablename__ = "public_dataset_files"
+    __table_args__ = (UniqueConstraint("municipality_id", "dataset_key", "name"),)
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    municipality_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("municipalities.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    dataset_key: Mapped[str] = mapped_column(String(100), nullable=False)
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    sha512: Mapped[str] = mapped_column(String(128), nullable=False)
+    body: Mapped[bytes] = mapped_column(LargeBinary, nullable=False, deferred=True)

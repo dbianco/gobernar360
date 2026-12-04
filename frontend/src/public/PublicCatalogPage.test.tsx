@@ -32,6 +32,8 @@ const CATALOG: PublicCatalog = {
       temporal: ['2025-12-01', '2026-10-31'],
       modified_at: '2026-11-01T12:00:00Z',
       version: { number: 2, published_at: '2026-11-02T15:00:00Z', author: null },
+      label: '',
+      resources: [],
       rows: 11,
       columns: [
         { name: 'indice_tiempo', type: 'date', description: 'Primer día del mes.', units: '' },
@@ -58,6 +60,8 @@ const CATALOG: PublicCatalog = {
       temporal: null,
       modified_at: '2026-10-15T12:00:00Z',
       version: { number: 3, published_at: '2026-11-20T15:00:00Z', author: 'Carla Carga' },
+      label: '',
+      resources: [],
       rows: 1,
       columns: [
         { name: 'nombre', type: 'string', description: 'Nombre del establecimiento.', units: '' },
@@ -188,6 +192,7 @@ it('says why the catalogue cannot be shown when it fails', async () => {
 const LOG: PublicVersion[] = [
   {
     number: 3,
+    label: '',
     published_at: '2026-11-20T15:00:00Z',
     author: 'Carla Carga',
     note: 'Se corrigió un domicilio.',
@@ -202,6 +207,7 @@ const LOG: PublicVersion[] = [
   },
   {
     number: 2,
+    label: '',
     published_at: '2026-11-10T15:00:00Z',
     author: null,
     note: '',
@@ -269,4 +275,100 @@ it('says why the history cannot be shown', async () => {
   const schools = await openHistory()
 
   expect(await schools.findByText(t('errors.rate_limited'))).toBeInTheDocument()
+})
+
+const SCALE: PublicCatalog['datasets'][number] = {
+  ...CATALOG.datasets[1],
+  key: 'escala-salarial',
+  title: 'Escala salarial',
+  label: 'sept-26',
+  downloads: [
+    { format: 'csv', path: '/datasets/escala-salarial.csv', bytes: 299 },
+    { format: 'xlsx', path: '/datasets/escala-salarial.xlsx', bytes: 5700 },
+  ],
+  resources: [
+    {
+      label: 'jul-25',
+      title: 'Escala salarial (jul-25)',
+      format: 'csv',
+      path: '/datasets/escala-salarial/files/escala-salarial-2025-07.csv',
+      link: null,
+      bytes: 290,
+    },
+    {
+      label: 'jul-25',
+      title: 'Escala salarial (jul-25)',
+      format: 'xlsx',
+      path: '/datasets/escala-salarial/files/escala-salarial-2025-07.xlsx',
+      link: null,
+      bytes: 5700,
+    },
+    {
+      label: '2026',
+      title: 'Ordenanza tarifaria 2026',
+      format: null,
+      path: null,
+      link: 'https://www.noetinger.gob.ar/tarifaria.pdf',
+      bytes: null,
+    },
+  ],
+}
+
+it('offers the other files of a dataset, and says which its data is of', async () => {
+  mockApi('get', '/public/noetinger/datasets', { ...CATALOG, datasets: [SCALE] })
+  renderCatalog()
+
+  const scale = await screen.findByRole('article', { name: 'Escala salarial' })
+
+  expect(scale).toHaveTextContent(label('label', { label: 'sept-26' }))
+  const links = within(scale)
+    .getAllByRole('link')
+    .map((link) => [link.getAttribute('aria-label'), link.textContent, link.getAttribute('href')])
+  const files = '/api/public/noetinger/datasets/escala-salarial'
+  expect(links).toEqual([
+    ['Descargar Escala salarial en CSV', 'Descargar CSV (299 B)', `${files}.csv`],
+    ['Descargar Escala salarial en XLSX', 'Descargar XLSX (5,7 kB)', `${files}.xlsx`],
+    [
+      'Escala salarial (jul-25) en CSV',
+      'CSV (290 B)',
+      `${files}/files/escala-salarial-2025-07.csv`,
+    ],
+    [
+      'Escala salarial (jul-25) en XLSX',
+      'XLSX (5,7 kB)',
+      `${files}/files/escala-salarial-2025-07.xlsx`,
+    ],
+    [
+      'Abrir Ordenanza tarifaria 2026 en otro sitio',
+      'Abrir en otro sitio',
+      'https://www.noetinger.gob.ar/tarifaria.pdf',
+    ],
+  ])
+})
+
+it('tells which of its parts came, were corrected or are gone in each version', async () => {
+  mockApi('get', '/public/noetinger/datasets', { ...CATALOG, datasets: [SCALE] })
+  const version = (number: number, values: Partial<PublicVersion['changes']>): PublicVersion => ({
+    ...LOG[0],
+    number,
+    label: 'sept-26',
+    note: '',
+    downloads: [],
+    changes: { ...LOG[0].changes, ...values },
+  })
+  mockApi('get', '/public/noetinger/datasets/escala-salarial/versions', [
+    version(3, { parts_added: ['sept-26'], parts_changed: ['jul-25'], parts_removed: [] }),
+    version(2, { parts_removed: ['ene-25', 'feb-25'], rows_before: 4 }),
+  ])
+  renderCatalog()
+  const scale = within(await screen.findByRole('article', { name: 'Escala salarial' }))
+  await userEvent.click(scale.getByText(label('history')))
+
+  const entries = (await scale.findByText('Versión 2 (sept-26)')).closest('ol') as HTMLElement
+  expect([...entries.children].map((entry) => entry.textContent)).toEqual([
+    'Versión 3 (sept-26)20/11/2026 12:00, por Carla Carga' +
+      'Se agregó: sept-26. Se corrigió: jul-25. Datos del 15/10/2026.',
+    'Versión 2 (sept-26)20/11/2026 12:00, por Carla Carga' +
+      'Se quitó: ene-25, feb-25. Datos nuevos: de 4 a 1 filas. Datos del 15/10/2026.',
+  ])
 })

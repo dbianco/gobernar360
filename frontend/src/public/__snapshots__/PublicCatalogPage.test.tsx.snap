@@ -50,6 +50,52 @@ Publicado con gobernar360."
 
 exports[`goes to the dataset a portal links to > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`offers the other files of a dataset, and says which its data is of > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Escala salarial
+Escuelas, jardines e institutos.
+Educación, cultura y deportes
+Última actualización: 15/10/2026
+Versión 3, publicada el 20/11/2026 por Carla Carga
+Frecuencia de actualización: eventual
+Vigente: sept-26
+Fuente: IDECOR
+[Descargar Escala salarial en CSV]
+Descargar CSV (299 B)
+[Descargar Escala salarial en XLSX]
+Descargar XLSX (5,7 kB)
+También disponible
+Escala salarial (jul-25)
+[Escala salarial (jul-25) en CSV]
+CSV
+(
+290 B
+)
+[Escala salarial (jul-25) en XLSX]
+XLSX
+(
+5,7 kB
+)
+Ordenanza tarifaria 2026
+[Abrir Ordenanza tarifaria 2026 en otro sitio]
+Abrir en otro sitio
+Qué tiene: 1 fila y 1 columna
+nombre
+Nombre del establecimiento.
+Historial de cambios
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`offers the other files of a dataset, and says which its data is of > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`presents the catalogue, its licence and who to ask, to anyone > screen at the end 1`] = `
 "Volver a la página de Noetinger
 Datos abiertos de Noetinger
@@ -277,6 +323,60 @@ Publicado con gobernar360."
 `;
 
 exports[`stays at the top for a dataset that is no longer there > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`tells which of its parts came, were corrected or are gone in each version > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Escala salarial
+Escuelas, jardines e institutos.
+Educación, cultura y deportes
+Última actualización: 15/10/2026
+Versión 3, publicada el 20/11/2026 por Carla Carga
+Frecuencia de actualización: eventual
+Vigente: sept-26
+Fuente: IDECOR
+[Descargar Escala salarial en CSV]
+Descargar CSV (299 B)
+[Descargar Escala salarial en XLSX]
+Descargar XLSX (5,7 kB)
+También disponible
+Escala salarial (jul-25)
+[Escala salarial (jul-25) en CSV]
+CSV
+(
+290 B
+)
+[Escala salarial (jul-25) en XLSX]
+XLSX
+(
+5,7 kB
+)
+Ordenanza tarifaria 2026
+[Abrir Ordenanza tarifaria 2026 en otro sitio]
+Abrir en otro sitio
+Qué tiene: 1 fila y 1 columna
+nombre
+Nombre del establecimiento.
+Historial de cambios
+Versión 3 (sept-26)
+20/11/2026 12:00, por Carla Carga
+Se agregó: sept-26. Se corrigió: jul-25.
+Datos del 15/10/2026.
+Versión 2 (sept-26)
+20/11/2026 12:00, por Carla Carga
+Se quitó: ene-25, feb-25. Datos nuevos: de 4 a 1 filas.
+Datos del 15/10/2026.
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`tells which of its parts came, were corrected or are gone in each version > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`tells who changed a dataset, when and what, to whoever opens its history > screen at the end 1`] = `
 "Volver a la página de Noetinger

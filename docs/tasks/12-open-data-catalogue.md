@@ -71,6 +71,6 @@ By hand, as `admin@noetinger.test`:
 - Confirmed by the product owner on 2026-12-04: IDECOR's facilities are republished under the
   municipality's licence, citing IDECOR; and a text that matches somebody of the people registry is
   left empty even when its source already publishes it.
-- Out of scope: budget by area (11), the four transparencia activa datasets (30; they can be
-  uploaded as files meanwhile), reading Excel files directly, giving the permission from the users'
+- Out of scope: budget by area (11), the four transparencia activa datasets (30, built
+  afterwards), reading Excel files directly, giving the permission from the users'
   CSV import, time series made from an uploaded file, a filtered or paginated data API, the `spatial` field (the official codes of municipalities are not here yet).

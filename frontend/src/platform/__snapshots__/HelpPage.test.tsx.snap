@@ -145,6 +145,13 @@ En la ficha se cambian el nombre público, la definición, la fuente, los temas,
 Cada cambio de algo que se muestra crea una versión, que queda en el historial público con su número, la fecha, lo que cambió y el nombre de quien lo hizo. Lo que la plataforma actualiza sola figura como actualización automática. Mientras un conjunto está oculto no se crean versiones: los cambios se publican juntos cuando se lo muestra.
 Si una versión anterior tenía algo que no debía publicarse, «Quitar sus archivos» los borra para siempre. En el historial queda que la versión existió.
 Para que el portal nacional de datos lea el catálogo, pasale la dirección del archivo data.json.
+Transparencia activa
+En Datos abiertos, Transparencia activa. Arma los cuatro conjuntos que la Provincia invita a publicar: nómina de funcionarios, escala salarial, ordenanza presupuestaria y ordenanza tarifaria. El resumen dice qué le falta a cada uno.
+Escala salarial: con cada aumento se crea una escala nueva, que empieza con los datos de la anterior. «Aumentar todos» le suma un porcentaje a todos los sueldos. Se guarda entera, como una sola versión.
+Nómina de funcionarios: se cargan las personas, pero por omisión salen solo los cargos con su categoría y su sueldo básico. Los nombres se publican únicamente si quien administra el municipio lo decide; queda registrado quién y cuándo, y se puede dar marcha atrás.
+Ordenanzas: una por año, con el PDF o con el enlace a donde está publicada.
+Si ya tenés los archivos que se hicieron a mano, «Traer de un archivo» los lee en la plantilla de la Provincia, guardados como CSV.
+Para la Provincia: el paquete trae lo que está publicado, con los nombres de las plantillas, y un LEEME para cargarlo en su portal.
 Avisos a vecinos
 Para administradores del municipio
 Cuando un reclamo se resuelve o se rechaza, el vecino recibe un aviso. Por defecto es un correo, si tiene email en el registro de personas.
@@ -595,7 +602,14 @@ Al subir un archivo se ve cómo se leyó cada columna y cómo lo va a ver el pú
 En la ficha se cambian el nombre público, la definición, la fuente, los temas, la frecuencia y la fecha de los datos.
 Cada cambio de algo que se muestra crea una versión, que queda en el historial público con su número, la fecha, lo que cambió y el nombre de quien lo hizo. Lo que la plataforma actualiza sola figura como actualización automática. Mientras un conjunto está oculto no se crean versiones: los cambios se publican juntos cuando se lo muestra.
 Si una versión anterior tenía algo que no debía publicarse, «Quitar sus archivos» los borra para siempre. En el historial queda que la versión existió.
-Para que el portal nacional de datos lea el catálogo, pasale la dirección del archivo data.json."
+Para que el portal nacional de datos lea el catálogo, pasale la dirección del archivo data.json.
+Transparencia activa
+En Datos abiertos, Transparencia activa. Arma los cuatro conjuntos que la Provincia invita a publicar: nómina de funcionarios, escala salarial, ordenanza presupuestaria y ordenanza tarifaria. El resumen dice qué le falta a cada uno.
+Escala salarial: con cada aumento se crea una escala nueva, que empieza con los datos de la anterior. «Aumentar todos» le suma un porcentaje a todos los sueldos. Se guarda entera, como una sola versión.
+Nómina de funcionarios: se cargan las personas, pero por omisión salen solo los cargos con su categoría y su sueldo básico. Los nombres se publican únicamente si quien administra el municipio lo decide; queda registrado quién y cuándo, y se puede dar marcha atrás.
+Ordenanzas: una por año, con el PDF o con el enlace a donde está publicada.
+Si ya tenés los archivos que se hicieron a mano, «Traer de un archivo» los lee en la plantilla de la Provincia, guardados como CSV.
+Para la Provincia: el paquete trae lo que está publicado, con los nombres de las plantillas, y un LEEME para cargarlo en su portal."
 `;
 
 exports[`explains the open data to whoever manages them, and nothing else of the administrators > screen at the start 1`] = `

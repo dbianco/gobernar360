@@ -47,6 +47,17 @@ it('shows what the dataset is, what it has and the version the public sees', asy
   )
 })
 
+it('leads to the screen where the data of transparencia activa is kept', async () => {
+  renderDataset({ kept_in: 'transparency', own: false, external: false, origin: 'platform' })
+
+  const data = await section('data.section')
+  expect(data.getByText(label('data.keptIn.transparency'))).toBeVisible()
+  expect(data.getByRole('link', { name: label('data.goToTransparency') })).toHaveAttribute(
+    'href',
+    '/open-data/transparency',
+  )
+})
+
 it('shows the log of changes as the public reads it', async () => {
   renderDataset()
 

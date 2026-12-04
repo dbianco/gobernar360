@@ -114,6 +114,8 @@ class DatasetItem(BaseModel):
     origin: Literal["platform", "file"]
     # Created by the municipality, which can delete it.
     own: bool
+    # The screen of the web app where its data is kept, if it has one of its own.
+    kept_in: str
     periodicity: str
     columns: list[str]
     # What would go out today. With no rows it is not in the catalogue, shown or not.
@@ -309,6 +311,7 @@ def _item(
         "dashboard": (offer.module.name or offer.module.key) if offer.module else None,
         "origin": "file" if row and (row.own or row.content is not None) else "platform",
         "own": row is not None and row.own,
+        "kept_in": definition.kept_in,
         "periodicity": PERIODICITIES[definition.periodicity],
         "columns": [column.name for column in prepared.columns],
         "rows": len(prepared.rows),
@@ -437,14 +440,6 @@ def _kept(ctx: RequestContext, offer: catalogue.Offer) -> OpenDataset:
     return create_entity(ctx, OpenDataset(**fields), fields)
 
 
-def _sign(ctx: RequestContext, row: OpenDataset, changes: dict[str, Any], note: str = "") -> None:
-    """Leave who changed a dataset for its next version, and in the audit log."""
-    row.pending_author, row.pending_note = ctx.user.full_name, note or row.pending_note
-    apply_audit_fields(ctx, row, creating=False)
-    ctx.db.flush()
-    record_change(ctx, "update", row, changes)
-
-
 def _moment(day: date, today: date) -> datetime:
     """A day as a moment of it, which is the same day wherever it is read."""
     if day > today:
@@ -480,7 +475,8 @@ def create_dataset(ctx: Manager, today: Today, body: DetailsIn) -> DatasetDetail
     """A dataset of the municipality's own. It is in the catalogue once it has a file."""
     _require_ready(ctx)
     _refuse_names(ctx, body.title, body.description, body.source, *body.keywords)
-    taken = catalogue.taken_keys() | catalogue.datasets_of(ctx).keys()
+    # The web app has a screen of that name among those of the datasets.
+    taken = catalogue.taken_keys() | catalogue.datasets_of(ctx).keys() | {"transparency"}
     base = files.column_name(body.title)[:80].strip("_").replace("_", "-") or "datos"
     key, number = base, 2
     while key in taken:
@@ -506,7 +502,7 @@ def publish_dataset(ctx: Manager, today: Today, dataset_key: str, body: PublishI
         row = _kept(ctx, offer)
         row.visible = body.published
         author = row.pending_author
-        _sign(ctx, row, {"visible": body.published})
+        versions.sign(ctx, row, {"visible": body.published})
         # Whoever shows it publishes it, unless somebody else changed it while it was hidden.
         row.pending_author = author or row.pending_author
         if settings is not None:
@@ -548,7 +544,7 @@ def set_details(ctx: Manager, today: Today, dataset_key: str, body: DetailsChang
         changes["updated_on"] = body.updated_on.isoformat()
     if not changes:
         raise dataset_unchanged()
-    _sign(ctx, row, changes, body.note)
+    versions.sign(ctx, row, changes, body.note)
     publication.refresh_datasets(ctx, today)
     return _detail(ctx, today, dataset_key)
 
@@ -637,7 +633,7 @@ def upload_file(ctx: Manager, today: Today, dataset_key: str, body: UploadIn) ->
     changes = {"rows": len(table.rows), "columns": table.names, "updated_on": body.updated_on}
     if personal:
         changes["reviewed_as_publishable"] = personal
-    _sign(ctx, row, changes | {"updated_on": body.updated_on.isoformat()}, body.note)
+    versions.sign(ctx, row, changes | {"updated_on": body.updated_on.isoformat()}, body.note)
     publication.refresh_datasets(ctx, today)
     return _detail(ctx, today, dataset_key)
 
@@ -665,7 +661,7 @@ def remove_file(ctx: Manager, today: Today, dataset_key: str) -> DatasetDetail:
     if row is None or row.own or row.content is None:
         raise not_found("The dataset has no file in place of the platform's data.")
     row.content, row.data_modified_at = None, None
-    _sign(ctx, row, {"file": None})
+    versions.sign(ctx, row, {"file": None})
     publication.refresh_datasets(ctx, today)
     return _detail(ctx, today, dataset_key)
 

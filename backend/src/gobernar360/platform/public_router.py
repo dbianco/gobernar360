@@ -34,9 +34,11 @@ from gobernar360.platform.models import (
     PublicSite,
 )
 from gobernar360.platform.open_data import profile
+from gobernar360.platform.open_data.contract import FORMATS
 from gobernar360.platform.open_data.models import (
     PublicCatalog,
     PublicDataset,
+    PublicDatasetFile,
     PublicDatasetVersion,
 )
 from gobernar360.platform.open_data.vocabulary import LICENSES, PERIODICITIES, THEMES
@@ -147,7 +149,7 @@ class ColumnOut(BaseModel):
 
 
 class DownloadOut(BaseModel):
-    format: Literal["csv", "json", "api"]
+    format: Literal["csv", "xlsx", "json", "api"]
     # Under the address of the public routes.
     path: str
     # None for the description of the API, which is written when it is asked for.
@@ -169,10 +171,16 @@ class ChangesOut(BaseModel):
     rows_before: int | None
     columns_added: list[str]
     columns_removed: list[str]
+    # Of the parts it is made of, if it is: the scale of each month, the ordinance of each year.
+    parts_added: list[str] = []
+    parts_changed: list[str] = []
+    parts_removed: list[str] = []
 
 
 class PublicVersionOut(VersionRefOut):
     note: str
+    # What its data was of, when it is one of several: sept-26.
+    label: str
     changes: ChangesOut
     data_modified_at: datetime
     rows: int
@@ -180,6 +188,18 @@ class PublicVersionOut(VersionRefOut):
     withdrawn: bool
     # Empty when its files are not kept.
     downloads: list[DownloadOut]
+
+
+class ResourceOut(BaseModel):
+    """A file of a dataset besides its data, or a link to one."""
+
+    label: str
+    title: str
+    # None for a link, which leads to another site.
+    format: Literal["csv", "xlsx", "json", "pdf"] | None
+    path: str | None
+    link: str | None
+    bytes: int | None
 
 
 class PublicCatalogDatasetOut(BaseModel):
@@ -196,7 +216,10 @@ class PublicCatalogDatasetOut(BaseModel):
     version: VersionRefOut
     rows: int
     columns: list[ColumnOut]
+    # What its data is of, when it is one of several, and the others.
+    label: str
     downloads: list[DownloadOut]
+    resources: list[ResourceOut]
 
 
 class LicenseOut(BaseModel):
@@ -379,11 +402,27 @@ def _downloads(dataset: PublicDataset) -> list[DownloadOut]:
     files = dataset.data["files"]
     found = [
         DownloadOut(format=name, path=f"{path}.{name}", bytes=files[name]["bytes"])
-        for name in ("csv", "json")
+        for name in FORMATS
+        if name in files
     ]
     if dataset.data["api"]:
         found.append(DownloadOut(format="api", path=f"{path}/openapi.json", bytes=None))
     return found
+
+
+def _resources(dataset: PublicDataset) -> list[ResourceOut]:
+    path = f"/datasets/{dataset.dataset_key}/files"
+    return [
+        ResourceOut(
+            label=resource["label"],
+            title=resource["title"],
+            format=resource.get("format"),
+            path=f"{path}/{resource['identifier']}" if "format" in resource else None,
+            link=resource.get("link"),
+            bytes=resource.get("bytes"),
+        )
+        for resource in dataset.data.get("resources", [])
+    ]
 
 
 # HEAD too: the national portal's tools ask for each address that way to see that it works.
@@ -426,7 +465,9 @@ def get_catalog(request: Request, db: PublicDb, slug: str) -> Response:
                     version=row.data["version"],
                     rows=row.data["rows"],
                     columns=row.data["columns"],
+                    label=row.data.get("label", ""),
                     downloads=_downloads(row),
+                    resources=_resources(row),
                 )
                 for row in datasets
             ],
@@ -434,11 +475,34 @@ def get_catalog(request: Request, db: PublicDb, slug: str) -> Response:
     )
 
 
+def _data(request: Request, dataset: PublicDataset, extension: str) -> Response:
+    """The data of a dataset in one of its formats."""
+    body = getattr(dataset, extension)
+    if body is None:
+        raise not_found()
+    return _download(request, body, f"{dataset.dataset_key}.{extension}")
+
+
+def _download(request: Request, body: bytes, name: str) -> Response:
+    media_type = profile.MEDIA_TYPES[name.rpartition(".")[2]]
+    if media_type == "text/csv":
+        media_type += "; charset=utf-8"
+    return _cached(request, body, media_type, **_file(name))
+
+
 @router.head("/{slug}/datasets/{dataset_key}.csv", include_in_schema=False)
 @router.get("/{slug}/datasets/{dataset_key}.csv")
 def get_dataset_csv(request: Request, db: PublicDb, slug: str, dataset_key: str) -> Response:
     _, _, dataset = _one(db, slug, dataset_key)
-    return _cached(request, dataset.csv, "text/csv; charset=utf-8", **_file(f"{dataset_key}.csv"))
+    return _data(request, dataset, "csv")
+
+
+@router.head("/{slug}/datasets/{dataset_key}.xlsx", include_in_schema=False)
+@router.get("/{slug}/datasets/{dataset_key}.xlsx")
+def get_dataset_xlsx(request: Request, db: PublicDb, slug: str, dataset_key: str) -> Response:
+    """As a spreadsheet, for the datasets that offer it."""
+    _, _, dataset = _one(db, slug, dataset_key)
+    return _data(request, dataset, "xlsx")
 
 
 @router.head("/{slug}/datasets/{dataset_key}.json", include_in_schema=False)
@@ -446,7 +510,29 @@ def get_dataset_csv(request: Request, db: PublicDb, slug: str, dataset_key: str)
 def get_dataset_json(request: Request, db: PublicDb, slug: str, dataset_key: str) -> Response:
     """One object per row, with the names of the columns."""
     _, _, dataset = _one(db, slug, dataset_key)
-    return _cached(request, dataset.json, "application/json", **_file(f"{dataset_key}.json"))
+    return _data(request, dataset, "json")
+
+
+@router.head("/{slug}/datasets/{dataset_key}/files/{name}", include_in_schema=False)
+@router.get("/{slug}/datasets/{dataset_key}/files/{name}")
+def get_dataset_file(
+    request: Request, db: PublicDb, slug: str, dataset_key: str, name: str
+) -> Response:
+    """A file of the dataset besides its data: the scale of another month, an ordinance."""
+    _, _, dataset = _one(db, slug, dataset_key)
+    # It has to be one the catalogue tells of, and not only be there.
+    if not any(
+        r["identifier"] == name and "format" in r for r in dataset.data.get("resources", [])
+    ):
+        raise not_found()
+    body = db.scalar(
+        select(PublicDatasetFile.body).where(
+            PublicDatasetFile.municipality_id == dataset.municipality_id,
+            PublicDatasetFile.dataset_key == dataset_key,
+            PublicDatasetFile.name == name,
+        )
+    )
+    return _download(request, body, name)
 
 
 @router.head("/{slug}/datasets/{dataset_key}/openapi.json", include_in_schema=False)
@@ -477,28 +563,26 @@ def get_dataset_versions(request: Request, db: PublicDb, slug: str, dataset_key:
     """The public log of a dataset, the last version first: what changed, when and who did it."""
     _, _, dataset = _one(db, slug, dataset_key)
     # Asked without bringing the files.
+    version = PublicDatasetVersion
+    lengths = [func.length(getattr(version, name)).label(name) for name in FORMATS]
     sizes = {
-        number: (size_csv, size_json)
-        for number, size_csv, size_json in db.execute(
-            select(
-                PublicDatasetVersion.number,
-                func.length(PublicDatasetVersion.csv),
-                func.length(PublicDatasetVersion.json),
-            ).where(
-                PublicDatasetVersion.municipality_id == dataset.municipality_id,
-                PublicDatasetVersion.dataset_key == dataset_key,
-                PublicDatasetVersion.csv.is_not(None),
+        number: {name: size for name, size in zip(FORMATS, found, strict=True) if size}
+        for number, *found in db.execute(
+            select(version.number, *lengths).where(
+                version.municipality_id == dataset.municipality_id,
+                version.dataset_key == dataset_key,
             )
         )
     }
     files = dataset.data["files"]
-    sizes[dataset.data["version"]["number"]] = (files["csv"]["bytes"], files["json"]["bytes"])
+    sizes[dataset.data["version"]["number"]] = {n: f["bytes"] for n, f in files.items()}
     entries = [
         PublicVersionOut(
             number=version.number,
             published_at=version.published_at,
             author=version.author_name,
             note=version.note,
+            label=version.label,
             changes=version.changes,
             data_modified_at=version.data_modified_at,
             rows=version.rows,
@@ -509,7 +593,8 @@ def get_dataset_versions(request: Request, db: PublicDb, slug: str, dataset_key:
                     path=f"/datasets/{dataset_key}/versions/{version.number}.{name}",
                     bytes=size,
                 )
-                for name, size in zip(("csv", "json"), sizes.get(version.number, ()), strict=False)
+                for name in FORMATS
+                if (size := sizes[version.number].get(name)) is not None
             ],
         )
         for version in _log(db, dataset)
@@ -524,7 +609,7 @@ def get_dataset_version(
     db: PublicDb,
     slug: str,
     dataset_key: str,
-    file: Annotated[str, Path(pattern=r"^[1-9]\d{0,8}\.(csv|json)$")],
+    file: Annotated[str, Path(pattern=r"^[1-9]\d{0,8}\.(csv|xlsx|json)$")],
 ) -> Response:
     """The data of one version, for those whose files are kept: 3.csv, 3.json."""
     _, _, dataset = _one(db, slug, dataset_key)
@@ -535,12 +620,7 @@ def get_dataset_version(
     body = getattr(kept, extension) if kept else None
     if body is None:
         raise not_found()
-    return _cached(
-        request,
-        body,
-        "text/csv; charset=utf-8" if extension == "csv" else "application/json",
-        **_file(f"{dataset_key}-v{number}.{extension}"),
-    )
+    return _download(request, body, f"{dataset_key}-v{number}.{extension}")
 
 
 # Registered after the catalogue's `/datasets/{key}.csv` and `.json`: `{key}` would take them too.

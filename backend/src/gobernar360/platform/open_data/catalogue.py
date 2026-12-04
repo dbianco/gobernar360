@@ -16,7 +16,7 @@ from decimal import Decimal
 from functools import partial
 from typing import Any, Protocol
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, insert, select, tuple_
 
 from gobernar360.dashboards import registry
 from gobernar360.dashboards.registry import DashboardModule
@@ -27,13 +27,17 @@ from gobernar360.platform.masking import is_masked
 from gobernar360.platform.models import Municipality
 from gobernar360.platform.open_data import facilities, files, history, versions
 from gobernar360.platform.open_data.contract import (
+    CSV,
     DATE,
     INTEGER,
+    JSON,
     STRING,
+    XLSX,
     Cell,
     DatasetColumn,
     DatasetContent,
     DatasetDefinition,
+    Resource,
 )
 from gobernar360.platform.open_data.models import (
     CatalogSettings,
@@ -41,18 +45,26 @@ from gobernar360.platform.open_data.models import (
     OpenDataset,
     PublicCatalog,
     PublicDataset,
+    PublicDatasetFile,
     PublicDatasetVersion,
 )
+from gobernar360.platform.open_data.xlsx import xlsx_file
+from gobernar360.platform.transparency import datasets as transparency
 
 # Those of no dashboard: every municipality may publish them.
-PLATFORM_DATASETS = (history.DATASET, facilities.HEALTH_DATASET, facilities.SCHOOLS_DATASET)
+PLATFORM_DATASETS = (
+    history.DATASET,
+    facilities.HEALTH_DATASET,
+    facilities.SCHOOLS_DATASET,
+    *transparency.DATASETS,
+)
 
 # The national time-series API refuses a file with a series of fewer values.
 MIN_SERIES_VALUES = 2
 
 
 class NamesSomeone(Protocol):
-    """`publication.PersonFinder`, which cannot be imported from here."""
+    """What tells whether a text names somebody: `names.PersonFinder`."""
 
     def __call__(self, text: str) -> bool: ...
 
@@ -61,6 +73,8 @@ class NamesSomeone(Protocol):
 
 
 type Plain = str | int | float | None
+# A dataset, the name of a file of its own and its digest.
+type FileKey = tuple[str, str, str]
 
 
 @dataclass(frozen=True)
@@ -97,9 +111,14 @@ def presented(definition: DatasetDefinition, row: OpenDataset) -> DatasetDefinit
     return replace(definition, **said)
 
 
+def _with(definition: DatasetDefinition, content: DatasetContent) -> DatasetDefinition:
+    """A dataset with other data of the same columns, unless it brings its own."""
+    return replace(definition, query=partial(_given, content))
+
+
 def with_content(offer: Offer, content: DatasetContent) -> DatasetDefinition:
     """A dataset as it would be with other data."""
-    return replace(offer.definition, query=partial(_given, content), columns=(), time_series=False)
+    return replace(_with(offer.definition, content), columns=(), time_series=False)
 
 
 def _own(row: OpenDataset) -> DatasetDefinition:
@@ -167,9 +186,31 @@ class Prepared:
     withheld: list[tuple[int, int]]
     # How many are empty for being small counts.
     masked: int
+    # What it is of, when it is one of several, and each of the others.
+    label: str
+    resources: "list[PreparedResource]"
+    # Of each of them, this one included, its label and what tells whether it changed.
+    parts: dict[str, str]
     # Changes when what is handed out does. A name that is left empty, or not any more, does
     # not count: a new version would tell the day somebody came into the people registry.
     content_hash: str
+
+
+@dataclass(frozen=True)
+class PreparedResource:
+    resource: Resource
+    # When it is a table; otherwise it is handed out as it is.
+    prepared: Prepared | None
+
+    @property
+    def digest(self) -> str:
+        """A table has the same whether it is the current one or one of the others: the scale
+        of a month did not change because another came."""
+        if self.prepared:
+            return self.prepared.content_hash
+        resource = self.resource
+        told = [resource.title, resource.file.sha512 if resource.file else "", resource.link]
+        return hashlib.sha256(json.dumps(told).encode()).hexdigest()
 
 
 class _Withheld(Exception):
@@ -196,7 +237,8 @@ def _plain(column: DatasetColumn, value: Cell, allowed: Collection[str]) -> Plai
             raise _Withheld
         return value.isoformat()
     if column.type == STRING:
-        known = column.official or column.uploaded or value in allowed
+        free = column.official or column.uploaded or column.kept or column.official_name
+        known = free or value in allowed
         if not isinstance(value, str) or not known:
             raise _Withheld
         return value
@@ -207,6 +249,8 @@ def _plain(column: DatasetColumn, value: Cell, allowed: Collection[str]) -> Plai
 
 
 def _tells_who(column: DatasetColumn, value: Plain, names_someone: NamesSomeone) -> bool:
+    if column.official_name:
+        return False
     if column.type == STRING:
         return value is not None and names_someone(str(value))
     # A file may have document numbers as numbers. Amounts have a unit; documents do not.
@@ -266,6 +310,21 @@ def prepare(
         columns = tuple(columns[i] for i in kept) if len(kept) > 1 else ()
         rows = [tuple(row[i] for i in kept) for row in rows] if columns else []
         whole = rows
+    resources = [
+        PreparedResource(
+            resource,
+            prepare(ctx, _with(definition, resource.content), today, threshold, names_someone)
+            if resource.content
+            else None,
+        )
+        for resource in content.resources
+    ]
+    content_hash = _hash(columns, whole)
+    parts = {content.label: content_hash} if content.label else {}
+    parts |= {entry.resource.label: entry.digest for entry in resources}
+    if parts:
+        told = json.dumps([content_hash, content.label, parts])
+        content_hash = hashlib.sha256(told.encode()).hexdigest()
     return Prepared(
         definition,
         columns,
@@ -274,7 +333,10 @@ def prepare(
         content.temporal,
         withheld,
         masked,
-        _hash(columns, whole),
+        content.label,
+        resources,
+        parts,
+        content_hash,
     )
 
 
@@ -335,6 +397,7 @@ def describe(
         "columns": [
             _field(column, definition, identifier, threshold) for column in prepared.columns
         ],
+        "label": prepared.label,
         "files": {
             name: {"bytes": len(body), "sha512": hashlib.sha512(body).hexdigest()}
             for name, body in made.items()
@@ -343,7 +406,14 @@ def describe(
 
 
 def _files(prepared: Prepared) -> dict[str, bytes]:
-    return {"csv": csv_file(prepared), "json": json_file(prepared)}
+    """The files of a dataset, by their format."""
+    title, columns, rows = prepared.definition.title, prepared.columns, prepared.rows
+    makers = {
+        CSV: lambda: csv_file(prepared),
+        XLSX: lambda: xlsx_file(title, columns, rows),
+        JSON: lambda: json_file(prepared),
+    }
+    return {name: makers[name]() for name in prepared.definition.formats}
 
 
 @dataclass
@@ -362,6 +432,9 @@ class _Copy:
     existing: set[str]
     reused: set[str] = field(default_factory=set)
     entries: list[PublicDatasetVersion] = field(default_factory=list)
+    # The other files there already are (dataset, name and digest), and those that are wanted.
+    stored: set[FileKey] = field(default_factory=set)
+    wanted: set[FileKey] = field(default_factory=set)
 
     def prepare(self, definition: DatasetDefinition, today: date) -> Prepared:
         return prepare(self.ctx, definition, today, self.threshold, self.names_someone)
@@ -390,9 +463,61 @@ class _Copy:
                 data_modified_at=version.data_modified_at,
                 rows=version.rows,
                 withdrawn=version.withdrawn_at is not None,
+                label=version.details.get("label", ""),
                 **made,
             )
         )
+
+    def _keep(self, key: str, name: str, sha512: str, body: Any) -> None:
+        """Have a file among the public copies; `body` is its bytes or a select of them."""
+        self.wanted.add((key, name, sha512))
+        if (key, name, sha512) in self.stored:
+            return
+        file = PublicDatasetFile
+        mine = file.municipality_id == self.ctx.municipality_id
+        self.ctx.db.execute(delete(file).where(mine, file.dataset_key == key, file.name == name))
+        # In one statement: an ordinance goes from table to table without coming here.
+        self.ctx.db.execute(
+            insert(file).values(
+                municipality_id=self.ctx.municipality_id,
+                dataset_key=key,
+                name=name,
+                sha512=sha512,
+                body=body,
+            )
+        )
+
+    def resources(self, key: str, prepared: Prepared) -> list[dict[str, Any]]:
+        """Copy the files a dataset has besides its data. Answers what the catalogue says of
+        each one, a table being one file per format."""
+        found: list[dict[str, Any]] = []
+        for entry in prepared.resources:
+            resource = entry.resource
+            identifier = f"{key}-{resource.key}"
+            told = {"label": resource.label, "title": resource.title}
+            made: dict[str, tuple[str, int, Any]] = {}
+            if entry.prepared:
+                for extension, body in _files(entry.prepared).items():
+                    made[extension] = (hashlib.sha512(body).hexdigest(), len(body), body)
+            elif resource.file:
+                file = resource.file
+                made[file.extension] = (file.sha512, file.bytes, file.body)
+            else:
+                found.append(told | {"identifier": identifier, "link": resource.link})
+            for extension, (sha512, size, body) in made.items():
+                name = f"{identifier}.{extension}"
+                self._keep(key, name, sha512, body)
+                found.append(
+                    told
+                    | {
+                        "identifier": name,
+                        "format": extension,
+                        "bytes": size,
+                        "sha512": sha512,
+                        "tabular": entry.prepared is not None,
+                    }
+                )
+        return found
 
     def dataset(self, offer: Offer, position: int) -> datetime | None:
         """Copy a dataset, its files and its log; None when it has nothing to show yet.
@@ -402,7 +527,7 @@ class _Copy:
         if not prepared.rows:
             return None
         kept = None
-        if definition.external:
+        if definition.keeps_files:
             kept = row.content or files.stored(
                 definition.query(self.ctx, self.today), prepared.columns
             )
@@ -423,7 +548,8 @@ class _Copy:
                 municipality_id=self.ctx.municipality_id,
                 dataset_key=definition.key,
                 position=position,
-                data=describe(prepared, self.identifier, self.threshold, made) | {"version": shown},
+                data=describe(prepared, self.identifier, self.threshold, made)
+                | {"version": shown, "resources": self.resources(definition.key, prepared)},
                 issued_at=first.published_at,
                 modified_at=modified,
                 data_modified_at=last.data_modified_at,
@@ -431,6 +557,15 @@ class _Copy:
             )
         )
         return modified
+
+
+def forget_files(ctx: RequestContext, but: Collection[FileKey] = ()) -> None:
+    """Take the other files of the datasets out of the public copies, except some."""
+    file = PublicDatasetFile
+    known = tuple_(file.dataset_key, file.name, file.sha512)
+    ctx.db.execute(
+        delete(file).where(file.municipality_id == ctx.municipality_id, known.not_in(but))
+    )
 
 
 def copy(
@@ -447,6 +582,7 @@ def copy(
         db.execute(delete(model).where(model.municipality_id == ctx.municipality_id))
     settings = settings_of(ctx)
     if settings is None:
+        forget_files(ctx)
         return
     existing = db.scalars(
         select(PublicDatasetVersion.made_from).where(
@@ -456,11 +592,18 @@ def copy(
     )
     identifier = db.get(Municipality, ctx.municipality_id).slug
     work = _Copy(ctx, today, threshold, names_someone, by, identifier, set(existing))
+    file = PublicDatasetFile
+    mine = file.municipality_id == ctx.municipality_id
+    work.stored = {
+        tuple(row)
+        for row in db.execute(select(file.dataset_key, file.name, file.sha512).where(mine))
+    }
     modified = [settings.updated_at]
     for position, offer in enumerate(offered(ctx)):
         changed = work.dataset(offer, position) if offer.visible else None
         if changed is not None:
             modified.append(changed)
+    forget_files(ctx, but=work.wanted)
     made_from = PublicDatasetVersion.made_from
     db.execute(
         delete(PublicDatasetVersion).where(

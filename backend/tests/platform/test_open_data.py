@@ -139,6 +139,10 @@ def test_until_it_is_saved_the_catalogue_is_suggested_and_has_no_address(client,
         (HISTORY, None, 0, False),
         (HEALTH, None, 0, False),
         (SCHOOLS, None, 0, False),
+        ("nomina-de-funcionarios", None, 0, False),
+        ("escala-salarial", None, 0, False),
+        ("ordenanza-presupuestaria", None, 0, False),
+        ("ordenanza-tarifaria", None, 0, False),
     ]
 
 

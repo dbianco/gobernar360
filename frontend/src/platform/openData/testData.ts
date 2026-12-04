@@ -15,6 +15,7 @@ const HISTORY: DatasetItem = {
   modified_at: null,
   published: false,
   version: null,
+  kept_in: '',
 }
 
 const SCHOOLS: DatasetItem = {

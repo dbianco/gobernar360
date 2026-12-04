@@ -169,14 +169,14 @@ def _date(value: str) -> date:
     raise ValueError(value)
 
 
-def _has_commas(cells: Iterable[str]) -> bool:
+def has_commas(cells: Iterable[str]) -> bool:
     """Whether some number of a column can only have been written the Argentine way: 95,5 or
     1.250.300. Then 95.400 in the same column is ninety-five thousand, whatever it would be
     alone: a column is written one way."""
     return any("," in value or value.count(".") > 1 for value in cells)
 
 
-def _number(value: str, points_are_thousands: bool) -> float:
+def number(value: str, points_are_thousands: bool) -> float:
     if points_are_thousands and _COMMA.fullmatch(value):
         return float(value.replace(".", "").replace(",", "."))
     if not points_are_thousands and _POINT.fullmatch(value):
@@ -190,12 +190,12 @@ def _value(value: str, column: Reading) -> Cell:
         return _date(value)
     if column.type == STRING:
         return value
-    number = _number(value, column.points_are_thousands)
-    if number.is_integer():
-        return int(number)
+    found = number(value, column.points_are_thousands)
+    if found.is_integer():
+        return int(found)
     if column.type == INTEGER:
         raise ValueError(value)
-    return number
+    return found
 
 
 def _is(cells: Sequence[str], column: Reading) -> bool:
@@ -209,7 +209,7 @@ def _is(cells: Sequence[str], column: Reading) -> bool:
 
 def is_ambiguous(cells: Sequence[str]) -> bool:
     """Whether the points of a column may be thousands: 950, 1.234, 12.500."""
-    if _has_commas(cells):
+    if has_commas(cells):
         return False
     with_point = [value for value in cells if "." in value]
     return bool(with_point) and all(
@@ -225,7 +225,7 @@ def propose(table: Table, known: Sequence[DatasetColumn] = ()) -> list[Reading]:
     readings = []
     for index, (header, name) in enumerate(zip(table.headers, table.names, strict=True)):
         cells = list(table.cells(index))
-        thousands = _has_commas(cells) or (is_ambiguous(cells) and name not in _PLACES)
+        thousands = has_commas(cells) or (is_ambiguous(cells) and name not in _PLACES)
         column = before.get(name)
         kinds = (DATE, INTEGER, NUMBER, STRING)
         if any(map(_CODE.fullmatch, cells)):
@@ -286,7 +286,7 @@ def convert(table: Table, readings: Sequence[Reading]) -> DatasetContent:
     errors = _Errors()
     rows = []
     readings = [
-        replace(reading, points_are_thousands=True) if _has_commas(table.cells(index)) else reading
+        replace(reading, points_are_thousands=True) if has_commas(table.cells(index)) else reading
         for index, reading in enumerate(readings)
     ]
     for line, cells in table.rows:

@@ -1,9 +1,10 @@
 """What a dataset declares to be offered in the open-data catalogue.
 
 A dashboard lists its own in `DashboardModule.datasets`; the platform never imports them.
-The contract has no way of declaring a free-text column: a text is either one of a closed
-list or copied from an official source that already publishes it. The texts of a file that
-somebody uploads (`files`) are the exception, and whoever uploads it answers for them.
+The contract has no way of declaring a free-text column: a text is one of a closed list, is
+copied from an official source that already publishes it, or is kept by the municipality in a
+table made to be published. The texts of a file that somebody uploads (`files`) are the
+exception, and whoever uploads it answers for them.
 Whatever it is, the platform hides small counts and takes out the names of people before
 copying a dataset (`catalogue.prepare`).
 """
@@ -15,7 +16,7 @@ from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from gobernar360.platform.open_data.vocabulary import PERIODICITIES, THEMES
 
@@ -27,6 +28,8 @@ type Cell = str | int | float | Decimal | date | None
 # What the profile calls the types of a column, of those a dataset here may need.
 DATE, INTEGER, NUMBER, STRING = "date", "integer", "number", "string"
 COLUMN_TYPES = (DATE, INTEGER, NUMBER, STRING)
+CSV, XLSX, JSON = "csv", "xlsx", "json"
+FORMATS = (CSV, XLSX, JSON)
 
 # The schema takes 60 characters for a column and 100 for a title, and the profile at most
 # 1500 for a description.
@@ -53,6 +56,12 @@ class DatasetColumn:
     values: Callable[[RequestContext], Collection[str]] | None = None
     # ...or the official source named in the dataset, which already publishes them.
     official: bool = False
+    # ...or a table the municipality keeps in order to publish it (`platform.transparency`):
+    # whoever writes in it knows that anybody will read it.
+    kept: bool = False
+    # The name of an official, which goes out only because the municipality decided it. The
+    # only texts that are not looked at for names.
+    official_name: bool = False
     # ...or a file somebody uploaded. Only `files` makes these: none can be declared.
     uploaded: bool = False
     # Names the series in the national time-series API, where it must never change; the
@@ -66,11 +75,38 @@ class DatasetColumn:
             raise ValueError(f"{self.name}: {self.type!r} is not one of {COLUMN_TYPES}.")
         if (self.type in (INTEGER, NUMBER)) != (self.count is not None):
             raise ValueError(f"{self.name}: numbers, and only they, say whether they count.")
-        sourced = self.official or self.values is not None
+        sourced = self.official or self.values is not None or self.kept or self.official_name
         if (self.type == STRING) != sourced and not self.uploaded:
             raise ValueError(
-                f"{self.name}: texts, and only they, are of a closed list or an official source."
+                f"{self.name}: texts, and only they, are of a closed list or an official source "
+                "or are kept to be published."
             )
+
+
+@dataclass(frozen=True)
+class StoredFile:
+    """A file the municipality attached, as it is in the database."""
+
+    # Gives its bytes: a select of one value.
+    body: Any
+    sha512: str
+    bytes: int
+    extension: str
+
+
+@dataclass(frozen=True)
+class Resource:
+    """A file a dataset has besides its data: the salary scale of another month, the ordinance
+    of a year. It is one of three: a table with the same columns, a file or a link."""
+
+    # Names it among those of the dataset, for good: 2026-09, 2025.
+    key: str
+    # What tells it apart, in few words: sept-26, 2025.
+    label: str
+    title: str
+    content: DatasetContent | None = None
+    file: StoredFile | None = None
+    link: str = ""
 
 
 @dataclass(frozen=True)
@@ -84,6 +120,9 @@ class DatasetContent:
     temporal: tuple[date, date] | None = None
     # For the few whose columns depend on the municipality; otherwise the declared ones.
     columns: tuple[DatasetColumn, ...] | None = None
+    # When its data is one of several of its kind, which: sept-26.
+    label: str = ""
+    resources: tuple[Resource, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -116,6 +155,17 @@ class DatasetDefinition:
     # is from, and its previous versions stay available. What the platform works out from its
     # dashboards is corrected there.
     external: bool = False
+    # Whether the files of its previous versions stay available without being external. Never
+    # when what goes out depends on a decision that can be taken back.
+    keeps_versions: bool = False
+    # The formats of its files, in the order they are offered. CSV always.
+    formats: tuple[str, ...] = (CSV, JSON)
+    # The screen of the web app where its data is kept, when it is not a dashboard.
+    kept_in: str = ""
+
+    @property
+    def keeps_files(self) -> bool:
+        return self.external or self.keeps_versions
 
     def __post_init__(self) -> None:
         if not _KEY.fullmatch(self.key) or len(self.key) > MAX_KEY:
@@ -132,6 +182,8 @@ class DatasetDefinition:
             raise ValueError(f"{self.key}: {self.periodicity!r} is not in the profile.")
         if not all(KEYWORD.fullmatch(word) for word in self.keywords):
             raise ValueError(f"{self.key}: keywords take letters, numbers, spaces and . _ -")
+        if CSV not in self.formats or not set(self.formats) <= set(FORMATS):
+            raise ValueError(f"{self.key}: formats are CSV and some of {', '.join(FORMATS)}.")
         if any(column.uploaded for column in self.columns):
             raise ValueError(f"{self.key}: only a file has columns that were uploaded.")
         self.check(self.columns)
@@ -143,6 +195,8 @@ class DatasetDefinition:
             raise ValueError(f"{self.key}: two columns have the same name.")
         if any(column.official for column in columns) and not self.source:
             raise ValueError(f"{self.key}: official texts need the source they come from.")
+        if any(column.kept or column.official_name for column in columns) and not self.kept_in:
+            raise ValueError(f"{self.key}: texts kept to be published need where they are kept.")
         if self.time_series and columns:
             index, *series = columns
             if index.type != DATE or any(c.type not in (INTEGER, NUMBER) for c in series):

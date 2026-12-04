@@ -51,6 +51,7 @@ DETAILS = {
     "keywords": ["compras"],
     "periodicity": "R/P3M",
 }
+NO_PARTS = {"parts_added": [], "parts_changed": [], "parts_removed": []}
 FILE = "Área;Compras;Monto\nObras;12;1.500,50\nSalud;3;800\n"
 
 
@@ -219,12 +220,14 @@ def test_a_dataset_is_created_and_its_file_is_its_first_version(client, anonymou
             "published_at": "2026-11-20T15:00:00Z",
             "author": "Ana",
             "note": "Primera carga.",
+            "label": "",
             "changes": {
                 "data": True,
                 "fields": [],
                 "rows_before": None,
                 "columns_added": [],
                 "columns_removed": [],
+                **NO_PARTS,
             },
             "data_modified_at": "2026-10-31T15:00:00Z",
             "rows": 2,
@@ -321,6 +324,7 @@ def test_a_new_file_is_a_new_version_and_the_old_one_stays(client, anonymous, mo
         "rows_before": 2,
         "columns_added": ["proveedores"],
         "columns_removed": ["compras"],
+        **NO_PARTS,
     }
     assert (first["number"], first["published_at"]) == (1, "2026-11-20T15:00:00Z")
     assert rows(anonymous, f"{KEY}.csv")[1] == ["Obras", "2000", "7"]
@@ -361,6 +365,7 @@ def test_the_same_file_again_is_not_a_version(client, anonymous):
         "rows_before": 2,
         "columns_added": [],
         "columns_removed": [],
+        **NO_PARTS,
     }
 
 

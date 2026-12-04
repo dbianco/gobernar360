@@ -110,16 +110,29 @@ export interface PublicSite {
 }
 
 export interface Download {
-  format: 'csv' | 'json' | 'api'
+  format: 'csv' | 'xlsx' | 'json' | 'api'
   /** Under the address of the public routes. */
   path: string
   /** The description of the API has none. */
   bytes: number | null
 }
 
+/** A file of a dataset besides its data (the scale of another month, an ordinance) or a link. */
+export interface PublicResource {
+  label: string
+  title: string
+  /** Null for a link, which leads to another site. */
+  format: 'csv' | 'xlsx' | 'json' | 'pdf' | null
+  path: string | null
+  link: string | null
+  bytes: number | null
+}
+
 /** An entry of the public log of a dataset. */
 export interface PublicVersion extends VersionRef {
   note: string
+  /** What its data was of, when it is one of several: sept-26. */
+  label: string
   changes: DatasetChanges
   data_modified_at: string
   rows: number
@@ -143,7 +156,10 @@ export interface PublicDataset {
   version: VersionRef
   rows: number
   columns: { name: string; type: string; description: string; units: string }[]
+  /** What its data is of, when it is one of several; the others are in `resources`. */
+  label: string
   downloads: Download[]
+  resources: PublicResource[]
 }
 
 export interface PublicCatalog {

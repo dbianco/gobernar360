@@ -104,11 +104,12 @@ Fuente: <https://datosgobar.github.io/paquete-apertura-datos/guia-subnacionales/
 | **Licitaciones (nueva)** | Nadie en la Provincia publica OCDS; el módulo sería pionero. Debe ir junto con la integración CiDi. |
 | **10 y 16. Inventarios** | Sin cambios: no hay estándar provincial. |
 | **14. Pedidos de servicio** | Open311 como modelo de interfaz. |
-| **Nueva: transparencia activa asistida** | Un asistente que arme y mantenga los cuatro conjuntos de la Provincia (y los que pida la nueva ley de acceso) desde datos que el municipio ya carga. Es lo más cercano a algo que un municipio pequeño necesita hoy y no tiene. |
-| **Nueva: nómina y escala salarial** | Dato personal de funcionarios: la Provincia ya lo publica por municipio, pero la plataforma debería publicar solo cargo, categoría y salario básico, y la nómina completa solo con la decisión expresa del municipio. **Definir esto con el municipio antes de construir.** |
+| **30. Transparencia activa asistida** (hecha) | Un asistente que arme y mantenga los cuatro conjuntos de la Provincia (y los que pida la nueva ley de acceso) desde datos que el municipio ya carga. Es lo más cercano a algo que un municipio pequeño necesita hoy y no tiene. |
+| **30. Nómina y escala salarial** (hecha) | Dato personal de funcionarios: la Provincia ya lo publica por municipio, pero la plataforma debería publicar solo cargo, categoría y salario básico, y la nómina completa solo con la decisión expresa del municipio. Así quedó: los nombres salen solo si quien administra el municipio lo decide. |
 
 ## 6. Pendientes
 
+- Preguntar a la Secretaría de Gobierno Abierto si acepta la nómina **sin nombres** y cómo quiere recibir los cuatro conjuntos (carga a mano en su CKAN, correo, o cosechar `data.json`).
 - Pedir a la Secretaría de Gobierno Abierto el **Protocolo y Manual de Apertura de Datos** y el **Perfil de Datos del Gobierno de Córdoba**: son el estándar provincial.
 - Preguntar en la Municipalidad de Noetinger qué normas y formatos usa su Tribunal de Cuentas, y qué clasificador presupuestario aplica: las preguntas están en `docs/budget/questions-for-municipality.md`.
 - Leer la ley orgánica municipal que rige a Noetinger y la nueva ley de acceso a la información cuando se publique.

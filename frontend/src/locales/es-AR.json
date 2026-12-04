@@ -154,7 +154,13 @@
     "import_outdated": "Los datos cambiaron desde que se revisó el archivo. Se revisó de nuevo: mirá el resultado antes de cargarlo.",
     "import_changed": "No se puede deshacer: algo de lo que cargó el archivo se cambió, se eliminó o se usó después.",
     "process_state": "La compra no permite hacer eso en el estado en que está. Puede que alguien la haya cambiado recién: volvé a abrirla para ver cómo quedó.",
-    "offer_exists": "Esa organización ya tiene una oferta cargada en esta compra. Editá la que está."
+    "offer_exists": "Esa organización ya tiene una oferta cargada en esta compra. Editá la que está.",
+    "table_changed": "Otra persona lo cambió mientras tanto. Volvé a abrirlo para no pisar sus cambios.",
+    "table_names_someone": "Estos textos nombran a una persona (un funcionario o alguien del padrón). Los nombres van solo en sus columnas:",
+    "not_a_pdf": "El documento tiene que ser un PDF.",
+    "document_too_large": "El documento es demasiado grande: hasta 25 MB.",
+    "ordinance_needs_document": "Adjuntá la ordenanza o decí dónde está publicada.",
+    "nothing_published": "Todavía no hay nada publicado para entregar."
   },
   "login": {
     "title": "Ingresar a la plataforma",
@@ -2008,7 +2014,11 @@
       "establecimientos-de-salud": "Todavía no hay establecimientos importados de IDECOR. Los trae el operador de la plataforma.",
       "establecimientos-educativos": "Todavía no hay establecimientos importados de IDECOR. Los trae el operador de la plataforma.",
       "other": "Todavía no hay datos para publicar.",
-      "own": "Todavía no tiene datos: subí su primer archivo."
+      "own": "Todavía no tiene datos: subí su primer archivo.",
+      "nomina-de-funcionarios": "Todavía no tiene datos: se cargan en Transparencia activa.",
+      "escala-salarial": "Todavía no tiene datos: se cargan en Transparencia activa.",
+      "ordenanza-presupuestaria": "Todavía no tiene datos: se cargan en Transparencia activa.",
+      "ordenanza-tarifaria": "Todavía no tiene datos: se cargan en Transparencia activa."
     },
     "back": "Volver a Datos abiertos",
     "address": "Identificador: {{key}}",
@@ -2031,7 +2041,11 @@
       "uploadFirst": "Subir el archivo",
       "download": "Descargar para corregir",
       "goBack": "Volver a los datos de la plataforma",
-      "goBackConfirm": "El archivo subido deja de usarse y vuelven los datos que trae la plataforma, como una versión nueva."
+      "goBackConfirm": "El archivo subido deja de usarse y vuelven los datos que trae la plataforma, como una versión nueva.",
+      "keptIn": {
+        "transparency": "Los arma la plataforma con lo que se carga en Transparencia activa."
+      },
+      "goToTransparency": "Ir a Transparencia activa"
     },
     "details": {
       "section": "Ficha",
@@ -2071,7 +2085,9 @@
         "text_too_long": "el texto de «{{column}}» es demasiado largo.",
         "not_date": "«{{value}}», en {{column}}, no es una fecha.",
         "not_integer": "«{{value}}», en {{column}}, no es un número entero.",
-        "not_number": "«{{value}}», en {{column}}, no es un número."
+        "not_number": "«{{value}}», en {{column}}, no es un número.",
+        "missing_column": "falta la columna {{column}}.",
+        "missing_value": "{{column}} está vacía."
       },
       "columns": "Cómo se leyó cada columna",
       "columnsHint": "Corregí lo que haga falta. Si una columna cuenta personas o casos, dejá marcado «Cuenta casos»: las cantidades chicas se publican vacías, para no señalar a nadie.",
@@ -2142,6 +2158,159 @@
       "periodicity": "la frecuencia de actualización",
       "columns": "la descripción de las columnas",
       "updated": "la fecha de los datos"
+    },
+    "parts": {
+      "added": "Se agregó: {{names}}.",
+      "changed": "Se corrigió: {{names}}.",
+      "removed": "Se quitó: {{names}}."
+    }
+  },
+  "transparency": {
+    "title": "Transparencia activa",
+    "invitation": "Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.",
+    "intro": "Los cuatro conjuntos de datos que la Provincia de Córdoba invita a publicar a municipios y comunas. Se arman con lo que cargás acá, en la plantilla de la Provincia. Nada se publica hasta que mostrás cada uno en el portal.",
+    "tabs": {
+      "overview": "Resumen",
+      "salary": "Escala salarial",
+      "staff": "Nómina de funcionarios",
+      "ordinances": "Ordenanzas"
+    },
+    "read": "Traer de un archivo",
+    "readHint": "Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.",
+    "noteHint": "Opcional. Se lee en el historial público.",
+    "rowField": "Fila {{row}}: {{field}}",
+    "fields": {
+      "last_name": "Apellido",
+      "first_name": "Nombre",
+      "level": "Nivel jerárquico",
+      "post": "Cargo",
+      "category": "Categoría",
+      "duties": "Funciones",
+      "reports_to": "Dependencia jerárquica",
+      "start_date": "Fecha de inicio",
+      "end_date": "Fecha de fin",
+      "note": "Qué cambió",
+      "number": "Número de la ordenanza"
+    },
+    "overview": {
+      "needsCatalog": "Antes de mostrar conjuntos de datos hay que presentar el catálogo, en",
+      "pending": "Falta algo",
+      "upToDate": "Al día",
+      "keep": "Cargar",
+      "keepNamed": "Cargar {{title}}",
+      "details": "Ficha e historial",
+      "codes": {
+        "no_scale": "Todavía no hay ninguna escala cargada.",
+        "old_scale": "La última escala es de {{label}}: pasaron {{months}} meses. ¿Hubo aumentos?",
+        "no_staff": "No hay funcionarios en funciones cargados.",
+        "without_salary_one": "{{count}} funcionario tiene un cargo y una categoría que no están en la escala vigente: sale sin sueldo.",
+        "without_salary_other": "{{count}} funcionarios tienen un cargo y una categoría que no están en la escala vigente: salen sin sueldo.",
+        "ended_one": "{{count}} funcionario ya terminó su cargo y no se publica. Podés quitarlo de la lista.",
+        "ended_other": "{{count}} funcionarios ya terminaron su cargo y no se publican. Podés quitarlos de la lista.",
+        "missing_year": "Falta la ordenanza de {{year}}."
+      },
+      "package": "Para la Provincia",
+      "packageHint": "Un archivo ZIP con lo que está publicado: los CSV y XLSX con los nombres de las plantillas, las ordenanzas, el catálogo de los cuatro (data.json) y un LEEME con el título y la dirección de cada uno, para cargarlos en su portal.",
+      "download": "Descargar el paquete",
+      "nothingToHandOver": "Cuando muestres alguno de los cuatro en el portal público, vas a poder descargarlo."
+    },
+    "salary": {
+      "intro": "El sueldo básico de cada cargo y categoría. Cada aumento es una escala nueva, con el mes desde el que rige; las anteriores siguen disponibles. Una escala de un mes que todavía no llegó se publica sola cuando llegue.",
+      "scale": "Escala",
+      "titled": "Escala de {{label}}",
+      "inForce": "Vigente",
+      "toCome": "Todavía no rige",
+      "earlier": "Anterior",
+      "none": "Todavía no hay ninguna escala.",
+      "new": "Nueva escala",
+      "editing": "Corregir la escala de {{label}}",
+      "edit": "Corregir",
+      "delete": "Eliminar la escala",
+      "deleteConfirm": "¿Eliminar la escala de {{label}}? Si está publicada, deja de estar en el portal.",
+      "month": "Rige desde",
+      "year": "Año",
+      "taken": "Ese mes ya tiene una escala. Elegí otro o corregí la que tiene.",
+      "copied": "Empieza con los cargos y sueldos de {{label}}.",
+      "raise": "Aumentar todos",
+      "applyRaise": "Aplicar",
+      "post": "Cargo",
+      "category": "Categoría",
+      "basicSalary": "Sueldo básico",
+      "postOf": "Cargo de la fila {{row}}",
+      "categoryOf": "Categoría de la fila {{row}}",
+      "basicSalaryOf": "Sueldo básico de la fila {{row}}",
+      "removeRow": "Quitar la fila {{row}}",
+      "addRow": "Agregar un cargo",
+      "save": "Guardar la escala"
+    },
+    "staff": {
+      "intro": "Las autoridades superiores y los funcionarios del municipio. Se publican solo quienes están en funciones.",
+      "searchHint": "Nombre o cargo",
+      "add": "Agregar a alguien",
+      "editing": "Corregir",
+      "none": "Todavía no hay nadie en la lista.",
+      "person": "Apellido y nombre",
+      "state": "Estado",
+      "inOffice": "En funciones",
+      "inOfficeUntil": "En funciones, hasta el {{date}}",
+      "until": "Hasta el {{date}}",
+      "from": "Desde el {{date}}",
+      "noSalary": "No está en la escala",
+      "edit": "Corregir a {{name}}",
+      "remove": "Quitar a {{name}}",
+      "keepRow": "Aceptar",
+      "unsaved": "Hay cambios sin guardar",
+      "save": "Guardar la nómina",
+      "discard": "Descartar los cambios"
+    },
+    "names": {
+      "section": "Nombres de los funcionarios",
+      "hidden": "No se publican. Salen los cargos ocupados con su categoría y su sueldo básico, sin decir quién los ocupa. La plantilla de la Provincia lleva los nombres: para darla completa, el municipio tiene que decidirlo.",
+      "published": "Se publican, con las columnas de la plantilla de la Provincia: apellido, nombre, nivel, cargo, funciones, dependencia y fechas.",
+      "onlyAdmins": "Lo deciden quienes administran el municipio.",
+      "publish": "Publicar los nombres",
+      "stop": "Dejar de publicar los nombres",
+      "publishWarning": "Son datos personales. Cualquiera va a poder descargar el apellido y el nombre de los funcionarios con su cargo, sus funciones y sus fechas. Queda registrado que lo decidiste y cuándo.",
+      "stopWarning": "Los nombres dejan de estar en el portal en el momento, también en las versiones anteriores. No se pueden borrar las copias que alguien ya haya descargado.",
+      "reason": "Norma o motivo",
+      "reasonHint": "Opcional. Por ejemplo, un decreto. No se publica.",
+      "sure": "El municipio decidió publicar los nombres de sus funcionarios",
+      "decisions": "Decisiones",
+      "decidedPublish": "{{date}}: {{name}} decidió publicarlos.",
+      "decidedStop": "{{date}}: {{name}} decidió dejar de publicarlos."
+    },
+    "ordinances": {
+      "intro": "Una por año, con el texto aprobado: el PDF o el enlace a donde está publicado. Las de los años anteriores se conservan. El contenido del PDF sale tal cual: revisalo antes de adjuntarlo.",
+      "many": {
+        "budget": "Ordenanzas presupuestarias",
+        "tariff": "Ordenanzas tarifarias"
+      },
+      "one": {
+        "budget": "Ordenanza presupuestaria",
+        "tariff": "Ordenanza tarifaria"
+      },
+      "add": "Agregar {{title}}",
+      "none": "Todavía no hay ninguna.",
+      "year": "Año",
+      "yearHint": "Para el que rige, no el de su aprobación.",
+      "number": "Número",
+      "numberHint": "Por ejemplo, 1234/{{year}}",
+      "approvedOn": "Fecha de aprobación",
+      "where": "Texto de la ordenanza",
+      "keepDocument": "Dejar el PDF que tiene",
+      "replaceDocument": "Reemplazarlo por otro PDF",
+      "attach": "Adjuntar el PDF",
+      "useLink": "Está publicada en otro sitio",
+      "document": "Documento",
+      "documentHint": "PDF, hasta 25 MB.",
+      "choose": "Elegir el archivo",
+      "link": "Dirección",
+      "openLink": "Abrir el enlace",
+      "openDocument": "PDF ({{size}})",
+      "edit": "Corregir",
+      "editNamed": "Corregir {{title}} {{year}}",
+      "deleteNamed": "Eliminar {{title}} {{year}}",
+      "deleteConfirm": "Se elimina con su documento y deja de estar en el portal."
     }
   },
   "public": {
@@ -2173,12 +2342,14 @@
       "download": {
         "csv": "Descargar CSV ({{size}})",
         "json": "Descargar JSON ({{size}})",
-        "api": "Descripción de la API"
+        "api": "Descripción de la API",
+        "xlsx": "Descargar XLSX ({{size}})"
       },
       "downloadOf": {
         "csv": "Descargar {{title}} en CSV",
         "json": "Descargar {{title}} en JSON",
-        "api": "Descripción de la API de {{title}}"
+        "api": "Descripción de la API de {{title}}",
+        "xlsx": "Descargar {{title}} en XLSX"
       },
       "content": "Qué tiene: {{rows}} y {{columns}}",
       "rows_one": "{{count}} fila",
@@ -2194,7 +2365,13 @@
       "historyByPlatform": "{{date}}, actualización automática",
       "historyDataOf": "Datos del {{date}}.",
       "historyWithdrawn": "Los archivos de esta versión se quitaron.",
-      "versionFileNamed": "Descargar la versión {{number}} de {{title}} en {{format}}"
+      "versionFileNamed": "Descargar la versión {{number}} de {{title}} en {{format}}",
+      "label": "Vigente: {{label}}",
+      "others": "También disponible",
+      "resourceNamed": "{{title}} en {{format}}",
+      "resourceLink": "Abrir en otro sitio",
+      "resourceLinkNamed": "Abrir {{title}} en otro sitio",
+      "historyEntryOf": "Versión {{number}} ({{label}})"
     },
     "notFoundTitle": "Esta página no existe",
     "notFoundBody": "Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta.",
@@ -3416,6 +3593,17 @@
           "Cada cambio de algo que se muestra crea una versión, que queda en el historial público con su número, la fecha, lo que cambió y el nombre de quien lo hizo. Lo que la plataforma actualiza sola figura como actualización automática. Mientras un conjunto está oculto no se crean versiones: los cambios se publican juntos cuando se lo muestra.",
           "Si una versión anterior tenía algo que no debía publicarse, «Quitar sus archivos» los borra para siempre. En el historial queda que la versión existió.",
           "Para que el portal nacional de datos lea el catálogo, pasale la dirección del archivo data.json."
+        ]
+      },
+      "transparency": {
+        "title": "Transparencia activa",
+        "body": [
+          "En Datos abiertos, Transparencia activa. Arma los cuatro conjuntos que la Provincia invita a publicar: nómina de funcionarios, escala salarial, ordenanza presupuestaria y ordenanza tarifaria. El resumen dice qué le falta a cada uno.",
+          "Escala salarial: con cada aumento se crea una escala nueva, que empieza con los datos de la anterior. «Aumentar todos» le suma un porcentaje a todos los sueldos. Se guarda entera, como una sola versión.",
+          "Nómina de funcionarios: se cargan las personas, pero por omisión salen solo los cargos con su categoría y su sueldo básico. Los nombres se publican únicamente si quien administra el municipio lo decide; queda registrado quién y cuándo, y se puede dar marcha atrás.",
+          "Ordenanzas: una por año, con el PDF o con el enlace a donde está publicada.",
+          "Si ya tenés los archivos que se hicieron a mano, «Traer de un archivo» los lee en la plantilla de la Provincia, guardados como CSV.",
+          "Para la Provincia: el paquete trae lo que está publicado, con los nombres de las plantillas, y un LEEME para cargarlo en su portal."
         ]
       },
       "notices": {

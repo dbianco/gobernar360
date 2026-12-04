@@ -9,13 +9,10 @@ read nothing else. Removing the site row removes everything published under it.
 The open-data catalogue is copied with the rest (`open_data.catalogue`).
 """
 
-import hashlib
 import logging
 import re
-import unicodedata
 from collections.abc import Iterable, Iterator
 from datetime import date
-from functools import cached_property
 from typing import Any
 
 from sqlalchemy import delete, select, update
@@ -30,7 +27,6 @@ from gobernar360.platform.models import (
     DashboardStatus,
     MonthlyReport,
     Municipality,
-    Person,
     PublicContentCopy,
     PublicDashboard,
     PublicDatasetCopy,
@@ -42,6 +38,7 @@ from gobernar360.platform.models import (
     PublishedIndicator,
     PublishedItem,
 )
+from gobernar360.platform.names import PersonFinder
 from gobernar360.platform.open_data import catalogue
 from gobernar360.platform.open_data.models import OpenDataset
 from gobernar360.platform.report_pdf import ReportDocument, render_report
@@ -331,6 +328,8 @@ def refresh_site(ctx: RequestContext, today: date, by: str | None = None) -> Non
     db.execute(delete(PublicSite).where(PublicSite.municipality_id == ctx.municipality_id))
     db.flush()
     if settings is None or not settings.enabled:
+        # These do not go with the site row.
+        catalogue.forget_files(ctx)
         return
     municipality = db.get(Municipality, ctx.municipality_id)
     db.add(
@@ -387,76 +386,10 @@ def refresh_datasets(ctx: RequestContext, today: date) -> None:
         _copy_datasets(ctx, settings, today)
 
 
-def _normalized(text: str) -> str:
-    plain = unicodedata.normalize("NFKD", text.lower())
-    plain = "".join(char for char in plain if not unicodedata.combining(char))
-    return re.sub(r"[^a-z0-9]+", " ", plain).strip()
-
-
-# A document number however it is written: 30222111, 30.222.111, 30 222 111, 30-222-111.
-_DIGIT_RUNS = re.compile(r"\d+(?:[.\- ]\d+)*")
-
-
-def _documents_in(text: str, longest: int) -> Iterator[str]:
-    """Every number of up to `longest` digits a text has as whole groups of digits, one after
-    another."""
-    for run in _DIGIT_RUNS.findall(text):
-        groups = re.split(r"[.\- ]", run)
-        for start in range(len(groups)):
-            joined = ""
-            for group in groups[start:]:
-                joined += group
-                if len(joined) > longest:
-                    break
-                yield joined
-
-
 def names_anybody(ctx: RequestContext, texts: Iterable[str]) -> bool:
     """Whether any of the texts names somebody of the registry (`PersonFinder`, read once)."""
     names_someone = PersonFinder(ctx)
     return any(names_someone(text) for text in texts if text.strip())
-
-
-class PersonFinder:
-    """Tells whether a text has a document number or the name of someone in the registry:
-    their last name next to any of their first names, in either order. The registry is read
-    once, here, for however many texts are asked about."""
-
-    def __init__(self, ctx: RequestContext) -> None:
-        self._documents: set[str] = set()
-        self._names: set[str] = set()
-        for first_name, last_name, dni, cuil in ctx.db.execute(
-            select(Person.first_name, Person.last_name, Person.dni, Person.cuil)
-        ):
-            self._documents.update(document for document in (dni, cuil) if document)
-            if last := _normalized(last_name):
-                for first in _normalized(first_name).split():
-                    self._names.update((f"{first} {last}", f"{last} {first}"))
-        self._longest_document = max(map(len, self._documents), default=0)
-        self._longest_name = max((len(name.split()) for name in self._names), default=0)
-        # The same few texts are repeated down a column.
-        self._answers: dict[str, bool] = {}
-
-    @cached_property
-    def fingerprint(self) -> str:
-        """Changes when somebody it would find does."""
-        known = "\n".join([*sorted(self._documents), *sorted(self._names)])
-        return hashlib.sha256(known.encode()).hexdigest()
-
-    def __call__(self, text: str) -> bool:
-        if text not in self._answers:
-            self._answers[text] = self._find(text)
-        return self._answers[text]
-
-    def _find(self, text: str) -> bool:
-        if any(n in self._documents for n in _documents_in(text, self._longest_document)):
-            return True
-        words = _normalized(text).split()
-        return any(
-            " ".join(words[start : start + length]) in self._names
-            for start in range(len(words))
-            for length in range(2, self._longest_name + 1)
-        )
 
 
 def names_a_person(ctx: RequestContext, text: str) -> bool:

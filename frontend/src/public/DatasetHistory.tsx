@@ -35,7 +35,10 @@ export function DatasetHistory({ slug, dataset }: { slug: string; dataset: Publi
           {versions.data.map((version) => (
             <li key={version.number}>
               <Text size="sm" fw={500}>
-                {label('historyEntry', { number: version.number })}
+                {label(version.label ? 'historyEntryOf' : 'historyEntry', {
+                  number: version.number,
+                  label: version.label,
+                })}
               </Text>
               <Text size="sm">
                 {label(version.author ? 'historyBy' : 'historyByPlatform', {

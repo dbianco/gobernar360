@@ -17,7 +17,12 @@ from gobernar360.platform.open_data.vocabulary import (
 )
 
 LANGUAGE = ["spa"]
-MEDIA_TYPES = {"csv": "text/csv", "json": "application/json"}
+MEDIA_TYPES = {
+    "csv": "text/csv",
+    "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "json": "application/json",
+    "pdf": "application/pdf",
+}
 OPENAPI_TYPES = {
     "date": {"type": ["string", "null"], "format": "date"},
     "integer": {"type": ["integer", "null"]},
@@ -44,6 +49,53 @@ def file_url(slug: str, key: str, extension: str) -> str:
     return api_url(slug, f"/datasets/{key}.{extension}")
 
 
+def resource_url(slug: str, key: str, resource: dict[str, Any]) -> str:
+    """Where a file of a dataset besides its data is."""
+    if "link" in resource:
+        return resource["link"]
+    return api_url(slug, f"/datasets/{key}/files/{resource['identifier']}")
+
+
+def _fields(data: dict[str, Any]) -> list[dict[str, Any]]:
+    return [
+        _field(column, data["periodicity"] if data["time_series"] and index == 0 else None)
+        for index, column in enumerate(data["columns"])
+    ]
+
+
+def _link_format(link: str) -> str:
+    """What a link leads to, as far as its address tells."""
+    return "PDF" if link.split("?")[0].lower().endswith(".pdf") else "HTML"
+
+
+def _resource(
+    slug: str, dataset: PublicDataset, resource: dict[str, Any], common: dict[str, str]
+) -> dict[str, Any]:
+    key = dataset.dataset_key
+    described = {
+        "identifier": resource["identifier"],
+        "title": resource["title"],
+        "accessURL": page_url(slug, key),
+        "downloadURL": resource_url(slug, key, resource),
+        "type": "file" if resource.get("tabular") else "documentation",
+        **common,
+    }
+    if "link" in resource:
+        return described | {"format": _link_format(resource["link"])}
+    extension = resource["format"]
+    described |= {
+        "title": f"{resource['title']} ({extension.upper()})",
+        "format": extension.upper(),
+        "mediaType": MEDIA_TYPES[extension],
+        "fileName": resource["identifier"],
+        "byteSize": resource["bytes"],
+        "hash": resource["sha512"],
+    }
+    if resource["tabular"] and extension == "csv":
+        described["field"] = _fields(dataset.data)
+    return described
+
+
 def _field(column: dict[str, Any], periodicity: str | None) -> dict[str, Any]:
     """A column in the profile; `periodicity` only for the index of a time series."""
     described = {"title": column["name"], "type": column["type"]}
@@ -56,28 +108,29 @@ def _field(column: dict[str, Any], periodicity: str | None) -> dict[str, Any]:
 def _distributions(slug: str, dataset: PublicDataset, license_name: str) -> list[dict[str, Any]]:
     data, key = dataset.data, dataset.dataset_key
     dates = {"issued": moment(dataset.issued_at), "modified": moment(dataset.modified_at)}
+    label = f"{data['label']}, " if data.get("label") else ""
     found = [
         {
             "identifier": f"{key}.{extension}",
-            "title": f"{data['title']} ({extension.upper()})",
+            "title": f"{data['title']} ({label}{extension.upper()})",
             "accessURL": page_url(slug, key),
             "downloadURL": file_url(slug, key, extension),
             "type": "file",
             "format": extension.upper(),
-            "mediaType": media_type,
+            "mediaType": MEDIA_TYPES[extension],
             "fileName": f"{key}.{extension}",
             "byteSize": data["files"][extension]["bytes"],
             "hash": data["files"][extension]["sha512"],
             "license": license_name,
             **dates,
         }
-        for extension, media_type in MEDIA_TYPES.items()
+        for extension in MEDIA_TYPES
+        if extension in data["files"]
     ]
     # Only in the CSV: a series may be described once in the whole catalogue.
-    found[0]["field"] = [
-        _field(column, data["periodicity"] if data["time_series"] and index == 0 else None)
-        for index, column in enumerate(data["columns"])
-    ]
+    found[0]["field"] = _fields(data)
+    common = {"license": license_name, **dates}
+    found += [_resource(slug, dataset, resource, common) for resource in data.get("resources", [])]
     if data["api"]:
         found.append(
             {

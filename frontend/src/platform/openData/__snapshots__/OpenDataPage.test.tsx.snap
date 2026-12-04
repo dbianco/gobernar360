@@ -23,6 +23,9 @@ Creative Commons Attribution 4.0
 Open Data Commons Public Domain Dedication and Licence 1.0
 Leer la licencia
 Guardar el catálogo
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -63,6 +66,9 @@ Nuevo conjunto de datos
 El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
 Ver el catálogo público
 Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -188,6 +194,9 @@ Nuevo conjunto de datos
 El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
 Ver el catálogo público
 Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -221,6 +230,49 @@ El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, 
 [Cargando…]"
 `;
 
+exports[`leads to the screen of transparencia activa > screen at the end 1`] = `
+"Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`leads to the screen of transparencia activa > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
 exports[`saves how the catalogue is presented > screen at the end 1`] = `
 "Datos abiertos
 Presentación del catálogo
@@ -228,6 +280,9 @@ Nuevo conjunto de datos
 El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
 Ver el catálogo público
 Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -267,6 +322,9 @@ Presentación del catálogo
 Nuevo conjunto de datos
 El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
 La página pública está apagada: nadie ve el catálogo. La activa el administrador del municipio en Página pública.
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -307,6 +365,9 @@ Nuevo conjunto de datos
 El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
 Ver el catálogo público
 Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -354,6 +415,9 @@ Nuevo conjunto de datos
 El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
 Ver el catálogo público
 Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -424,6 +488,9 @@ Creative Commons Attribution 4.0
 Open Data Commons Public Domain Dedication and Licence 1.0
 Leer la licencia
 Guardar el catálogo
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -464,6 +531,9 @@ Nuevo conjunto de datos
 El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
 Ver el catálogo público
 Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -504,6 +574,9 @@ Nuevo conjunto de datos
 El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
 Ver el catálogo público
 Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.

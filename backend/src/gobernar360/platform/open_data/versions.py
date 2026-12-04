@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Any
 from sqlalchemy import select
 
 from gobernar360.platform.access import RequestContext
+from gobernar360.platform.audit import apply_audit_fields, record_change
 from gobernar360.platform.open_data.models import DatasetVersion, OpenDataset
 
 if TYPE_CHECKING:
@@ -29,6 +30,8 @@ def details(prepared: "Prepared") -> dict[str, Any]:
         "themes": list(definition.themes),
         "keywords": list(definition.keywords),
         "columns": {column.name: [column.description, column.units] for column in prepared.columns},
+        "label": prepared.label,
+        "parts": prepared.parts,
     }
 
 
@@ -44,6 +47,7 @@ def _changes(
             "rows_before": None,
             "columns_added": [],
             "columns_removed": [],
+            **_parts({}, {}),
         }
     data = last.content_hash != prepared.content_hash
     before, now = last.details["columns"], said["columns"]
@@ -58,6 +62,17 @@ def _changes(
         "rows_before": last.rows,
         "columns_added": [name for name in now if name not in before],
         "columns_removed": [name for name in before if name not in now],
+        **_parts(last.details.get("parts", {}), said["parts"]),
+    }
+
+
+def _parts(before: dict[str, str], now: dict[str, str]) -> dict[str, list[str]]:
+    """Of the parts a dataset is made of, if it is (the scale of each month, the ordinance of
+    each year): which came, which were corrected and which are gone."""
+    return {
+        "parts_added": [label for label in now if label not in before],
+        "parts_changed": [label for label in now if before.get(label, now[label]) != now[label]],
+        "parts_removed": [label for label in before if label not in now],
     }
 
 
@@ -70,6 +85,14 @@ def of(ctx: RequestContext, row: OpenDataset) -> list[DatasetVersion]:
             .order_by(DatasetVersion.number.desc())
         )
     )
+
+
+def sign(ctx: RequestContext, row: OpenDataset, changes: dict[str, Any], note: str = "") -> None:
+    """Leave who changed a dataset for its next version, and in the audit log."""
+    row.pending_author, row.pending_note = ctx.user.full_name, note or row.pending_note
+    apply_audit_fields(ctx, row, creating=False)
+    ctx.db.flush()
+    record_change(ctx, "update", row, changes)
 
 
 def _data_modified(

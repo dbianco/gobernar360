@@ -23,6 +23,7 @@ import { PublicationPage } from './platform/publication/PublicationPage'
 import { ReportsPage } from './platform/reports/ReportsPage'
 import { RequireDashboard } from './platform/RequireDashboard'
 import { SetPasswordPage } from './platform/SetPasswordPage'
+import { TransparencyPage } from './platform/transparency/TransparencyPage'
 import { activeMembership, managesOpenData } from './platform/access'
 import { type Me } from './platform/types'
 import { PublicCatalogPage } from './public/PublicCatalogPage'
@@ -110,6 +111,14 @@ export default function App() {
           element={
             <Only when={managesOpenData}>
               <OpenDataPage />
+            </Only>
+          }
+        />
+        <Route
+          path="open-data/transparency/:tab?"
+          element={
+            <Only when={managesOpenData}>
+              <TransparencyPage />
             </Only>
           }
         />

@@ -21,7 +21,52 @@ import { api, ApiError, downloadUrl } from '../api/client'
 import { errorMessage } from '../platform/errorMessage'
 import { formatBytes, formatDate, formatTimestampDate } from '../platform/format'
 import { DatasetHistory } from './DatasetHistory'
-import type { PublicCatalog, PublicDataset } from './types'
+import type { PublicCatalog, PublicDataset, PublicResource } from './types'
+
+/** The other files of a dataset, each with its formats: earlier scales, ordinances. */
+function Resources({ slug, resources }: { slug: string; resources: PublicResource[] }) {
+  const { t } = useTranslation()
+  const label = (key: string, options = {}) => t(`public.catalog.${key}`, options)
+  const titles = [...new Set(resources.map((item) => item.title))]
+
+  return (
+    <Stack gap={4}>
+      <Text size="sm" fw={500}>
+        {label('others')}
+      </Text>
+      {titles.map((title) => (
+        <Group key={title} gap="sm">
+          <Text size="sm">{title}</Text>
+          {resources
+            .filter((item) => item.title === title)
+            .map((item) =>
+              item.path && item.format ? (
+                <Anchor
+                  key={item.format}
+                  size="sm"
+                  href={downloadUrl(`/public/${encodeURIComponent(slug)}${item.path}`)}
+                  aria-label={label('resourceNamed', { title, format: item.format.toUpperCase() })}
+                >
+                  {item.format.toUpperCase()} ({formatBytes(item.bytes ?? 0)})
+                </Anchor>
+              ) : (
+                <Anchor
+                  key="link"
+                  size="sm"
+                  href={item.link ?? undefined}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label('resourceLinkNamed', { title })}
+                >
+                  {label('resourceLink')}
+                </Anchor>
+              ),
+            )}
+        </Group>
+      ))}
+    </Stack>
+  )
+}
 
 function Dataset({ slug, dataset }: { slug: string; dataset: PublicDataset }) {
   const { t } = useTranslation()
@@ -61,6 +106,9 @@ function Dataset({ slug, dataset }: { slug: string; dataset: PublicDataset }) {
           <Text size="sm" c="dimmed">
             {label('periodicity', { value: dataset.periodicity.toLowerCase() })}
           </Text>
+          {dataset.label && (
+            <Text size="sm">{label('label', { label: dataset.label })}</Text>
+          )}
           {dataset.temporal && (
             <Text size="sm" c="dimmed">
               {label('temporal', {
@@ -90,6 +138,7 @@ function Dataset({ slug, dataset }: { slug: string; dataset: PublicDataset }) {
             </Anchor>
           ))}
         </Group>
+        {dataset.resources.length > 0 && <Resources slug={slug} resources={dataset.resources} />}
         <details>
           <summary>
             {label('content', {

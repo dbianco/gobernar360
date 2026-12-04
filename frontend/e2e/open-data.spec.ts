@@ -130,7 +130,8 @@ test('somebody with the permission uploads data, and the public sees every chang
   await dialog.getByLabel('Fuente').fill('Secretaría de Hacienda')
   await dialog.getByLabel('Temas').press('ArrowDown')
   await page.getByRole('option', { name: 'Economía y finanzas' }).click()
-  await dialog.getByLabel('Definición').click()
+  // Closes the list, which may cover the rest of the form.
+  await dialog.getByLabel('Temas').press('Tab')
   await dialog.getByRole('button', { name: 'Crear' }).click()
 
   // The first file. One number of the column tells how the others are written.

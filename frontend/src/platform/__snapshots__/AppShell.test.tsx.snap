@@ -330,6 +330,9 @@ Nuevo conjunto de datos
 El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
 Ver el catálogo público
 Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
 Indicadores de gestión por mes
 Lo arma la plataforma
 Valor de cada indicador publicado.
@@ -445,6 +448,25 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
 
 exports[`sends a member without the permission from /open-data/compras to the overview > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`sends a member without the permission from /open-data/transparency/staff to the overview > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Proyectos
+Ayuda
+Resumen general
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`sends a member without the permission from /open-data/transparency/staff to the overview > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows nothing of the frame to whoever is signed out > screen at the end 1`] = `"signed out"`;
 

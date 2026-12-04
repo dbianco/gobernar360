@@ -103,9 +103,11 @@ from gobernar360.platform.resident_notice_models import (
 from gobernar360.platform.snapshots import snapshot_municipality
 from gobernar360.platform.subjects import Subject, month_ref
 from gobernar360.platform.tenant_crud import create_entity
+from gobernar360.platform.transparency.models import Official, SalaryScale
 from gobernar360.seed_budget import CHARGED_PROJECT, seed_budget
 from gobernar360.seed_complaints import seed_commune_complaints, seed_complaints
 from gobernar360.seed_procurement import seed_procurement
+from gobernar360.seed_transparency import seed_transparency
 
 DEMO_PASSWORD = "gobernar360-demo"
 PROJECTS = "projects"
@@ -1819,6 +1821,17 @@ def _seed_noetinger_public_page(today: date) -> bool:
     return True
 
 
+def _seed_noetinger_transparency(today: date) -> bool:
+    """What transparencia activa is made of; returns False when Noetinger already has some."""
+    with platform_session() as db:
+        noetinger_id = db.scalar(select(Municipality.id).where(Municipality.slug == "noetinger"))
+    with tenant_session(noetinger_id) as db:
+        if db.scalar(select(SalaryScale.id).limit(1)) or db.scalar(select(Official.id).limit(1)):
+            return False
+        seed_transparency(db, noetinger_id, today)
+    return True
+
+
 def _seed_complaints(today: date) -> bool:
     """Load Noetinger's complaints and their lights, leaving the dashboard for the operator
     to enable there; enable it in the commune with a few complaints of its own.
@@ -2218,6 +2231,7 @@ def _seed_newer_dashboards(today: date) -> bool:
         # From that history.
         _seed_noetinger_reports(today),
         _seed_noetinger_public_page(today),
+        _seed_noetinger_transparency(today),
     ]
     return any(added)
 

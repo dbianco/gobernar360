@@ -26,6 +26,8 @@ Procedures, Complaints, Cabinet, Maps, Budget and Purchases dashboards, and a ge
   `docs/superpowers/specs/2026-11-23-monthly-report-and-public-page-design.md`
 - Open-data catalogue: design `docs/superpowers/specs/2026-12-04-open-data-catalogue-design.md`,
   task `docs/tasks/12-open-data-catalogue.md`
+- Transparencia activa: design `docs/superpowers/specs/2026-12-04-transparencia-activa-design.md`,
+  task `docs/tasks/30-assisted-transparencia-activa.md`
 - Procedures: design `docs/superpowers/specs/2026-11-20-procedures-dashboard-design.md`,
   plan `docs/superpowers/plans/2026-11-20-procedures-dashboard.md`
 - Accounts by email, notifications and single sign-on: design
@@ -606,6 +608,33 @@ de Aplicación Nacional de Metadatos para Datos Abiertos*), which the national p
   old version can be taken out for good; the log still says that it existed.
 - The addresses in `data.json` start with `GOBERNAR360_APP_URL`: set it to the public `https://`
   address before giving the catalogue to a portal.
+
+#### Transparencia activa
+
+The Province of Córdoba invites municipalities to publish four datasets: staff list, salary scale,
+budget ordinance and tariff ordinance. **Datos abiertos, Transparencia activa** makes them from what
+is kept there, with the columns of the Province's template, and says what is missing. They are
+datasets of the catalogue like the others: nothing goes out until each one is shown.
+
+- **Salary scale:** a table per month (post, category, basic salary). A raise is a new scale, which
+  starts from the last one and is saved whole, as one version. A scale of a month to come is
+  published by itself on its day (`snapshot-indicators`, which runs daily). The earlier ones stay as
+  files of the same dataset.
+- **Staff list:** only who is in office. **By default it has posts, categories and basic salaries, and
+  no names.** Publishing the names, with the eight columns of the template, is a decision only the
+  administrators of the municipality take; who took it, when and by which rule stays recorded. Taking
+  it back removes them at once, from the old versions too. No other text may name somebody of the list
+  or of the people registry: it is refused, saying where.
+- **Ordinances:** one per year and kind, as a PDF (up to 25 MB) or a link to where it is. The content of
+  the PDF is published as it is.
+- CSV, XLSX and JSON. `salario_basico` is a number with a decimal point, as the national profile asks;
+  the Province's template has it as a text with a comma. The description of the dataset says it.
+- *Traer de un archivo* reads the files a municipality already has in that template, saved as CSV.
+- *Descargar el paquete* is a ZIP for the Province with what is published: the files with the names of
+  its templates, the PDFs, a `data.json` of the four and a `LEEME.txt` that says what to write about
+  each one.
+- The demo has three scales, seven made-up officials and three ordinances for Noetinger, none shown;
+  the tariff ordinance of this year is missing on purpose.
 
 To check a catalogue, links included, with the national tool (`pydatajson`, which passes `json` an
 argument that Python 3.9 removed, hence the first lines):

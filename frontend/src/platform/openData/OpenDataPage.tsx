@@ -216,6 +216,16 @@ export function OpenDataPage() {
             // Keyed so a saved change starts the form from what the server kept.
             <CatalogForm key={JSON.stringify(data.catalog)} data={data} run={action.run} />
           )}
+          <Paper withBorder p="md" component="section" aria-label={t('transparency.title')}>
+            <Group justify="space-between">
+              <Text size="sm" maw={680}>
+                {t('transparency.invitation')}
+              </Text>
+              <Button component={Link} to="/open-data/transparency" variant="default">
+                {t('transparency.title')}
+              </Button>
+            </Group>
+          </Paper>
           {data.datasets.map((dataset) => (
             <Dataset
               key={dataset.key}

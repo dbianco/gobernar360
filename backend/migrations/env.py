@@ -35,6 +35,7 @@ import gobernar360.platform.imports.models  # noqa: E402, F401
 import gobernar360.platform.models  # noqa: E402, F401
 import gobernar360.platform.open_data.models  # noqa: E402, F401
 import gobernar360.platform.resident_notice_models  # noqa: E402, F401
+import gobernar360.platform.transparency.models  # noqa: E402, F401
 from gobernar360.core.config import get_settings  # noqa: E402
 from gobernar360.core.db import Base  # noqa: E402
 from gobernar360.platform.geo.types import is_ours  # noqa: E402

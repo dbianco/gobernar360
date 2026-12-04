@@ -58,6 +58,21 @@ def test_only_a_file_somebody_uploaded_has_texts_of_its_own():
         definition(columns=(uploaded,))
 
 
+@pytest.mark.parametrize("kind", ["kept", "official_name"])
+def test_texts_kept_to_be_published_need_the_screen_where_that_is_known(kind):
+    kept = column(**TEXT, **{kind: True})
+    with pytest.raises(ValueError, match="need where they are kept"):
+        definition(columns=(kept,))
+    assert definition(columns=(kept,), kept_in="transparency").columns == (kept,)
+
+
+def test_a_dataset_is_always_a_csv_and_never_what_nobody_makes():
+    assert definition(formats=("csv", "xlsx")).formats == ("csv", "xlsx")
+    for formats in (("json",), ("csv", "ods")):
+        with pytest.raises(ValueError, match="formats are CSV and some of csv, xlsx, json"):
+            definition(formats=formats)
+
+
 def test_an_official_text_needs_the_source_it_comes_from():
     official = column(**TEXT, official=True)
     with pytest.raises(ValueError, match="need the source"):
@@ -143,7 +158,8 @@ def test_no_dataset_on_offer_has_free_text_and_their_addresses_are_unique(instal
     for dataset in datasets:
         for entry in dataset.columns:
             if entry.type == STRING:
-                assert entry.values is not None or (entry.official and dataset.source), entry
+                sourced = entry.values is not None or (entry.official and dataset.source)
+                assert sourced or (entry.kept and dataset.kept_in == "transparency"), entry
 
 
 def test_every_indicator_can_be_a_column_of_the_history(installed):

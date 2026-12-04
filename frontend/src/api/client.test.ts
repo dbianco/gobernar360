@@ -43,6 +43,22 @@ describe('api client', () => {
     expect(requests[0].url.search).toBe('?a=1')
   })
 
+  it('sends a file as it is, with its own type', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({}))
+    const pdf = new File(['%PDF-'], 'a.pdf', { type: 'application/pdf' })
+    const unknown = new Blob(['x'])
+
+    await api('/file', { method: 'PUT', file: pdf })
+    await api('/file', { method: 'PUT', file: unknown })
+
+    const sent = fetchSpy.mock.calls.map(([, init]) => init as RequestInit)
+    expect(sent.map((init) => init.body)).toEqual([pdf, unknown])
+    expect(sent.map((init) => new Headers(init.headers).get('content-type'))).toEqual([
+      'application/pdf',
+      'application/octet-stream',
+    ])
+  })
+
   it('returns undefined for empty responses', async () => {
     mockApi('delete', '/things/1', null, 204)
 

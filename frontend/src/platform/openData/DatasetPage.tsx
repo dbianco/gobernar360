@@ -127,6 +127,7 @@ function DetailsForm({ dataset, choices, run }: {
 
 /** The text that tells where the data of a dataset comes from. */
 function whereFrom(dataset: DatasetDetail): string {
+  if (dataset.kept_in) return `data.keptIn.${dataset.kept_in}`
   if (dataset.own && dataset.rows === 0) return 'empty.own'
   if (dataset.origin === 'file') return 'data.fromFile'
   return dataset.external ? 'data.fromPlatform' : 'data.fromDashboards'
@@ -174,6 +175,11 @@ function DataSection({ dataset, run }: { dataset: DatasetDetail; run: Run }) {
       )}
       {dataset.withheld > 0 && (
         <Text size="sm">{label('withheld', { count: dataset.withheld })}</Text>
+      )}
+      {dataset.kept_in === 'transparency' && (
+        <Anchor component={Link} to="/open-data/transparency">
+          {label('data.goToTransparency')}
+        </Anchor>
       )}
       {dataset.external && !uploading && (
         <Group>
