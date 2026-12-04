@@ -112,7 +112,7 @@ database is reachable by others.
 |---|---|
 | `operador@gobernar360.test` | Platform operator (super-admin): creates and configures municipalities |
 | `admin@noetinger.test` | Administrator of Noetinger: manages its users and every dashboard |
-| `carga@noetinger.test` | Every dashboard of Noetinger, data entry (Mapas included) |
+| `carga@noetinger.test` | Every dashboard of Noetinger, data entry (Mapas included), and the open data |
 | `lectura@noetinger.test` | Every dashboard of Noetinger, read only (Mapas included) |
 | `sinacceso@noetinger.test` | Member of Noetinger with no dashboard access (not even Mapas) |
 | `admin@comuna-demo.test` | Administrator of a second municipality (Comuna Demo) |
@@ -576,21 +576,34 @@ right one. An import can be undone while nobody changed or used what it loaded.
 
 ### Open-data catalogue
 
-`/p/<address>/datos` lists the datasets the municipality chose to publish, each with its
-description, licence, the date its data last changed and its files: CSV, JSON and, for some, an
-OpenAPI description. `GET /api/public/<address>/data.json` is the same catalogue in the national
-metadata profile (*Perfil de Aplicación Nacional de Metadatos para Datos Abiertos*), which the
-national portal can harvest.
+`/p/<address>/datos` lists the datasets the municipality publishes, each with its definition,
+source, licence, the date its data is from, its version and who published it, its files (CSV, JSON
+and, for some, an OpenAPI description) and its **log of changes**: every version with its number,
+date, author, what changed and, when they are kept, its files. `GET
+/api/public/<address>/data.json` is the same catalogue in the national metadata profile (*Perfil
+de Aplicación Nacional de Metadatos para Datos Abiertos*), which the national portal can harvest.
 
-- The administrator presents it in Página pública (title, who publishes, a contact email, which
-  the profile requires, and a licence: Creative Commons Attribution 4.0 unless another is chosen)
-  and chooses among what is on offer: the monthly history of the published indicators, as a time
-  series the national time-series API reads, and the health centres and schools imported from
-  IDECOR. A dashboard may offer more (`DashboardModule.datasets`).
-- The history has the closed months only, and the indicators the public page shows.
-- Small counts are left empty, with the same threshold as the page, and so is any text that names
-  someone of the people registry. A dataset cannot have a free-text column.
-- The date of a dataset changes only when its data does.
+- It is managed in **Datos abiertos**, by the administrators and the members they give the
+  permission *Gestiona los datos abiertos* (Configuración, Usuarios). First comes presenting the
+  catalogue: title, who publishes, a contact email, which the profile requires, and a licence
+  (Creative Commons Attribution 4.0 unless another is chosen).
+- There are datasets of the platform, which update by themselves (the monthly history of the
+  published indicators, as a time series the national time-series API reads, and the health
+  centres and schools imported from IDECOR), and the municipality's own, created there and kept by
+  uploading CSV files. A dashboard may offer more (`DashboardModule.datasets`). Schools and health
+  centres can be corrected with a file, which stays until somebody goes back to IDECOR's data.
+- **Uploading:** CSV as a spreadsheet saves it (commas, semicolons or tabs; decimals with a comma
+  or a point), up to 10,000 rows and 50 columns. How each column was read and what the public would
+  see are shown first. Excel files have to be saved as CSV.
+- Public name, definition, source, themes, keywords, periodicity and date of the data are changed
+  in its *Ficha*. The date of what the platform works out is not: it knows it.
+- **Versions:** anything that changes what the public sees makes one, signed with the name of
+  whoever changed it, or as an automatic update. Hiding a dataset hides its log with it; what is
+  changed meanwhile is published together when it is shown again.
+- Small counts are left empty, with the same threshold as the page, and so is any text or document
+  number of someone of the people registry, also in the files of old versions. A column that looks
+  like data of people is published only if whoever uploads it says that it may be. The files of an
+  old version can be taken out for good; the log still says that it existed.
 - The addresses in `data.json` start with `GOBERNAR360_APP_URL`: set it to the public `https://`
   address before giving the catalogue to a portal.
 

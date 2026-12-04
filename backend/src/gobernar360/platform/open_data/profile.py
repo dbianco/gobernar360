@@ -100,7 +100,6 @@ def _distributions(slug: str, dataset: PublicDataset, license_name: str) -> list
 
 def _dataset(slug: str, catalog: PublicCatalog, dataset: PublicDataset) -> dict[str, Any]:
     data = dataset.data
-    modified = moment(dataset.modified_at)
     license_name = LICENSES[catalog.license].name
     described = {
         "identifier": dataset.dataset_key,
@@ -113,9 +112,10 @@ def _dataset(slug: str, catalog: PublicCatalog, dataset: PublicDataset) -> dict[
         "keyword": data["keywords"],
         "accrualPeriodicity": data["periodicity"],
         "issued": moment(dataset.issued_at),
-        # A dataset changes only when its data does.
-        "modified": modified,
-        "dataModified": modified,
+        # Correcting its name changes the dataset and not its data.
+        "modified": moment(dataset.modified_at),
+        "dataModified": moment(dataset.data_modified_at),
+        "version": str(data["version"]["number"]),
         "language": LANGUAGE,
         "license": license_name,
         "landingPage": page_url(slug, dataset.dataset_key),

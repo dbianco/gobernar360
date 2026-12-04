@@ -52,6 +52,12 @@ def test_a_free_text_column_cannot_be_declared():
     assert COLUMN_TYPES == ("date", "integer", "number", "string")
 
 
+def test_only_a_file_somebody_uploaded_has_texts_of_its_own():
+    uploaded = column(**TEXT, uploaded=True)
+    with pytest.raises(ValueError, match="only a file has columns that were uploaded"):
+        definition(columns=(uploaded,))
+
+
 def test_an_official_text_needs_the_source_it_comes_from():
     official = column(**TEXT, official=True)
     with pytest.raises(ValueError, match="need the source"):

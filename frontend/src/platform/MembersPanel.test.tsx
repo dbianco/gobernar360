@@ -12,6 +12,7 @@ function member(index: number) {
     membership_id: `ms-${index}`,
     user: { id: `u-${index}`, email: `u${index}@noetinger.test`, full_name: `Usuario ${index}` },
     is_admin: false,
+    manages_open_data: false,
     grants: {},
   }
 }

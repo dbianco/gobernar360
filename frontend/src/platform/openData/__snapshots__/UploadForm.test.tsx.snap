@@ -1,0 +1,657 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`does not ask again when a unit was only looked at > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+compras.csv
+Cómo se leyó cada columna
+Corregí lo que haga falta. Si una columna cuenta personas o casos, dejá marcado «Cuenta casos»: las cantidades chicas se publican vacías, para no señalar a nadie.
+Columna
+Qué tiene
+Qué significa
+Unidad
+Cuenta casos
+area
+[Qué tiene area]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa area]
+[Unidad de area]
+[area cuenta casos]
+compras
+[Qué tiene compras]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa compras]
+[Unidad de compras]
+[compras cuenta casos]
+monto
+[Qué tiene monto]
+Texto
+Número entero
+Número con decimales
+Fecha
+[En monto, el punto separa miles]
+El punto separa miles (1.234 es mil doscientos treinta y cuatro)
+[Qué significa monto]
+[Unidad de monto]
+[monto cuenta casos]
+Así se va a ver: 2 filas
+[Primeras filas]
+area
+compras
+monto
+Obras
+12
+1.250
+—
+—
+95,5
+¿De qué día son los datos?
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`does not ask again when a unit was only looked at > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`keeps the columns when one cannot be read as it was said > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+compras.csv
+Cómo se leyó cada columna
+Corregí lo que haga falta. Si una columna cuenta personas o casos, dejá marcado «Cuenta casos»: las cantidades chicas se publican vacías, para no señalar a nadie.
+Columna
+Qué tiene
+Qué significa
+Unidad
+Cuenta casos
+area
+[Qué tiene area]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa area]
+[Unidad de area]
+[area cuenta casos]
+compras
+[Qué tiene compras]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa compras]
+[Unidad de compras]
+[compras cuenta casos]
+monto
+[Qué tiene monto]
+Texto
+Número entero
+Número con decimales
+Fecha
+[En monto, el punto separa miles]
+El punto separa miles (1.234 es mil doscientos treinta y cuatro)
+[Qué significa monto]
+[Unidad de monto]
+[monto cuenta casos]
+Así se va a ver: 2 filas
+[Primeras filas]
+area
+compras
+monto
+Obras
+12
+1.250
+—
+—
+95,5
+¿De qué día son los datos?
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`keeps the columns when one cannot be read as it was said > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`needs somebody to say that data of people may be published > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+compras.csv
+Cómo se leyó cada columna
+Corregí lo que haga falta. Si una columna cuenta personas o casos, dejá marcado «Cuenta casos»: las cantidades chicas se publican vacías, para no señalar a nadie.
+Columna
+Qué tiene
+Qué significa
+Unidad
+Cuenta casos
+apellido
+[Qué tiene apellido]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa apellido]
+[Unidad de apellido]
+[apellido cuenta casos]
+compras
+[Qué tiene compras]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa compras]
+[Unidad de compras]
+[compras cuenta casos]
+monto
+[Qué tiene monto]
+Texto
+Número entero
+Número con decimales
+Fecha
+[En monto, el punto separa miles]
+El punto separa miles (1.234 es mil doscientos treinta y cuatro)
+[Qué significa monto]
+[Unidad de monto]
+[monto cuenta casos]
+Así se va a ver: 2 filas
+[Primeras filas]
+apellido
+compras
+monto
+Obras
+12
+1.250
+—
+—
+95,5
+Puede tener datos de personas
+Estas columnas parecen de personas: apellido. Sacalas del archivo si no corresponde que se publiquen: cualquiera las va a poder descargar.
+Revisé estas columnas y se pueden publicar
+¿De qué día son los datos?
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`needs somebody to say that data of people may be published > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`only minds the answer about the last file > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+compras.csv
+Cómo se leyó cada columna
+Corregí lo que haga falta. Si una columna cuenta personas o casos, dejá marcado «Cuenta casos»: las cantidades chicas se publican vacías, para no señalar a nadie.
+Columna
+Qué tiene
+Qué significa
+Unidad
+Cuenta casos
+area
+[Qué tiene area]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa area]
+[Unidad de area]
+[area cuenta casos]
+compras
+[Qué tiene compras]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa compras]
+[Unidad de compras]
+[compras cuenta casos]
+monto
+[Qué tiene monto]
+Texto
+Número entero
+Número con decimales
+Fecha
+[En monto, el punto separa miles]
+El punto separa miles (1.234 es mil doscientos treinta y cuatro)
+[Qué significa monto]
+[Unidad de monto]
+[monto cuenta casos]
+Así se van a ver las primeras 2 de 7 filas
+[Primeras filas]
+area
+compras
+monto
+Obras
+12
+1.250
+—
+—
+95,5
+¿De qué día son los datos?
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`only minds the answer about the last file > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`reads the file again when somebody says what a column is > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+compras.csv
+Cómo se leyó cada columna
+Corregí lo que haga falta. Si una columna cuenta personas o casos, dejá marcado «Cuenta casos»: las cantidades chicas se publican vacías, para no señalar a nadie.
+Columna
+Qué tiene
+Qué significa
+Unidad
+Cuenta casos
+area
+[Qué tiene area]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa area]
+[Unidad de area]
+[area cuenta casos]
+compras
+[Qué tiene compras]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa compras]
+[Unidad de compras]
+[compras cuenta casos]
+monto
+[Qué tiene monto]
+Texto
+Número entero
+Número con decimales
+Fecha
+[En monto, el punto separa miles]
+El punto separa miles (1.234 es mil doscientos treinta y cuatro)
+[Qué significa monto]
+[Unidad de monto]
+[monto cuenta casos]
+Así se va a ver: 2 filas
+[Primeras filas]
+area
+compras
+monto
+Obras
+12
+1.250
+—
+—
+95,5
+¿De qué día son los datos?
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`reads the file again when somebody says what a column is > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`says line by line what is wrong with a file > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`says line by line what is wrong with a file > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`says so when the file cannot be opened > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+compras.csv
+No se pudo leer el archivo.
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`says so when the file cannot be opened > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`says that a hidden dataset is kept until it is shown, and why it was not > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+compras.csv
+Cómo se leyó cada columna
+Corregí lo que haga falta. Si una columna cuenta personas o casos, dejá marcado «Cuenta casos»: las cantidades chicas se publican vacías, para no señalar a nadie.
+Columna
+Qué tiene
+Qué significa
+Unidad
+Cuenta casos
+area
+[Qué tiene area]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa area]
+[Unidad de area]
+[area cuenta casos]
+compras
+[Qué tiene compras]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa compras]
+[Unidad de compras]
+[compras cuenta casos]
+monto
+[Qué tiene monto]
+Texto
+Número entero
+Número con decimales
+Fecha
+[En monto, el punto separa miles]
+El punto separa miles (1.234 es mil doscientos treinta y cuatro)
+[Qué significa monto]
+[Unidad de monto]
+[monto cuenta casos]
+Así se va a ver: 2 filas
+[Primeras filas]
+area
+compras
+monto
+Obras
+12
+1.250
+—
+—
+95,5
+¿De qué día son los datos?
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica cuando el conjunto se muestre en el portal, con tu nombre (Ana Gómez) en el historial público.
+No hay nada nuevo para publicar: ya está exactamente así.
+Guardar
+Cancelar"
+`;
+
+exports[`says that a hidden dataset is kept until it is shown, and why it was not > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Guardar
+Cancelar"
+`;
+
+exports[`says why the file could not be looked at > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+compras.csv
+No tenés permiso para realizar esta acción.
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`says why the file could not be looked at > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`shows how the file was read and what the public would see, and publishes it > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+compras.csv
+Cómo se leyó cada columna
+Corregí lo que haga falta. Si una columna cuenta personas o casos, dejá marcado «Cuenta casos»: las cantidades chicas se publican vacías, para no señalar a nadie.
+Columna
+Qué tiene
+Qué significa
+Unidad
+Cuenta casos
+area
+[Qué tiene area]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa area]
+[Unidad de area]
+[area cuenta casos]
+compras
+[Qué tiene compras]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa compras]
+[Unidad de compras]
+[compras cuenta casos]
+monto
+[Qué tiene monto]
+Texto
+Número entero
+Número con decimales
+Fecha
+[En monto, el punto separa miles]
+El punto separa miles (1.234 es mil doscientos treinta y cuatro)
+[Qué significa monto]
+[Unidad de monto]
+[monto cuenta casos]
+Así se va a ver: 2 filas
+[Primeras filas]
+area
+compras
+monto
+Obras
+12
+1.250
+—
+—
+95,5
+¿De qué día son los datos?
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Tercer trimestre.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`shows how the file was read and what the public would see, and publishes it > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`tells what will be left empty and what changes > screen at the end 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+compras.csv
+Cómo se leyó cada columna
+Corregí lo que haga falta. Si una columna cuenta personas o casos, dejá marcado «Cuenta casos»: las cantidades chicas se publican vacías, para no señalar a nadie.
+Columna
+Qué tiene
+Qué significa
+Unidad
+Cuenta casos
+area
+[Qué tiene area]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa area]
+[Unidad de area]
+[area cuenta casos]
+compras
+[Qué tiene compras]
+Texto
+Número entero
+Número con decimales
+Fecha
+[Qué significa compras]
+[Unidad de compras]
+[compras cuenta casos]
+monto
+[Qué tiene monto]
+Texto
+Número entero
+Número con decimales
+Fecha
+[En monto, el punto separa miles]
+El punto separa miles (1.234 es mil doscientos treinta y cuatro)
+[Qué significa monto]
+[Unidad de monto]
+[monto cuenta casos]
+Así se van a ver las primeras 2 de 40 filas
+[Primeras filas]
+area
+compras
+monto
+Obras
+12
+1.250
+—
+—
+95,5
+Antes tenía 30 filas; ahora, 40.
+Ya no van a estar estas columnas: proveedor. Quien use los datos puede depender de ellas.
+3 cantidades chicas se publican vacías.
+1 dato se publica vacío porque coincide con el nombre o el documento de alguien del padrón de personas:
+línea 7, area
+¿De qué día son los datos?
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Publicar la versión nueva
+Cancelar"
+`;
+
+exports[`tells what will be left empty and what changes > screen at the start 1`] = `
+"[Subir datos]
+Subir datos
+Un archivo CSV con los nombres de las columnas en la primera fila (desde Excel: Guardar como, CSV). Los decimales pueden ir con coma o con punto y las fechas como 30/11/2026. Hasta 10.000 filas y 50 columnas.
+Archivo
+Elegir el archivo CSV
+Publicar la versión nueva
+Cancelar"
+`;

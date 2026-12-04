@@ -50,6 +50,7 @@ class MunicipalityOut(OrmModel):
 class MembershipOut(OrmModel):
     municipality: MunicipalityOut
     is_admin: bool
+    manages_open_data: bool
 
 
 class DashboardAccessOut(BaseModel):

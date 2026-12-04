@@ -1,4 +1,5 @@
 import type { IndicatorUnit } from '../platform/indicators/types'
+import type { DatasetChanges, VersionRef } from '../platform/openData/types'
 import type { StatusColor } from '../platform/status/types'
 
 /** A value shown to the public: `value` is null and `below` set when it is a small count. */
@@ -108,6 +109,26 @@ export interface PublicSite {
   catalog_datasets: number
 }
 
+export interface Download {
+  format: 'csv' | 'json' | 'api'
+  /** Under the address of the public routes. */
+  path: string
+  /** The description of the API has none. */
+  bytes: number | null
+}
+
+/** An entry of the public log of a dataset. */
+export interface PublicVersion extends VersionRef {
+  note: string
+  changes: DatasetChanges
+  data_modified_at: string
+  rows: number
+  /** Its files were taken out after it was published. */
+  withdrawn: boolean
+  /** Empty when its files are not kept. */
+  downloads: Download[]
+}
+
 export interface PublicDataset {
   key: string
   title: string
@@ -119,10 +140,10 @@ export interface PublicDataset {
   temporal: [string, string] | null
   /** When its data last changed. */
   modified_at: string
+  version: VersionRef
   rows: number
   columns: { name: string; type: string; description: string; units: string }[]
-  /** `path` is under the address of the public routes; the API's description has no size. */
-  downloads: { format: 'csv' | 'json' | 'api'; path: string; bytes: number | null }[]
+  downloads: Download[]
 }
 
 export interface PublicCatalog {

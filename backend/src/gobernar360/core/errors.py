@@ -206,6 +206,39 @@ def catalog_not_ready() -> ApiError:
     )
 
 
+def dataset_file_invalid(details: list[dict]) -> ApiError:
+    return ApiError(422, "dataset_file_invalid", "The file was not read: it has errors.", details)
+
+
+def dataset_needs_review(columns: list[str]) -> ApiError:
+    return ApiError(
+        422,
+        "dataset_needs_review",
+        "Some columns look like data of people: say that they may be published.",
+        details=[{"field": name, "message": "personal"} for name in columns],
+    )
+
+
+def dataset_unchanged() -> ApiError:
+    return ApiError(409, "dataset_unchanged", "The dataset already has exactly this.")
+
+
+def dataset_not_uploadable() -> ApiError:
+    return ApiError(
+        409,
+        "dataset_not_uploadable",
+        "The platform works this dataset out: it is corrected in its dashboards.",
+    )
+
+
+def version_is_current() -> ApiError:
+    return ApiError(
+        409,
+        "version_is_current",
+        "The files of the last version stay with it: publish another or hide the dataset.",
+    )
+
+
 def slug_taken() -> ApiError:
     return ApiError(409, "slug_taken", "Another municipality already uses this public address.")
 

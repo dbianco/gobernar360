@@ -17,11 +17,13 @@ import { ForgotPasswordPage } from './platform/ForgotPasswordPage'
 import { LoginPage } from './platform/LoginPage'
 import { MunicipalityPage } from './platform/MunicipalityPage'
 import { OperatorPage } from './platform/OperatorPage'
+import { DatasetPage } from './platform/openData/DatasetPage'
+import { OpenDataPage } from './platform/openData/OpenDataPage'
 import { PublicationPage } from './platform/publication/PublicationPage'
 import { ReportsPage } from './platform/reports/ReportsPage'
 import { RequireDashboard } from './platform/RequireDashboard'
 import { SetPasswordPage } from './platform/SetPasswordPage'
-import { activeMembership } from './platform/access'
+import { activeMembership, managesOpenData } from './platform/access'
 import { type Me } from './platform/types'
 import { PublicCatalogPage } from './public/PublicCatalogPage'
 import { PublicPage } from './public/PublicPage'
@@ -100,6 +102,22 @@ export default function App() {
           element={
             <Only when={(me) => activeMembership(me)?.is_admin === true}>
               <PublicationPage />
+            </Only>
+          }
+        />
+        <Route
+          path="open-data"
+          element={
+            <Only when={managesOpenData}>
+              <OpenDataPage />
+            </Only>
+          }
+        />
+        <Route
+          path="open-data/:key"
+          element={
+            <Only when={managesOpenData}>
+              <DatasetPage />
             </Only>
           }
         />

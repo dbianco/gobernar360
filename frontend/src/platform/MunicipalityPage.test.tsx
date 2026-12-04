@@ -13,12 +13,14 @@ const ADMIN = {
   membership_id: 'ms-1',
   user: { id: 'u-5', email: 'admin@noetinger.test', full_name: 'Ana Admin' },
   is_admin: true,
+  manages_open_data: false,
   grants: {},
 }
 const CARLA = {
   membership_id: 'ms-2',
   user: { id: 'u-6', email: 'carla@noetinger.test', full_name: 'Carla Carga' },
   is_admin: false,
+  manages_open_data: false,
   grants: { projects: 'viewer' },
 }
 
@@ -110,6 +112,7 @@ it('adds an administrator, who is invited by email', async () => {
     email: 'ines@noetinger.test',
     full_name: 'Inés Intendenta',
     is_admin: true,
+    manages_open_data: false,
     grants: {},
   })
   expect(

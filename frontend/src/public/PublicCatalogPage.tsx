@@ -20,6 +20,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { api, ApiError, downloadUrl } from '../api/client'
 import { errorMessage } from '../platform/errorMessage'
 import { formatBytes, formatDate, formatTimestampDate } from '../platform/format'
+import { DatasetHistory } from './DatasetHistory'
 import type { PublicCatalog, PublicDataset } from './types'
 
 function Dataset({ slug, dataset }: { slug: string; dataset: PublicDataset }) {
@@ -49,6 +50,13 @@ function Dataset({ slug, dataset }: { slug: string; dataset: PublicDataset }) {
         <Stack gap={2}>
           <Text size="sm">
             {label('modified', { date: formatTimestampDate(dataset.modified_at) })}
+          </Text>
+          <Text size="sm">
+            {label(dataset.version.author ? 'version' : 'versionByPlatform', {
+              number: dataset.version.number,
+              date: formatTimestampDate(dataset.version.published_at),
+              author: dataset.version.author,
+            })}
           </Text>
           <Text size="sm" c="dimmed">
             {label('periodicity', { value: dataset.periodicity.toLowerCase() })}
@@ -99,6 +107,7 @@ function Dataset({ slug, dataset }: { slug: string; dataset: PublicDataset }) {
             ))}
           </List>
         </details>
+        <DatasetHistory slug={slug} dataset={dataset} />
       </Stack>
     </Paper>
   )

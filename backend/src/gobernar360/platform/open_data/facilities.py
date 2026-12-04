@@ -69,6 +69,7 @@ HEALTH_DATASET = DatasetDefinition(
     periodicity=EVENTUAL,
     keywords=("salud", "hospitales", "centros de salud", "equipamiento"),
     source=SOURCE,
+    external=True,
     columns=(
         _official("nombre", "Nombre del establecimiento."),
         _official("tipo", "Qué atención da."),
@@ -88,6 +89,7 @@ SCHOOLS_DATASET = DatasetDefinition(
     periodicity=EVENTUAL,
     keywords=("educación", "escuelas", "equipamiento"),
     source=SOURCE,
+    external=True,
     columns=(
         _official("nombre", "Nombre del establecimiento."),
         _official("nivel", "Modalidad y nivel que dicta."),

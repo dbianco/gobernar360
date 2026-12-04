@@ -205,6 +205,7 @@ def test_a_dataset_of_a_dashboard_is_presented_as_it_declares(catalog):
         "accrualPeriodicity": "R/P3M",
         "modified": "2026-04-02T10:30:00-03:00",
         "dataModified": "2026-04-02T10:30:00-03:00",
+        "version": "1",
         "language": ["spa"],
         "license": "Creative Commons Attribution 4.0",
         "landingPage": "http://localhost:5173/p/noetinger/datos#presupuesto-por-area",

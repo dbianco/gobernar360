@@ -46,6 +46,7 @@ class MemberOut(BaseModel):
     membership_id: uuid.UUID
     user: MemberUserOut
     is_admin: bool
+    manages_open_data: bool
     grants: dict[str, str]
 
 
@@ -54,11 +55,13 @@ class MemberIn(BaseModel):
     # Used only when the email has no account yet.
     full_name: FullName
     is_admin: bool = False
+    manages_open_data: bool = False
     grants: dict[str, GrantLevel] = {}
 
 
 class MemberPatch(BaseModel):
     is_admin: bool | None = None
+    manages_open_data: bool | None = None
     grants: dict[str, GrantLevel] | None = None
 
 
@@ -83,6 +86,7 @@ def _out(ctx: RequestContext, membership: Membership) -> MemberOut:
             id=membership.user.id, email=membership.user.email, full_name=membership.user.full_name
         ),
         is_admin=membership.is_admin,
+        manages_open_data=membership.manages_open_data,
         grants={g.dashboard_key: g.level for g in membership.grants if g.dashboard_key in enabled},
     )
 
@@ -138,7 +142,12 @@ def _visible_grants(ctx: RequestContext, membership: Membership) -> dict[str, st
 
 
 def _add_member(
-    ctx: RequestContext, email: str, full_name: str, is_admin: bool, grants: dict[str, str]
+    ctx: RequestContext,
+    email: str,
+    full_name: str,
+    is_admin: bool,
+    grants: dict[str, str],
+    manages_open_data: bool = False,
 ) -> Membership:
     """Add the email to the municipality, creating its account if needed, and email it."""
     user = ctx.db.scalar(select(User).where(User.email == email))
@@ -153,14 +162,20 @@ def _add_member(
     ):
         raise conflict("This user already belongs to the municipality.")
 
-    membership = Membership(user_id=user.id, municipality_id=ctx.municipality_id, is_admin=is_admin)
+    membership = Membership(
+        user_id=user.id,
+        municipality_id=ctx.municipality_id,
+        is_admin=is_admin,
+        manages_open_data=manages_open_data,
+    )
     _set_grants(ctx, membership, grants)
     ctx.db.add(membership)
     ctx.db.flush()
     ctx.db.refresh(membership)
-    record_change(
-        ctx, "create", membership, {"email": user.email, "is_admin": is_admin, "grants": grants}
-    )
+    changes = {"email": user.email, "is_admin": is_admin, "grants": grants}
+    if manages_open_data:
+        changes["manages_open_data"] = True
+    record_change(ctx, "create", membership, changes)
     commitments.forget_owner_left(ctx, user.id)
     _invite(ctx, user)
     return membership
@@ -251,7 +266,12 @@ def build_router(context: Callable[..., RequestContext]) -> APIRouter:
     def add_member(payload: MemberIn, ctx: MemberContext) -> MemberOut:
         _check_grants(ctx, payload.grants)
         membership = _add_member(
-            ctx, payload.email, payload.full_name, payload.is_admin, payload.grants
+            ctx,
+            payload.email,
+            payload.full_name,
+            payload.is_admin,
+            payload.grants,
+            payload.manages_open_data,
         )
         return _out(ctx, membership)
 
@@ -296,6 +316,8 @@ def build_router(context: Callable[..., RequestContext]) -> APIRouter:
             _set_grants(ctx, membership, payload.grants)
         if payload.is_admin is not None:
             membership.is_admin = payload.is_admin
+        if payload.manages_open_data is not None:
+            membership.manages_open_data = payload.manages_open_data
         ctx.db.flush()
         record_change(ctx, "update", membership, payload.model_dump(exclude_none=True))
         return _out(ctx, membership)

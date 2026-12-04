@@ -29,6 +29,7 @@ export function UserForm(props: {
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [isAdmin, setIsAdmin] = useState(false)
+  const [openData, setOpenData] = useState(false)
   const [grants, setGrants] = useState<Record<string, AccessLevel>>({})
 
   async function submit(event: FormEvent) {
@@ -37,6 +38,7 @@ export function UserForm(props: {
       email: email.trim(),
       full_name: fullName.trim(),
       is_admin: isAdmin,
+      manages_open_data: !isAdmin && openData,
       grants: isAdmin ? {} : grants,
     }
     const saved = await action.run(async () => {
@@ -72,6 +74,14 @@ export function UserForm(props: {
           checked={isAdmin}
           onChange={(event) => setIsAdmin(event.currentTarget.checked)}
         />
+        {!isAdmin && (
+          <Checkbox
+            label={t('users.openData')}
+            description={t('users.openDataHint')}
+            checked={openData}
+            onChange={(event) => setOpenData(event.currentTarget.checked)}
+          />
+        )}
         {!isAdmin &&
           props.dashboards.map((key) => (
             <NativeSelect

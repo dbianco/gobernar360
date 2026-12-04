@@ -11,3 +11,9 @@ export function hasLevel(me: Me | null, key: string, min: AccessLevel): boolean 
 export function activeMembership(me: Me | null) {
   return me?.memberships.find((m) => m.municipality.id === me.active_municipality_id) ?? null
 }
+
+/** Whether the user may manage the open data of the active municipality. */
+export function managesOpenData(me: Me | null): boolean {
+  const membership = activeMembership(me)
+  return membership !== null && (membership.is_admin || membership.manages_open_data)
+}

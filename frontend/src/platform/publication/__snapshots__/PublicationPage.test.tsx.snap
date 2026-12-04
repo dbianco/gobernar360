@@ -63,39 +63,8 @@ Sus semáforos de los últimos 12 meses.
 Publicar Personas asistidas
 [Datos abiertos]
 Datos abiertos
-Un catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Son cifras agregadas o datos que ya publica una fuente oficial: nunca registros de personas ni textos cargados a mano.
-Ver el catálogo público
-Ver el archivo para portales (data.json)
-Presentación del catálogo
-Título
-*
-Descripción
-*
-Lo que publica el municipio.
-Quién publica
-*
-Email de contacto
-*
-Lo ve cualquiera. Usá una casilla del municipio, no la de una persona.
-Licencia
-*
-Qué puede hacer quien use los datos. La guía nacional recomienda Creative Commons Attribution 4.0: usarlos libremente citando al municipio.
-Creative Commons Attribution 4.0
-Open Data Commons Public Domain Dedication and Licence 1.0
-Leer la licencia
-Guardar el catálogo
-Publicar Indicadores de gestión por mes
-Valor de cada indicador publicado.
-Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
-Publicar Establecimientos educativos
-Escuelas, jardines e institutos.
-11 filas · Eventual · Última actualización: 02/11/2026
-Columnas: nombre, domicilio
-1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
-Publicar Presupuesto por área
-Gasto de cada área.
-Tablero Presupuesto · 1 fila · Trimestralmente
-Columnas: area"
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`publishes and unpublishes dashboards and indicators at once > screen at the start 1`] = `
@@ -168,39 +137,8 @@ Sus semáforos de los últimos 12 meses.
 Publicar Personas asistidas
 [Datos abiertos]
 Datos abiertos
-Un catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Son cifras agregadas o datos que ya publica una fuente oficial: nunca registros de personas ni textos cargados a mano.
-Ver el catálogo público
-Ver el archivo para portales (data.json)
-Presentación del catálogo
-Título
-*
-Descripción
-*
-Lo que publica el municipio.
-Quién publica
-*
-Email de contacto
-*
-Lo ve cualquiera. Usá una casilla del municipio, no la de una persona.
-Licencia
-*
-Qué puede hacer quien use los datos. La guía nacional recomienda Creative Commons Attribution 4.0: usarlos libremente citando al municipio.
-Creative Commons Attribution 4.0
-Open Data Commons Public Domain Dedication and Licence 1.0
-Leer la licencia
-Guardar el catálogo
-Publicar Indicadores de gestión por mes
-Valor de cada indicador publicado.
-Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
-Publicar Establecimientos educativos
-Escuelas, jardines e institutos.
-11 filas · Eventual · Última actualización: 02/11/2026
-Columnas: nombre, domicilio
-1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
-Publicar Presupuesto por área
-Gasto de cada área.
-Tablero Presupuesto · 1 fila · Trimestralmente
-Columnas: area"
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`saves the page settings > screen at the start 1`] = `
@@ -237,39 +175,8 @@ Sus semáforos de los últimos 12 meses.
 Publicar Personas asistidas
 [Datos abiertos]
 Datos abiertos
-Un catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Son cifras agregadas o datos que ya publica una fuente oficial: nunca registros de personas ni textos cargados a mano.
-Ver el catálogo público
-Ver el archivo para portales (data.json)
-Presentación del catálogo
-Título
-*
-Descripción
-*
-Lo que publica el municipio.
-Quién publica
-*
-Email de contacto
-*
-Lo ve cualquiera. Usá una casilla del municipio, no la de una persona.
-Licencia
-*
-Qué puede hacer quien use los datos. La guía nacional recomienda Creative Commons Attribution 4.0: usarlos libremente citando al municipio.
-Creative Commons Attribution 4.0
-Open Data Commons Public Domain Dedication and Licence 1.0
-Leer la licencia
-Guardar el catálogo
-Publicar Indicadores de gestión por mes
-Valor de cada indicador publicado.
-Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
-Publicar Establecimientos educativos
-Escuelas, jardines e institutos.
-11 filas · Eventual · Última actualización: 02/11/2026
-Columnas: nombre, domicilio
-1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
-Publicar Presupuesto por área
-Gasto de cada área.
-Tablero Presupuesto · 1 fila · Trimestralmente
-Columnas: area"
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`says so when the address is taken > screen at the start 1`] = `
@@ -342,39 +249,8 @@ Sus semáforos de los últimos 12 meses.
 Publicar Personas asistidas
 [Datos abiertos]
 Datos abiertos
-Un catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Son cifras agregadas o datos que ya publica una fuente oficial: nunca registros de personas ni textos cargados a mano.
-Ver el catálogo público
-Ver el archivo para portales (data.json)
-Presentación del catálogo
-Título
-*
-Descripción
-*
-Lo que publica el municipio.
-Quién publica
-*
-Email de contacto
-*
-Lo ve cualquiera. Usá una casilla del municipio, no la de una persona.
-Licencia
-*
-Qué puede hacer quien use los datos. La guía nacional recomienda Creative Commons Attribution 4.0: usarlos libremente citando al municipio.
-Creative Commons Attribution 4.0
-Open Data Commons Public Domain Dedication and Licence 1.0
-Leer la licencia
-Guardar el catálogo
-Publicar Indicadores de gestión por mes
-Valor de cada indicador publicado.
-Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
-Publicar Establecimientos educativos
-Escuelas, jardines e institutos.
-11 filas · Eventual · Última actualización: 02/11/2026
-Columnas: nombre, domicilio
-1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
-Publicar Presupuesto por área
-Gasto de cada área.
-Tablero Presupuesto · 1 fila · Trimestralmente
-Columnas: area"
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`shows the page settings and what is published > screen at the start 1`] = `

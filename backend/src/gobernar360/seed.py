@@ -1230,9 +1230,13 @@ def _member(
     full_name: str,
     admin: bool = False,
     level: str | None = None,
+    open_data: bool = False,
 ) -> None:
     membership = Membership(
-        user_id=_user(db, email, full_name).id, municipality_id=municipality.id, is_admin=admin
+        user_id=_user(db, email, full_name).id,
+        municipality_id=municipality.id,
+        is_admin=admin,
+        manages_open_data=open_data,
     )
     if level:
         membership.grants = [DashboardGrant(dashboard_key=PROJECTS, level=level)]
@@ -2237,7 +2241,9 @@ def seed_demo(reset: bool = False) -> bool:
 
         noetinger = _municipality(db, "Noetinger", "noetinger", "municipality")
         _member(db, noetinger, "admin@noetinger.test", "Ana Administradora", admin=True)
-        _member(db, noetinger, "carga@noetinger.test", "Carla Carga", level="editor")
+        _member(
+            db, noetinger, "carga@noetinger.test", "Carla Carga", level="editor", open_data=True
+        )
         _member(db, noetinger, "lectura@noetinger.test", "Leo Lectura", level="viewer")
         _member(db, noetinger, "sinacceso@noetinger.test", "Sofía Sin Acceso")
 

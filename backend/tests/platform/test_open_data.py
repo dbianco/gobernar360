@@ -18,9 +18,9 @@ from gobernar360.platform.clock import get_today
 from gobernar360.platform.models import AuditLog, MunicipalitySettings, Person
 from gobernar360.platform.open_data.models import (
     CatalogSettings,
+    OpenDataset,
     PublicCatalog,
     PublicDataset,
-    PublishedDataset,
 )
 from gobernar360.platform.snapshots import take_snapshots
 from tests.factories import (
@@ -293,10 +293,11 @@ def test_a_dataset_is_published_and_withdrawn_at_once(client, anonymous):
         assert session.scalar(select(PublicDataset)) is None
         audited = session.scalars(
             select(AuditLog.action)
-            .where(AuditLog.entity_type == "published_datasets")
+            .where(AuditLog.entity_type == "open_datasets")
             .order_by(AuditLog.created_at)
         ).all()
-    assert audited == ["create", "delete"]
+    # Kept from the first time, then shown and hidden. The first two are of one moment.
+    assert sorted(audited) == ["create", "update", "update"]
 
 
 def test_publishing_twice_changes_nothing(client, anonymous):
@@ -815,7 +816,7 @@ def test_the_public_role_reads_the_copies_and_not_what_they_come_from(client):
     with public_session() as db:
         assert db.scalar(select(PublicDataset.dataset_key)) == SCHOOLS
         assert db.scalar(select(PublicCatalog.identifier)) == "noetinger"
-    for table in ("catalog_settings", "published_datasets", "geo_reference_features"):
+    for table in ("catalog_settings", "open_datasets", "geo_reference_features"):
         with pytest.raises(ProgrammingError, match="permission denied"), public_session() as db:
             db.execute(text(f'SELECT 1 FROM "{table}" LIMIT 1'))
 
@@ -845,13 +846,13 @@ def test_a_municipality_cannot_change_the_catalogue_of_another(client):
     saira = make_municipality("Saira")
 
     with tenant_session(saira.id) as db:
-        assert db.scalars(select(PublishedDataset)).all() == []
+        assert db.scalars(select(OpenDataset)).all() == []
         assert db.scalars(select(CatalogSettings)).all() == []
         for table in ("public_catalog_datasets", "public_catalogs"):
             assert db.execute(text(f"DELETE FROM {table}")).rowcount == 0
     with pytest.raises(ProgrammingError, match="row-level security"):
         with tenant_session(saira.id) as db:
-            db.add(PublishedDataset(municipality_id=noetinger.id, dataset_key=HEALTH))
+            db.add(OpenDataset(municipality_id=noetinger.id, dataset_key=HEALTH))
     with admin_session() as session:
         assert session.scalar(select(PublicDataset.dataset_key)) == SCHOOLS
 

@@ -168,3 +168,9 @@ def require_municipality_admin(ctx: Context) -> RequestContext:
     if not ctx.membership.is_admin:
         raise forbidden()
     return ctx
+
+
+def require_open_data_manager(ctx: Context) -> RequestContext:
+    if not (ctx.membership.is_admin or ctx.membership.manages_open_data):
+        raise forbidden()
+    return ctx

@@ -1,10 +1,10 @@
 import { Accordion, Badge, Group, Stack, Text, Title } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 
-import { activeMembership, hasLevel } from './access'
+import { activeMembership, hasLevel, managesOpenData } from './access'
 import { useAuth } from './authContext'
 
-type Audience = 'admin' | 'operator'
+type Audience = 'admin' | 'operator' | 'openData'
 
 /**
  * The topics, in reading order. Their texts are under `guide.sections` in the locale. A topic
@@ -23,6 +23,7 @@ const SECTIONS: { key: string; audience?: Audience; dashboard?: string }[] = [
   { key: 'notifications' },
   { key: 'settings', audience: 'admin' },
   { key: 'reports', audience: 'admin' },
+  { key: 'openData', audience: 'openData' },
   { key: 'notices', audience: 'admin' },
   { key: 'operator', audience: 'operator' },
 ]
@@ -33,9 +34,10 @@ export function HelpPage() {
   const { me } = useAuth()
   const isAdmin = me ? activeMembership(me)?.is_admin === true : false
   const isOperator = me?.user.is_platform_operator === true
+  const reads = { admin: isAdmin, operator: isOperator, openData: managesOpenData(me) }
   const visible = SECTIONS.filter(
     ({ audience, dashboard }) =>
-      (!audience || (audience === 'admin' && isAdmin) || (audience === 'operator' && isOperator)) &&
+      (!audience || reads[audience]) &&
       (!dashboard || hasLevel(me, dashboard, 'viewer')),
   )
 
@@ -51,7 +53,7 @@ export function HelpPage() {
               <Accordion.Control>
                 <Group gap="sm">
                   <Text fw={500}>{t(`guide.sections.${key}.title`)}</Text>
-                  {audience && (
+                  {audience && audience !== 'openData' && (
                     <Badge variant="light" color="gray">
                       {t(audience === 'admin' ? 'guide.adminOnly' : 'guide.operatorOnly')}
                     </Badge>

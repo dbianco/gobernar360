@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import App from '../App'
 import { AppShell } from './AppShell'
 import { MunicipalitySwitcher } from './MunicipalitySwitcher'
-import { makeOpenData } from './publication/testData'
+import { makeOpenData } from './openData/testData'
 import { makeMe, NOETINGER, SAIRA } from '../test/fixtures'
 import { renderApp, t } from '../test/render'
 import { mockApi, mockApiError } from '../test/server'
@@ -143,8 +143,9 @@ it('gives every navigation link an icon', async () => {
 
   const links = (await navigation()).getAllByRole('link')
 
-  // Overview, commitments, four dashboards, settings, reports, public page, platform and help.
-  expect(links).toHaveLength(11)
+  // Overview, commitments, four dashboards, settings, reports, public page, open data, platform
+  // and help.
+  expect(links).toHaveLength(12)
   for (const link of links) expect(link.querySelector('svg')).not.toBeNull()
 })
 
@@ -185,13 +186,32 @@ it.each([
 ])('opens %s for a municipality administrator', async (route, title, path) => {
   const publication = { enabled: false, slug: 'x', small_count_threshold: 5, dashboards: [] }
   mockApi('get', path, path === '/reports' ? [] : publication)
-  if (path === '/publication') {
-    mockApi('get', '/publication/open-data', makeOpenData({ page_enabled: false, datasets: [] }))
-  }
   renderApp(<App />, { me: makeMe({ isAdmin: true }), route })
 
   expect(await screen.findByRole('heading', { name: t(title), level: 2 })).toBeInTheDocument()
 })
+
+it('opens the open data for whoever was given them, and for nobody else', async () => {
+  mockApi('get', '/publication/open-data', makeOpenData())
+  renderApp(<App />, { me: makeMe({ managesOpenData: true }), route: '/open-data' })
+
+  expect(await screen.findByRole('heading', { name: t('openData.section'), level: 2 }))
+    .toBeInTheDocument()
+  const nav = await navigation()
+  expect(nav.getByRole('link', { name: t('nav.openData') })).toHaveAttribute('href', '/open-data')
+  expect(nav.queryByRole('link', { name: t('nav.publication') })).not.toBeInTheDocument()
+})
+
+it.each(['/open-data', '/open-data/compras'])(
+  'sends a member without the permission from %s to the overview',
+  async (route) => {
+    renderApp(<App />, { me: makeMe({ dashboards: { projects: 'admin' } }), route })
+
+    expect(await screen.findByRole('heading', { name: t('overview.title') })).toBeInTheDocument()
+    expect((await navigation()).queryByRole('link', { name: t('nav.openData') }))
+      .not.toBeInTheDocument()
+  },
+)
 
 it('changes the municipality from the switcher', async () => {
   const me = makeMe({ municipalities: [NOETINGER, SAIRA] })

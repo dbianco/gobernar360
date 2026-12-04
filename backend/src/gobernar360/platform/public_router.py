@@ -34,7 +34,11 @@ from gobernar360.platform.models import (
     PublicSite,
 )
 from gobernar360.platform.open_data import profile
-from gobernar360.platform.open_data.models import PublicCatalog, PublicDataset
+from gobernar360.platform.open_data.models import (
+    PublicCatalog,
+    PublicDataset,
+    PublicDatasetVersion,
+)
 from gobernar360.platform.open_data.vocabulary import LICENSES, PERIODICITIES, THEMES
 
 WINDOW_SECONDS = 60
@@ -150,6 +154,34 @@ class DownloadOut(BaseModel):
     bytes: int | None
 
 
+class VersionRefOut(BaseModel):
+    number: int
+    published_at: datetime
+    # Who changed it; None when the platform brought new data by itself.
+    author: str | None
+
+
+class ChangesOut(BaseModel):
+    # Whether the data is not what it was, and what else is not.
+    data: bool
+    fields: list[str]
+    # None in the first version.
+    rows_before: int | None
+    columns_added: list[str]
+    columns_removed: list[str]
+
+
+class PublicVersionOut(VersionRefOut):
+    note: str
+    changes: ChangesOut
+    data_modified_at: datetime
+    rows: int
+    # Its files were taken out after it was published.
+    withdrawn: bool
+    # Empty when its files are not kept.
+    downloads: list[DownloadOut]
+
+
 class PublicCatalogDatasetOut(BaseModel):
     key: str
     title: str
@@ -161,6 +193,7 @@ class PublicCatalogDatasetOut(BaseModel):
     temporal: tuple[date, date] | None
     # When its data last changed.
     modified_at: datetime
+    version: VersionRefOut
     rows: int
     columns: list[ColumnOut]
     downloads: list[DownloadOut]
@@ -193,7 +226,9 @@ def _cached(request: Request, body: bytes, media_type: str, **headers: str) -> R
     return Response(body, media_type=media_type, headers=cache)
 
 
-def _json(request: Request, payload: BaseModel | dict[str, Any], **headers: str) -> Response:
+def _json(
+    request: Request, payload: BaseModel | dict[str, Any] | list[Any], **headers: str
+) -> Response:
     data = payload.model_dump(mode="json") if isinstance(payload, BaseModel) else payload
     body = json.dumps(jsonable_encoder(data), ensure_ascii=False, sort_keys=True).encode()
     return _cached(request, body, "application/json", **headers)
@@ -387,7 +422,8 @@ def get_catalog(request: Request, db: PublicDb, slug: str) -> Response:
                     periodicity=PERIODICITIES[row.data["periodicity"]],
                     source=row.data["source"],
                     temporal=row.data["temporal"],
-                    modified_at=row.modified_at,
+                    modified_at=row.data_modified_at,
+                    version=row.data["version"],
                     rows=row.data["rows"],
                     columns=row.data["columns"],
                     downloads=_downloads(row),
@@ -421,6 +457,90 @@ def get_dataset_api(request: Request, db: PublicDb, slug: str, dataset_key: str)
     if not dataset.data["api"]:
         raise not_found()
     return _json(request, profile.api_description(site.slug, catalog, dataset))
+
+
+def _log(db: Session, dataset: PublicDataset) -> list[PublicDatasetVersion]:
+    return list(
+        db.scalars(
+            select(PublicDatasetVersion)
+            .where(
+                PublicDatasetVersion.municipality_id == dataset.municipality_id,
+                PublicDatasetVersion.dataset_key == dataset.dataset_key,
+            )
+            .order_by(PublicDatasetVersion.number.desc())
+        )
+    )
+
+
+@router.get("/{slug}/datasets/{dataset_key}/versions", response_model=list[PublicVersionOut])
+def get_dataset_versions(request: Request, db: PublicDb, slug: str, dataset_key: str) -> Response:
+    """The public log of a dataset, the last version first: what changed, when and who did it."""
+    _, _, dataset = _one(db, slug, dataset_key)
+    # Asked without bringing the files.
+    sizes = {
+        number: (size_csv, size_json)
+        for number, size_csv, size_json in db.execute(
+            select(
+                PublicDatasetVersion.number,
+                func.length(PublicDatasetVersion.csv),
+                func.length(PublicDatasetVersion.json),
+            ).where(
+                PublicDatasetVersion.municipality_id == dataset.municipality_id,
+                PublicDatasetVersion.dataset_key == dataset_key,
+                PublicDatasetVersion.csv.is_not(None),
+            )
+        )
+    }
+    files = dataset.data["files"]
+    sizes[dataset.data["version"]["number"]] = (files["csv"]["bytes"], files["json"]["bytes"])
+    entries = [
+        PublicVersionOut(
+            number=version.number,
+            published_at=version.published_at,
+            author=version.author_name,
+            note=version.note,
+            changes=version.changes,
+            data_modified_at=version.data_modified_at,
+            rows=version.rows,
+            withdrawn=version.withdrawn,
+            downloads=[
+                DownloadOut(
+                    format=name,
+                    path=f"/datasets/{dataset_key}/versions/{version.number}.{name}",
+                    bytes=size,
+                )
+                for name, size in zip(("csv", "json"), sizes.get(version.number, ()), strict=False)
+            ],
+        )
+        for version in _log(db, dataset)
+    ]
+    return _json(request, [entry.model_dump(mode="json") for entry in entries])
+
+
+@router.head("/{slug}/datasets/{dataset_key}/versions/{file}", include_in_schema=False)
+@router.get("/{slug}/datasets/{dataset_key}/versions/{file}")
+def get_dataset_version(
+    request: Request,
+    db: PublicDb,
+    slug: str,
+    dataset_key: str,
+    file: Annotated[str, Path(pattern=r"^[1-9]\d{0,8}\.(csv|json)$")],
+) -> Response:
+    """The data of one version, for those whose files are kept: 3.csv, 3.json."""
+    _, _, dataset = _one(db, slug, dataset_key)
+    number, extension = file.split(".")
+    kept: PublicDataset | PublicDatasetVersion | None = dataset
+    if int(number) != dataset.data["version"]["number"]:
+        kept = next((row for row in _log(db, dataset) if row.number == int(number)), None)
+    body = getattr(kept, extension) if kept else None
+    if body is None:
+        raise not_found()
+    return _cached(
+        request,
+        body,
+        "text/csv; charset=utf-8" if extension == "csv" else "application/json",
+        **_file(f"{dataset_key}-v{number}.{extension}"),
+    )
 
 
 # Registered after the catalogue's `/datasets/{key}.csv` and `.json`: `{key}` would take them too.

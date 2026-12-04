@@ -39,6 +39,7 @@ it('creates a user with the chosen access', async () => {
     email: 'carla@noetinger.test',
     full_name: 'Carla Carga',
     is_admin: false,
+    manages_open_data: false,
     grants: { projects: 'editor' },
   })
 })
@@ -78,8 +79,22 @@ it('drops an access chosen and then taken back, and trims what was typed', async
     email: 'carla@noetinger.test',
     full_name: 'Carla Carga',
     is_admin: false,
+    manages_open_data: false,
     grants: { social: 'viewer' },
   })
+})
+
+it('lets somebody manage the open data from the start', async () => {
+  const requests = mockApi('post', '/admin/users', {}, 201)
+  renderApp(<UserForm base="/admin" dashboards={[]} onDone={vi.fn()} />, { me: makeMe() })
+  const user = userEvent.setup()
+
+  await fill(user)
+  await user.click(screen.getByRole('checkbox', { name: t('users.openData') }))
+  await user.click(screen.getByRole('button', { name: t('app.save') }))
+
+  await waitFor(() => expect(requests).toHaveLength(1))
+  expect(requests[0].body).toMatchObject({ is_admin: false, manages_open_data: true })
 })
 
 it('gives an administrator no separate access, sending none', async () => {

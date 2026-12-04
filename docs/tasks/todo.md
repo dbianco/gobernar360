@@ -324,6 +324,7 @@ Built on 2026-12-04: [brief](12-open-data-catalogue.md), design
 - **Files of a purchase:** a dashboard also offers files with `PublicContent.datasets` (the OCDS file of
   Compras, `public_datasets`); they are not yet listed in this catalogue. Candidate: offer them through
   `DashboardModule.datasets` too.
+Managing the data was added the same day: uploads, versions with a public log and a permission.
 
 ### 13. Resident surveys feeding indicators
 - **What:** the municipality builds a short survey (a few questions, rating or choice), shares a public

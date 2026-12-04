@@ -8,10 +8,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Usuario 1
 u1@noetinger.test
 [Administrador: Usuario 1]
+[Gestiona los datos abiertos: Usuario 1]
 [Proyectos: Usuario 1]
 Sin acceso
 Lectura
@@ -22,6 +24,7 @@ Quitar
 Usuario 2
 u2@noetinger.test
 [Administrador: Usuario 2]
+[Gestiona los datos abiertos: Usuario 2]
 [Proyectos: Usuario 2]
 Sin acceso
 Lectura
@@ -33,6 +36,7 @@ Quitar
 Usuario 3
 u3@noetinger.test
 [Administrador: Usuario 3]
+[Gestiona los datos abiertos: Usuario 3]
 [Proyectos: Usuario 3]
 Sin acceso
 Lectura
@@ -78,10 +82,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Usuario 1
 u1@noetinger.test
 [Administrador: Usuario 1]
+[Gestiona los datos abiertos: Usuario 1]
 [Proyectos: Usuario 1]
 Sin acceso
 Lectura
@@ -92,6 +98,7 @@ Quitar
 Usuario 2
 u2@noetinger.test
 [Administrador: Usuario 2]
+[Gestiona los datos abiertos: Usuario 2]
 [Proyectos: Usuario 2]
 Sin acceso
 Lectura
@@ -103,6 +110,7 @@ Quitar
 Usuario 3
 u3@noetinger.test
 [Administrador: Usuario 3]
+[Gestiona los datos abiertos: Usuario 3]
 [Proyectos: Usuario 3]
 Sin acceso
 Lectura
@@ -131,10 +139,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Usuario 1
 u1@noetinger.test
 [Administrador: Usuario 1]
+[Gestiona los datos abiertos: Usuario 1]
 [Proyectos: Usuario 1]
 Sin acceso
 Lectura
@@ -145,6 +155,7 @@ Quitar
 Usuario 2
 u2@noetinger.test
 [Administrador: Usuario 2]
+[Gestiona los datos abiertos: Usuario 2]
 [Proyectos: Usuario 2]
 Sin acceso
 Lectura
@@ -156,6 +167,7 @@ Quitar
 Usuario 3
 u3@noetinger.test
 [Administrador: Usuario 3]
+[Gestiona los datos abiertos: Usuario 3]
 [Proyectos: Usuario 3]
 Sin acceso
 Lectura
@@ -183,10 +195,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Usuario 11
 u11@noetinger.test
 [Administrador: Usuario 11]
+[Gestiona los datos abiertos: Usuario 11]
 [Proyectos: Usuario 11]
 Sin acceso
 Lectura
@@ -198,6 +212,7 @@ Quitar
 Usuario 12
 u12@noetinger.test
 [Administrador: Usuario 12]
+[Gestiona los datos abiertos: Usuario 12]
 [Proyectos: Usuario 12]
 Sin acceso
 Lectura
@@ -209,6 +224,7 @@ Quitar
 Usuario 13
 u13@noetinger.test
 [Administrador: Usuario 13]
+[Gestiona los datos abiertos: Usuario 13]
 [Proyectos: Usuario 13]
 Sin acceso
 Lectura
@@ -220,6 +236,7 @@ Quitar
 Usuario 14
 u14@noetinger.test
 [Administrador: Usuario 14]
+[Gestiona los datos abiertos: Usuario 14]
 [Proyectos: Usuario 14]
 Sin acceso
 Lectura
@@ -231,6 +248,7 @@ Quitar
 Usuario 15
 u15@noetinger.test
 [Administrador: Usuario 15]
+[Gestiona los datos abiertos: Usuario 15]
 [Proyectos: Usuario 15]
 Sin acceso
 Lectura
@@ -242,6 +260,7 @@ Quitar
 Usuario 16
 u16@noetinger.test
 [Administrador: Usuario 16]
+[Gestiona los datos abiertos: Usuario 16]
 [Proyectos: Usuario 16]
 Sin acceso
 Lectura
@@ -253,6 +272,7 @@ Quitar
 Usuario 17
 u17@noetinger.test
 [Administrador: Usuario 17]
+[Gestiona los datos abiertos: Usuario 17]
 [Proyectos: Usuario 17]
 Sin acceso
 Lectura
@@ -264,6 +284,7 @@ Quitar
 Usuario 18
 u18@noetinger.test
 [Administrador: Usuario 18]
+[Gestiona los datos abiertos: Usuario 18]
 [Proyectos: Usuario 18]
 Sin acceso
 Lectura
@@ -275,6 +296,7 @@ Quitar
 Usuario 19
 u19@noetinger.test
 [Administrador: Usuario 19]
+[Gestiona los datos abiertos: Usuario 19]
 [Proyectos: Usuario 19]
 Sin acceso
 Lectura
@@ -286,6 +308,7 @@ Quitar
 Usuario 20
 u20@noetinger.test
 [Administrador: Usuario 20]
+[Gestiona los datos abiertos: Usuario 20]
 [Proyectos: Usuario 20]
 Sin acceso
 Lectura
@@ -320,10 +343,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Usuario 1
 u1@noetinger.test
 [Administrador: Usuario 1]
+[Gestiona los datos abiertos: Usuario 1]
 [Proyectos: Usuario 1]
 Sin acceso
 Lectura
@@ -334,6 +359,7 @@ Quitar
 Usuario 2
 u2@noetinger.test
 [Administrador: Usuario 2]
+[Gestiona los datos abiertos: Usuario 2]
 [Proyectos: Usuario 2]
 Sin acceso
 Lectura
@@ -345,6 +371,7 @@ Quitar
 Usuario 3
 u3@noetinger.test
 [Administrador: Usuario 3]
+[Gestiona los datos abiertos: Usuario 3]
 [Proyectos: Usuario 3]
 Sin acceso
 Lectura
@@ -392,10 +419,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Usuario 1
 u1@noetinger.test
 [Administrador: Usuario 1]
+[Gestiona los datos abiertos: Usuario 1]
 [Proyectos: Usuario 1]
 Sin acceso
 Lectura
@@ -406,6 +435,7 @@ Quitar
 Usuario 2
 u2@noetinger.test
 [Administrador: Usuario 2]
+[Gestiona los datos abiertos: Usuario 2]
 [Proyectos: Usuario 2]
 Sin acceso
 Lectura
@@ -417,6 +447,7 @@ Quitar
 Usuario 3
 u3@noetinger.test
 [Administrador: Usuario 3]
+[Gestiona los datos abiertos: Usuario 3]
 [Proyectos: Usuario 3]
 Sin acceso
 Lectura
@@ -457,10 +488,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Usuario 1
 u1@noetinger.test
 [Administrador: Usuario 1]
+[Gestiona los datos abiertos: Usuario 1]
 [Proyectos: Usuario 1]
 Sin acceso
 Lectura
@@ -471,6 +504,7 @@ Quitar
 Usuario 2
 u2@noetinger.test
 [Administrador: Usuario 2]
+[Gestiona los datos abiertos: Usuario 2]
 [Proyectos: Usuario 2]
 Sin acceso
 Lectura
@@ -482,6 +516,7 @@ Quitar
 Usuario 3
 u3@noetinger.test
 [Administrador: Usuario 3]
+[Gestiona los datos abiertos: Usuario 3]
 [Proyectos: Usuario 3]
 Sin acceso
 Lectura
@@ -509,10 +544,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Usuario 1
 u1@noetinger.test
 [Administrador: Usuario 1]
+[Gestiona los datos abiertos: Usuario 1]
 [Proyectos: Usuario 1]
 Sin acceso
 Lectura
@@ -523,6 +560,7 @@ Quitar
 Usuario 2
 u2@noetinger.test
 [Administrador: Usuario 2]
+[Gestiona los datos abiertos: Usuario 2]
 [Proyectos: Usuario 2]
 Sin acceso
 Lectura
@@ -534,6 +572,7 @@ Quitar
 Usuario 3
 u3@noetinger.test
 [Administrador: Usuario 3]
+[Gestiona los datos abiertos: Usuario 3]
 [Proyectos: Usuario 3]
 Sin acceso
 Lectura
@@ -573,10 +612,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Usuario 1
 u1@noetinger.test
 [Administrador: Usuario 1]
+[Gestiona los datos abiertos: Usuario 1]
 [Proyectos: Usuario 1]
 Sin acceso
 Lectura
@@ -587,6 +628,7 @@ Quitar
 Usuario 2
 u2@noetinger.test
 [Administrador: Usuario 2]
+[Gestiona los datos abiertos: Usuario 2]
 [Proyectos: Usuario 2]
 Sin acceso
 Lectura
@@ -598,6 +640,7 @@ Quitar
 Usuario 3
 u3@noetinger.test
 [Administrador: Usuario 3]
+[Gestiona los datos abiertos: Usuario 3]
 [Proyectos: Usuario 3]
 Sin acceso
 Lectura
@@ -638,10 +681,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Usuario 1
 u1@noetinger.test
 [Administrador: Usuario 1]
+[Gestiona los datos abiertos: Usuario 1]
 [Proyectos: Usuario 1]
 Sin acceso
 Lectura
@@ -652,6 +697,7 @@ Quitar
 Usuario 2
 u2@noetinger.test
 [Administrador: Usuario 2]
+[Gestiona los datos abiertos: Usuario 2]
 [Proyectos: Usuario 2]
 Sin acceso
 Lectura
@@ -663,6 +709,7 @@ Quitar
 Usuario 3
 u3@noetinger.test
 [Administrador: Usuario 3]
+[Gestiona los datos abiertos: Usuario 3]
 [Proyectos: Usuario 3]
 Sin acceso
 Lectura
@@ -674,6 +721,7 @@ Quitar
 Usuario 4
 u4@noetinger.test
 [Administrador: Usuario 4]
+[Gestiona los datos abiertos: Usuario 4]
 [Proyectos: Usuario 4]
 Sin acceso
 Lectura
@@ -685,6 +733,7 @@ Quitar
 Usuario 5
 u5@noetinger.test
 [Administrador: Usuario 5]
+[Gestiona los datos abiertos: Usuario 5]
 [Proyectos: Usuario 5]
 Sin acceso
 Lectura
@@ -696,6 +745,7 @@ Quitar
 Usuario 6
 u6@noetinger.test
 [Administrador: Usuario 6]
+[Gestiona los datos abiertos: Usuario 6]
 [Proyectos: Usuario 6]
 Sin acceso
 Lectura
@@ -707,6 +757,7 @@ Quitar
 Usuario 7
 u7@noetinger.test
 [Administrador: Usuario 7]
+[Gestiona los datos abiertos: Usuario 7]
 [Proyectos: Usuario 7]
 Sin acceso
 Lectura
@@ -718,6 +769,7 @@ Quitar
 Usuario 8
 u8@noetinger.test
 [Administrador: Usuario 8]
+[Gestiona los datos abiertos: Usuario 8]
 [Proyectos: Usuario 8]
 Sin acceso
 Lectura
@@ -729,6 +781,7 @@ Quitar
 Usuario 9
 u9@noetinger.test
 [Administrador: Usuario 9]
+[Gestiona los datos abiertos: Usuario 9]
 [Proyectos: Usuario 9]
 Sin acceso
 Lectura
@@ -740,6 +793,7 @@ Quitar
 Usuario 10
 u10@noetinger.test
 [Administrador: Usuario 10]
+[Gestiona los datos abiertos: Usuario 10]
 [Proyectos: Usuario 10]
 Sin acceso
 Lectura
@@ -751,6 +805,7 @@ Quitar
 Usuario 11
 u11@noetinger.test
 [Administrador: Usuario 11]
+[Gestiona los datos abiertos: Usuario 11]
 [Proyectos: Usuario 11]
 Sin acceso
 Lectura
@@ -762,6 +817,7 @@ Quitar
 Usuario 12
 u12@noetinger.test
 [Administrador: Usuario 12]
+[Gestiona los datos abiertos: Usuario 12]
 [Proyectos: Usuario 12]
 Sin acceso
 Lectura
@@ -773,6 +829,7 @@ Quitar
 Usuario 13
 u13@noetinger.test
 [Administrador: Usuario 13]
+[Gestiona los datos abiertos: Usuario 13]
 [Proyectos: Usuario 13]
 Sin acceso
 Lectura
@@ -784,6 +841,7 @@ Quitar
 Usuario 14
 u14@noetinger.test
 [Administrador: Usuario 14]
+[Gestiona los datos abiertos: Usuario 14]
 [Proyectos: Usuario 14]
 Sin acceso
 Lectura
@@ -795,6 +853,7 @@ Quitar
 Usuario 15
 u15@noetinger.test
 [Administrador: Usuario 15]
+[Gestiona los datos abiertos: Usuario 15]
 [Proyectos: Usuario 15]
 Sin acceso
 Lectura
@@ -806,6 +865,7 @@ Quitar
 Usuario 16
 u16@noetinger.test
 [Administrador: Usuario 16]
+[Gestiona los datos abiertos: Usuario 16]
 [Proyectos: Usuario 16]
 Sin acceso
 Lectura
@@ -817,6 +877,7 @@ Quitar
 Usuario 17
 u17@noetinger.test
 [Administrador: Usuario 17]
+[Gestiona los datos abiertos: Usuario 17]
 [Proyectos: Usuario 17]
 Sin acceso
 Lectura
@@ -828,6 +889,7 @@ Quitar
 Usuario 18
 u18@noetinger.test
 [Administrador: Usuario 18]
+[Gestiona los datos abiertos: Usuario 18]
 [Proyectos: Usuario 18]
 Sin acceso
 Lectura
@@ -839,6 +901,7 @@ Quitar
 Usuario 19
 u19@noetinger.test
 [Administrador: Usuario 19]
+[Gestiona los datos abiertos: Usuario 19]
 [Proyectos: Usuario 19]
 Sin acceso
 Lectura
@@ -850,6 +913,7 @@ Quitar
 Usuario 20
 u20@noetinger.test
 [Administrador: Usuario 20]
+[Gestiona los datos abiertos: Usuario 20]
 [Proyectos: Usuario 20]
 Sin acceso
 Lectura
@@ -861,6 +925,7 @@ Quitar
 Usuario 21
 u21@noetinger.test
 [Administrador: Usuario 21]
+[Gestiona los datos abiertos: Usuario 21]
 [Proyectos: Usuario 21]
 Sin acceso
 Lectura
@@ -872,6 +937,7 @@ Quitar
 Usuario 22
 u22@noetinger.test
 [Administrador: Usuario 22]
+[Gestiona los datos abiertos: Usuario 22]
 [Proyectos: Usuario 22]
 Sin acceso
 Lectura
@@ -883,6 +949,7 @@ Quitar
 Usuario 23
 u23@noetinger.test
 [Administrador: Usuario 23]
+[Gestiona los datos abiertos: Usuario 23]
 [Proyectos: Usuario 23]
 Sin acceso
 Lectura
@@ -894,6 +961,7 @@ Quitar
 Usuario 24
 u24@noetinger.test
 [Administrador: Usuario 24]
+[Gestiona los datos abiertos: Usuario 24]
 [Proyectos: Usuario 24]
 Sin acceso
 Lectura
@@ -905,6 +973,7 @@ Quitar
 Usuario 25
 u25@noetinger.test
 [Administrador: Usuario 25]
+[Gestiona los datos abiertos: Usuario 25]
 [Proyectos: Usuario 25]
 Sin acceso
 Lectura
@@ -916,6 +985,7 @@ Quitar
 Usuario 26
 u26@noetinger.test
 [Administrador: Usuario 26]
+[Gestiona los datos abiertos: Usuario 26]
 [Proyectos: Usuario 26]
 Sin acceso
 Lectura
@@ -927,6 +997,7 @@ Quitar
 Usuario 27
 u27@noetinger.test
 [Administrador: Usuario 27]
+[Gestiona los datos abiertos: Usuario 27]
 [Proyectos: Usuario 27]
 Sin acceso
 Lectura
@@ -938,6 +1009,7 @@ Quitar
 Usuario 28
 u28@noetinger.test
 [Administrador: Usuario 28]
+[Gestiona los datos abiertos: Usuario 28]
 [Proyectos: Usuario 28]
 Sin acceso
 Lectura
@@ -949,6 +1021,7 @@ Quitar
 Usuario 29
 u29@noetinger.test
 [Administrador: Usuario 29]
+[Gestiona los datos abiertos: Usuario 29]
 [Proyectos: Usuario 29]
 Sin acceso
 Lectura
@@ -960,6 +1033,7 @@ Quitar
 Usuario 30
 u30@noetinger.test
 [Administrador: Usuario 30]
+[Gestiona los datos abiertos: Usuario 30]
 [Proyectos: Usuario 30]
 Sin acceso
 Lectura
@@ -971,6 +1045,7 @@ Quitar
 Usuario 31
 u31@noetinger.test
 [Administrador: Usuario 31]
+[Gestiona los datos abiertos: Usuario 31]
 [Proyectos: Usuario 31]
 Sin acceso
 Lectura
@@ -982,6 +1057,7 @@ Quitar
 Usuario 32
 u32@noetinger.test
 [Administrador: Usuario 32]
+[Gestiona los datos abiertos: Usuario 32]
 [Proyectos: Usuario 32]
 Sin acceso
 Lectura
@@ -993,6 +1069,7 @@ Quitar
 Usuario 33
 u33@noetinger.test
 [Administrador: Usuario 33]
+[Gestiona los datos abiertos: Usuario 33]
 [Proyectos: Usuario 33]
 Sin acceso
 Lectura
@@ -1004,6 +1081,7 @@ Quitar
 Usuario 34
 u34@noetinger.test
 [Administrador: Usuario 34]
+[Gestiona los datos abiertos: Usuario 34]
 [Proyectos: Usuario 34]
 Sin acceso
 Lectura
@@ -1015,6 +1093,7 @@ Quitar
 Usuario 35
 u35@noetinger.test
 [Administrador: Usuario 35]
+[Gestiona los datos abiertos: Usuario 35]
 [Proyectos: Usuario 35]
 Sin acceso
 Lectura
@@ -1026,6 +1105,7 @@ Quitar
 Usuario 36
 u36@noetinger.test
 [Administrador: Usuario 36]
+[Gestiona los datos abiertos: Usuario 36]
 [Proyectos: Usuario 36]
 Sin acceso
 Lectura
@@ -1037,6 +1117,7 @@ Quitar
 Usuario 37
 u37@noetinger.test
 [Administrador: Usuario 37]
+[Gestiona los datos abiertos: Usuario 37]
 [Proyectos: Usuario 37]
 Sin acceso
 Lectura
@@ -1048,6 +1129,7 @@ Quitar
 Usuario 38
 u38@noetinger.test
 [Administrador: Usuario 38]
+[Gestiona los datos abiertos: Usuario 38]
 [Proyectos: Usuario 38]
 Sin acceso
 Lectura
@@ -1059,6 +1141,7 @@ Quitar
 Usuario 39
 u39@noetinger.test
 [Administrador: Usuario 39]
+[Gestiona los datos abiertos: Usuario 39]
 [Proyectos: Usuario 39]
 Sin acceso
 Lectura
@@ -1070,6 +1153,7 @@ Quitar
 Usuario 40
 u40@noetinger.test
 [Administrador: Usuario 40]
+[Gestiona los datos abiertos: Usuario 40]
 [Proyectos: Usuario 40]
 Sin acceso
 Lectura
@@ -1081,6 +1165,7 @@ Quitar
 Usuario 41
 u41@noetinger.test
 [Administrador: Usuario 41]
+[Gestiona los datos abiertos: Usuario 41]
 [Proyectos: Usuario 41]
 Sin acceso
 Lectura
@@ -1092,6 +1177,7 @@ Quitar
 Usuario 42
 u42@noetinger.test
 [Administrador: Usuario 42]
+[Gestiona los datos abiertos: Usuario 42]
 [Proyectos: Usuario 42]
 Sin acceso
 Lectura
@@ -1103,6 +1189,7 @@ Quitar
 Usuario 43
 u43@noetinger.test
 [Administrador: Usuario 43]
+[Gestiona los datos abiertos: Usuario 43]
 [Proyectos: Usuario 43]
 Sin acceso
 Lectura
@@ -1114,6 +1201,7 @@ Quitar
 Usuario 44
 u44@noetinger.test
 [Administrador: Usuario 44]
+[Gestiona los datos abiertos: Usuario 44]
 [Proyectos: Usuario 44]
 Sin acceso
 Lectura
@@ -1125,6 +1213,7 @@ Quitar
 Usuario 45
 u45@noetinger.test
 [Administrador: Usuario 45]
+[Gestiona los datos abiertos: Usuario 45]
 [Proyectos: Usuario 45]
 Sin acceso
 Lectura
@@ -1136,6 +1225,7 @@ Quitar
 Usuario 46
 u46@noetinger.test
 [Administrador: Usuario 46]
+[Gestiona los datos abiertos: Usuario 46]
 [Proyectos: Usuario 46]
 Sin acceso
 Lectura
@@ -1147,6 +1237,7 @@ Quitar
 Usuario 47
 u47@noetinger.test
 [Administrador: Usuario 47]
+[Gestiona los datos abiertos: Usuario 47]
 [Proyectos: Usuario 47]
 Sin acceso
 Lectura
@@ -1158,6 +1249,7 @@ Quitar
 Usuario 48
 u48@noetinger.test
 [Administrador: Usuario 48]
+[Gestiona los datos abiertos: Usuario 48]
 [Proyectos: Usuario 48]
 Sin acceso
 Lectura
@@ -1169,6 +1261,7 @@ Quitar
 Usuario 49
 u49@noetinger.test
 [Administrador: Usuario 49]
+[Gestiona los datos abiertos: Usuario 49]
 [Proyectos: Usuario 49]
 Sin acceso
 Lectura
@@ -1180,6 +1273,7 @@ Quitar
 Usuario 50
 u50@noetinger.test
 [Administrador: Usuario 50]
+[Gestiona los datos abiertos: Usuario 50]
 [Proyectos: Usuario 50]
 Sin acceso
 Lectura

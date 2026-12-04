@@ -7,6 +7,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a Proyectos
 Sin acceso
 Lectura
@@ -22,6 +24,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a Proyectos
 Sin acceso
 Lectura
@@ -37,6 +41,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a Proyectos
 Sin acceso
 Lectura
@@ -52,6 +58,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a Proyectos
 Sin acceso
 Lectura
@@ -67,6 +75,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a Proyectos
 Sin acceso
 Lectura
@@ -87,6 +97,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a Proyectos
 Sin acceso
 Lectura
@@ -117,11 +129,37 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a Proyectos
 Sin acceso
 Lectura
 Carga
 Administración
+Guardar"
+`;
+
+exports[`lets somebody manage the open data from the start > screen at the end 1`] = `
+"Nombre y apellido
+*
+Email
+*
+No hace falta elegir una contraseña: le enviamos un email para que la elija.
+Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
+Guardar"
+`;
+
+exports[`lets somebody manage the open data from the start > screen at the start 1`] = `
+"Nombre y apellido
+*
+Email
+*
+No hace falta elegir una contraseña: le enviamos un email para que la elija.
+Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Guardar"
 `;
 
@@ -132,6 +170,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a mystery
 Sin acceso
 Lectura
@@ -148,6 +188,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a mystery
 Sin acceso
 Lectura
@@ -164,6 +206,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Guardar"
 `;
 
@@ -174,6 +218,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Guardar"
 `;
 
@@ -185,6 +231,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a Proyectos
 Sin acceso
 Lectura
@@ -200,6 +248,8 @@ Email
 *
 No hace falta elegir una contraseña: le enviamos un email para que la elija.
 Administrador del municipio
+Gestiona los datos abiertos
+Puede subir y publicar conjuntos de datos. Su nombre queda en el historial público de lo que cambie.
 Acceso a Proyectos
 Sin acceso
 Lectura

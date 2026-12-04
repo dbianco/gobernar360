@@ -17,7 +17,12 @@ export interface Me {
   }
   /** False when the account only signs in through single sign-on. */
   has_password: boolean
-  memberships: { municipality: Municipality; is_admin: boolean }[]
+  memberships: {
+    municipality: Municipality
+    is_admin: boolean
+    /** May manage the open-data catalogue; administrators may without it. */
+    manages_open_data: boolean
+  }[]
   active_municipality_id: string | null
   dashboards: { key: string; level: AccessLevel }[]
   /** The user's municipalities that the platform operator suspended: nobody works in them. */

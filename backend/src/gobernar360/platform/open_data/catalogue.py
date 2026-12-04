@@ -1,4 +1,4 @@
-"""Which datasets a municipality can publish, which it chose, and the copies made of them.
+"""Which datasets a municipality has, how it presents them, and the copies made of them.
 
 `publication` calls `copy` whenever it refreshes what is published. What is copied is safe to
 hand to anyone: small counts are out (`masking`), and so is any text that names somebody of
@@ -9,11 +9,12 @@ import csv
 import hashlib
 import io
 import json
-from collections.abc import Callable, Collection
-from dataclasses import dataclass
+from collections.abc import Collection
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Any
+from functools import partial
+from typing import Any, Protocol
 
 from sqlalchemy import delete, select
 
@@ -24,20 +25,23 @@ from gobernar360.platform.access import RequestContext, enabled_dashboard_keys
 from gobernar360.platform.csv_export import safe_text
 from gobernar360.platform.masking import is_masked
 from gobernar360.platform.models import Municipality
-from gobernar360.platform.open_data import facilities, history
+from gobernar360.platform.open_data import facilities, files, history, versions
 from gobernar360.platform.open_data.contract import (
     DATE,
     INTEGER,
     STRING,
     Cell,
     DatasetColumn,
+    DatasetContent,
     DatasetDefinition,
 )
 from gobernar360.platform.open_data.models import (
     CatalogSettings,
+    DatasetVersion,
+    OpenDataset,
     PublicCatalog,
     PublicDataset,
-    PublishedDataset,
+    PublicDatasetVersion,
 )
 
 # Those of no dashboard: every municipality may publish them.
@@ -46,35 +50,107 @@ PLATFORM_DATASETS = (history.DATASET, facilities.HEALTH_DATASET, facilities.SCHO
 # The national time-series API refuses a file with a series of fewer values.
 MIN_SERIES_VALUES = 2
 
-type NamesSomeone = Callable[[str], bool]
+
+class NamesSomeone(Protocol):
+    """`publication.PersonFinder`, which cannot be imported from here."""
+
+    def __call__(self, text: str) -> bool: ...
+
+    @property
+    def fingerprint(self) -> str: ...
+
+
 type Plain = str | int | float | None
 
 
 @dataclass(frozen=True)
 class Offer:
+    """A dataset the municipality has, or may have."""
+
+    # As it presents it: with its own texts and, if it uploaded one, its own data.
     definition: DatasetDefinition
-    # The dashboard that offers it; None for the platform's own.
-    module: DashboardModule | None
+    # The dashboard that offers it; None for the platform's own and the municipality's.
+    module: DashboardModule | None = None
+    # What the municipality keeps of it. None while it has not touched it.
+    row: OpenDataset | None = None
+
+    @property
+    def visible(self) -> bool:
+        return self.row is not None and self.row.visible
+
+
+def _given(content: DatasetContent, ctx: RequestContext, today: date) -> DatasetContent:
+    """The query of a dataset whose data is already there: a file."""
+    return content
+
+
+def presented(definition: DatasetDefinition, row: OpenDataset) -> DatasetDefinition:
+    """A dataset with what the municipality says of it and, if there is one, its file."""
+    said: dict[str, Any] = {
+        name: value for name in versions.TEXT_FIELDS if (value := getattr(row, name)) is not None
+    }
+    for name in ("themes", "keywords"):
+        if name in said:
+            said[name] = tuple(said[name])
+    if row.content is not None:
+        said |= {"query": partial(_given, files.content(row.content)), "columns": ()}
+    return replace(definition, **said)
+
+
+def with_content(offer: Offer, content: DatasetContent) -> DatasetDefinition:
+    """A dataset as it would be with other data."""
+    return replace(offer.definition, query=partial(_given, content), columns=(), time_series=False)
+
+
+def _own(row: OpenDataset) -> DatasetDefinition:
+    """The definition of a dataset that only the municipality has."""
+    return DatasetDefinition(
+        key=row.dataset_key,
+        title=row.title,
+        description=row.description,
+        themes=tuple(row.themes),
+        periodicity=row.periodicity,
+        query=partial(_given, DatasetContent(rows=[])),
+        external=True,
+    )
+
+
+def datasets_of(ctx: RequestContext) -> dict[str, OpenDataset]:
+    """What the municipality keeps of each dataset, the oldest first; read again each time,
+    because somebody else may have changed it while this request waited for its turn."""
+    query = select(OpenDataset).order_by(OpenDataset.created_at, OpenDataset.dataset_key)
+    rows = ctx.db.scalars(query, execution_options={"populate_existing": True})
+    return {row.dataset_key: row for row in rows}
 
 
 def offered(ctx: RequestContext) -> list[Offer]:
-    """What the municipality may publish: the platform's datasets and those its dashboards
-    declare, in the order they are shown everywhere."""
+    """Every dataset of the municipality, in the order they are shown everywhere: the
+    platform's, those its dashboards declare and its own."""
     enabled = enabled_dashboard_keys(ctx.db, ctx.municipality_id)
-    return [Offer(definition, None) for definition in PLATFORM_DATASETS] + [
-        Offer(definition, module)
+    rows = datasets_of(ctx)
+    declared = [(definition, None) for definition in PLATFORM_DATASETS] + [
+        (definition, module)
         for module in registry.all_modules()
         if module.key in enabled
         for definition in module.datasets
     ]
+    found = []
+    for definition, module in declared:
+        row = rows.get(definition.key)
+        found.append(Offer(presented(definition, row) if row else definition, module, row))
+    return found + [Offer(presented(_own(row), row), None, row) for row in rows.values() if row.own]
+
+
+def taken_keys() -> set[str]:
+    """Addresses of the datasets of the platform and of every installed dashboard, enabled or
+    not: a municipality's own cannot have them."""
+    return {definition.key for definition in PLATFORM_DATASETS} | {
+        definition.key for module in registry.all_modules() for definition in module.datasets
+    }
 
 
 def settings_of(ctx: RequestContext) -> CatalogSettings | None:
     return ctx.db.scalar(select(CatalogSettings))
-
-
-def chosen(ctx: RequestContext) -> dict[str, PublishedDataset]:
-    return {row.dataset_key: row for row in ctx.db.scalars(select(PublishedDataset))}
 
 
 @dataclass(frozen=True)
@@ -86,18 +162,23 @@ class Prepared:
     rows: list[tuple[Plain, ...]]
     modified: datetime | None
     temporal: tuple[date, date] | None
-    # Cells left empty because they named a person or were not what the column declares.
-    withheld: int
-
-    @property
-    def content_hash(self) -> str:
-        """Changes when what is handed out does, and only then."""
-        content = [[(column.name, column.type) for column in self.columns], self.rows]
-        return hashlib.sha256(json.dumps(content).encode()).hexdigest()
+    # Cells left empty because they named a person or were not what the column declares, as
+    # row and column, counting from 0.
+    withheld: list[tuple[int, int]]
+    # How many are empty for being small counts.
+    masked: int
+    # Changes when what is handed out does. A name that is left empty, or not any more, does
+    # not count: a new version would tell the day somebody came into the people registry.
+    content_hash: str
 
 
 class _Withheld(Exception):
     """A cell that must not go out."""
+
+
+def _hash(columns: tuple[DatasetColumn, ...], rows: list[tuple[Plain, ...]]) -> str:
+    content = [[(column.name, column.type) for column in columns], rows]
+    return hashlib.sha256(json.dumps(content).encode()).hexdigest()
 
 
 def _number(value: Cell) -> int | float:
@@ -106,9 +187,7 @@ def _number(value: Cell) -> int | float:
     return int(value) if value == int(value) else float(value)
 
 
-def _plain(
-    column: DatasetColumn, value: Cell, allowed: Collection[str], names_someone: NamesSomeone
-) -> Plain:
+def _plain(column: DatasetColumn, value: Cell, allowed: Collection[str]) -> Plain:
     """A cell as it is written in the files, if it is what its column declares."""
     if value is None:
         return None
@@ -117,15 +196,27 @@ def _plain(
             raise _Withheld
         return value.isoformat()
     if column.type == STRING:
-        if not isinstance(value, str) or names_someone(value):
-            raise _Withheld
-        if not column.official and value not in allowed:
+        known = column.official or column.uploaded or value in allowed
+        if not isinstance(value, str) or not known:
             raise _Withheld
         return value
     number = _number(value)
     if column.type == INTEGER and not isinstance(number, int):
         raise _Withheld
     return number
+
+
+def _tells_who(column: DatasetColumn, value: Plain, names_someone: NamesSomeone) -> bool:
+    if column.type == STRING:
+        return value is not None and names_someone(str(value))
+    # A file may have document numbers as numbers. Amounts have a unit; documents do not.
+    return (
+        column.uploaded
+        and column.type != DATE
+        and value is not None
+        and not column.units
+        and names_someone(str(value))
+    )
 
 
 def _long_enough(column: int, rows: list[tuple[Plain, ...]]) -> bool:
@@ -144,23 +235,47 @@ def prepare(
     columns = definition.columns if content.columns is None else content.columns
     definition.check(columns)
     allowed = [frozenset(column.values(ctx)) if column.values else () for column in columns]
-    withheld = 0
-    rows = []
-    for values in content.rows:
-        row = []
-        for column, value, of_list in zip(columns, values, allowed, strict=True):
+    withheld: list[tuple[int, int]] = []
+    masked = 0
+    rows: list[tuple[Plain, ...]] = []
+    # The same with the names in, only to know whether the data is the same.
+    whole: list[tuple[Plain, ...]] = []
+    for position, values in enumerate(content.rows):
+        shown: list[Plain] = []
+        known: list[Plain] = []
+        for index, (column, value, of_list) in enumerate(
+            zip(columns, values, allowed, strict=True)
+        ):
+            plain = None
             try:
-                plain = _plain(column, value, of_list, names_someone)
+                plain = _plain(column, value, of_list)
             except _Withheld:
-                withheld += 1
+                withheld.append((position, index))
+            if column.count and is_masked(plain, None, threshold):
+                masked += 1
                 plain = None
-            row.append(None if column.count and is_masked(plain, None, threshold) else plain)
-        rows.append(tuple(row))
+            known.append(plain)
+            if _tells_who(column, plain, names_someone):
+                withheld.append((position, index))
+                plain = None
+            shown.append(plain)
+        rows.append(tuple(shown))
+        whole.append(tuple(known))
     if definition.time_series:
         kept = [0, *(i for i in range(1, len(columns)) if _long_enough(i, rows))]
         columns = tuple(columns[i] for i in kept) if len(kept) > 1 else ()
         rows = [tuple(row[i] for i in kept) for row in rows] if columns else []
-    return Prepared(definition, columns, rows, content.modified, content.temporal, withheld)
+        whole = rows
+    return Prepared(
+        definition,
+        columns,
+        rows,
+        content.modified,
+        content.temporal,
+        withheld,
+        masked,
+        _hash(columns, whole),
+    )
 
 
 def _written(value: Plain) -> str:
@@ -202,7 +317,7 @@ def _field(
 
 
 def describe(
-    prepared: Prepared, identifier: str, threshold: int, files: dict[str, bytes]
+    prepared: Prepared, identifier: str, threshold: int, made: dict[str, bytes]
 ) -> dict[str, Any]:
     """What the catalogue says about a dataset, kept next to its files."""
     definition = prepared.definition
@@ -222,55 +337,138 @@ def describe(
         ],
         "files": {
             name: {"bytes": len(body), "sha512": hashlib.sha512(body).hexdigest()}
-            for name, body in files.items()
+            for name, body in made.items()
         },
     }
 
 
-def _note_change(row: PublishedDataset, prepared: Prepared) -> datetime:
-    """When the dataset last changed: the first time, what its data says; later, the moment a
-    different content was copied, so whoever comes looking for changes does not miss one."""
-    found = prepared.content_hash
-    if row.content_hash != found:
-        now = clock.get_now()
-        first_time = row.content_hash is None and prepared.modified is not None
-        row.data_modified_at = min(prepared.modified, now) if first_time else now
-        row.content_hash = found
-    return row.data_modified_at
+def _files(prepared: Prepared) -> dict[str, bytes]:
+    return {"csv": csv_file(prepared), "json": json_file(prepared)}
 
 
-def copy(ctx: RequestContext, threshold: int, today: date, names_someone: NamesSomeone) -> None:
-    """Rewrite the public catalogue from what is chosen. The public site must exist."""
+@dataclass
+class _Copy:
+    """One rewriting of the public catalogue: the rules it follows and the public log."""
+
+    ctx: RequestContext
+    today: date
+    threshold: int
+    names_someone: NamesSomeone
+    by: str | None
+    # The municipality in the identifiers of its series.
+    identifier: str
+    # Copies of old versions there already are, by what they were made from, and those that
+    # are still good: making them again is most of the work.
+    existing: set[str]
+    reused: set[str] = field(default_factory=set)
+    entries: list[PublicDatasetVersion] = field(default_factory=list)
+
+    def prepare(self, definition: DatasetDefinition, today: date) -> Prepared:
+        return prepare(self.ctx, definition, today, self.threshold, self.names_someone)
+
+    def log(self, offer: Offer, version: DatasetVersion, is_last: bool) -> None:
+        """Copy an entry of the log. Its files are made with today's rules: a count or a name
+        that is hidden now must not be read in an old version."""
+        made: dict[str, Any] = {}
+        if not is_last and version.content is not None:
+            rules = f"{version.id}/{self.threshold}/{self.names_someone.fingerprint}"
+            made["made_from"] = hashlib.sha256(rules.encode()).hexdigest()
+            if made["made_from"] in self.existing:
+                self.reused.add(made["made_from"])
+                return
+            then = with_content(offer, files.content(version.content))
+            made |= _files(self.prepare(then, version.published_at.date()))
+        self.entries.append(
+            PublicDatasetVersion(
+                municipality_id=self.ctx.municipality_id,
+                dataset_key=offer.definition.key,
+                number=version.number,
+                published_at=version.published_at,
+                author_name=version.author_name,
+                note=version.note,
+                changes=version.changes,
+                data_modified_at=version.data_modified_at,
+                rows=version.rows,
+                withdrawn=version.withdrawn_at is not None,
+                **made,
+            )
+        )
+
+    def dataset(self, offer: Offer, position: int) -> datetime | None:
+        """Copy a dataset, its files and its log; None when it has nothing to show yet.
+        Answers when it last changed."""
+        definition, row = offer.definition, offer.row
+        prepared = self.prepare(definition, self.today)
+        if not prepared.rows:
+            return None
+        kept = None
+        if definition.external:
+            kept = row.content or files.stored(
+                definition.query(self.ctx, self.today), prepared.columns
+            )
+        log = versions.record(self.ctx, row, prepared, kept, self.by, clock.get_now())
+        for version in log:
+            self.log(offer, version, version is log[0])
+        last, first = log[0], log[-1]
+        made = _files(prepared)
+        # The first version is as old as its data; whatever came later changed when it was shown.
+        modified = last.data_modified_at if last is first else last.published_at
+        shown = {
+            "number": last.number,
+            "published_at": last.published_at.isoformat(),
+            "author": last.author_name,
+        }
+        self.ctx.db.add(
+            PublicDataset(
+                municipality_id=self.ctx.municipality_id,
+                dataset_key=definition.key,
+                position=position,
+                data=describe(prepared, self.identifier, self.threshold, made) | {"version": shown},
+                issued_at=first.published_at,
+                modified_at=modified,
+                data_modified_at=last.data_modified_at,
+                **made,
+            )
+        )
+        return modified
+
+
+def copy(
+    ctx: RequestContext,
+    threshold: int,
+    today: date,
+    names_someone: NamesSomeone,
+    by: str | None = None,
+) -> None:
+    """Rewrite the public catalogue from how its datasets stand, making a version of each one
+    that changed. The public site must exist. `by` is whoever's choice led here, if any."""
     db = ctx.db
     for model in (PublicDataset, PublicCatalog):
         db.execute(delete(model).where(model.municipality_id == ctx.municipality_id))
     settings = settings_of(ctx)
     if settings is None:
         return
+    existing = db.scalars(
+        select(PublicDatasetVersion.made_from).where(
+            PublicDatasetVersion.municipality_id == ctx.municipality_id,
+            PublicDatasetVersion.made_from.is_not(None),
+        )
+    )
     identifier = db.get(Municipality, ctx.municipality_id).slug
-    rows = chosen(ctx)
+    work = _Copy(ctx, today, threshold, names_someone, by, identifier, set(existing))
     modified = [settings.updated_at]
     for position, offer in enumerate(offered(ctx)):
-        row = rows.get(offer.definition.key)
-        if row is None:
-            continue
-        prepared = prepare(ctx, offer.definition, today, threshold, names_someone)
-        if not prepared.rows:
-            continue
-        files = {"csv": csv_file(prepared), "json": json_file(prepared)}
-        changed = _note_change(row, prepared)
-        modified.append(changed)
-        db.add(
-            PublicDataset(
-                municipality_id=ctx.municipality_id,
-                dataset_key=offer.definition.key,
-                position=position,
-                data=describe(prepared, identifier, threshold, files),
-                issued_at=row.created_at,
-                modified_at=changed,
-                **files,
-            )
+        changed = work.dataset(offer, position) if offer.visible else None
+        if changed is not None:
+            modified.append(changed)
+    made_from = PublicDatasetVersion.made_from
+    db.execute(
+        delete(PublicDatasetVersion).where(
+            PublicDatasetVersion.municipality_id == ctx.municipality_id,
+            made_from.is_(None) | made_from.not_in(work.reused),
         )
+    )
+    db.add_all(work.entries)
     db.add(
         PublicCatalog(
             municipality_id=ctx.municipality_id,

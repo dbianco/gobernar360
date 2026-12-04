@@ -1,0 +1,538 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`asks to present the catalogue before anything else > screen at the end 1`] = `
+"Datos abiertos
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Completá la presentación del catálogo y guardala para poder publicar conjuntos de datos.
+Presentación del catálogo
+Título
+*
+Descripción
+*
+Lo que publica el municipio.
+Quién publica
+*
+Email de contacto
+*
+Lo ve cualquiera. Usá una casilla del municipio, no la de una persona.
+Licencia
+*
+Qué puede hacer quien use los datos. La guía nacional recomienda Creative Commons Attribution 4.0: usarlos libremente citando al municipio.
+Creative Commons Attribution 4.0
+Open Data Commons Public Domain Dedication and Licence 1.0
+Leer la licencia
+Guardar el catálogo
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`asks to present the catalogue before anything else > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
+exports[`closes the new dataset with Escape > screen at the end 1`] = `
+"Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`closes the new dataset with Escape > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
+exports[`creates a dataset and goes on to its file > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+[Datos]
+Datos
+Todavía no tiene datos: subí su primer archivo.
+Subir el archivo
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`creates a dataset and goes on to its file > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`leads to the public catalogue and to the file for portals > screen at the end 1`] = `
+"Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`leads to the public catalogue and to the file for portals > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
+exports[`saves how the catalogue is presented > screen at the end 1`] = `
+"Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`saves how the catalogue is presented > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
+exports[`says the page has to be on for anybody to see the catalogue > screen at the end 1`] = `
+"Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+La página pública está apagada: nadie ve el catálogo. La activa el administrador del municipio en Página pública.
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`says the page has to be on for anybody to see the catalogue > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
+exports[`says what an empty dataset is waiting for > screen at the end 1`] = `
+"Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Todavía no tiene datos: subí su primer archivo.
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público
+Del tablero
+Tablero Obras
+Lo que compró cada área.
+[Administrar Del tablero]
+Administrar
+Todavía no hay datos para publicar.
+[Mostrar Del tablero en el portal público]
+Mostrar en el portal público
+Sin versión
+Archivo subido
+Lo que compró cada área.
+[Administrar Sin versión]
+Administrar
+Todavía no se publicó · 1 fila
+[Mostrar Sin versión en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`says what an empty dataset is waiting for > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
+exports[`says why a dataset was not created, and lets go of it > screen at the end 1`] = `
+"Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`says why a dataset was not created, and lets go of it > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
+exports[`says why it cannot be shown when it fails > screen at the end 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+No tenés permiso para realizar esta acción."
+`;
+
+exports[`says why it cannot be shown when it fails > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
+exports[`says why the catalogue could not be saved, until it is dismissed > screen at the end 1`] = `
+"Datos abiertos
+Cerrar la presentación
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+Presentación del catálogo
+Título
+*
+Descripción
+*
+Lo que publica el municipio.
+Quién publica
+*
+Email de contacto
+*
+Lo ve cualquiera. Usá una casilla del municipio, no la de una persona.
+Licencia
+*
+Qué puede hacer quien use los datos. La guía nacional recomienda Creative Commons Attribution 4.0: usarlos libremente citando al municipio.
+Creative Commons Attribution 4.0
+Open Data Commons Public Domain Dedication and Licence 1.0
+Leer la licencia
+Guardar el catálogo
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`says why the catalogue could not be saved, until it is dismissed > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
+exports[`shows a dataset to the public and hides it > screen at the end 1`] = `
+"Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`shows a dataset to the public and hides it > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;
+
+exports[`shows of each dataset its version, who made it and what it has > screen at the end 1`] = `
+"Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`shows of each dataset its version, who made it and what it has > screen at the start 1`] = `
+"Datos abiertos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+[Cargando…]"
+`;

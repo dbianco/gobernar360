@@ -2,9 +2,10 @@
 
 A dashboard lists its own in `DashboardModule.datasets`; the platform never imports them.
 The contract has no way of declaring a free-text column: a text is either one of a closed
-list or copied from an official source that already publishes it. Whatever is declared, the
-platform hides small counts and takes out the names of people before copying a dataset
-(`catalogue.prepare`).
+list or copied from an official source that already publishes it. The texts of a file that
+somebody uploads (`files`) are the exception, and whoever uploads it answers for them.
+Whatever it is, the platform hides small counts and takes out the names of people before
+copying a dataset (`catalogue.prepare`).
 """
 
 from __future__ import annotations
@@ -31,7 +32,7 @@ COLUMN_TYPES = (DATE, INTEGER, NUMBER, STRING)
 # 1500 for a description.
 _COLUMN_NAME = re.compile(r"[a-z0-9_]{1,60}")
 _KEY = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
-_KEYWORD = re.compile(r"[ 0-9a-zá-źÁ-ŹA-ZñÑ._-]+")
+KEYWORD = re.compile(r"[ 0-9a-zá-źÁ-ŹA-ZñÑ._-]+")
 MAX_KEY = 100
 MAX_TITLE = 100
 MAX_DESCRIPTION = 1500
@@ -52,6 +53,8 @@ class DatasetColumn:
     values: Callable[[RequestContext], Collection[str]] | None = None
     # ...or the official source named in the dataset, which already publishes them.
     official: bool = False
+    # ...or a file somebody uploaded. Only `files` makes these: none can be declared.
+    uploaded: bool = False
     # Names the series in the national time-series API, where it must never change; the
     # municipality is put before it. Default: the column's name.
     series: str = ""
@@ -63,7 +66,8 @@ class DatasetColumn:
             raise ValueError(f"{self.name}: {self.type!r} is not one of {COLUMN_TYPES}.")
         if (self.type in (INTEGER, NUMBER)) != (self.count is not None):
             raise ValueError(f"{self.name}: numbers, and only they, say whether they count.")
-        if (self.type == STRING) != (self.official or self.values is not None):
+        sourced = self.official or self.values is not None
+        if (self.type == STRING) != sourced and not self.uploaded:
             raise ValueError(
                 f"{self.name}: texts, and only they, are of a closed list or an official source."
             )
@@ -108,6 +112,10 @@ class DatasetDefinition:
     time_series: bool = False
     # Whether it also offers a description of its addresses for programs (OpenAPI).
     api: bool = False
+    # Its data is not the platform's own: people may replace it with a file, say which day it
+    # is from, and its previous versions stay available. What the platform works out from its
+    # dashboards is corrected there.
+    external: bool = False
 
     def __post_init__(self) -> None:
         if not _KEY.fullmatch(self.key) or len(self.key) > MAX_KEY:
@@ -122,8 +130,10 @@ class DatasetDefinition:
             raise ValueError(f"{self.key}: themes are some of {', '.join(THEMES)}.")
         if self.periodicity not in PERIODICITIES:
             raise ValueError(f"{self.key}: {self.periodicity!r} is not in the profile.")
-        if not all(_KEYWORD.fullmatch(word) for word in self.keywords):
+        if not all(KEYWORD.fullmatch(word) for word in self.keywords):
             raise ValueError(f"{self.key}: keywords take letters, numbers, spaces and . _ -")
+        if any(column.uploaded for column in self.columns):
+            raise ValueError(f"{self.key}: only a file has columns that were uploaded.")
         self.check(self.columns)
 
     def check(self, columns: tuple[DatasetColumn, ...]) -> None:
