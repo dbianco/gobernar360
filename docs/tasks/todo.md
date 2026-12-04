@@ -290,6 +290,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
 - **Validate by hand:** compare the total estimated area for one block with GeoMiner's own output.
 
 ### 11. Budget execution and public budget
+- **Brief:** `11-budget-execution-and-public-budget.md`.
 - **What:** the municipality loads its budget by area and period (planned, committed, paid) and sees
   execution against plan, with a public page that shows where the money goes. The two big vendors
   (OpenGov, ClearGov) are built around this; most requests from residents and from provincial control
@@ -308,6 +309,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   (Constitution of Córdoba, arts. 183-184); ask before fixing the columns of the load file.
 
 ### 12. Open data catalogue
+- **Brief:** `12-open-data-catalogue.md`.
 - **What:** the municipality chooses which datasets to publish (aggregated, no personal data), gets a
   public catalogue with descriptions, update date and licence, CSV and JSON downloads and an API
   description. Use the metadata layout of the national open-data portal (a `data.json` catalogue) so
@@ -385,6 +387,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
 
 
 ### 22. Verified resident identity with CiDi (levels 1 and 2)
+- **Brief:** `22-cidi-resident-identity.md`.
 - **What:** a resident signs in with CiDi to use the public parts proposed above (14 intake,
   13 surveys, 18 voting): the request is tied to a verified person without them typing a DNI, and
   one answer or vote per person is enforceable. Ask for **level 2** (identity verified by the
@@ -398,6 +401,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   first.
 
 ### 23. Digital signature of minutes and monthly reports (CiDi level 3)
+- **Brief:** `23-digital-signature-minutes-and-reports.md`.
 - **What:** closing the cabinet's minutes (task 04) and a monthly report (task 05) freezes their
   content; signing them with the signatory's certificate would give them the value of a signed
   document. Level 3 is "holder of a digital-signature certificate" (`docs/cidi/reference.md` §2).
@@ -407,6 +411,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   (question 17). It may turn out to be a separate task about PDF signature with a local token.
 
 ### 24. Staff sign-in with CiDi
+- **Brief:** `24-cidi-staff-sign-in.md`.
 - **What:** municipal staff sign in with their CiDi account instead of a password. Single sign-on
   by OpenID Connect already exists (task 01: only existing, active accounts with a provider-verified
   email are signed in, nothing is created), so this is mostly a second provider if CiDi does not
@@ -417,6 +422,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
 - **Blocked by:** questions 6 to 9.
 
 ### 25. Road incidents and traffic fines register
+- **Brief:** `25-road-incidents-and-fines.md`.
 - **What:** a located register of road incidents (date, place, kind, people hurt, vehicles) and of
   traffic fines, with a map, breakdown by zone and a monthly summary. It is a *located record*
   (`LocatedMixin`, `located` in the module): maps, zones and the zone profile come with the contract.
@@ -432,6 +438,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   could hold data about people who are not residents.
 
 ### 26. Job board and applicants
+- **Brief:** `26-job-board-and-applicants.md`.
 - **What:** the municipality publishes job offers and receives applicants (a small bolsa de
   trabajo), linked to the Economic dashboard's registry of actors. Asked by 8 IPPL questions.
 - **Judged by:** applicants are stored in the people registry (`platform/people.py`) with the usual
@@ -441,6 +448,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   provincial employment programmes already cover it.
 
 ### 27. Health care records (not recommended)
+- **Brief:** `27-health-care-records.md`.
 - **What:** appointments, consultations and clinical history of the municipal health centre. Three
   IPPL questions touch it.
 - **Why not:** clinical data is the most sensitive there is, the platform's access model is made for
@@ -449,6 +457,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   (consultations per month and per centre) as an indicator of the Social dashboard, not a record.
 
 ### 28. Annual self-assessment against the IPPL
+- **Brief:** `28-ippl-self-assessment.md`.
 - **What:** each municipality answers yes/no questionnaires on its public policies (the IPPL, or
   our own inspired by their topics), with a support document or link per answer, a score per
   dimension and the history year to year. The answers the platform can compute from its own data
@@ -468,6 +477,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   Público.
 
 ### 29. Tenders and public procurement (OCDS export)
+- **Brief:** `29-tenders-and-procurement.md`.
 - **What:** the municipality records each tender (planning, call, award, contract, delivery) and
   publishes it. Tables and code lists follow the Open Contracting Data Standard 1.1.5 so each tender
   can be exported as an OCDS release without rework; works can also link to a project (OC4IDS
@@ -487,6 +497,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   Law 10.155 applies to the province; the municipality's own ordinance has not been read).
 
 ### 30. Assisted *transparencia activa* (the province's four datasets)
+- **Brief:** `30-assisted-transparencia-activa.md`.
 - **What:** the province invites municipalities and communes to publish four datasets on its open
   data portal: staff list (nómina de funcionarios), salary scale, budget ordinance and tariff
   ordinance. Noetinger already published them in August 2025, by hand. The platform keeps them up
