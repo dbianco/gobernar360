@@ -5,6 +5,7 @@ import { expect, it } from 'vitest'
 import App from '../App'
 import { AppShell } from './AppShell'
 import { MunicipalitySwitcher } from './MunicipalitySwitcher'
+import { makeOpenData } from './publication/testData'
 import { makeMe, NOETINGER, SAIRA } from '../test/fixtures'
 import { renderApp, t } from '../test/render'
 import { mockApi, mockApiError } from '../test/server'
@@ -184,6 +185,9 @@ it.each([
 ])('opens %s for a municipality administrator', async (route, title, path) => {
   const publication = { enabled: false, slug: 'x', small_count_threshold: 5, dashboards: [] }
   mockApi('get', path, path === '/reports' ? [] : publication)
+  if (path === '/publication') {
+    mockApi('get', '/publication/open-data', makeOpenData({ page_enabled: false, datasets: [] }))
+  }
   renderApp(<App />, { me: makeMe({ isAdmin: true }), route })
 
   expect(await screen.findByRole('heading', { name: t(title), level: 2 })).toBeInTheDocument()

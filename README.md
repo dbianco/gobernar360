@@ -24,6 +24,8 @@ Procedures, Complaints, Cabinet, Maps, Budget and Purchases dashboards, and a ge
   `docs/superpowers/specs/2026-11-23-indicator-history-and-targets-design.md`
 - Monthly report and public page: design
   `docs/superpowers/specs/2026-11-23-monthly-report-and-public-page-design.md`
+- Open-data catalogue: design `docs/superpowers/specs/2026-12-04-open-data-catalogue-design.md`,
+  task `docs/tasks/12-open-data-catalogue.md`
 - Procedures: design `docs/superpowers/specs/2026-11-20-procedures-dashboard-design.md`,
   plan `docs/superpowers/plans/2026-11-20-procedures-dashboard.md`
 - Accounts by email, notifications and single sign-on: design
@@ -571,6 +573,42 @@ of a typed record and shown with what would become of it: new, changed, the same
 the reason. Nothing is loaded until it is confirmed, then every accepted row or none is. The same
 file again changes nothing. A file given as the wrong kind is recognised and can be read as the
 right one. An import can be undone while nobody changed or used what it loaded.
+
+### Open-data catalogue
+
+`/p/<address>/datos` lists the datasets the municipality chose to publish, each with its
+description, licence, the date its data last changed and its files: CSV, JSON and, for some, an
+OpenAPI description. `GET /api/public/<address>/data.json` is the same catalogue in the national
+metadata profile (*Perfil de Aplicación Nacional de Metadatos para Datos Abiertos*), which the
+national portal can harvest.
+
+- The administrator presents it in Página pública (title, who publishes, a contact email, which
+  the profile requires, and a licence: Creative Commons Attribution 4.0 unless another is chosen)
+  and chooses among what is on offer: the monthly history of the published indicators, as a time
+  series the national time-series API reads, and the health centres and schools imported from
+  IDECOR. A dashboard may offer more (`DashboardModule.datasets`).
+- The history has the closed months only, and the indicators the public page shows.
+- Small counts are left empty, with the same threshold as the page, and so is any text that names
+  someone of the people registry. A dataset cannot have a free-text column.
+- The date of a dataset changes only when its data does.
+- The addresses in `data.json` start with `GOBERNAR360_APP_URL`: set it to the public `https://`
+  address before giving the catalogue to a portal.
+
+To check a catalogue, links included, with the national tool (`pydatajson`, which passes `json` an
+argument that Python 3.9 removed, hence the first lines):
+
+```bash
+cat > /tmp/check_catalog.py <<'END'
+import json, sys
+loads = json.loads
+json.loads = lambda *args, encoding=None, **kwargs: loads(*args, **kwargs)
+from pydatajson import DataJson
+result = DataJson(sys.argv[1]).validate_catalog(only_errors=True, broken_links=True)
+print(json.dumps(result, default=str, ensure_ascii=False, indent=2))
+END
+uv run --no-project --with pydatajson --with "setuptools<80" python -W ignore \
+    /tmp/check_catalog.py http://localhost:5173/api/public/noetinger/data.json
+```
 
 ### Table header help
 

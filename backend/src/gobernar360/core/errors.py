@@ -190,6 +190,22 @@ def published_personal_data() -> ApiError:
     )
 
 
+def catalog_personal_data() -> ApiError:
+    return ApiError(
+        422,
+        "catalog_personal_data",
+        "A text of the catalogue names a person or a document number of the registry.",
+    )
+
+
+def catalog_not_ready() -> ApiError:
+    return ApiError(
+        422,
+        "catalog_not_ready",
+        "Save who publishes the catalogue and where to write to them before its datasets.",
+    )
+
+
 def slug_taken() -> ApiError:
     return ApiError(409, "slug_taken", "Another municipality already uses this public address.")
 

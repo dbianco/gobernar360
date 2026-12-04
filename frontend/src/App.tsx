@@ -23,6 +23,7 @@ import { RequireDashboard } from './platform/RequireDashboard'
 import { SetPasswordPage } from './platform/SetPasswordPage'
 import { activeMembership } from './platform/access'
 import { type Me } from './platform/types'
+import { PublicCatalogPage } from './public/PublicCatalogPage'
 import { PublicPage } from './public/PublicPage'
 
 // Loaded on demand: it brings the email editor, which is large.
@@ -67,6 +68,7 @@ export default function App() {
       <Route path="/set-password" element={<SetPasswordPage />} />
       {/* Open to anyone: reads only what the municipality published. */}
       <Route path="/p/:slug" element={<PublicPage />} />
+      <Route path="/p/:slug/datos" element={<PublicCatalogPage />} />
       <Route element={<SignedIn />}>
         <Route index element={<OverviewPage />} />
         <Route path="account" element={<AccountPage />} />

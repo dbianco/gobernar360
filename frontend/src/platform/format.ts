@@ -34,6 +34,13 @@ export function formatMoney(
   }).format(Number(value))
 }
 
+/** The size of a file: 440 B, 2,1 kB, 3 MB. */
+export function formatBytes(bytes: number): string {
+  if (bytes < 1000) return `${bytes} B`
+  if (bytes < 1_000_000) return `${formatNumber(bytes / 1000)} kB`
+  return `${formatNumber(bytes / 1_000_000)} MB`
+}
+
 /** An ISO date (YYYY-MM-DD) as DD/MM/YYYY, without time-zone shifts. */
 export function formatDate(value: string | null | undefined): string {
   if (!value) return EMPTY

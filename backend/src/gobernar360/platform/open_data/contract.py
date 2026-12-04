@@ -1,0 +1,139 @@
+"""What a dataset declares to be offered in the open-data catalogue.
+
+A dashboard lists its own in `DashboardModule.datasets`; the platform never imports them.
+The contract has no way of declaring a free-text column: a text is either one of a closed
+list or copied from an official source that already publishes it. Whatever is declared, the
+platform hides small counts and takes out the names of people before copying a dataset
+(`catalogue.prepare`).
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable, Collection, Sequence
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from gobernar360.platform.open_data.vocabulary import PERIODICITIES, THEMES
+
+if TYPE_CHECKING:
+    from gobernar360.platform.access import RequestContext
+
+type Cell = str | int | float | Decimal | date | None
+
+# What the profile calls the types of a column, of those a dataset here may need.
+DATE, INTEGER, NUMBER, STRING = "date", "integer", "number", "string"
+COLUMN_TYPES = (DATE, INTEGER, NUMBER, STRING)
+
+# The schema takes 60 characters for a column and 100 for a title, and the profile at most
+# 1500 for a description.
+_COLUMN_NAME = re.compile(r"[a-z0-9_]{1,60}")
+_KEY = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+_KEYWORD = re.compile(r"[ 0-9a-zá-źÁ-ŹA-ZñÑ._-]+")
+MAX_KEY = 100
+MAX_TITLE = 100
+MAX_DESCRIPTION = 1500
+
+
+@dataclass(frozen=True)
+class DatasetColumn:
+    name: str
+    type: str
+    description: str
+    units: str = ""
+    # Numbers must say whether they count records (people, deliveries, complaints...): those
+    # under the municipality's threshold are left empty.
+    count: bool | None = None
+    # Texts must say where they come from: either the closed list they belong to (a fixed
+    # vocabulary, or names the municipality set up, such as its areas), never what somebody
+    # typed in a record...
+    values: Callable[[RequestContext], Collection[str]] | None = None
+    # ...or the official source named in the dataset, which already publishes them.
+    official: bool = False
+    # Names the series in the national time-series API, where it must never change; the
+    # municipality is put before it. Default: the column's name.
+    series: str = ""
+
+    def __post_init__(self) -> None:
+        if not _COLUMN_NAME.fullmatch(self.name):
+            raise ValueError(f"{self.name!r}: only a-z, 0-9 and _, up to 60 characters.")
+        if self.type not in COLUMN_TYPES:
+            raise ValueError(f"{self.name}: {self.type!r} is not one of {COLUMN_TYPES}.")
+        if (self.type in (INTEGER, NUMBER)) != (self.count is not None):
+            raise ValueError(f"{self.name}: numbers, and only they, say whether they count.")
+        if (self.type == STRING) != (self.official or self.values is not None):
+            raise ValueError(
+                f"{self.name}: texts, and only they, are of a closed list or an official source."
+            )
+
+
+@dataclass(frozen=True)
+class DatasetContent:
+    """A dataset as it stands today. Its rows follow the order of the columns."""
+
+    rows: Sequence[tuple[Cell, ...]]
+    # When the data last changed, as the data itself tells. None when there is no telling.
+    modified: datetime | None = None
+    # The days the data is about, both included.
+    temporal: tuple[date, date] | None = None
+    # For the few whose columns depend on the municipality; otherwise the declared ones.
+    columns: tuple[DatasetColumn, ...] | None = None
+
+
+@dataclass(frozen=True)
+class DatasetDefinition:
+    """Something a municipality may choose to publish: figures about many records, or what an
+    official source publishes. Never a row per person.
+
+    A dataset with a total next to its parts gives away the part that is hidden for being
+    small: leave totals out.
+    """
+
+    # Its address and identifier for good: portals that harvested it know it by this.
+    key: str
+    title: str
+    description: str
+    themes: tuple[str, ...]
+    periodicity: str
+    # Given today's date. Reads only the session's municipality, in a fixed order.
+    query: Callable[[RequestContext, date], DatasetContent]
+    columns: tuple[DatasetColumn, ...] = ()
+    keywords: tuple[str, ...] = field(default=())
+    # The official source it was copied from, if any.
+    source: str = ""
+    # The first column is the first day of each period, one row per period with none missing,
+    # and every other is a series: what the national time-series API reads.
+    time_series: bool = False
+    # Whether it also offers a description of its addresses for programs (OpenAPI).
+    api: bool = False
+
+    def __post_init__(self) -> None:
+        if not _KEY.fullmatch(self.key) or len(self.key) > MAX_KEY:
+            raise ValueError(f"{self.key!r}: lower-case words joined by hyphens.")
+        if not 0 < len(self.title) <= MAX_TITLE:
+            raise ValueError(f"{self.key}: the title takes 1 to {MAX_TITLE} characters.")
+        if not 0 < len(self.description) <= MAX_DESCRIPTION:
+            raise ValueError(
+                f"{self.key}: the description takes 1 to {MAX_DESCRIPTION} characters."
+            )
+        if not self.themes or not set(self.themes) <= THEMES.keys():
+            raise ValueError(f"{self.key}: themes are some of {', '.join(THEMES)}.")
+        if self.periodicity not in PERIODICITIES:
+            raise ValueError(f"{self.key}: {self.periodicity!r} is not in the profile.")
+        if not all(_KEYWORD.fullmatch(word) for word in self.keywords):
+            raise ValueError(f"{self.key}: keywords take letters, numbers, spaces and . _ -")
+        self.check(self.columns)
+
+    def check(self, columns: tuple[DatasetColumn, ...]) -> None:
+        """What the columns must be like, declared or worked out by the query."""
+        names = [column.name for column in columns]
+        if len(set(names)) != len(names):
+            raise ValueError(f"{self.key}: two columns have the same name.")
+        if any(column.official for column in columns) and not self.source:
+            raise ValueError(f"{self.key}: official texts need the source they come from.")
+        if self.time_series and columns:
+            index, *series = columns
+            if index.type != DATE or any(c.type not in (INTEGER, NUMBER) for c in series):
+                raise ValueError(f"{self.key}: a date first, and then only numbers.")

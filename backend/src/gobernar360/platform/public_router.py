@@ -11,14 +11,14 @@ import json
 import time
 from collections import defaultdict, deque
 from collections.abc import Callable
-from datetime import datetime
+from datetime import date, datetime
 from threading import Lock
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Path, Request, Response
 from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from gobernar360.core.config import get_settings
@@ -33,6 +33,9 @@ from gobernar360.platform.models import (
     PublicReport,
     PublicSite,
 )
+from gobernar360.platform.open_data import profile
+from gobernar360.platform.open_data.models import PublicCatalog, PublicDataset
+from gobernar360.platform.open_data.vocabulary import LICENSES, PERIODICITIES, THEMES
 
 WINDOW_SECONDS = 60
 
@@ -128,6 +131,56 @@ class PublicSiteOut(BaseModel):
     # Files of open data: each is at /datasets/{key}.
     datasets: list[PublicDatasetOut]
     reports: list[PublicReportOut]
+    # How many datasets its open-data catalogue has.
+    datasets: int
+
+
+class ColumnOut(BaseModel):
+    name: str
+    type: str
+    description: str
+    units: str = ""
+
+
+class DownloadOut(BaseModel):
+    format: Literal["csv", "json", "api"]
+    # Under the address of the public routes.
+    path: str
+    # None for the description of the API, which is written when it is asked for.
+    bytes: int | None
+
+
+class PublicDatasetOut(BaseModel):
+    key: str
+    title: str
+    description: str
+    themes: list[str]
+    periodicity: str
+    source: str
+    # First and last day the data is about, when it is about a period.
+    temporal: tuple[date, date] | None
+    # When its data last changed.
+    modified_at: datetime
+    rows: int
+    columns: list[ColumnOut]
+    downloads: list[DownloadOut]
+
+
+class LicenseOut(BaseModel):
+    name: str
+    url: str
+
+
+class PublicCatalogOut(BaseModel):
+    slug: str
+    name: str
+    kind: str
+    title: str
+    description: str
+    publisher_name: str
+    publisher_email: str
+    license: LicenseOut
+    datasets: list[PublicDatasetOut]
 
 
 def _cached(request: Request, body: bytes, media_type: str, **headers: str) -> Response:
@@ -209,6 +262,9 @@ def get_site(request: Request, db: PublicDb, slug: str) -> Response:
                 )
                 for row in reports
             ],
+            datasets=db.scalar(
+                select(func.count()).where(PublicDataset.municipality_id == site.municipality_id)
+            ),
         ),
     )
 
@@ -272,3 +328,119 @@ def get_report(
         "application/pdf",
         **{"Content-Disposition": f'inline; filename="{filename}"'},
     )
+
+
+# The open-data catalogue
+
+
+def _catalog(db: Session, slug: str) -> tuple[PublicSite, PublicCatalog, list[PublicDataset]]:
+    """A municipality's catalogue; one without datasets is an empty one, so that a portal that
+    had harvested them learns they are gone."""
+    site = _site(db, slug)
+    catalog = db.scalar(
+        select(PublicCatalog).where(PublicCatalog.municipality_id == site.municipality_id)
+    )
+    if catalog is None:
+        raise not_found()
+    datasets = db.scalars(
+        select(PublicDataset)
+        .where(PublicDataset.municipality_id == site.municipality_id)
+        .order_by(PublicDataset.position)
+    )
+    return site, catalog, list(datasets)
+
+
+def _one(db: Session, slug: str, key: str) -> tuple[PublicSite, PublicCatalog, PublicDataset]:
+    site, catalog, datasets = _catalog(db, slug)
+    dataset = next((row for row in datasets if row.dataset_key == key), None)
+    if dataset is None:
+        raise not_found()
+    return site, catalog, dataset
+
+
+def _file(name: str) -> dict[str, str]:
+    return {"Content-Disposition": f'attachment; filename="{name}"'}
+
+
+def _downloads(dataset: PublicDataset) -> list[DownloadOut]:
+    path = f"/datasets/{dataset.dataset_key}"
+    files = dataset.data["files"]
+    found = [
+        DownloadOut(format=name, path=f"{path}.{name}", bytes=files[name]["bytes"])
+        for name in ("csv", "json")
+    ]
+    if dataset.data["api"]:
+        found.append(DownloadOut(format="api", path=f"{path}/openapi.json", bytes=None))
+    return found
+
+
+# HEAD too: the national portal's tools ask for each address that way to see that it works.
+
+
+@router.head("/{slug}/data.json", include_in_schema=False)
+@router.get("/{slug}/data.json")
+def get_data_json(request: Request, db: PublicDb, slug: str) -> Response:
+    """The catalogue in the national metadata profile, for portals to harvest."""
+    site, catalog, datasets = _catalog(db, slug)
+    return _json(request, profile.catalog_file(site.slug, catalog, datasets))
+
+
+@router.get("/{slug}/datasets", response_model=PublicCatalogOut)
+def get_catalog(request: Request, db: PublicDb, slug: str) -> Response:
+    """The catalogue as the public page shows it."""
+    site, catalog, datasets = _catalog(db, slug)
+    license_ = LICENSES[catalog.license]
+    return _json(
+        request,
+        PublicCatalogOut(
+            slug=site.slug,
+            name=site.name,
+            kind=site.kind,
+            title=catalog.title,
+            description=catalog.description,
+            publisher_name=catalog.publisher_name,
+            publisher_email=catalog.publisher_email,
+            license=LicenseOut(name=license_.name, url=license_.url),
+            datasets=[
+                PublicDatasetOut(
+                    key=row.dataset_key,
+                    title=row.data["title"],
+                    description=row.data["description"],
+                    themes=[THEMES[code] for code in row.data["themes"]],
+                    periodicity=PERIODICITIES[row.data["periodicity"]],
+                    source=row.data["source"],
+                    temporal=row.data["temporal"],
+                    modified_at=row.modified_at,
+                    rows=row.data["rows"],
+                    columns=row.data["columns"],
+                    downloads=_downloads(row),
+                )
+                for row in datasets
+            ],
+        ),
+    )
+
+
+@router.head("/{slug}/datasets/{dataset_key}.csv", include_in_schema=False)
+@router.get("/{slug}/datasets/{dataset_key}.csv")
+def get_dataset_csv(request: Request, db: PublicDb, slug: str, dataset_key: str) -> Response:
+    _, _, dataset = _one(db, slug, dataset_key)
+    return _cached(request, dataset.csv, "text/csv; charset=utf-8", **_file(f"{dataset_key}.csv"))
+
+
+@router.head("/{slug}/datasets/{dataset_key}.json", include_in_schema=False)
+@router.get("/{slug}/datasets/{dataset_key}.json")
+def get_dataset_json(request: Request, db: PublicDb, slug: str, dataset_key: str) -> Response:
+    """One object per row, with the names of the columns."""
+    _, _, dataset = _one(db, slug, dataset_key)
+    return _cached(request, dataset.json, "application/json", **_file(f"{dataset_key}.json"))
+
+
+@router.head("/{slug}/datasets/{dataset_key}/openapi.json", include_in_schema=False)
+@router.get("/{slug}/datasets/{dataset_key}/openapi.json")
+def get_dataset_api(request: Request, db: PublicDb, slug: str, dataset_key: str) -> Response:
+    """How a program reads a dataset, for those that offer it."""
+    site, catalog, dataset = _one(db, slug, dataset_key)
+    if not dataset.data["api"]:
+        raise not_found()
+    return _json(request, profile.api_description(site.slug, catalog, dataset))

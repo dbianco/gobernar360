@@ -22,6 +22,7 @@ import { api } from '../../api/client'
 import { errorMessage } from '../errorMessage'
 import { indicatorLabelKey } from '../indicators/format'
 import { useAction } from '../useAction'
+import { OpenDataSection } from './OpenDataSection'
 
 interface IndicatorChoice {
   key: string
@@ -240,6 +241,7 @@ export function PublicationPage() {
               </Paper>
             ))}
           </Stack>
+          <OpenDataSection />
         </>
       )}
     </Stack>

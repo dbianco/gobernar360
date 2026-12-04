@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 
 import {
+  formatBytes,
   formatDate,
   formatDni,
   formatMoney,
@@ -61,4 +62,14 @@ it('gives today in Argentine time', () => {
 
   vi.setSystemTime(new Date('2026-01-06T03:00:00Z'))
   expect(todayIso()).toBe('2026-01-06')
+})
+
+it('writes the size of a file in the unit that suits it', () => {
+  expect(formatBytes(0)).toBe('0 B')
+  expect(formatBytes(999)).toBe('999 B')
+  expect(formatBytes(1000)).toBe('1 kB')
+  expect(formatBytes(2069)).toBe('2,1 kB')
+  expect(formatBytes(999_900)).toBe('999,9 kB')
+  expect(formatBytes(1_000_000)).toBe('1 MB')
+  expect(formatBytes(3_460_000)).toBe('3,5 MB')
 })

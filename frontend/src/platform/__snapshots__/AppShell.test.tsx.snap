@@ -214,7 +214,29 @@ Protege a las personas detrás de números chicos. 0 o 1 no oculta nada.
 Guardar
 [Qué se publica]
 Qué se publica
-Activá la página para que se vea lo que elegís."
+Activá la página para que se vea lo que elegís.
+[Datos abiertos]
+Datos abiertos
+Un catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Son cifras agregadas o datos que ya publica una fuente oficial: nunca registros de personas ni textos cargados a mano.
+Presentación del catálogo
+Título
+*
+Descripción
+*
+Lo que publica el municipio.
+Quién publica
+*
+Email de contacto
+*
+Lo ve cualquiera. Usá una casilla del municipio, no la de una persona.
+Licencia
+*
+Qué puede hacer quien use los datos. La guía nacional recomienda Creative Commons Attribution 4.0: usarlos libremente citando al municipio.
+Creative Commons Attribution 4.0
+Open Data Commons Public Domain Dedication and Licence 1.0
+Leer la licencia
+Guardar el catálogo
+Activá la página pública para que se vea lo que elegís."
 `;
 
 exports[`opens /admin/publication for a municipality administrator > screen at the start 1`] = `"[Cargando…]"`;

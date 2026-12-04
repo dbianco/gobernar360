@@ -111,6 +111,14 @@
       }
     }
   },
+  "openData": {
+    "title": "Datos abiertos de {{name}}",
+    "description": "Conjuntos de datos que la {{publisher}} publica para que cualquier persona los use y los comparta.",
+    "publisher": {
+      "municipality": "Municipalidad de {{name}}",
+      "commune": "Comuna de {{name}}"
+    }
+  },
   "email": {
     "templates": {
       "invitation": {

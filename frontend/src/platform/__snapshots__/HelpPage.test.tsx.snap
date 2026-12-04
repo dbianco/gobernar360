@@ -136,6 +136,7 @@ Informes y página pública
 Para administradores del municipio
 Informes: al terminar un mes se cierra su informe, que queda congelado. Si hay que corregirlo, se reabre y se crea una versión nueva como borrador.
 Página pública: el municipio elige qué tableros e indicadores muestra al público. Solo se publica lo que se marca, sin datos de personas y con las cantidades chicas ocultas.
+Datos abiertos: en Página pública se completa la presentación del catálogo (título, quién publica, un email de contacto y la licencia) y se elige qué conjuntos de datos ofrecer. Cada uno se descarga en CSV y JSON desde la página pública, con la fecha en que sus datos cambiaron por última vez. El historial de indicadores incluye los indicadores publicados, mes por mes, sin el mes en curso. Para que el portal nacional de datos lea el catálogo, pasale la dirección del archivo data.json.
 Avisos a vecinos
 Para administradores del municipio
 Cuando un reclamo se resuelve o se rechaza, el vecino recibe un aviso. Por defecto es un correo, si tiene email en el registro de personas.

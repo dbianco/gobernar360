@@ -5,12 +5,14 @@ and each indicator or other thing the dashboard offers (`registry.PublicContent`
 area of the budget). The copies (`public_*`) are written here, in the municipality's own
 transaction, whenever the selection changes and on every snapshot run; the public routes
 read nothing else. Removing the site row removes everything published under it.
+
+The open-data catalogue is copied with the rest (`open_data.catalogue`).
 """
 
 import logging
 import re
 import unicodedata
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from datetime import date
 from typing import Any
 
@@ -38,6 +40,8 @@ from gobernar360.platform.models import (
     PublishedIndicator,
     PublishedItem,
 )
+from gobernar360.platform.open_data import catalogue
+from gobernar360.platform.open_data.models import PublishedDataset
 from gobernar360.platform.report_pdf import ReportDocument, render_report
 
 LIGHT_MONTHS = 12
@@ -297,8 +301,12 @@ def _copy_report(ctx: RequestContext, settings: PublicSettings, report: MonthlyR
 def forget_dashboards(ctx: RequestContext, keep: set[str]) -> None:
     """Drop what was chosen to publish of every dashboard not in `keep`: one the operator
     disables must not come back on the public page by itself when it is enabled again."""
-    for model in (PublishedIndicator, PublishedItem, PublishedDashboard):
-        ctx.db.execute(delete(model).where(model.dashboard_key.not_in(keep)))
+    for model in (PublishedIndicator, PublishedItem, PublishedDashboard, PublishedDataset):
+        # The platform's own datasets belong to no dashboard. They have to be said to stay: when
+        # `keep` is empty, "not in it" is true of them too.
+        ctx.db.execute(
+            delete(model).where(model.dashboard_key.is_not(None), model.dashboard_key.not_in(keep))
+        )
     ctx.db.flush()
 
 
@@ -329,12 +337,16 @@ def refresh_site(ctx: RequestContext, today: date) -> None:
         )
     ):
         _copy_report(ctx, settings, report)
-    db.flush()
+    _copy_datasets(ctx, settings, today)
+
+
+def _copy_datasets(ctx: RequestContext, settings: PublicSettings, today: date) -> None:
+    catalogue.copy(ctx, settings.small_count_threshold, today, person_finder(ctx))
 
 
 def refresh_indicators(ctx: RequestContext, today: date) -> None:
-    """Rewrite the published lights and indicators after new snapshots. A change of what is
-    published needs `refresh_site`, which also renders the published reports again."""
+    """Rewrite the published lights, indicators and datasets after new snapshots. A change of
+    what is published needs `refresh_site`, which also renders the published reports again."""
     settings = settings_of(ctx)
     if settings is None or not settings.enabled or _site(ctx) is None:
         return
@@ -344,7 +356,15 @@ def refresh_indicators(ctx: RequestContext, today: date) -> None:
         # Somebody may have joined the registry with the name of something already published.
         if module.public_content is not None:
             _copy_or_withdraw(ctx, module)
+    _copy_datasets(ctx, settings, today)
     ctx.db.flush()
+
+
+def refresh_datasets(ctx: RequestContext, today: date) -> None:
+    """Rewrite the open-data catalogue, when what it offers or the data behind it changed."""
+    settings = settings_of(ctx)
+    if settings is not None and settings.enabled and _site(ctx) is not None:
+        _copy_datasets(ctx, settings, today)
 
 
 def _normalized(text: str) -> str:
@@ -357,42 +377,58 @@ def _normalized(text: str) -> str:
 _DIGIT_RUNS = re.compile(r"\d+(?:[.\- ]\d+)*")
 
 
-def _has_document(text: str, dni: str) -> bool:
-    """Whether the digits of `dni` appear as whole groups of digits, one after another."""
+def _documents_in(text: str, longest: int) -> Iterator[str]:
+    """Every number of up to `longest` digits a text has as whole groups of digits, one after
+    another."""
     for run in _DIGIT_RUNS.findall(text):
         groups = re.split(r"[.\- ]", run)
         for start in range(len(groups)):
             joined = ""
             for group in groups[start:]:
                 joined += group
-                if joined == dni:
-                    return True
-                if len(joined) >= len(dni):
+                if len(joined) > longest:
                     break
-    return False
+                yield joined
 
 
 def names_anybody(ctx: RequestContext, texts: Iterable[str]) -> bool:
-    """Whether any of the texts has a document number or the name of someone in the registry:
-    their last name next to any of their first names, in either order."""
-    checked = {text: f" {_normalized(text)} " for text in texts if text.strip()}
-    if not checked:
-        return False
+    """Whether any of the texts names somebody of the registry (`person_finder`, read once)."""
+    names_someone = person_finder(ctx)
+    return any(names_someone(text) for text in texts if text.strip())
+
+
+def person_finder(ctx: RequestContext) -> Callable[[str], bool]:
+    """Tells whether a text has a document number or the name of someone in the registry:
+    their last name next to any of their first names, in either order. The registry is read
+    once, here, for however many texts are asked about."""
+    documents: set[str] = set()
+    names: set[str] = set()
     for first_name, last_name, dni, cuil in ctx.db.execute(
         select(Person.first_name, Person.last_name, Person.dni, Person.cuil)
     ):
-        last = _normalized(last_name)
-        names = [
-            name
-            for first in _normalized(first_name).split()
-            for name in (f" {first} {last} ", f" {last} {first} ")
-        ]
-        for text, words in checked.items():
-            if any(document and _has_document(text, document) for document in (dni, cuil)):
-                return True
-            if any(name in words for name in names):
-                return True
-    return False
+        documents.update(document for document in (dni, cuil) if document)
+        if last := _normalized(last_name):
+            for first in _normalized(first_name).split():
+                names.update((f"{first} {last}", f"{last} {first}"))
+    longest_document = max(map(len, documents), default=0)
+    longest_name = max((len(name.split()) for name in names), default=0)
+
+    def names_someone(text: str) -> bool:
+        if any(number in documents for number in _documents_in(text, longest_document)):
+            return True
+        words = _normalized(text).split()
+        return any(
+            " ".join(words[start : start + length]) in names
+            for start in range(len(words))
+            for length in range(2, longest_name + 1)
+        )
+
+    return names_someone
+
+
+def names_a_person(ctx: RequestContext, text: str) -> bool:
+    """Whether a text names somebody of the registry. For many texts, use `person_finder`."""
+    return person_finder(ctx)(text)
 
 
 def names_a_person(ctx: RequestContext, text: str) -> bool:

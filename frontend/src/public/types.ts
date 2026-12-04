@@ -104,4 +104,35 @@ export interface PublicSite {
   contents: { budget?: { budgets: PublicBudget[] }; procurement?: { tenders: PublicTender[] } }
   datasets: PublicDataset[]
   reports: { year: number; month: number; version: number; closed_at: string }[]
+  /** How many datasets its open-data catalogue has. */
+  datasets: number
+}
+
+export interface PublicDataset {
+  key: string
+  title: string
+  description: string
+  themes: string[]
+  periodicity: string
+  source: string
+  /** First and last day the data is about, when it is about a period. */
+  temporal: [string, string] | null
+  /** When its data last changed. */
+  modified_at: string
+  rows: number
+  columns: { name: string; type: string; description: string; units: string }[]
+  /** `path` is under the address of the public routes; the API's description has no size. */
+  downloads: { format: 'csv' | 'json' | 'api'; path: string; bytes: number | null }[]
+}
+
+export interface PublicCatalog {
+  slug: string
+  name: string
+  kind: 'municipality' | 'commune'
+  title: string
+  description: string
+  publisher_name: string
+  publisher_email: string
+  license: { name: string; url: string }
+  datasets: PublicDataset[]
 }

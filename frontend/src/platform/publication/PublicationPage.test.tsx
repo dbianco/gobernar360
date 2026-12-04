@@ -6,6 +6,7 @@ import { makeMe } from '../../test/fixtures'
 import { renderApp, t } from '../../test/render'
 import { mockApi, mockApiError } from '../../test/server'
 import { PublicationPage } from './PublicationPage'
+import { makeOpenData } from './testData'
 
 const STATE = {
   enabled: true,
@@ -70,6 +71,7 @@ const dashboard = (key: string) =>
 
 function renderPublication() {
   mockApi('get', '/publication', STATE)
+  mockApi('get', '/publication/open-data', makeOpenData())
   renderApp(<PublicationPage />, { me: makeMe({ isAdmin: true }) })
 }
 
