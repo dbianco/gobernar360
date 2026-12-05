@@ -1,0 +1,714 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`corrects what a resource was expected to bring and what it brought > screen at the end 1`] = `
+"Corregir importes
+1.01 · Pavimento (presupuesto 2026)
+Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
+Importe estimado para el año
+*
+Mes
+[Qué significa Mes]
+Mes del año.
+Estimado
+[Qué significa Estimado]
+Lo de ese mes, no lo acumulado.
+Recaudado
+[Qué significa Recaudado]
+Lo de ese mes, no lo acumulado.
+Enero
+[Estimado de enero]
+[Recaudado de enero]
+Febrero
+[Estimado de febrero]
+[Recaudado de febrero]
+Marzo
+[Estimado de marzo]
+[Recaudado de marzo]
+Abril
+[Estimado de abril]
+[Recaudado de abril]
+Mayo
+[Estimado de mayo]
+[Recaudado de mayo]
+Junio
+[Estimado de junio]
+[Recaudado de junio]
+Julio
+[Estimado de julio]
+[Recaudado de julio]
+Agosto
+[Estimado de agosto]
+[Recaudado de agosto]
+Septiembre
+[Estimado de septiembre]
+[Recaudado de septiembre]
+Octubre
+[Estimado de octubre]
+[Recaudado de octubre]
+Noviembre
+[Estimado de noviembre]
+[Recaudado de noviembre]
+Diciembre
+[Estimado de diciembre]
+[Recaudado de diciembre]
+(Todavía no empezó)
+Total del año
+$ 170,00
+$ 500,00
+[Cómo queda]
+Ejecución (recaudado)
+50 %
+antes 40 %
+Queda por recaudar
+$ 500,00
+antes $ 600,00
+Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Cancelar
+Guardar"
+`;
+
+exports[`corrects what a resource was expected to bring and what it brought > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;
+
+exports[`does not send what is not an amount > screen at the end 1`] = `
+"Corregir importes
+1.01 · Pavimento (presupuesto 2026)
+Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
+Importe aprobado
+*
+Además tiene $ 200,00 en modificaciones, que se cargan en la ficha de la partida.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+[Comprometido de enero]
+[Pagado de enero]
+No es un importe. Escribilo, por ejemplo, 1.234,56.
+Febrero
+[Comprometido de febrero]
+[Pagado de febrero]
+Marzo
+[Comprometido de marzo]
+[Pagado de marzo]
+Abril
+[Comprometido de abril]
+[Pagado de abril]
+Mayo
+[Comprometido de mayo]
+[Pagado de mayo]
+Junio
+[Comprometido de junio]
+[Pagado de junio]
+Julio
+[Comprometido de julio]
+[Pagado de julio]
+Agosto
+[Comprometido de agosto]
+[Pagado de agosto]
+Septiembre
+[Comprometido de septiembre]
+[Pagado de septiembre]
+Octubre
+[Comprometido de octubre]
+[Pagado de octubre]
+Noviembre
+[Comprometido de noviembre]
+[Pagado de noviembre]
+Diciembre
+[Comprometido de diciembre]
+(Todavía no empezó)
+[Pagado de diciembre]
+(Todavía no empezó)
+Total del año
+—
+—
+[Cómo queda]
+Ejecución (comprometido)
+—
+antes 50 %
+Pagado (%)
+—
+antes 25 %
+Queda por comprometer
+—
+antes $ 600,00
+Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Cancelar
+Guardar"
+`;
+
+exports[`does not send what is not an amount > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;
+
+exports[`keeps what was typed when it was not saved > screen at the end 1`] = `
+"Corregir importes
+1.01 · Pavimento (presupuesto 2026)
+Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
+No tenés permiso para realizar esta acción.
+Importe aprobado
+*
+Además tiene $ 200,00 en modificaciones, que se cargan en la ficha de la partida.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+[Comprometido de enero]
+[Pagado de enero]
+Febrero
+[Comprometido de febrero]
+[Pagado de febrero]
+Marzo
+[Comprometido de marzo]
+[Pagado de marzo]
+Abril
+[Comprometido de abril]
+[Pagado de abril]
+Mayo
+[Comprometido de mayo]
+[Pagado de mayo]
+Junio
+[Comprometido de junio]
+[Pagado de junio]
+Julio
+[Comprometido de julio]
+[Pagado de julio]
+Agosto
+[Comprometido de agosto]
+[Pagado de agosto]
+Septiembre
+[Comprometido de septiembre]
+[Pagado de septiembre]
+Octubre
+[Comprometido de octubre]
+[Pagado de octubre]
+Noviembre
+[Comprometido de noviembre]
+[Pagado de noviembre]
+Diciembre
+[Comprometido de diciembre]
+(Todavía no empezó)
+[Pagado de diciembre]
+(Todavía no empezó)
+Total del año
+$ 600,25
+$ 300,00
+[Cómo queda]
+Ejecución (comprometido)
+292,8 %
+antes 50 %
+Pagado (%)
+146,3 %
+antes 25 %
+Queda por comprometer
+-$ 395,25
+antes $ 600,00
+Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Cancelar
+Guardar"
+`;
+
+exports[`keeps what was typed when it was not saved > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;
+
+exports[`lets the months of 2025 be executed: true > screen at the end 1`] = `
+"Corregir importes
+1.01 · Pavimento (presupuesto 2025)
+Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
+Importe aprobado
+*
+Además tiene $ 200,00 en modificaciones, que se cargan en la ficha de la partida.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+[Comprometido de enero]
+[Pagado de enero]
+Febrero
+[Comprometido de febrero]
+[Pagado de febrero]
+Marzo
+[Comprometido de marzo]
+[Pagado de marzo]
+Abril
+[Comprometido de abril]
+[Pagado de abril]
+Mayo
+[Comprometido de mayo]
+[Pagado de mayo]
+Junio
+[Comprometido de junio]
+[Pagado de junio]
+Julio
+[Comprometido de julio]
+[Pagado de julio]
+Agosto
+[Comprometido de agosto]
+[Pagado de agosto]
+Septiembre
+[Comprometido de septiembre]
+[Pagado de septiembre]
+Octubre
+[Comprometido de octubre]
+[Pagado de octubre]
+Noviembre
+[Comprometido de noviembre]
+[Pagado de noviembre]
+Diciembre
+[Comprometido de diciembre]
+[Pagado de diciembre]
+Total del año
+$ 600,25
+$ 300,00
+[Cómo queda]
+Ejecución (comprometido)
+50 %
+Pagado (%)
+25 %
+Queda por comprometer
+$ 599,75
+antes $ 600,00
+Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Cancelar
+Guardar"
+`;
+
+exports[`lets the months of 2025 be executed: true > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;
+
+exports[`lets the months of 2027 be executed: false > screen at the end 1`] = `
+"Corregir importes
+1.01 · Pavimento (presupuesto 2027)
+Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
+Importe aprobado
+*
+Además tiene $ 200,00 en modificaciones, que se cargan en la ficha de la partida.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+[Comprometido de enero]
+(Todavía no empezó)
+[Pagado de enero]
+(Todavía no empezó)
+Febrero
+[Comprometido de febrero]
+(Todavía no empezó)
+[Pagado de febrero]
+(Todavía no empezó)
+Marzo
+[Comprometido de marzo]
+(Todavía no empezó)
+[Pagado de marzo]
+(Todavía no empezó)
+Abril
+[Comprometido de abril]
+(Todavía no empezó)
+[Pagado de abril]
+(Todavía no empezó)
+Mayo
+[Comprometido de mayo]
+(Todavía no empezó)
+[Pagado de mayo]
+(Todavía no empezó)
+Junio
+[Comprometido de junio]
+(Todavía no empezó)
+[Pagado de junio]
+(Todavía no empezó)
+Julio
+[Comprometido de julio]
+(Todavía no empezó)
+[Pagado de julio]
+(Todavía no empezó)
+Agosto
+[Comprometido de agosto]
+(Todavía no empezó)
+[Pagado de agosto]
+(Todavía no empezó)
+Septiembre
+[Comprometido de septiembre]
+(Todavía no empezó)
+[Pagado de septiembre]
+(Todavía no empezó)
+Octubre
+[Comprometido de octubre]
+(Todavía no empezó)
+[Pagado de octubre]
+(Todavía no empezó)
+Noviembre
+[Comprometido de noviembre]
+(Todavía no empezó)
+[Pagado de noviembre]
+(Todavía no empezó)
+Diciembre
+[Comprometido de diciembre]
+(Todavía no empezó)
+[Pagado de diciembre]
+(Todavía no empezó)
+Total del año
+$ 600,25
+$ 300,00
+[Cómo queda]
+Ejecución (comprometido)
+50 %
+Pagado (%)
+25 %
+Queda por comprometer
+$ 599,75
+antes $ 600,00
+Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Cancelar
+Guardar"
+`;
+
+exports[`lets the months of 2027 be executed: false > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;
+
+exports[`says why a line cannot be corrected > screen at the end 1`] = `
+"Corregir importes
+No se encontró el registro."
+`;
+
+exports[`says why a line cannot be corrected > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;
+
+exports[`sends nothing when nothing changed > screen at the end 1`] = `
+"Corregir importes
+1.01 · Pavimento (presupuesto 2026)
+Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
+Importe aprobado
+*
+Además tiene $ 200,00 en modificaciones, que se cargan en la ficha de la partida.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+[Comprometido de enero]
+[Pagado de enero]
+Febrero
+[Comprometido de febrero]
+[Pagado de febrero]
+Marzo
+[Comprometido de marzo]
+[Pagado de marzo]
+Abril
+[Comprometido de abril]
+[Pagado de abril]
+Mayo
+[Comprometido de mayo]
+[Pagado de mayo]
+Junio
+[Comprometido de junio]
+[Pagado de junio]
+Julio
+[Comprometido de julio]
+[Pagado de julio]
+Agosto
+[Comprometido de agosto]
+[Pagado de agosto]
+Septiembre
+[Comprometido de septiembre]
+[Pagado de septiembre]
+Octubre
+[Comprometido de octubre]
+[Pagado de octubre]
+Noviembre
+[Comprometido de noviembre]
+[Pagado de noviembre]
+Diciembre
+[Comprometido de diciembre]
+(Todavía no empezó)
+[Pagado de diciembre]
+(Todavía no empezó)
+Total del año
+$ 600,25
+$ 300,00
+[Cómo queda]
+Ejecución (comprometido)
+50 %
+Pagado (%)
+25 %
+Queda por comprometer
+$ 599,75
+antes $ 600,00
+Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Cancelar
+Guardar"
+`;
+
+exports[`sends nothing when nothing changed > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;
+
+exports[`sends only what was corrected > screen at the end 1`] = `
+"Corregir importes
+1.01 · Pavimento (presupuesto 2026)
+Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
+Importe aprobado
+*
+Además tiene $ 200,00 en modificaciones, que se cargan en la ficha de la partida.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+[Comprometido de enero]
+[Pagado de enero]
+Febrero
+[Comprometido de febrero]
+[Pagado de febrero]
+Marzo
+[Comprometido de marzo]
+[Pagado de marzo]
+Abril
+[Comprometido de abril]
+[Pagado de abril]
+Mayo
+[Comprometido de mayo]
+[Pagado de mayo]
+Junio
+[Comprometido de junio]
+[Pagado de junio]
+Julio
+[Comprometido de julio]
+[Pagado de julio]
+Agosto
+[Comprometido de agosto]
+[Pagado de agosto]
+Septiembre
+[Comprometido de septiembre]
+[Pagado de septiembre]
+Octubre
+[Comprometido de octubre]
+[Pagado de octubre]
+Noviembre
+[Comprometido de noviembre]
+[Pagado de noviembre]
+Diciembre
+[Comprometido de diciembre]
+(Todavía no empezó)
+[Pagado de diciembre]
+(Todavía no empezó)
+Total del año
+-$ 5,10
+$ 300,00
+[Cómo queda]
+Ejecución (comprometido)
+-0,4 %
+antes 50 %
+Pagado (%)
+20,9 %
+antes 25 %
+Queda por comprometer
+$ 1.439,66
+antes $ 600,00
+Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Cancelar
+Guardar"
+`;
+
+exports[`sends only what was corrected > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;
+
+exports[`shows the amounts of a line and what comes out of them > screen at the end 1`] = `
+"Corregir importes
+1.01 · Pavimento (presupuesto 2026)
+Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
+Importe aprobado
+*
+Además tiene $ 200,00 en modificaciones, que se cargan en la ficha de la partida.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+[Comprometido de enero]
+[Pagado de enero]
+Febrero
+[Comprometido de febrero]
+[Pagado de febrero]
+Marzo
+[Comprometido de marzo]
+[Pagado de marzo]
+Abril
+[Comprometido de abril]
+[Pagado de abril]
+Mayo
+[Comprometido de mayo]
+[Pagado de mayo]
+Junio
+[Comprometido de junio]
+[Pagado de junio]
+Julio
+[Comprometido de julio]
+[Pagado de julio]
+Agosto
+[Comprometido de agosto]
+[Pagado de agosto]
+Septiembre
+[Comprometido de septiembre]
+[Pagado de septiembre]
+Octubre
+[Comprometido de octubre]
+[Pagado de octubre]
+Noviembre
+[Comprometido de noviembre]
+[Pagado de noviembre]
+Diciembre
+[Comprometido de diciembre]
+(Todavía no empezó)
+[Pagado de diciembre]
+(Todavía no empezó)
+Total del año
+$ 600,25
+$ 300,00
+[Cómo queda]
+Ejecución (comprometido)
+50 %
+Pagado (%)
+25 %
+Queda por comprometer
+$ 599,75
+antes $ 600,00
+Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Cancelar
+Guardar"
+`;
+
+exports[`shows the amounts of a line and what comes out of them > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;
+
+exports[`works the percentages out again while an amount is corrected > screen at the end 1`] = `
+"Corregir importes
+1.01 · Pavimento (presupuesto 2026)
+Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
+Importe aprobado
+*
+Además tiene $ 200,00 en modificaciones, que se cargan en la ficha de la partida.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+[Comprometido de enero]
+[Pagado de enero]
+Febrero
+[Comprometido de febrero]
+Se lee $ 100,50
+[Pagado de febrero]
+Marzo
+[Comprometido de marzo]
+[Pagado de marzo]
+Abril
+[Comprometido de abril]
+[Pagado de abril]
+Mayo
+[Comprometido de mayo]
+[Pagado de mayo]
+Junio
+[Comprometido de junio]
+[Pagado de junio]
+Julio
+[Comprometido de julio]
+[Pagado de julio]
+Agosto
+[Comprometido de agosto]
+[Pagado de agosto]
+Septiembre
+[Comprometido de septiembre]
+[Pagado de septiembre]
+Octubre
+[Comprometido de octubre]
+[Pagado de octubre]
+Noviembre
+[Comprometido de noviembre]
+[Pagado de noviembre]
+Diciembre
+[Comprometido de diciembre]
+(Todavía no empezó)
+[Pagado de diciembre]
+(Todavía no empezó)
+Total del año
+$ 700,75
+$ 600,00
+[Cómo queda]
+Ejecución (comprometido)
+350,4 %
+antes 50 %
+Pagado (%)
+300 %
+antes 25 %
+Queda por comprometer
+-$ 500,75
+antes $ 600,00
+Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Cancelar
+Guardar"
+`;
+
+exports[`works the percentages out again while an amount is corrected > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;

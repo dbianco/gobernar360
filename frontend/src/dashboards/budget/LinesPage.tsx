@@ -21,6 +21,7 @@ import {
   useClassifications,
   useLines,
 } from './api'
+import { AmountsModal } from './AmountsModal'
 import { BudgetForm } from './BudgetForm'
 import { LineForm } from './LineForm'
 import { type Budget, type Classification, LINE_KINDS } from './types'
@@ -33,8 +34,9 @@ function areasOf(classifications: Classification[] | undefined): Classification 
     .sort((a, b) => a.level - b.level)[0]
 }
 
-function LinesTable({ budget }: { budget: Budget }) {
+function LinesTable({ budget, canEdit }: { budget: Budget; canEdit: boolean }) {
   const { t } = useTranslation()
+  const [correcting, setCorrecting] = useState<string | null>(null)
   const { params, setParams } = useShownBudget()
   const [q, setQuery] = useState('')
   const paging = usePaging('budget.lines')
@@ -114,6 +116,7 @@ function LinesTable({ budget }: { budget: Budget }) {
                 <HelpTh help={help('figures.available')} ta="right">
                   {t('budget.figures.available')}
                 </HelpTh>
+                {canEdit && <Table.Th />}
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
@@ -142,6 +145,19 @@ function LinesTable({ budget }: { budget: Budget }) {
                   <Table.Td ta="right">{money(line.figures.current)}</Table.Td>
                   <Table.Td ta="right">{formatRatio(line.figures.executed_ratio)}</Table.Td>
                   <Table.Td ta="right">{money(line.figures.available)}</Table.Td>
+                  {canEdit && (
+                    <Table.Td ta="right">
+                      <Button
+                        size="compact-xs"
+                        variant="default"
+                        miw="max-content"
+                        aria-label={t('budget.amounts.editNamed', { name: line.name })}
+                        onClick={() => setCorrecting(line.id)}
+                      >
+                        {t('budget.amounts.edit')}
+                      </Button>
+                    </Table.Td>
+                  )}
                 </Table.Tr>
               ))}
             </Table.Tbody>
@@ -149,6 +165,7 @@ function LinesTable({ budget }: { budget: Budget }) {
         </Table.ScrollContainer>
       )}
       {lines.data && <Pager {...paging.pager(lines.data.total)} />}
+      <AmountsModal lineId={correcting} onClose={() => setCorrecting(null)} />
     </Stack>
   )
 }
@@ -219,7 +236,7 @@ export function LinesPage() {
         </Group>
       </Group>
       {budgets.data?.length === 0 && <Text c="dimmed">{t('budget.summary.emptyTitle')}</Text>}
-      {budget && <LinesTable key={budget.id} budget={budget} />}
+      {budget && <LinesTable key={budget.id} budget={budget} canEdit={canEdit} />}
       <Modal
         opened={open === 'new' || open === 'edit'}
         onClose={close}

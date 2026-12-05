@@ -3066,6 +3066,8 @@
           "En \"Cargar archivos\" se suben las planillas del municipio: una con las partidas aprobadas del año y otra con la ejecución de cada mes. Cada una tiene su planilla modelo, pero no hace falta usarla: se puede subir la propia y decir qué columna es cada dato.",
           "Antes de cargar se ve qué pasaría con cada fila y los totales para comparar con el papel. Las filas con problemas se rechazan con su motivo y se pueden descargar para corregirlas. Cargar dos veces el mismo archivo no duplica nada, y una carga se puede deshacer mientras nadie haya cambiado después lo que trajo.",
           "Si los importes de la planilla son acumulados desde enero, elegí esa opción al cargarla: la plataforma guarda lo de cada mes.",
+          "Si un importe quedó mal, por ejemplo por una coma o un punto en la planilla, quien tiene nivel de carga puede corregirlo desde \"Partidas\" con \"Corregir importes\": lo aprobado y lo de cada mes, todo junto. Los porcentajes se calculan con esos importes, así que se corrigen solos.",
+          "La ficha de cada partida tiene su historial: quién la cambió, cuándo, si fue a mano o con un archivo, y qué valores tenía antes y después.",
           "Las modificaciones del año (aumentos y recortes) se cargan en la ficha de cada partida, con su fecha y la norma que las decidió. El presupuesto vigente es lo aprobado más esas modificaciones.",
           "Un proyecto puede decir de qué partida sale su plata: se elige al editar el proyecto, si tenés acceso a los dos tableros.",
           "En \"Página pública\" quien administra el municipio elige qué se publica del presupuesto: los años, las áreas y qué se muestra de ellas (el presupuesto ciudadano, lo aprobado por área y la ejecución por trimestre). Lo que no se elige no aparece, ni se puede deducir de un total."
@@ -3260,7 +3262,6 @@
       "estimatedYear": "Estimado para el año",
       "months": "Ejecución mensual",
       "monthsHint": "Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.",
-      "editMonth": "Editar {{month}}",
       "month": "Mes",
       "phaseOf": "{{phase}} de {{month}}",
       "modifications": "Modificaciones",
@@ -3339,7 +3340,58 @@
         "name": "Nombre de la entrada.",
         "description": "Qué hace, en palabras simples: se ve en el presupuesto ciudadano.",
         "cofog": "División de la clasificación internacional de funciones del gobierno."
+      },
+      "history": {
+        "when": "Fecha y hora del cambio.",
+        "who": "La persona que lo hizo.",
+        "how": "A mano desde la pantalla, con una planilla, o al deshacer una planilla.",
+        "what": "Cada dato, con el valor anterior y el nuevo."
       }
+    },
+    "amounts": {
+      "edit": "Corregir importes",
+      "editNamed": "Corregir los importes de {{name}}",
+      "title": "Corregir importes",
+      "of": "{{code}} · {{name}} (presupuesto {{year}})",
+      "intro": "Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.",
+      "modifications": "Además tiene {{amount}} en modificaciones, que se cargan en la ficha de la partida.",
+      "total": "Total del año",
+      "result": "Cómo queda",
+      "ratioHint": "Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.",
+      "was": "antes {{value}}",
+      "reads": "Se lee {{amount}}",
+      "invalid": "No es un importe. Escribilo, por ejemplo, 1.234,56.",
+      "tooManyDecimals": "Tiene más de dos decimales.",
+      "negative": "No puede ser negativo.",
+      "future": "Todavía no empezó"
+    },
+    "history": {
+      "title": "Historial de cambios",
+      "hint": "Quién cambió la partida, cuándo, cómo y qué valores tenía antes.",
+      "empty": "Todavía no hay cambios registrados.",
+      "when": "Cuándo",
+      "who": "Quién",
+      "how": "Cómo",
+      "what": "Qué cambió",
+      "sources": {
+        "manual": "A mano",
+        "import": "Con el archivo {{file}}",
+        "undo": "Al deshacer el archivo {{file}}"
+      },
+      "created": "Se agregó la partida",
+      "fields": {
+        "code": "Código",
+        "name": "Nombre",
+        "approved": "Aprobado",
+        "estimatedYear": "Estimado para el año",
+        "modification": "Modificación"
+      },
+      "change": "{{what}}: {{before}} → {{after}}",
+      "began": "{{what}}: {{after}}",
+      "nothing": "sin dato",
+      "more_one": "Ver {{count}} cambio más",
+      "more_other": "Ver {{count}} cambios más",
+      "less": "Ver menos"
     }
   },
   "imports": {

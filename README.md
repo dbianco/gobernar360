@@ -517,6 +517,13 @@ The municipality's budget of each year, its monthly execution and what of it is 
   against it. A line is *exceeded* when it committed more than it has.
 - **Loading** is from the municipality's own spreadsheets (see below): the lines of a year, and
   their monthly execution. If the amounts are the year to date, say so when loading the file.
+- **Correcting amounts.** With the *editor* level, *Partidas* → *Corregir importes* (or the line's
+  page) changes the approved amount and any month together. Decimals may be typed with a comma or
+  a dot and the form says how it read them. Percentages are never typed: they are worked out from
+  the amounts, and the form shows what they become.
+- **History.** The line's page lists every change, whoever sees the dashboard may read it: who,
+  when, whether by hand, with a file or undoing one, and each value before and after. It goes when
+  its line is deleted.
 - **Public page.** Nothing is shown until the administrator chooses at least a year, a view (the
   citizen's budget, the approved budget by area, the execution by quarter) and an area. Only the
   chosen areas are added up and the page says when some are missing. A text that names somebody of

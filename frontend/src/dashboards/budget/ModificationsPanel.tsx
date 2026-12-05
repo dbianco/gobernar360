@@ -6,7 +6,9 @@ import { useConfirm } from '../../platform/confirmContext'
 import { DateField } from '../../platform/DateField'
 import { formatDate, formatMoney } from '../../platform/format'
 import { HelpTh } from '../../platform/HelpTh'
+import { amountText, readAmount } from './amounts'
 import { send, useAction } from './api'
+import { MoneyInput } from './MoneyInput'
 import type { LineDetail, Modification } from './types'
 
 function ModificationForm(props: {
@@ -18,13 +20,14 @@ function ModificationForm(props: {
   const { line, modification } = props
   const action = useAction()
   const [date, setDate] = useState(modification?.date ?? '')
-  const [amount, setAmount] = useState(modification?.amount ?? '')
+  const [amount, setAmount] = useState(amountText(modification?.amount ?? null))
   const [reference, setReference] = useState(modification?.reference ?? '')
   const label = (key: string) => t(`budget.line.${key}`)
 
   async function submit(event: FormEvent) {
     event.preventDefault()
-    const body = { date, amount, reference }
+    const reading = readAmount(amount)
+    const body = { date, amount: 'amount' in reading ? reading.amount : amount, reference }
     const saved = await action.run(() =>
       modification
         ? send('PUT', `/modifications/${modification.id}`, body)
@@ -45,14 +48,14 @@ function ModificationForm(props: {
           value={date}
           onChange={setDate}
         />
-        <TextInput
+        <MoneyInput
           label={label('amount')}
           description={label('amountHint')}
-          type="number"
-          step="0.01"
+          currency={line.currency}
+          allowNegative
           required
           value={amount}
-          onChange={(event) => setAmount(event.currentTarget.value)}
+          onChange={setAmount}
         />
         <TextInput
           label={label('reference')}

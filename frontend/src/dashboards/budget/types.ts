@@ -47,7 +47,7 @@ export interface Budget {
   ordinance: string
 }
 
-/** Amounts are decimals as text, e.g. "1500.00": they are never added up here. */
+/** Amounts are decimals as text, e.g. "1500.00": `amounts.ts` adds them up in cents. */
 export interface Figures {
   approved: string
   modifications: string
@@ -85,6 +85,26 @@ export type MonthAmounts = { month: number } & Record<Phase, string | null>
 export interface LineDetail extends Line {
   modifications: Modification[]
   months: MonthAmounts[]
+}
+
+/** One value of a line, before and after, as text; null when there was none. */
+export interface LineChange {
+  field: 'code' | 'name' | 'approved' | 'category' | 'modification' | Phase
+  /** The month's number, or the classification's name. */
+  detail: string
+  before: string | null
+  after: string | null
+}
+
+export interface LineEvent {
+  id: string
+  happened_at: string
+  author: string
+  source: 'manual' | 'import' | 'undo'
+  file_name: string
+  /** Whether it is how the line began. */
+  created: boolean
+  changes: LineChange[]
 }
 
 /** The lines of one entry of a classification, together; null id, those without one. */

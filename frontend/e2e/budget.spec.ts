@@ -160,6 +160,45 @@ test('a project is charged to a line, which only whoever sees the budget can ope
   await logout(page)
 })
 
+test('an amount that went in wrong is corrected, and the line says who did it', async ({ page }) => {
+  await login(page, 'admin@noetinger.test')
+  await openBudget(page, 'Partidas')
+  // The summary has a year to choose too.
+  await expect(page.getByRole('button', { name: 'Agregar partida' })).toBeVisible()
+  // Last year's: its months are over whenever this runs.
+  const line = row(page, '01.20.01')
+  const thisYear = await line.textContent()
+  await page.getByLabel('Presupuesto', { exact: true }).selectOption(String(year - 1))
+  await expect(line).not.toHaveText(thisYear!)
+  await line.getByRole('button', { name: /^Corregir los importes de / }).click()
+  const dialog = page.getByRole('dialog', { name: 'Corregir importes' })
+  const approved = dialog.getByRole('textbox', { name: 'Importe aprobado' })
+  const paid = dialog.getByRole('textbox', { name: 'Pagado de enero' })
+  await expect(dialog.getByText(`(presupuesto ${year - 1})`)).toBeVisible()
+  const before = { approved: await approved.inputValue(), paid: await paid.inputValue() }
+
+  // A dot meant as the decimal comma is seen before it is saved.
+  await paid.fill('1.234')
+  await expect(dialog.getByText(/^Se lee \$\s1\.234,00$/)).toBeVisible()
+  await paid.fill('1234.5')
+  await approved.fill('1,000,000,000.25')
+  const result = dialog.getByRole('region', { name: 'Cómo queda' })
+  await expect(result.getByText(/^antes .* %$/)).toHaveCount(2)
+  const ratio = (await result.getByText(/^[\d,]+ %$/).first().textContent())!
+  await dialog.getByRole('button', { name: 'Guardar' }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(line).toContainText(ratio)
+
+  await line.getByRole('link', { name: '01.20.01' }).click()
+  const change = page
+    .getByRole('region', { name: 'Historial de cambios' })
+    .getByRole('row', { name: /A mano/ })
+  await expect(change).toContainText('Admin')
+  await expect(change).toContainText(`Aprobado: $ ${before.approved} → $ 1.000.000.000,25`)
+  await expect(change).toContainText(`Pagado de enero: $ ${before.paid} → $ 1.234,50`)
+  await expect(page.getByRole('row', { name: /^Enero/ })).toContainText('1.234,50')
+})
+
 test('a viewer reads the budget and loads nothing', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
   await openBudget(page)
@@ -168,6 +207,7 @@ test('a viewer reads the budget and loads nothing', async ({ page }) => {
   await page.getByRole('tab', { name: 'Partidas' }).click()
   await expect(page.getByRole('link', { name: '01.20.01' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Agregar partida' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^Corregir los importes/ })).toHaveCount(0)
   await page.goto('/d/budget/load')
   await expect(page.getByText('No tenés acceso')).toBeVisible()
 })

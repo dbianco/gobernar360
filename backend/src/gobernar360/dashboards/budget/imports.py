@@ -18,6 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import raiseload
 
 from gobernar360.core.errors import validation_error
+from gobernar360.dashboards.budget import history
 from gobernar360.dashboards.budget.access import KEY
 from gobernar360.dashboards.budget.budgets_router import is_future
 from gobernar360.dashboards.budget.classifications_router import all_classifications
@@ -49,6 +50,7 @@ from gobernar360.platform.imports.contract import (
     ImportField,
     ImportOption,
     ImportPlan,
+    Loaded,
     Options,
     Problem,
     RowResult,
@@ -848,7 +850,8 @@ def _execution_examples(ctx: RequestContext) -> list[dict[str, Any]]:
     return rows
 
 
-def _changed(ctx: RequestContext) -> None:
+def _changed(ctx: RequestContext, loaded: Loaded) -> None:
+    history.record_import(ctx, loaded)
     publication.refresh_content(ctx, KEY)
 
 

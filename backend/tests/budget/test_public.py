@@ -299,7 +299,7 @@ def test_the_page_follows_the_budget_as_it_is_loaded(client, anonymous):
     ).json()["items"]
 
     client.patch(f"{BASE}/lines/{line['id']}", json={"approved": "120"})
-    client.put(f"{BASE}/lines/{line['id']}/months/6", json={"committed": "12"})
+    client.put(f"{BASE}/lines/{line['id']}/amounts", json={"months": {"6": {"committed": "12"}}})
 
     budget = shown(anonymous)
     assert budget["approved"]["total"] == "120.00"

@@ -7,8 +7,9 @@ import type {
   Category,
   Classification,
   Group,
-  LineDetail,
   Line,
+  LineDetail,
+  LineEvent,
   Page,
   Summary,
 } from './types'
@@ -43,6 +44,9 @@ export const useBreakdown = (classificationId: string, query: Query) =>
 export const useLines = (budgetId: string, query: Query) =>
   useGet<Page<Line>>('lines', `/budgets/${budgetId}/lines`, query)
 export const useLine = (id: string) => useGet<LineDetail>('line', `/lines/${id}`)
+
+export const useLineHistory = (id: string, query: Query) =>
+  useGet<Page<LineEvent>>('history', `/lines/${id}/history`, query)
 
 export const useAction = () => usePlatformAction(REFRESH)
 

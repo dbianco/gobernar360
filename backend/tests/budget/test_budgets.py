@@ -331,11 +331,18 @@ def test_what_a_modification_cannot_be(client, body):
     assert client.put(f"{BASE}/modifications/{own.id}", json=body).status_code == 422
 
 
+def _correct(client, line, month=None, approved=None, **movements):
+    """Correct a line's amounts: what is not given is not sent."""
+    body = {} if approved is None else {"approved": approved}
+    if month is not None:
+        body["months"] = {str(month): movements}
+    return client.put(f"{BASE}/lines/{line.id}/amounts", json=body)
+
+
 def test_the_execution_of_a_month_is_written_and_corrected(client):
     line = make_line(make_budget(signed_in(client)), approved="100.00")
-    url = f"{BASE}/lines/{line.id}/months/3"
 
-    first = client.put(url, json={"committed": "40", "paid": "10.25"})
+    first = _correct(client, line, 3, committed="40", paid="10.25")
 
     assert first.status_code == 200, first.text
     assert (first.json()["figures"]["executed"], first.json()["figures"]["paid"]) == (
@@ -343,14 +350,51 @@ def test_the_execution_of_a_month_is_written_and_corrected(client):
         "10.25",
     )
     # A commitment that was released; what is not sent stays.
-    released = client.put(url, json={"committed": "-5"}).json()["months"][2]
+    released = _correct(client, line, 3, committed="-5").json()["months"][2]
     assert (released["committed"], released["paid"]) == ("-5.00", "10.25")
-    cleared = client.put(url, json={"committed": None}).json()["months"][2]
+    cleared = _correct(client, line, 3, committed=None).json()["months"][2]
     assert (cleared["committed"], cleared["paid"]) == (None, "10.25")
     assert _count(Amount) == 1
     # Clearing what has nothing, and writing what is there, change nothing.
-    same = client.put(url, json={"committed": None, "paid": "10.25"})
+    same = _correct(client, line, 3, committed=None, paid="10.25")
     assert same.json()["months"][2] == cleared
+
+
+def test_the_amounts_of_a_line_are_corrected_together_and_its_percentages_follow(client):
+    line = make_line(make_budget(signed_in(client)), approved="123456.00")
+    execute(line, 1, committed="50000.00", paid="20.00")
+    url = f"{BASE}/lines/{line.id}/amounts"
+
+    # A comma that was lost when the file was loaded.
+    fixed = client.put(
+        url,
+        json={
+            "approved": "1234.56",
+            "months": {"1": {"committed": "500"}, "2": {"committed": "117.28", "paid": "0"}},
+        },
+    )
+
+    assert fixed.status_code == 200, fixed.text
+    figures = fixed.json()["figures"]
+    assert (figures["approved"], figures["executed"], figures["paid"]) == (
+        "1234.56",
+        "617.28",
+        "20.00",
+    )
+    assert (figures["executed_ratio"], figures["available"]) == (0.5, "617.28")
+    # One wrong amount and nothing is written.
+    wrong = client.put(
+        url, json={"approved": "1", "months": {"1": {"committed": "1"}, "12": {"committed": "1"}}}
+    )
+    assert wrong.status_code == 422
+    assert client.get(f"{BASE}/lines/{line.id}").json()["figures"] == figures
+
+
+def test_a_percentage_is_never_written(client):
+    line = make_line(make_budget(signed_in(client)))
+
+    for body in ({"executed_ratio": 0.5}, {"approved": "-1"}, {"approved": "1.005"}):
+        assert client.put(f"{BASE}/lines/{line.id}/amounts", json=body).status_code == 422, body
 
 
 def test_each_kind_of_line_has_its_phases(client):
@@ -358,10 +402,8 @@ def test_each_kind_of_line_has_its_phases(client):
     expense = make_line(budget)
     resource = make_line(budget, kind="resource")
 
-    wrong = client.put(f"{BASE}/lines/{expense.id}/months/1", json={"collected": "1"})
-    right = client.put(
-        f"{BASE}/lines/{resource.id}/months/1", json={"estimated": "2", "collected": "1"}
-    )
+    wrong = _correct(client, expense, 1, collected="1")
+    right = _correct(client, resource, 1, estimated="2", collected="1")
 
     assert wrong.status_code == 422
     assert wrong.json()["error"] == {
@@ -370,16 +412,15 @@ def test_each_kind_of_line_has_its_phases(client):
     }
     assert right.status_code == 200
     for month in (0, 13):
-        url = f"{BASE}/lines/{resource.id}/months/{month}"
-        assert client.put(url, json={"collected": "1"}).status_code == 422
+        assert _correct(client, resource, month, collected="1").status_code == 422
 
 
 def test_nothing_is_executed_in_a_month_that_has_not_started(client):
     budget = make_budget(signed_in(client))
     expense, resource = make_line(budget), make_line(budget, kind="resource")
 
-    def put(line, month, **body) -> int:
-        return client.put(f"{BASE}/lines/{line.id}/months/{month}", json=body).status_code
+    def put(line, month, **movements) -> int:
+        return _correct(client, line, month, **movements).status_code
 
     # It is October 20th.
     assert put(expense, 10, committed="1") == 200
@@ -419,7 +460,7 @@ def test_a_viewer_reads_and_changes_nothing(client):
         ("POST", f"lines/{line.id}/modifications", {}),
         ("PUT", f"modifications/{modification.id}", {}),
         ("DELETE", f"modifications/{modification.id}", None),
-        ("PUT", f"lines/{line.id}/months/1", {}),
+        ("PUT", f"lines/{line.id}/amounts", {}),
     ):
         response = client.request(method, f"{BASE}/{path}", json=body)
         assert response.status_code == 403, (method, path)
@@ -444,7 +485,8 @@ def test_another_municipality_s_budget_does_not_exist(client):
         ("POST", f"lines/{line.id}/modifications", {"date": "2026-01-01", "amount": "1"}),
         ("PUT", f"modifications/{modification.id}", {"date": "2026-01-01", "amount": "1"}),
         ("DELETE", f"modifications/{modification.id}", None),
-        ("PUT", f"lines/{line.id}/months/1", {"paid": "1"}),
+        ("PUT", f"lines/{line.id}/amounts", {"approved": "1"}),
+        ("GET", f"lines/{line.id}/history", None),
         ("GET", f"export/lines.csv?budget_id={foreign.id}", None),
         ("GET", f"export/package.zip?budget_id={foreign.id}", None),
     ):

@@ -46,6 +46,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -54,13 +56,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`adds a line with an entry of each classification that applies to it > screen at the start 1`] = `"[Cargando…]"`;
@@ -111,6 +117,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -119,16 +127,91 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`adds a resource, which has no area > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`corrects the amounts of a line from the list > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Ejecución
+[Qué significa Ejecución]
+Lo comprometido (o recaudado) sobre el total del año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`corrects the amounts of a line from the list > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`deletes a whole year only after asking, and only for administrators > screen at the end 1`] = `
 "Presupuesto
@@ -175,6 +258,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -183,13 +268,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`deletes a whole year only after asking, and only for administrators > screen at the start 1`] = `"[Cargando…]"`;
@@ -240,6 +329,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -248,13 +339,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`edits a budget, whose year stays > screen at the start 1`] = `"[Cargando…]"`;
@@ -304,6 +399,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -312,13 +409,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`goes to another year > screen at the start 1`] = `"[Cargando…]"`;
@@ -376,6 +477,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -384,13 +487,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`lists the lines of the budget with what each has left > screen at the start 1`] = `"[Cargando…]"`;
@@ -502,6 +609,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -510,13 +619,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`opens with the filters of its address, as the summary links them > screen at the start 1`] = `"[Cargando…]"`;
@@ -567,6 +680,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -575,13 +690,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`says why a budget was not created, and closes on cancel and with Escape > screen at the start 1`] = `"[Cargando…]"`;
@@ -634,6 +753,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -642,13 +763,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`says why a budget was not deleted > screen at the start 1`] = `"[Cargando…]"`;
@@ -697,6 +822,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -705,13 +832,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`says why a line was not added, and closes on cancel > screen at the start 1`] = `"[Cargando…]"`;
@@ -770,6 +901,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -778,13 +911,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`searches and filters on the server > screen at the start 1`] = `"[Cargando…]"`;
@@ -836,6 +973,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -844,13 +983,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`starts the budget of another year and shows it > screen at the start 1`] = `"[Cargando…]"`;
@@ -901,6 +1044,8 @@ Obras
 $ 1.200
 50 %
 $ 600
+[Corregir los importes de Pavimento]
+Corregir importes
 1.02
 Luces
 Excedida
@@ -909,13 +1054,17 @@ Obras
 $ 1.200
 50 %
 -$ 100
+[Corregir los importes de Luces]
+Corregir importes
 11
 Tasas
 Recurso
 —
 $ 1.000
 40 %
--$ 5"
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
 `;
 
 exports[`takes the most general of the classifications of who spends as the areas > screen at the start 1`] = `"[Cargando…]"`;

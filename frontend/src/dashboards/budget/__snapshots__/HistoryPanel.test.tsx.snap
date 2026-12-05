@@ -1,0 +1,174 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`goes back as far as there are changes > screen at the end 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Cuándo
+[Qué significa Cuándo]
+Fecha y hora del cambio.
+Quién
+[Qué significa Quién]
+La persona que lo hizo.
+Cómo
+[Qué significa Cómo]
+A mano desde la pantalla, con una planilla, o al deshacer una planilla.
+Qué cambió
+[Qué significa Qué cambió]
+Cada dato, con el valor anterior y el nuevo.
+20/11/2026 12:30
+Ana Pérez
+A mano
+Aprobado: $ 1.000,00 → $ 1.200,50
+[Cantidad por página]
+10 por página
+20 por página
+50 por página
+11–20 de 25
+Anterior
+Siguiente"
+`;
+
+exports[`goes back as far as there are changes > screen at the start 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes."
+`;
+
+exports[`says when there are no changes yet > screen at the end 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Todavía no hay cambios registrados."
+`;
+
+exports[`says when there are no changes yet > screen at the start 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes."
+`;
+
+exports[`says who changed what, when and how > screen at the end 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Cuándo
+[Qué significa Cuándo]
+Fecha y hora del cambio.
+Quién
+[Qué significa Quién]
+La persona que lo hizo.
+Cómo
+[Qué significa Cómo]
+A mano desde la pantalla, con una planilla, o al deshacer una planilla.
+Qué cambió
+[Qué significa Qué cambió]
+Cada dato, con el valor anterior y el nuevo.
+20/11/2026 12:30
+Ana Pérez
+A mano
+Aprobado: $ 1.000,00 → $ 1.200,50
+Pagado de enero: $ 300,00 → sin dato
+Nombre: Pavimento → Pavimento urbano
+20/11/2026 12:30
+Ana Pérez
+Con el archivo ejecucion.xlsx
+Comprometido de septiembre: sin dato → -$ 5,10
+20/11/2026 12:30
+—
+Al deshacer el archivo partidas.csv
+Área: 07 Cultura → sin dato"
+`;
+
+exports[`says who changed what, when and how > screen at the start 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes."
+`;
+
+exports[`says why the history cannot be shown > screen at the end 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+No tenés permiso para realizar esta acción."
+`;
+
+exports[`says why the history cannot be shown > screen at the start 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes."
+`;
+
+exports[`shows a whole year loaded at once a few values at a time > screen at the end 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Cuándo
+[Qué significa Cuándo]
+Fecha y hora del cambio.
+Quién
+[Qué significa Quién]
+La persona que lo hizo.
+Cómo
+[Qué significa Cómo]
+A mano desde la pantalla, con una planilla, o al deshacer una planilla.
+Qué cambió
+[Qué significa Qué cambió]
+Cada dato, con el valor anterior y el nuevo.
+20/11/2026 12:30
+Ana Pérez
+A mano
+Pagado de enero: sin dato → $ 1,00
+Pagado de febrero: sin dato → $ 1,00
+Pagado de marzo: sin dato → $ 1,00
+Pagado de abril: sin dato → $ 1,00
+Ver 8 cambios más
+20/11/2026 12:30
+Ana Pérez
+A mano
+Pagado de enero: sin dato → $ 1,00
+Pagado de febrero: sin dato → $ 1,00
+Pagado de marzo: sin dato → $ 1,00
+Pagado de abril: sin dato → $ 1,00
+Pagado de mayo: sin dato → $ 1,00"
+`;
+
+exports[`shows a whole year loaded at once a few values at a time > screen at the start 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes."
+`;
+
+exports[`tells how a line began from how it changed, and names its modifications > screen at the end 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Cuándo
+[Qué significa Cuándo]
+Fecha y hora del cambio.
+Quién
+[Qué significa Quién]
+La persona que lo hizo.
+Cómo
+[Qué significa Cómo]
+A mano desde la pantalla, con una planilla, o al deshacer una planilla.
+Qué cambió
+[Qué significa Qué cambió]
+Cada dato, con el valor anterior y el nuevo.
+20/11/2026 12:30
+Ana Pérez
+A mano
+Modificación: 15/04/2026, $ 200,00, Decreto 31 → 15/04/2026, -$ 20,00
+20/11/2026 12:30
+Ana Pérez
+A mano
+Se agregó la partida
+Código: 11
+Estimado para el año: $ 5,00"
+`;
+
+exports[`tells how a line began from how it changed, and names its modifications > screen at the start 1`] = `
+"[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes."
+`;

@@ -8,12 +8,13 @@ import uuid
 from datetime import date
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Path, Query
+from fastapi import APIRouter, Query
 from pydantic import BaseModel
 from sqlalchemy import Select, delete, select
 from sqlalchemy.exc import IntegrityError
 
-from gobernar360.core.errors import conflict, invalid_reference, validation_error
+from gobernar360.core.errors import conflict, invalid_reference, not_found, validation_error
+from gobernar360.dashboards.budget import history
 from gobernar360.dashboards.budget.access import KEY, Admin, Editor, Viewer
 from gobernar360.dashboards.budget.figures import (
     DECEMBER,
@@ -22,6 +23,7 @@ from gobernar360.dashboards.budget.figures import (
     figures_out,
     line_totals,
 )
+from gobernar360.dashboards.budget.history import Change
 from gobernar360.dashboards.budget.models import (
     ESTIMATED,
     PHASES,
@@ -30,15 +32,18 @@ from gobernar360.dashboards.budget.models import (
     Category,
     Line,
     LineCategory,
+    LineEvent,
     Modification,
 )
 from gobernar360.dashboards.budget.schemas import (
+    AmountsIn,
     BudgetIn,
     BudgetOut,
     BudgetPatch,
     CategoryRef,
     Kind,
     LineDetail,
+    LineEventOut,
     LineIn,
     LineOut,
     LinePatch,
@@ -236,6 +241,18 @@ def create_line(payload: LineIn, ctx: Editor) -> LineOut:
         create_entity(ctx, line, payload.model_dump(mode="json"))
     except IntegrityError as error:
         raise conflict(SAME_LINE) from error
+    history.record(
+        ctx,
+        line.id,
+        [
+            *(
+                Change(name, None, history.plain(getattr(line, name)))
+                for name in history.LINE_FIELDS
+            ),
+            *history.compared({}, history.entries_of(line)),
+        ],
+        created=True,
+    )
     publication.refresh_content(ctx, KEY)
     return line_out(line, line_totals(ctx, budget, DECEMBER, [line.id])[line.id])
 
@@ -267,12 +284,19 @@ def get_line(line_id: uuid.UUID, ctx: Viewer) -> LineDetail:
 def update_line(line_id: uuid.UUID, payload: LinePatch, ctx: Editor) -> LineDetail:
     line = get_or_404(ctx, Line, line_id)
     changes = payload.model_dump(exclude_unset=True, exclude={"category_ids"})
+    edits = [
+        Change(name, history.plain(getattr(line, name)), history.plain(value))
+        for name, value in changes.items()
+        if getattr(line, name) != value
+    ]
+    entries = history.entries_of(line)
     if payload.category_ids is not None:
         set_categories(ctx, line, check_categories(ctx, line.kind, payload.category_ids))
     try:
         _update(ctx, line, changes, payload)
     except IntegrityError as error:
         raise conflict(SAME_LINE) from error
+    history.record(ctx, line.id, edits + history.compared(entries, history.entries_of(line)))
     publication.refresh_content(ctx, KEY)
     return _detail(ctx, line)
 
@@ -292,12 +316,17 @@ def _check_in_year(line: Line, day: date) -> None:
         raise validation_error("date must be within the budget's year.")
 
 
+def _described(modification: Modification) -> str:
+    return history.modification_text(modification.date, modification.amount, modification.reference)
+
+
 @router.post("/lines/{line_id}/modifications", status_code=201)
 def create_modification(line_id: uuid.UUID, payload: ModificationIn, ctx: Editor) -> LineDetail:
     line = get_or_404(ctx, Line, line_id)
     _check_in_year(line, payload.date)
     modification = Modification(line_id=line.id, **payload.model_dump())
     create_entity(ctx, modification, payload.model_dump(mode="json") | {"line_id": str(line.id)})
+    history.record(ctx, line.id, [Change(history.MODIFICATION, None, _described(modification))])
     publication.refresh_content(ctx, KEY)
     return _detail(ctx, line)
 
@@ -309,14 +338,21 @@ def update_modification(
     modification = get_or_404(ctx, Modification, modification_id)
     line = get_or_404(ctx, Line, modification.line_id)
     _check_in_year(line, payload.date)
+    before = _described(modification)
     _update(ctx, modification, payload.model_dump(), payload)
+    if _described(modification) != before:
+        change = Change(history.MODIFICATION, before, _described(modification))
+        history.record(ctx, line.id, [change])
     publication.refresh_content(ctx, KEY)
     return _detail(ctx, line)
 
 
 @router.delete("/modifications/{modification_id}", status_code=204)
 def delete_modification(modification_id: uuid.UUID, ctx: Editor) -> None:
-    delete_entity(ctx, get_or_404(ctx, Modification, modification_id))
+    modification = get_or_404(ctx, Modification, modification_id)
+    change = Change(history.MODIFICATION, _described(modification), None)
+    history.record(ctx, modification.line_id, [change])
+    delete_entity(ctx, modification)
     publication.refresh_content(ctx, KEY)
 
 
@@ -329,38 +365,72 @@ def is_future(year: int, month: int, phase: str, today: date) -> bool:
     return phase != ESTIMATED and (year, month) > (today.year, today.month)
 
 
-@router.put("/lines/{line_id}/months/{month}")
-def set_month(
-    line_id: uuid.UUID,
-    month: Annotated[int, Path(ge=1, le=DECEMBER)],
-    payload: MonthIn,
-    ctx: Editor,
-    today: Today,
-) -> LineDetail:
-    """Write what a line moved in a month. It replaces what the month had in those phases."""
-    line = get_or_404(ctx, Line, line_id)
-    sent = payload.model_dump(exclude_unset=True)
-    for phase, amount in sent.items():
-        if phase not in PHASES[line.kind]:
-            raise validation_error(f"{phase} is not a phase of this kind of line.")
-        if amount is not None and is_future(line.budget.year, month, phase, today):
-            raise validation_error("A month that has not started has no execution.")
+def _check_months(line: Line, months: dict[int, MonthIn], today: date) -> None:
+    for month, movements in months.items():
+        for phase, amount in movements.model_dump(exclude_unset=True).items():
+            if phase not in PHASES[line.kind]:
+                raise validation_error(f"{phase} is not a phase of this kind of line.")
+            if amount is not None and is_future(line.budget.year, month, phase, today):
+                raise validation_error("A month that has not started has no execution.")
+
+
+def _write_month(ctx: RequestContext, line: Line, month: int, movements: MonthIn) -> list[Change]:
+    """Write what a line moved in a month; return what was not so already."""
     stored = {
         row.phase: row
         for row in ctx.db.scalars(
             select(Amount).where(Amount.line_id == line.id, Amount.month == month)
         )
     }
-    for phase, amount in sent.items():
+    changes = []
+    for phase, amount in movements.model_dump(exclude_unset=True).items():
         row = stored.get(phase)
+        before = None if row is None else row.amount
+        if amount == before:
+            continue
+        changes.append(Change(phase, history.plain(before), history.plain(amount), str(month)))
         if amount is None:
-            if row is not None:
-                delete_entity(ctx, row)
+            delete_entity(ctx, row)
         elif row is None:
             fields = {"line_id": line.id, "month": month, "phase": phase}
             trace = fields | {"line_id": str(line.id), "amount": f"{amount:.2f}"}
             create_entity(ctx, Amount(**fields, amount=amount), trace)
-        elif row.amount != amount:
+        else:
             _update(ctx, row, {"amount": amount}, {"amount": f"{amount:.2f}"})
+    return changes
+
+
+@router.put("/lines/{line_id}/amounts")
+def correct_amounts(
+    line_id: uuid.UUID, payload: AmountsIn, ctx: Editor, today: Today
+) -> LineDetail:
+    """Correct a line's approved amount and what it moved in any of its months, all together or
+    nothing. Percentages are never written: they are worked out from these."""
+    # Locked, so two people correcting the same line do it one after the other.
+    line = ctx.db.scalar(select(Line).where(Line.id == line_id).with_for_update(of=Line))
+    if line is None:
+        raise not_found()
+    _check_months(line, payload.months, today)
+    changes = []
+    if payload.approved is not None and payload.approved != line.approved:
+        changes.append(
+            Change("approved", history.plain(line.approved), history.plain(payload.approved))
+        )
+        _update(ctx, line, {"approved": payload.approved}, {"approved": f"{payload.approved:.2f}"})
+    for month, movements in sorted(payload.months.items()):
+        changes += _write_month(ctx, line, month, movements)
+    history.record(ctx, line.id, changes)
     publication.refresh_content(ctx, KEY)
     return _detail(ctx, line)
+
+
+@router.get("/lines/{line_id}/history")
+def get_history(line_id: uuid.UUID, ctx: Viewer, paging: PagingParams) -> Page[LineEventOut]:
+    """Who changed the line, when, how and what, the latest first."""
+    get_or_404(ctx, Line, line_id)
+    query = (
+        select(LineEvent)
+        .where(LineEvent.line_id == line_id)
+        .order_by(LineEvent.happened_at.desc(), LineEvent.id)
+    )
+    return page_of(ctx, query, paging)

@@ -699,7 +699,7 @@ def test_an_empty_amount_leaves_what_there_is(client):
 def test_a_month_corrected_by_hand_keeps_the_file_from_being_undone(client):
     _, expense, _ = _budget(signed_in(client))
     done = load(client, "execution", "Partida;Mes;Pagado\n1;1;5\n1;2;5\n")
-    client.put(f"{BASE}/lines/{expense.id}/months/2", json={"paid": "6"})
+    client.put(f"{BASE}/lines/{expense.id}/amounts", json={"months": {"2": {"paid": "6"}}})
 
     refused = client.post(f"{API}/{done['id']}/undo")
 

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
@@ -13,6 +13,7 @@ from gobernar360.platform.texts import text
 
 if TYPE_CHECKING:
     from gobernar360.platform.access import RequestContext
+    from gobernar360.platform.imports.models import DataImportChange
     from gobernar360.platform.imports.reader import Cell
     from gobernar360.platform.imports.writer import Writer
 
@@ -96,6 +97,16 @@ class ImportPlan:
 
 
 @dataclass(frozen=True)
+class Loaded:
+    """What a file just wrote, or what undoing it just took back."""
+
+    file_name: str
+    undone: bool
+    # Each record as it was and as the file left it, in the order they were written.
+    changes: Sequence[DataImportChange]
+
+
+@dataclass(frozen=True)
 class ImportableEntity:
     """A kind of file a dashboard can load.
 
@@ -115,7 +126,7 @@ class ImportableEntity:
     examples: Callable[[RequestContext], list[dict[str, Any]]]
     min_level: Literal["editor", "admin"] = "editor"
     # Run after a file is applied or undone, in the same transaction.
-    changed: Callable[[RequestContext], None] | None = None
+    changed: Callable[[RequestContext, Loaded], None] | None = None
 
 
 def new_id() -> uuid.UUID:

@@ -16,6 +16,7 @@ function renderRoutes(level: AccessLevel, route = '/d/budget') {
   mockApi('get', `${BASE}/summary/by/:id`, [])
   mockApi('get', `${BASE}/budgets/:id/lines`, { items: [makeLine()], total: 1 } as never)
   mockApi('get', `${BASE}/lines/l-1`, makeDetail() as never)
+  mockApi('get', `${BASE}/lines/l-1/history`, { items: [], total: 0 })
   mockApi('get', '/imports/dashboards/budget/kinds', [])
   mockApi('get', '/imports/dashboards/budget', { items: [], total: 0 })
   return renderBudget(

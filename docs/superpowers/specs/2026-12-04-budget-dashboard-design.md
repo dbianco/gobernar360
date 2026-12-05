@@ -75,6 +75,26 @@ the budget as its first user, following that brief:
   later ones loaded must bring those too, or they would silently move. When no earlier month is
   loaded, the preview says that the whole amount stays in the row's month.
 
+## Correcting, and the history of a line
+
+Asked for after the first version: a file may come with a comma or a dot in the wrong place.
+
+- **One form for all the amounts** of a line (approved, and the twelve months), from *Partidas* and
+  from the line's page, for editors. `PUT /lines/{id}/amounts` takes only what changed, under a lock
+  and in one transaction. It replaced editing month by month.
+- **Percentages are not editable.** They are a division of the amounts; one typed by hand would
+  disagree with the totals, the report and the public page. The form shows them before saving.
+- **Amounts are typed as people write them**, read by the rules of a file, with the reading shown
+  under the field. `1.234` is a thousand there too, and that is where one sees it.
+- **`budget_line_events`**: a row per line and change with who (also by name, which outlives the
+  account), when, how (by hand, a file, undoing it) and the list of values before and after, as
+  text. The audit log was not enough: it keeps only the new values, it is read by administrators
+  alone, and one correction is several of its rows.
+- Undoing a file adds to the history instead of erasing it. Files loaded before the table existed
+  were added to it by its migration; what had been typed by then was not, since nobody kept what it
+  replaced.
+- The history is deleted with its line. The audit log keeps the deletion.
+
 ## Publishing
 
 `DashboardModule.public_content` (`registry.PublicContent`): what a dashboard offers besides lights

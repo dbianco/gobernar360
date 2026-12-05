@@ -29,6 +29,7 @@ from gobernar360.platform.imports.contract import (
     UPDATED,
     ImportableEntity,
     ImportPlan,
+    Loaded,
     Options,
     SourceRow,
 )
@@ -37,6 +38,7 @@ from gobernar360.platform.imports.models import (
     DRAFT,
     UNDONE,
     DataImport,
+    DataImportChange,
     ImportTemplate,
 )
 from gobernar360.platform.imports.reader import (
@@ -374,6 +376,18 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
+def _tell(ctx: RequestContext, record: DataImport, entity: ImportableEntity, undone: bool) -> None:
+    """Let the dashboard follow what was just written, in the same transaction."""
+    if entity.changed is None:
+        return
+    changes = ctx.db.scalars(
+        select(DataImportChange)
+        .where(DataImportChange.import_id == record.id)
+        .order_by(DataImportChange.position)
+    ).all()
+    entity.changed(ctx, Loaded(record.file_name, undone, changes))
+
+
 def apply(ctx: RequestContext, record: DataImport, entity: ImportableEntity, today: date) -> None:
     """Write every accepted row, or none: the request is one transaction.
 
@@ -401,8 +415,7 @@ def apply(ctx: RequestContext, record: DataImport, entity: ImportableEntity, tod
     apply_audit_fields(ctx, record, creating=False)
     ctx.db.flush()
     record_change(ctx, "update", record, {"status": APPLIED, "counts": counts})
-    if entity.changed is not None:
-        entity.changed(ctx)
+    _tell(ctx, record, entity, undone=False)
 
 
 def undo(ctx: RequestContext, record: DataImport, entity: ImportableEntity) -> None:
@@ -415,8 +428,7 @@ def undo(ctx: RequestContext, record: DataImport, entity: ImportableEntity) -> N
     apply_audit_fields(ctx, record, creating=False)
     ctx.db.flush()
     record_change(ctx, "update", record, {"status": UNDONE})
-    if entity.changed is not None:
-        entity.changed(ctx)
+    _tell(ctx, record, entity, undone=True)
 
 
 # Remembering its columns

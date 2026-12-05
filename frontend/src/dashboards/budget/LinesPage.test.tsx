@@ -6,7 +6,16 @@ import { answerConfirm } from '../../test/confirm'
 import { t } from '../../test/render'
 import { mockApi, mockApiError } from '../../test/server'
 import { LinesPage } from './LinesPage'
-import { AREAS, BUDGET, FIGURES, LAST_YEAR, makeLine, RESOURCE_FIGURES, SOURCES } from './testData'
+import {
+  AREAS,
+  BUDGET,
+  FIGURES,
+  LAST_YEAR,
+  makeDetail,
+  makeLine,
+  RESOURCE_FIGURES,
+  SOURCES,
+} from './testData'
 import { BASE, renderBudget } from './testRender'
 import type { Line } from './types'
 
@@ -134,14 +143,13 @@ it('adds a line with an entry of each classification that applies to it', async 
   const modal = await dialog(label('createTitle'))
   await user.type(modal.getByRole('textbox', { name: form('code') }), '2.01')
   await user.type(modal.getByRole('textbox', { name: form('name') }), 'Médicos')
-  await user.type(modal.getByRole('spinbutton', { name: form('approved') }), '1234567.89')
+  await user.type(modal.getByRole('textbox', { name: form('approved') }), '1.234.567,89')
   await user.selectOptions(modal.getByLabelText('Área'), 'a-2')
   await user.selectOptions(modal.getByLabelText('Fuente'), 's-1')
   expect(modal.queryByLabelText('Rubro')).not.toBeInTheDocument()
   await user.click(modal.getByRole('button', { name: t('app.save') }))
 
   await waitFor(() => expect(requests).toHaveLength(1))
-  // The amount as it was typed, not as a float.
   expect(requests[0].body).toEqual({
     budget_id: 'b-26',
     kind: 'expense',
@@ -167,7 +175,7 @@ it('adds a resource, which has no area', async () => {
   expect(modal.queryByLabelText('Área')).not.toBeInTheDocument()
   await user.type(modal.getByRole('textbox', { name: form('code') }), '11')
   await user.type(modal.getByRole('textbox', { name: form('name') }), 'Tasas')
-  await user.type(modal.getByRole('spinbutton', { name: form('estimated') }), '5')
+  await user.type(modal.getByRole('textbox', { name: form('estimated') }), '5')
   await user.selectOptions(modal.getByLabelText('Rubro'), 'r-1')
   await user.click(modal.getByRole('button', { name: t('app.save') }))
 
@@ -188,12 +196,38 @@ it('says why a line was not added, and closes on cancel', async () => {
   const modal = await dialog(label('createTitle'))
   await user.type(modal.getByRole('textbox', { name: form('code') }), '1.01')
   await user.type(modal.getByRole('textbox', { name: form('name') }), 'x')
-  await user.type(modal.getByRole('spinbutton', { name: form('approved') }), '1')
+  await user.type(modal.getByRole('textbox', { name: form('approved') }), '1')
   await user.click(modal.getByRole('button', { name: t('app.save') }))
 
   expect(await modal.findByText(t('errors.conflict'))).toBeInTheDocument()
   expect(modal.getByText(t('errors.forbidden'))).toBeInTheDocument()
   await user.click(modal.getByRole('button', { name: t('app.cancel') }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+})
+
+it('corrects the amounts of a line from the list', async () => {
+  mockLines()
+  mockApi('get', `${BASE}/lines/l-1`, makeDetail() as never)
+  const requests = mockApi('put', `${BASE}/lines/l-1/amounts`, makeDetail() as never)
+  renderBudget(<LinesPage />, { route: ROUTE })
+  const user = userEvent.setup()
+  await screen.findByRole('row', { name: /Pavimento/ })
+  const named = t('budget.amounts.editNamed', { name: 'Pavimento' })
+
+  await user.click(button(named))
+  let modal = await dialog(t('budget.amounts.title'))
+  const approved = await modal.findByRole('textbox', { name: form('approved') })
+  await user.clear(approved)
+  await user.type(approved, '1500,5')
+  await user.click(modal.getByRole('button', { name: t('app.save') }))
+
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  expect(requests.map(({ body }) => body)).toEqual([{ approved: '1500.50' }])
+  // Nothing typed is left for the next time.
+  await user.click(button(named))
+  modal = await dialog(t('budget.amounts.title'))
+  expect(await modal.findByRole('textbox', { name: form('approved') })).toHaveValue('1.000,00')
+  await user.keyboard('{Escape}')
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
 })
 
@@ -303,6 +337,7 @@ it('offers whoever only reads nothing to change', async () => {
   for (const key of ['create', 'editBudget', 'newBudget', 'deleteBudget']) {
     expect(screen.queryByRole('button', { name: label(key) })).not.toBeInTheDocument()
   }
+  expect(screen.queryByText(t('budget.amounts.edit'))).not.toBeInTheDocument()
 })
 
 it('lets whoever loads data start the first budget', async () => {

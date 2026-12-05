@@ -18,6 +18,7 @@ const region = async (key: string) => within(await screen.findByRole('region', {
 
 function renderLine(line: LineDetail | null = makeDetail(), level: AccessLevel = 'editor') {
   const requests = line ? mockApi('get', `${BASE}/lines/l-1`, line as never) : []
+  mockApi('get', `${BASE}/lines/l-1/history`, { items: [], total: 0 })
   renderBudget(
     <Routes>
       <Route path={`${PATH}/:id`} element={<LinePage />} />
@@ -67,47 +68,36 @@ it('shows a resource with its own words', async () => {
   // A viewer changes nothing.
   expect(screen.queryByRole('button', { name: t('app.edit') })).not.toBeInTheDocument()
   expect(screen.queryByRole('button', { name: label('addModification') })).not.toBeInTheDocument()
+  expect(
+    screen.queryByRole('button', { name: t('budget.amounts.edit') }),
+  ).not.toBeInTheDocument()
+  // Who changed it is for everybody who sees it.
+  expect(
+    await screen.findByRole('region', { name: t('budget.history.title') }),
+  ).toBeInTheDocument()
 })
 
-it('writes what a month moved, as it was typed', async () => {
+it('corrects the amounts of the line, and shows the change in its history', async () => {
   const loads = renderLine()
-  const requests = mockApi('put', `${BASE}/lines/l-1/months/1`, makeDetail() as never)
+  const history = mockApi('get', `${BASE}/lines/l-1/history`, { items: [], total: 0 })
+  const requests = mockApi('put', `${BASE}/lines/l-1/amounts`, makeDetail() as never)
   const user = userEvent.setup()
   const months = await region('months')
+  await waitFor(() => expect(history).toHaveLength(1))
 
-  await user.click(months.getByRole('button', { name: label('editMonth', { month: 'enero' }) }))
-  const committed = months.getByRole('spinbutton', {
-    name: label('phaseOf', { phase: t('budget.phases.committed'), month: 'enero' }),
+  await user.click(months.getByRole('button', { name: t('budget.amounts.edit') }))
+  const modal = within(await screen.findByRole('dialog', { name: t('budget.amounts.title') }))
+  const paid = modal.getByRole('textbox', {
+    name: label('phaseOf', { phase: t('budget.phases.paid'), month: 'enero' }),
   })
-  expect(committed).toHaveValue(600.25)
-  await user.clear(committed)
-  await user.type(committed, '-5.10')
-  await user.clear(
-    months.getByRole('spinbutton', {
-      name: label('phaseOf', { phase: t('budget.phases.paid'), month: 'enero' }),
-    }),
-  )
-  await user.click(months.getByRole('button', { name: t('app.save') }))
+  await user.clear(paid)
+  await user.type(paid, '350,5')
+  await user.click(modal.getByRole('button', { name: t('app.save') }))
 
-  await waitFor(() => expect(requests).toHaveLength(1))
-  // Emptied is not loaded, which is not zero.
-  expect(requests[0].body).toEqual({ committed: '-5.10', paid: null })
-  await waitFor(() => expect(months.queryByRole('spinbutton')).not.toBeInTheDocument())
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  expect(requests[0].body).toEqual({ months: { 1: { paid: '350.50' } } })
+  await waitFor(() => expect(history).toHaveLength(2))
   expect(loads.length).toBeGreaterThan(1)
-})
-
-it('keeps a month open when it was not saved, and leaves it on cancel', async () => {
-  renderLine()
-  mockApiError('put', `${BASE}/lines/l-1/months/12`, 422, 'validation_error')
-  const user = userEvent.setup()
-  const months = await region('months')
-
-  await user.click(months.getByRole('button', { name: label('editMonth', { month: 'diciembre' }) }))
-  await user.click(months.getByRole('button', { name: t('app.save') }))
-  expect(await months.findByText(t('errors.validation_error'))).toBeInTheDocument()
-  await user.click(months.getByRole('button', { name: t('app.cancel') }))
-
-  expect(months.queryByRole('spinbutton')).not.toBeInTheDocument()
 })
 
 it('adds a modification with its date and the act that decided it', async () => {
@@ -119,14 +109,14 @@ it('adds a modification with its date and the act that decided it', async () => 
   await user.click(changes.getByRole('button', { name: label('addModification') }))
   const modal = within(await screen.findByRole('dialog', { name: label('addModification') }))
   await user.type(modal.getByRole('textbox', { name: label('date') }), '30/06/2026')
-  await user.type(modal.getByRole('spinbutton', { name: label('amount') }), '-100.5')
+  await user.type(modal.getByRole('textbox', { name: label('amount') }), '-100,5')
   await user.type(modal.getByRole('textbox', { name: label('reference') }), 'Ordenanza 14')
   await user.click(modal.getByRole('button', { name: t('app.save') }))
 
   await waitFor(() => expect(requests).toHaveLength(1))
   expect(requests[0].body).toEqual({
     date: '2026-06-30',
-    amount: '-100.5',
+    amount: '-100.50',
     reference: 'Ordenanza 14',
   })
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
@@ -142,7 +132,7 @@ it('corrects a modification, and says why it could not', async () => {
 
   await user.click(edit())
   const modal = within(await screen.findByRole('dialog', { name: label('editModification') }))
-  expect(modal.getByRole('spinbutton', { name: label('amount') })).toHaveValue(200)
+  expect(modal.getByRole('textbox', { name: label('amount') })).toHaveValue('200,00')
   await user.click(modal.getByRole('button', { name: t('app.save') }))
   expect(await modal.findByText(t('errors.validation_error'))).toBeInTheDocument()
   expect(requests[0].body).toEqual({

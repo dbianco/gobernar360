@@ -6,10 +6,18 @@ import checks each row with these same shapes, so a file obeys what a form does.
 
 import uuid
 from datetime import date as Date
+from datetime import datetime
 from decimal import Decimal
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, Field, PlainSerializer, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    PlainSerializer,
+    StringConstraints,
+    model_validator,
+)
 
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel, Year
 
@@ -211,6 +219,16 @@ class MonthIn(ExpenseAmounts, ResourceAmounts):
     """The movements of one month of a line. A phase left out is not touched; null clears it."""
 
 
+class AmountsIn(BaseModel):
+    """Corrections to a line's amounts. Only what is sent changes."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    approved: Money | None = None
+    # By the month's number.
+    months: dict[MonthNumber, MonthIn] = {}
+
+
 class MonthOut(ExpenseAmounts, ResourceAmounts):
     month: int
 
@@ -219,6 +237,25 @@ class LineDetail(LineOut):
     modifications: list[ModificationOut]
     # The twelve months of the year.
     months: list[MonthOut]
+
+
+class ChangeOut(BaseModel):
+    """One value before and after, as text. See `history.Change`."""
+
+    field: str
+    detail: str
+    before: str | None
+    after: str | None
+
+
+class LineEventOut(OrmModel):
+    id: uuid.UUID
+    happened_at: datetime
+    author: str
+    source: Literal["manual", "import", "undo"]
+    file_name: str
+    created: bool
+    changes: list[ChangeOut]
 
 
 class GroupOut(BaseModel):

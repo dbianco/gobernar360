@@ -22,6 +22,7 @@ Queda por comprometer
 $ 600,00
 [Ejecución mensual]
 Ejecución mensual
+Corregir importes
 Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
 Mes
 [Qué significa Mes]
@@ -35,63 +36,39 @@ Lo de ese mes, no lo acumulado.
 Enero
 $ 600,25
 $ 300,00
-[Editar enero]
-Editar
 Febrero
 —
 —
-[Editar febrero]
-Editar
 Marzo
 —
 —
-[Editar marzo]
-Editar
 Abril
 —
 —
-[Editar abril]
-Editar
 Mayo
 —
 —
-[Editar mayo]
-Editar
 Junio
 —
 —
-[Editar junio]
-Editar
 Julio
 —
 —
-[Editar julio]
-Editar
 Agosto
 —
 —
-[Editar agosto]
-Editar
 Septiembre
 —
 —
-[Editar septiembre]
-Editar
 Octubre
 —
 —
-[Editar octubre]
-Editar
 Noviembre
 —
 —
-[Editar noviembre]
-Editar
 Diciembre
 —
 —
-[Editar diciembre]
-Editar
 [Modificaciones]
 Modificaciones
 Agregar modificación
@@ -118,7 +95,11 @@ Eliminar
 [Editar la modificación del 02/05/2026]
 Editar
 [Eliminar la modificación del 02/05/2026]
-Eliminar"
+Eliminar
+[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Todavía no hay cambios registrados."
 `;
 
 exports[`adds a modification with its date and the act that decided it > screen at the start 1`] = `
@@ -148,6 +129,7 @@ Queda por comprometer
 $ 600,00
 [Ejecución mensual]
 Ejecución mensual
+Corregir importes
 Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
 Mes
 [Qué significa Mes]
@@ -161,63 +143,39 @@ Lo de ese mes, no lo acumulado.
 Enero
 $ 600,25
 $ 300,00
-[Editar enero]
-Editar
 Febrero
 —
 —
-[Editar febrero]
-Editar
 Marzo
 —
 —
-[Editar marzo]
-Editar
 Abril
 —
 —
-[Editar abril]
-Editar
 Mayo
 —
 —
-[Editar mayo]
-Editar
 Junio
 —
 —
-[Editar junio]
-Editar
 Julio
 —
 —
-[Editar julio]
-Editar
 Agosto
 —
 —
-[Editar agosto]
-Editar
 Septiembre
 —
 —
-[Editar septiembre]
-Editar
 Octubre
 —
 —
-[Editar octubre]
-Editar
 Noviembre
 —
 —
-[Editar noviembre]
-Editar
 Diciembre
 —
 —
-[Editar diciembre]
-Editar
 [Modificaciones]
 Modificaciones
 Agregar modificación
@@ -244,10 +202,121 @@ Eliminar
 [Editar la modificación del 02/05/2026]
 Editar
 [Eliminar la modificación del 02/05/2026]
-Eliminar"
+Eliminar
+[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Todavía no hay cambios registrados."
 `;
 
 exports[`corrects a modification, and says why it could not > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`corrects the amounts of the line, and shows the change in its history > screen at the end 1`] = `
+"Volver a las partidas
+1.01 · Pavimento
+Presupuesto 2026
+Gasto
+Editar
+Eliminar
+Área
+01 Obras
+Función
+3.9 Servicios urbanos
+Aprobado
+$ 1.000,00
+Vigente
+$ 1.200,00
+Comprometido
+$ 600,00
+50 %
+Queda por comprometer
+$ 600,00
+[Ejecución mensual]
+Ejecución mensual
+Corregir importes
+Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+$ 600,25
+$ 300,00
+Febrero
+—
+—
+Marzo
+—
+—
+Abril
+—
+—
+Mayo
+—
+—
+Junio
+—
+—
+Julio
+—
+—
+Agosto
+—
+—
+Septiembre
+—
+—
+Octubre
+—
+—
+Noviembre
+—
+—
+Diciembre
+—
+—
+[Modificaciones]
+Modificaciones
+Agregar modificación
+Aumentos y recortes desde que se aprobó el presupuesto.
+Fecha
+[Qué significa Fecha]
+Desde cuándo rige.
+Importe
+[Qué significa Importe]
+Cuánto suma o, con signo menos, cuánto resta a la partida.
+Ordenanza o decreto
+[Qué significa Ordenanza o decreto]
+Norma que la decidió.
+15/04/2026
+$ 200,00
+Decreto 31
+[Editar la modificación del 15/04/2026]
+Editar
+[Eliminar la modificación del 15/04/2026]
+Eliminar
+02/05/2026
+-$ 20,50
+—
+[Editar la modificación del 02/05/2026]
+Editar
+[Eliminar la modificación del 02/05/2026]
+Eliminar
+[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Todavía no hay cambios registrados."
+`;
+
+exports[`corrects the amounts of the line, and shows the change in its history > screen at the start 1`] = `
 "Volver a las partidas
 [Cargando…]"
 `;
@@ -274,6 +343,7 @@ Queda por comprometer
 $ 600,00
 [Ejecución mensual]
 Ejecución mensual
+Corregir importes
 Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
 Mes
 [Qué significa Mes]
@@ -287,63 +357,39 @@ Lo de ese mes, no lo acumulado.
 Enero
 $ 600,25
 $ 300,00
-[Editar enero]
-Editar
 Febrero
 —
 —
-[Editar febrero]
-Editar
 Marzo
 —
 —
-[Editar marzo]
-Editar
 Abril
 —
 —
-[Editar abril]
-Editar
 Mayo
 —
 —
-[Editar mayo]
-Editar
 Junio
 —
 —
-[Editar junio]
-Editar
 Julio
 —
 —
-[Editar julio]
-Editar
 Agosto
 —
 —
-[Editar agosto]
-Editar
 Septiembre
 —
 —
-[Editar septiembre]
-Editar
 Octubre
 —
 —
-[Editar octubre]
-Editar
 Noviembre
 —
 —
-[Editar noviembre]
-Editar
 Diciembre
 —
 —
-[Editar diciembre]
-Editar
 [Modificaciones]
 Modificaciones
 Agregar modificación
@@ -371,7 +417,11 @@ Eliminar
 [Editar la modificación del 02/05/2026]
 Editar
 [Eliminar la modificación del 02/05/2026]
-Eliminar"
+Eliminar
+[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Todavía no hay cambios registrados."
 `;
 
 exports[`deletes a modification after asking > screen at the start 1`] = `
@@ -408,6 +458,7 @@ Queda por comprometer
 $ 600,00
 [Ejecución mensual]
 Ejecución mensual
+Corregir importes
 Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
 Mes
 [Qué significa Mes]
@@ -421,63 +472,39 @@ Lo de ese mes, no lo acumulado.
 Enero
 $ 600,25
 $ 300,00
-[Editar enero]
-Editar
 Febrero
 —
 —
-[Editar febrero]
-Editar
 Marzo
 —
 —
-[Editar marzo]
-Editar
 Abril
 —
 —
-[Editar abril]
-Editar
 Mayo
 —
 —
-[Editar mayo]
-Editar
 Junio
 —
 —
-[Editar junio]
-Editar
 Julio
 —
 —
-[Editar julio]
-Editar
 Agosto
 —
 —
-[Editar agosto]
-Editar
 Septiembre
 —
 —
-[Editar septiembre]
-Editar
 Octubre
 —
 —
-[Editar octubre]
-Editar
 Noviembre
 —
 —
-[Editar noviembre]
-Editar
 Diciembre
 —
 —
-[Editar diciembre]
-Editar
 [Modificaciones]
 Modificaciones
 Agregar modificación
@@ -504,136 +531,14 @@ Eliminar
 [Editar la modificación del 02/05/2026]
 Editar
 [Eliminar la modificación del 02/05/2026]
-Eliminar"
+Eliminar
+[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Todavía no hay cambios registrados."
 `;
 
 exports[`edits the line, which stays in its budget and of its kind > screen at the start 1`] = `
-"Volver a las partidas
-[Cargando…]"
-`;
-
-exports[`keeps a month open when it was not saved, and leaves it on cancel > screen at the end 1`] = `
-"Volver a las partidas
-1.01 · Pavimento
-Presupuesto 2026
-Gasto
-Editar
-Eliminar
-Área
-01 Obras
-Función
-3.9 Servicios urbanos
-Aprobado
-$ 1.000,00
-Vigente
-$ 1.200,00
-Comprometido
-$ 600,00
-50 %
-Queda por comprometer
-$ 600,00
-[Ejecución mensual]
-Ejecución mensual
-Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
-Mes
-[Qué significa Mes]
-Mes del año.
-Comprometido
-[Qué significa Comprometido]
-Lo de ese mes, no lo acumulado.
-Pagado
-[Qué significa Pagado]
-Lo de ese mes, no lo acumulado.
-Enero
-$ 600,25
-$ 300,00
-[Editar enero]
-Editar
-Febrero
-—
-—
-[Editar febrero]
-Editar
-Marzo
-—
-—
-[Editar marzo]
-Editar
-Abril
-—
-—
-[Editar abril]
-Editar
-Mayo
-—
-—
-[Editar mayo]
-Editar
-Junio
-—
-—
-[Editar junio]
-Editar
-Julio
-—
-—
-[Editar julio]
-Editar
-Agosto
-—
-—
-[Editar agosto]
-Editar
-Septiembre
-—
-—
-[Editar septiembre]
-Editar
-Octubre
-—
-—
-[Editar octubre]
-Editar
-Noviembre
-—
-—
-[Editar noviembre]
-Editar
-Diciembre
-—
-—
-[Editar diciembre]
-Editar
-[Modificaciones]
-Modificaciones
-Agregar modificación
-Aumentos y recortes desde que se aprobó el presupuesto.
-Fecha
-[Qué significa Fecha]
-Desde cuándo rige.
-Importe
-[Qué significa Importe]
-Cuánto suma o, con signo menos, cuánto resta a la partida.
-Ordenanza o decreto
-[Qué significa Ordenanza o decreto]
-Norma que la decidió.
-15/04/2026
-$ 200,00
-Decreto 31
-[Editar la modificación del 15/04/2026]
-Editar
-[Eliminar la modificación del 15/04/2026]
-Eliminar
-02/05/2026
--$ 20,50
-—
-[Editar la modificación del 02/05/2026]
-Editar
-[Eliminar la modificación del 02/05/2026]
-Eliminar"
-`;
-
-exports[`keeps a month open when it was not saved, and leaves it on cancel > screen at the start 1`] = `
 "Volver a las partidas
 [Cargando…]"
 `;
@@ -713,7 +618,11 @@ Diciembre
 [Modificaciones]
 Modificaciones
 Aumentos y recortes desde que se aprobó el presupuesto.
-No tuvo modificaciones."
+No tuvo modificaciones.
+[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Todavía no hay cambios registrados."
 `;
 
 exports[`shows a resource with its own words > screen at the start 1`] = `
@@ -743,6 +652,7 @@ Queda por comprometer
 $ 600,00
 [Ejecución mensual]
 Ejecución mensual
+Corregir importes
 Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
 Mes
 [Qué significa Mes]
@@ -756,63 +666,39 @@ Lo de ese mes, no lo acumulado.
 Enero
 $ 600,25
 $ 300,00
-[Editar enero]
-Editar
 Febrero
 —
 —
-[Editar febrero]
-Editar
 Marzo
 —
 —
-[Editar marzo]
-Editar
 Abril
 —
 —
-[Editar abril]
-Editar
 Mayo
 —
 —
-[Editar mayo]
-Editar
 Junio
 —
 —
-[Editar junio]
-Editar
 Julio
 —
 —
-[Editar julio]
-Editar
 Agosto
 —
 —
-[Editar agosto]
-Editar
 Septiembre
 —
 —
-[Editar septiembre]
-Editar
 Octubre
 —
 —
-[Editar octubre]
-Editar
 Noviembre
 —
 —
-[Editar noviembre]
-Editar
 Diciembre
 —
 —
-[Editar diciembre]
-Editar
 [Modificaciones]
 Modificaciones
 Agregar modificación
@@ -843,7 +729,11 @@ Eliminar
 [Compromisos pendientes]
 Compromisos pendientes
 Pedir la ampliación
-Leo, para el 01/12/2026"
+Leo, para el 01/12/2026
+[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Todavía no hay cambios registrados."
 `;
 
 exports[`shows the commitments taken about the line > screen at the start 1`] = `
@@ -873,6 +763,7 @@ Queda por comprometer
 $ 600,00
 [Ejecución mensual]
 Ejecución mensual
+Corregir importes
 Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
 Mes
 [Qué significa Mes]
@@ -886,63 +777,39 @@ Lo de ese mes, no lo acumulado.
 Enero
 $ 600,25
 $ 300,00
-[Editar enero]
-Editar
 Febrero
 —
 —
-[Editar febrero]
-Editar
 Marzo
 —
 —
-[Editar marzo]
-Editar
 Abril
 —
 —
-[Editar abril]
-Editar
 Mayo
 —
 —
-[Editar mayo]
-Editar
 Junio
 —
 —
-[Editar junio]
-Editar
 Julio
 —
 —
-[Editar julio]
-Editar
 Agosto
 —
 —
-[Editar agosto]
-Editar
 Septiembre
 —
 —
-[Editar septiembre]
-Editar
 Octubre
 —
 —
-[Editar octubre]
-Editar
 Noviembre
 —
 —
-[Editar noviembre]
-Editar
 Diciembre
 —
 —
-[Editar diciembre]
-Editar
 [Modificaciones]
 Modificaciones
 Agregar modificación
@@ -969,136 +836,14 @@ Eliminar
 [Editar la modificación del 02/05/2026]
 Editar
 [Eliminar la modificación del 02/05/2026]
-Eliminar"
+Eliminar
+[Historial de cambios]
+Historial de cambios
+Quién cambió la partida, cuándo, cómo y qué valores tenía antes.
+Todavía no hay cambios registrados."
 `;
 
 exports[`shows what a line is, what it has and how it is classified > screen at the start 1`] = `
-"Volver a las partidas
-[Cargando…]"
-`;
-
-exports[`writes what a month moved, as it was typed > screen at the end 1`] = `
-"Volver a las partidas
-1.01 · Pavimento
-Presupuesto 2026
-Gasto
-Editar
-Eliminar
-Área
-01 Obras
-Función
-3.9 Servicios urbanos
-Aprobado
-$ 1.000,00
-Vigente
-$ 1.200,00
-Comprometido
-$ 600,00
-50 %
-Queda por comprometer
-$ 600,00
-[Ejecución mensual]
-Ejecución mensual
-Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
-Mes
-[Qué significa Mes]
-Mes del año.
-Comprometido
-[Qué significa Comprometido]
-Lo de ese mes, no lo acumulado.
-Pagado
-[Qué significa Pagado]
-Lo de ese mes, no lo acumulado.
-Enero
-$ 600,25
-$ 300,00
-[Editar enero]
-Editar
-Febrero
-—
-—
-[Editar febrero]
-Editar
-Marzo
-—
-—
-[Editar marzo]
-Editar
-Abril
-—
-—
-[Editar abril]
-Editar
-Mayo
-—
-—
-[Editar mayo]
-Editar
-Junio
-—
-—
-[Editar junio]
-Editar
-Julio
-—
-—
-[Editar julio]
-Editar
-Agosto
-—
-—
-[Editar agosto]
-Editar
-Septiembre
-—
-—
-[Editar septiembre]
-Editar
-Octubre
-—
-—
-[Editar octubre]
-Editar
-Noviembre
-—
-—
-[Editar noviembre]
-Editar
-Diciembre
-—
-—
-[Editar diciembre]
-Editar
-[Modificaciones]
-Modificaciones
-Agregar modificación
-Aumentos y recortes desde que se aprobó el presupuesto.
-Fecha
-[Qué significa Fecha]
-Desde cuándo rige.
-Importe
-[Qué significa Importe]
-Cuánto suma o, con signo menos, cuánto resta a la partida.
-Ordenanza o decreto
-[Qué significa Ordenanza o decreto]
-Norma que la decidió.
-15/04/2026
-$ 200,00
-Decreto 31
-[Editar la modificación del 15/04/2026]
-Editar
-[Eliminar la modificación del 15/04/2026]
-Eliminar
-02/05/2026
--$ 20,50
-—
-[Editar la modificación del 02/05/2026]
-Editar
-[Eliminar la modificación del 02/05/2026]
-Eliminar"
-`;
-
-exports[`writes what a month moved, as it was typed > screen at the start 1`] = `
 "Volver a las partidas
 [Cargando…]"
 `;

@@ -194,6 +194,9 @@ Any member gives one to any other, with or without a meeting; `platform/commitme
 - **Classifications are data**, never columns: `Classification.concept` and `level` are what code may rely on, not names. "The areas" are `figures.area_classification` everywhere.
 - **Money** is `Decimal`/`NUMERIC(18,2)` with the budget's currency, and text in JSON (`schemas.Money`); use `model_dump(mode="json")` for audit traces. Only ratios are floats. Round when drawing.
 - `budget_amounts` holds what moved in the month, not the year to date; phases are rows (`models.PHASES`).
+- Percentages are never stored or received: correct the amounts (`PUT /lines/{id}/amounts`) and they follow.
+- **Every way a line changes records it** in `budget_line_events` through `history.py` (`record` in a route, `record_import` for a file applied or undone), with its values as text before and after. A new route that changes a line must do it too. The panel is `HistoryPanel.tsx`.
+- Typed amounts use `MoneyInput`, whose `amounts.ts` reads as `platform/imports/values.py` does: change both, with the cases their tests share.
 - Every change that can be published ends with `publication.refresh_content(ctx, KEY)`.
 - Sample files and what each must give: `backend/tests/imports/files`.
 

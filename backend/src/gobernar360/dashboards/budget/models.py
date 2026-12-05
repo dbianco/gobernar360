@@ -7,12 +7,15 @@ through are rows too (`Amount.phase`), so one more (accrued) needs no new column
 """
 
 import uuid
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
+from typing import Any
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Date,
+    DateTime,
     ForeignKey,
     ForeignKeyConstraint,
     Index,
@@ -22,8 +25,10 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     Uuid,
+    func,
     text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from gobernar360.core.db import AuditMixin, Base, TenantMixin, uuid_pk
@@ -69,7 +74,12 @@ TABLE_NAMES = (
     "budget_line_categories",
     "budget_modifications",
     "budget_amounts",
+    "budget_line_events",
 )
+
+# How a line came to change.
+MANUAL, IMPORT, UNDO = "manual", "import", "undo"
+EVENT_SOURCES = (MANUAL, IMPORT, UNDO)
 
 
 # The column helpers below run once, while the models are imported, where mutation testing
@@ -263,3 +273,40 @@ class Amount(TenantMixin, AuditMixin, Base):
     month: Mapped[int] = mapped_column(Integer, nullable=False)
     phase: Mapped[str] = mapped_column(String(20), nullable=False)
     amount: Mapped[Decimal] = _money()
+
+
+class LineEvent(TenantMixin, Base):
+    """Who changed a line, when, how, and each value before and after. Only ever added to.
+
+    The audit log keeps what was sent, for whoever operates the platform; this is what the
+    municipality reads on the line's page (`history.py` writes it).
+    """
+
+    __tablename__ = "budget_line_events"
+    __table_args__ = (
+        CheckConstraint(_in("source", EVENT_SOURCES), name="source_valid"),
+        CheckConstraint("(source = 'manual') = (file_name = '')", name="file_unless_manual"),
+        Index("ix_budget_line_events_line", "line_id", "happened_at"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    line_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("budget_lines.id", ondelete="CASCADE"), nullable=False
+    )
+    happened_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    # Their name that day: it stays when the account goes.
+    author: Mapped[str] = mapped_column(String(200), nullable=False)
+    source: Mapped[str] = mapped_column(String(10), nullable=False)
+    # The spreadsheet it came from, or that was undone.
+    file_name: Mapped[str] = mapped_column(
+        String(200), nullable=False, default="", server_default=""
+    )
+    # Whether it is how the line began.
+    created: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    # [{"field", "detail", "before", "after"}], values as text; see `history.Change`.
+    changes: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False)

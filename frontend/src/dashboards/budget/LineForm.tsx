@@ -3,12 +3,14 @@ import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { errorMessage } from '../../platform/errorMessage'
+import { amountText, readAmount } from './amounts'
 import { send, useAction, useCategories, useClassifications } from './api'
+import { MoneyInput } from './MoneyInput'
 import { type Budget, LINE_KINDS, type Line, type LineKind } from './types'
 
 /** Creates a line of a budget, or edits one, which stays in its budget and of its kind. */
 export function LineForm(props: {
-  budget: Pick<Budget, 'id'>
+  budget: Pick<Budget, 'id' | 'currency'>
   line?: Line
   onSaved: (line: Line) => void
   onCancel: () => void
@@ -21,7 +23,7 @@ export function LineForm(props: {
   const [kind, setKind] = useState<LineKind>(line?.kind ?? 'expense')
   const [code, setCode] = useState(line?.code ?? '')
   const [name, setName] = useState(line?.name ?? '')
-  const [approved, setApproved] = useState(line?.figures.approved ?? '')
+  const [approved, setApproved] = useState(amountText(line?.figures.approved ?? null))
   // The entry of each classification, by the classification's id.
   const [entries, setEntries] = useState<Record<string, string>>(() =>
     Object.fromEntries((line?.categories ?? []).map((entry) => [entry.classification_id, entry.id])),
@@ -34,10 +36,11 @@ export function LineForm(props: {
 
   async function submit(event: FormEvent) {
     event.preventDefault()
+    const reading = readAmount(approved)
     const fields = {
       code,
       name,
-      approved,
+      approved: 'amount' in reading ? reading.amount : approved,
       category_ids: offered.map(({ id }) => entries[id]).filter(Boolean),
     }
     const saved = await action.run(() =>
@@ -77,14 +80,12 @@ export function LineForm(props: {
           value={name}
           onChange={(event) => setName(event.currentTarget.value)}
         />
-        <TextInput
+        <MoneyInput
           label={label(kind === 'expense' ? 'approved' : 'estimated')}
-          type="number"
-          min={0}
-          step="0.01"
+          currency={props.budget.currency}
           required
           value={approved}
-          onChange={(event) => setApproved(event.currentTarget.value)}
+          onChange={setApproved}
         />
         <SimpleGrid cols={{ base: 1, sm: 2 }}>
           {offered.map((classification) => (

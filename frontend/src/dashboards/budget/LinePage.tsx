@@ -11,6 +11,8 @@ import { errorMessage } from '../../platform/errorMessage'
 import { formatMoney, formatRatio } from '../../platform/format'
 import { StatCard } from '../../platform/StatCard'
 import { BASE_PATH, KEY, send, useAction, useClassifications, useLine } from './api'
+import { AmountsModal } from './AmountsModal'
+import { HistoryPanel } from './HistoryPanel'
 import { LineForm } from './LineForm'
 import { ModificationsPanel } from './ModificationsPanel'
 import { MonthsPanel } from './MonthsPanel'
@@ -27,6 +29,7 @@ export function LinePage() {
   const action = useAction()
   const confirm = useConfirm()
   const [editing, setEditing] = useState(false)
+  const [correcting, setCorrecting] = useState(false)
   const canEdit = hasLevel(me, KEY, 'editor')
   const data = line.data
   const label = (key: string, options = {}) => t(`budget.line.${key}`, options)
@@ -107,12 +110,17 @@ export function LinePage() {
               value={money(data.figures.available)}
             />
           </SimpleGrid>
-          <MonthsPanel line={data} canEdit={canEdit} />
+          <MonthsPanel line={data} onCorrect={canEdit ? () => setCorrecting(true) : undefined} />
           <ModificationsPanel line={data} canEdit={canEdit} />
           {/* Only expenses are something others point at. */}
           {isExpense && (
             <SubjectCommitments subject={{ dashboard_key: KEY, kind: 'line', ref: data.id }} />
           )}
+          <HistoryPanel line={data} />
+          <AmountsModal
+            lineId={correcting ? data.id : null}
+            onClose={() => setCorrecting(false)}
+          />
           <Modal
             opened={editing}
             onClose={() => setEditing(false)}
@@ -121,7 +129,7 @@ export function LinePage() {
           >
             {editing && (
               <LineForm
-                budget={{ id: data.budget_id }}
+                budget={{ id: data.budget_id, currency: data.currency }}
                 line={data}
                 onSaved={() => setEditing(false)}
                 onCancel={() => setEditing(false)}
