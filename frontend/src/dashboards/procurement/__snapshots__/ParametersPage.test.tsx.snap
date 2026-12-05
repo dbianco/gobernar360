@@ -1,0 +1,252 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`does not send what is not a CUIT, and says why it was not saved > screen at the end 1`] = `
+"[Cómo compra el municipio]
+Cómo compra el municipio
+Revisá los datos ingresados.
+Nombre del municipio como comprador
+Así figura en los datos abiertos. Vacío: el nombre del municipio.
+CUIT del municipio
+Lo identifica en los datos abiertos.
+Avisar cuántos días antes de que cierre un llamado
+*
+El aviso llega por correo. Con 0 llega el mismo día.
+Guardar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Adjudicado en el año
+Ninguno de los dos sentidos es mejor en sí mismo.
+[Meta 2026 de Adjudicado en el año]
+Guardar"
+`;
+
+exports[`does not send what is not a CUIT, and says why it was not saved > screen at the start 1`] = `
+"[Cómo compra el municipio]
+Cómo compra el municipio
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`has the targets of its indicators, some without a better side > screen at the end 1`] = `
+"[Cómo compra el municipio]
+Cómo compra el municipio
+Nombre del municipio como comprador
+Así figura en los datos abiertos. Vacío: el nombre del municipio.
+CUIT del municipio
+Lo identifica en los datos abiertos.
+Avisar cuántos días antes de que cierre un llamado
+*
+El aviso llega por correo. Con 0 llega el mismo día.
+Guardar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Adjudicado en el año
+Ninguno de los dos sentidos es mejor en sí mismo.
+[Meta 2026 de Adjudicado en el año]
+Guardar"
+`;
+
+exports[`has the targets of its indicators, some without a better side > screen at the start 1`] = `
+"[Cómo compra el municipio]
+Cómo compra el municipio
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`keeps who the municipality is when it buys and when it is warned > screen at the end 1`] = `
+"[Cómo compra el municipio]
+Cómo compra el municipio
+Nombre del municipio como comprador
+Así figura en los datos abiertos. Vacío: el nombre del municipio.
+CUIT del municipio
+Lo identifica en los datos abiertos.
+Avisar cuántos días antes de que cierre un llamado
+*
+El aviso llega por correo. Con 0 llega el mismo día.
+Guardar
+Guardado.
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Adjudicado en el año
+Ninguno de los dos sentidos es mejor en sí mismo.
+[Meta 2026 de Adjudicado en el año]
+Guardar"
+`;
+
+exports[`keeps who the municipality is when it buys and when it is warned > screen at the start 1`] = `
+"[Cómo compra el municipio]
+Cómo compra el municipio
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`says why the settings cannot be shown > screen at the end 1`] = `
+"[Cómo compra el municipio]
+Cómo compra el municipio
+No tenés permiso para realizar esta acción.
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`says why the settings cannot be shown > screen at the start 1`] = `
+"[Cómo compra el municipio]
+Cómo compra el municipio
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;

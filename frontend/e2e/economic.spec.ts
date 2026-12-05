@@ -81,6 +81,7 @@ test('viewer reads the dashboard but cannot load data', async ({ page }) => {
 
   await expect(page.getByRole('tab', { name: 'Parámetros' })).toHaveCount(0)
   await tab(page, 'Actores').click()
+  await page.getByRole('searchbox', { name: 'Buscar' }).fill(SEEDED_ACTOR)
   await expect(page.getByRole('link', { name: SEEDED_ACTOR })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Cargar nuevo actor económico' })).toHaveCount(0)
   await page.getByRole('link', { name: SEEDED_ACTOR }).click()
@@ -110,6 +111,9 @@ test('dashboard admin adds a tool and it can then be assigned', async ({ page })
   await expect(page.getByRole('row', { name: /Ronda de negocios E2E/ })).toBeVisible()
 
   await tab(page, 'Actores').click()
+  // The parameters have a search of their own.
+  await expect(page.getByRole('button', { name: 'Cargar nuevo actor económico' })).toBeVisible()
+  await page.getByRole('searchbox', { name: 'Buscar' }).fill(SEEDED_ACTOR)
   await page.getByRole('link', { name: SEEDED_ACTOR }).click()
   await page.getByRole('button', { name: 'Asignar herramienta' }).click()
   form = page.getByRole('dialog')

@@ -1,0 +1,2122 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`awards to nobody while no offer is valid > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+Oferente
+[Qué significa Oferente]
+Quién ofertó.
+Recibida
+[Qué significa Recibida]
+Cuándo se recibió.
+Estado
+[Qué significa Estado]
+Válida, desestimada por la comisión o retirada por quien la hizo.
+Importe
+[Qué significa Importe]
+Lo que ofertó. La más baja de las válidas, en negrita.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+09/11/2026
+Retirada
+$ 900.000,00
+[Editar la oferta de Constructora Tres Ríos SRL]
+Editar
+[Eliminar la oferta de Constructora Tres Ríos SRL]
+Eliminar
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+Adjudicar
+Oferta ganadora
+No hay ninguna oferta válida entre las que podés elegir.
+Fecha
+(dd/mm/aaaa)
+[Abrir calendario]
+Importe adjudicado
+*
+Qué se adjudica
+Si es solo una parte. Por ejemplo, renglones 1 a 4. Va en los datos abiertos.
+Es una propuesta, falta decidir
+Por ejemplo, una preadjudicación. La ven solo quienes cargan o administran.
+No queda nada más por adjudicar
+La compra pasa a Adjudicada.
+Cancelar
+Guardar
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`awards to nobody while no offer is valid > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`awards to one of the valid offers, with its price > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+Oferente
+[Qué significa Oferente]
+Quién ofertó.
+Recibida
+[Qué significa Recibida]
+Cuándo se recibió.
+Estado
+[Qué significa Estado]
+Válida, desestimada por la comisión o retirada por quien la hizo.
+Importe
+[Qué significa Importe]
+Lo que ofertó. La más baja de las válidas, en negrita.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+09/11/2026
+Válida
+$ 900.000,00
+[Editar la oferta de Constructora Tres Ríos SRL]
+Editar
+[Eliminar la oferta de Constructora Tres Ríos SRL]
+Eliminar
+Hormigones del Sudeste SA
+CUIT 30-70000002-4
+09/11/2026
+Válida
+—
+[Editar la oferta de Hormigones del Sudeste SA]
+Editar
+[Eliminar la oferta de Hormigones del Sudeste SA]
+Eliminar
+Afuera
+CUIT 30-70000002-4
+09/11/2026
+Desestimada
+$ 900.000,00
+[Editar la oferta de Afuera]
+Editar
+[Eliminar la oferta de Afuera]
+Eliminar
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`awards to one of the valid offers, with its price > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`awards to whoever it is when nobody offered, as a proposal if it is one > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`awards to whoever it is when nobody offered, as a proposal if it is one > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`changes the state as of a day, and says why it cannot yet > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+Anular adjudicación
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`changes the state as of a day, and says why it cannot yet > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`confirms a proposal or drops it > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+Renglón 1
+$ 900.000,00
+Propuesta el 12/11/2026
+Propuesta
+Editar adjudicación
+Confirmar adjudicación
+Descartar propuesta
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`confirms a proposal or drops it > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`corrects a contract, and takes out one loaded by mistake > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Contrato]
+Contrato
+Sin firmar · Del 16/11/2026 al 31/03/2027
+$ 900.000,00
+Sin firmar
+Agregar entrega
+Editar contrato
+Anular
+Eliminar contrato
+No se puede eliminar porque está siendo usado por otros registros.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`corrects a contract, and takes out one loaded by mistake > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`corrects a purchase, and what it is linked to > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2010
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+Partida del presupuesto
+20.03 · Pavimentación (2026)
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+Oferente
+[Qué significa Oferente]
+Quién ofertó.
+Recibida
+[Qué significa Recibida]
+Cuándo se recibió.
+Estado
+[Qué significa Estado]
+Válida, desestimada por la comisión o retirada por quien la hizo.
+Importe
+[Qué significa Importe]
+Lo que ofertó. La más baja de las válidas, en negrita.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+09/11/2026
+Válida
+$ 900.000,00
+[Editar la oferta de Constructora Tres Ríos SRL]
+Editar
+[Eliminar la oferta de Constructora Tres Ríos SRL]
+Eliminar
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`corrects a purchase, and what it is linked to > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`corrects an award, and cancels it while nothing was signed > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+Anular adjudicación
+Hormigones del Sudeste SA
+CUIT 30-70000002-4
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Contrato 8/2026]
+Contrato 8/2026
+Firmado el 15/11/2026 · Del 16/11/2026 al 31/03/2027
+$ 900.000,00
+Vigente
+Cargar pago
+Agregar entrega
+Editar contrato
+Dar por terminado
+Eliminar contrato
+Pagado: $ 0,00 (0 %)
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Anulada
+Hasta el 14/11/2026
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`corrects an award, and cancels it while nothing was signed > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`deletes only what is still in planning, after asking > screen at the end 1`] = `"lista"`;
+
+exports[`deletes only what is still in planning, after asking > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`does nothing more with a contract that was cancelled > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Contrato 8/2026]
+Contrato 8/2026
+Sin firmar · Terminó el 20/11/2026
+$ 0,00
+Anulado
+Eliminar contrato
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`does nothing more with a contract that was cancelled > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`goes back as far as there are entries, or says why it cannot > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Cantidad por página]
+10 por página
+20 por página
+50 por página
+11–20 de 25
+Anterior
+Siguiente
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`goes back as far as there are entries, or says why it cannot > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`leaves the links of whoever may not see them as they are > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`leaves the links of whoever may not see them as they are > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`leaves the offers as they were once the purchase ended > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Oferente
+[Qué significa Oferente]
+Quién ofertó.
+Recibida
+[Qué significa Recibida]
+Cuándo se recibió.
+Estado
+[Qué significa Estado]
+Válida, desestimada por la comisión o retirada por quien la hizo.
+Importe
+[Qué significa Importe]
+Lo que ofertó. La más baja de las válidas, en negrita.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+09/11/2026
+Válida
+$ 900.000,00
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`leaves the offers as they were once the purchase ended > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`lets a purchase loaded today have begun long ago > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En planificación
+desde el 23/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Eliminar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS
+Cambiar estado
+La compra no permite hacer eso en el estado en que está. Puede que alguien la haya cambiado recién: volvé a abrirla para ver cómo quedó.
+Qué pasó
+Programar
+Abrir el llamado
+Ya está decidida y tiene fecha, pero todavía no recibe ofertas.
+Cuándo
+(dd/mm/aaaa)
+[Abrir calendario]
+Motivo
+Opcional y de uso interno. Queda en el historial de la compra.
+Cancelar
+Programar"
+`;
+
+exports[`lets a purchase loaded today have begun long ago > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`loads a contract, which is signed today unless it is said otherwise > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`loads a contract, which is signed today unless it is said otherwise > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`loads, corrects and takes out deliveries > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Contrato 8/2026]
+Contrato 8/2026
+Diez cuadras
+Firmado el 15/11/2026 · Del 16/11/2026 al 31/03/2027
+$ 900.000,00
+Vigente
+Cargar pago
+Agregar entrega
+Editar contrato
+Dar por terminado
+Pagado: $ 300.000,50 (33,3 %)
+Entrega
+[Qué significa Entrega]
+Qué tiene que entregar el proveedor.
+Para el
+[Qué significa Para el]
+Hasta cuándo tiene tiempo.
+Cumplida el
+[Qué significa Cumplida el]
+Cuándo lo entregó.
+Suelos
+20/11/2026
+Atrasada
+[Editar la entrega Suelos]
+Editar
+[Eliminar la entrega Suelos]
+Eliminar
+Hormigón
+20/12/2026
+22/11/2026
+[Editar la entrega Hormigón]
+Editar
+[Eliminar la entrega Hormigón]
+Eliminar
+Fecha de pago
+[Qué significa Fecha de pago]
+Cuándo se pagó.
+Comprobante
+[Qué significa Comprobante]
+El papel del pago. No se publica.
+Pagado
+[Qué significa Pagado]
+Cuánto se pagó.
+17/11/2026
+OP 7
+$ 300.000,50
+[Editar el pago del 17/11/2026]
+Editar
+[Eliminar el pago del 17/11/2026]
+Eliminar
+18/11/2026
+—
+$ 1,00
+[Editar el pago del 18/11/2026]
+Editar
+[Eliminar el pago del 18/11/2026]
+Eliminar
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`loads, corrects and takes out deliveries > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`loads, corrects and takes out offers while the purchase is under way > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No se puede eliminar porque está siendo usado por otros registros.
+Oferente
+[Qué significa Oferente]
+Quién ofertó.
+Recibida
+[Qué significa Recibida]
+Cuándo se recibió.
+Estado
+[Qué significa Estado]
+Válida, desestimada por la comisión o retirada por quien la hizo.
+Importe
+[Qué significa Importe]
+Lo que ofertó. La más baja de las válidas, en negrita.
+Hormigones del Sudeste SA
+CUIT 30-70000002-4
+09/11/2026
+Desestimada
+$ 1,00
+[Editar la oferta de Hormigones del Sudeste SA]
+Editar
+[Eliminar la oferta de Hormigones del Sudeste SA]
+Eliminar
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+Sin plan de trabajo.
+09/11/2026
+Válida
+$ 900.000,00
+[Editar la oferta de Constructora Tres Ríos SRL]
+Editar
+[Eliminar la oferta de Constructora Tres Ríos SRL]
+Eliminar
+Una persona: su nombre lo ve quien tiene acceso a Económico
+09/11/2026
+Válida
+—
+[Editar la oferta de ]
+Editar
+[Eliminar la oferta de ]
+Eliminar
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`loads, corrects and takes out offers while the purchase is under way > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`loads, corrects and takes out payments > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Contrato 8/2026]
+Contrato 8/2026
+Diez cuadras
+Firmado el 15/11/2026 · Del 16/11/2026 al 31/03/2027
+$ 900.000,00
+Vigente
+Cargar pago
+Agregar entrega
+Editar contrato
+Dar por terminado
+Pagado: $ 300.000,50 (33,3 %)
+Entrega
+[Qué significa Entrega]
+Qué tiene que entregar el proveedor.
+Para el
+[Qué significa Para el]
+Hasta cuándo tiene tiempo.
+Cumplida el
+[Qué significa Cumplida el]
+Cuándo lo entregó.
+Suelos
+20/11/2026
+Atrasada
+[Editar la entrega Suelos]
+Editar
+[Eliminar la entrega Suelos]
+Eliminar
+Hormigón
+20/12/2026
+22/11/2026
+[Editar la entrega Hormigón]
+Editar
+[Eliminar la entrega Hormigón]
+Eliminar
+Fecha de pago
+[Qué significa Fecha de pago]
+Cuándo se pagó.
+Comprobante
+[Qué significa Comprobante]
+El papel del pago. No se publica.
+Pagado
+[Qué significa Pagado]
+Cuánto se pagó.
+17/11/2026
+OP 7
+$ 300.000,50
+[Editar el pago del 17/11/2026]
+Editar
+[Eliminar el pago del 17/11/2026]
+Eliminar
+18/11/2026
+—
+$ 1,00
+[Editar el pago del 18/11/2026]
+Editar
+[Eliminar el pago del 18/11/2026]
+Eliminar
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`loads, corrects and takes out payments > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`moves a contract from active to terminated > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Contrato 8/2026]
+Contrato 8/2026
+Firmado el 15/11/2026 · Del 16/11/2026 al 31/03/2027
+$ 900.000,00
+Vigente
+Cargar pago
+Agregar entrega
+Editar contrato
+Dar por terminado
+Eliminar contrato
+Pagado: $ 0,00 (0 %)
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`moves a contract from active to terminated > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`moves a contract from pending to cancelled > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Contrato 8/2026]
+Contrato 8/2026
+Sin firmar · Del 16/11/2026 al 31/03/2027
+$ 900.000,00
+Sin firmar
+Agregar entrega
+Editar contrato
+Anular
+Eliminar contrato
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`moves a contract from pending to cancelled > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`moves a contract from terminated to active > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Contrato 8/2026]
+Contrato 8/2026
+Firmado el 15/11/2026 · Del 16/11/2026 al 31/03/2027 · Terminó el 20/11/2026
+$ 900.000,00
+Terminado
+Cargar pago
+Agregar entrega
+Editar contrato
+Retomar
+Eliminar contrato
+Pagado: $ 0,00 (0 %)
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`moves a contract from terminated to active > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`offers nothing for a withdrawn purchase > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Retirada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`offers nothing for a withdrawn purchase > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`opens again what had ended, and a call with whatever date it began > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 12/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`opens again what had ended, and a call with whatever date it began > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`says why a purchase cannot be shown > screen at the end 1`] = `
+"Volver a las compras
+No se encontró el registro."
+`;
+
+exports[`says why a purchase cannot be shown > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`says why the history cannot be shown > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+No tenés permiso para realizar esta acción.
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`says why the history cannot be shown > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`shows the commitments taken about the purchase > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+[Compromisos pendientes]
+Compromisos pendientes
+Pedir la garantía
+Leo, para el 01/12/2026
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`shows the commitments taken about the purchase > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`shows what a purchase is, and the way to its open data > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Recibe ofertas hasta el 10/11/2026, 10:00
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Licitación provincial
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+Partida del presupuesto
+20.03 · Pavimentación (2026)
+Proyecto
+Un proyecto al que no tenés acceso
+Descripción
+Diez cuadras.
+Para qué hace falta
+Calles de tierra.
+Por qué se usa esa modalidad
+Supera el límite.
+Notas internas
+Pedir garantía.
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`shows what a purchase is, and the way to its open data > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`shows what was signed, delivered and paid > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Contrato 8/2026]
+Contrato 8/2026
+Diez cuadras
+Firmado el 15/11/2026 · Del 16/11/2026 al 31/03/2027
+$ 900.000,00
+Vigente
+Cargar pago
+Agregar entrega
+Editar contrato
+Dar por terminado
+Pagado: $ 300.000,50 (33,3 %)
+Entrega
+[Qué significa Entrega]
+Qué tiene que entregar el proveedor.
+Para el
+[Qué significa Para el]
+Hasta cuándo tiene tiempo.
+Cumplida el
+[Qué significa Cumplida el]
+Cuándo lo entregó.
+Suelos
+20/11/2026
+Atrasada
+[Editar la entrega Suelos]
+Editar
+[Eliminar la entrega Suelos]
+Eliminar
+Hormigón
+20/12/2026
+22/11/2026
+[Editar la entrega Hormigón]
+Editar
+[Eliminar la entrega Hormigón]
+Eliminar
+Fecha de pago
+[Qué significa Fecha de pago]
+Cuándo se pagó.
+Comprobante
+[Qué significa Comprobante]
+El papel del pago. No se publica.
+Pagado
+[Qué significa Pagado]
+Cuánto se pagó.
+17/11/2026
+OP 7
+$ 300.000,50
+[Editar el pago del 17/11/2026]
+Editar
+[Eliminar el pago del 17/11/2026]
+Eliminar
+18/11/2026
+—
+$ 1,00
+[Editar el pago del 18/11/2026]
+Editar
+[Eliminar el pago del 18/11/2026]
+Eliminar
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`shows what was signed, delivered and paid > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`shows whoever only reads what is not reserved, and nothing to change > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Quiénes ofertaron se sabe cuando se adjudica.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Una persona: su nombre lo ve quien tiene acceso a Económico
+$ 900.000,00
+El 12/11/2026
+Vigente
+[Contrato 8/2026]
+Contrato 8/2026
+Firmado el 15/11/2026 · Del 16/11/2026 al 31/03/2027
+$ 900.000,00
+Vigente
+Pagado: $ 0,00 (0 %)
+[Historial]
+Historial
+Los estados por los que pasó.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`shows whoever only reads what is not reserved, and nothing to change > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`tells who did what, when and why > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+En curso
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+Cargar oferta
+Hasta que haya una adjudicación las ven solo quienes cargan o administran.
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Adjudicar
+Todavía no se adjudicó.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se eliminó un pago
+: OP 7
+Fecha: 17/11/2026
+Importe: $ 5,00
+20/11/2026 12:30
+Ana Pérez
+Se editó la compra
+Qué se compra: Pavimento → Otro
+Importe: sin dato → $ 5,00
+Cierre: 10/11/2026 → 20/11/2026
+Modalidad: Licitación pública → Contratación directa
+Qué es: Obras → Bienes
+Cambió: Proyecto
+Motivo: Aclaración.
+20/11/2026 12:30
+Ana Pérez
+Se editó una oferta
+Constructora Tres Ríos SRL
+Estado: Válida → Retirada
+20/11/2026 12:30
+Ana Pérez
+Se cargó una adjudicación
+: Renglón 1
+Una persona: su nombre lo ve quien tiene acceso a Económico
+Propuesta desde el 12/11/2026
+Importe: $ 900.000,00
+20/11/2026 12:30
+—
+Cambió de estado
+En curso desde el 01/11/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`tells who did what, when and why > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;
+
+exports[`warns when more was paid than was agreed > screen at the end 1`] = `
+"Volver a las compras
+Pavimento
+Adjudicada
+desde el 01/11/2026
+N.º 7 · Licitación 3/2026 · 2026
+Cambiar estado
+Editar
+Modalidad
+Licitación pública
+Qué es
+Obras
+Importe estimado
+$ 1.000.000,00
+Recibe ofertas desde
+01/11/2026
+Cierre
+10/11/2026, 10:00
+[Ofertas]
+Ofertas
+No hay ofertas cargadas.
+[Adjudicaciones, contratos y entregas]
+Adjudicaciones, contratos y entregas
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+$ 900.000,00
+El 12/11/2026
+Vigente
+Cargar contrato u orden de compra
+Editar adjudicación
+[Contrato 8/2026]
+Contrato 8/2026
+Firmado el 15/11/2026 · Del 16/11/2026 al 31/03/2027
+$ 900.000,00
+Vigente
+Cargar pago
+Agregar entrega
+Editar contrato
+Dar por terminado
+Eliminar contrato
+Pagado: $ 900.000,01 (100 %)
+Se pagó más que el importe del contrato. Si hubo una ampliación, corregí el importe.
+[Historial]
+Historial
+Quién hizo qué, cuándo y por qué.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó.
+Quién
+[Qué significa Quién]
+Quién lo cargó.
+Qué
+[Qué significa Qué]
+Qué hizo y, si lo escribió, por qué.
+20/11/2026 12:30
+Ana Pérez
+Se cargó la compra
+En planificación desde el 20/10/2026
+[Datos abiertos]
+Datos abiertos
+Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.
+ocds-000000-noetinger-7
+Descargar en OCDS"
+`;
+
+exports[`warns when more was paid than was agreed > screen at the start 1`] = `
+"Volver a las compras
+[Cargando…]"
+`;

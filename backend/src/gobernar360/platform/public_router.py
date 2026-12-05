@@ -25,7 +25,14 @@ from gobernar360.core.config import get_settings
 from gobernar360.core.db import get_public_db
 from gobernar360.core.errors import not_found, rate_limited
 from gobernar360.platform.api_types import Year
-from gobernar360.platform.models import PublicDashboard, PublicIndicator, PublicReport, PublicSite
+from gobernar360.platform.models import (
+    PublicContentCopy,
+    PublicDashboard,
+    PublicDatasetCopy,
+    PublicIndicator,
+    PublicReport,
+    PublicSite,
+)
 
 WINDOW_SECONDS = 60
 
@@ -101,6 +108,13 @@ class PublicReportOut(BaseModel):
     closed_at: datetime
 
 
+class PublicDatasetOut(BaseModel):
+    key: str
+    dashboard_key: str
+    title: str
+    updated_at: datetime
+
+
 class PublicSiteOut(BaseModel):
     slug: str
     name: str
@@ -109,6 +123,10 @@ class PublicSiteOut(BaseModel):
     small_count_threshold: int
     dashboards: list[PublicDashboardOut]
     indicators: list[dict[str, Any]]
+    # What each dashboard shows besides those, by its key: the budget, for example.
+    contents: dict[str, dict[str, Any]]
+    # Files of open data: each is at /datasets/{key}.
+    datasets: list[PublicDatasetOut]
     reports: list[PublicReportOut]
 
 
@@ -122,10 +140,10 @@ def _cached(request: Request, body: bytes, media_type: str, **headers: str) -> R
     return Response(body, media_type=media_type, headers=cache)
 
 
-def _json(request: Request, payload: BaseModel | dict[str, Any]) -> Response:
+def _json(request: Request, payload: BaseModel | dict[str, Any], **headers: str) -> Response:
     data = payload.model_dump(mode="json") if isinstance(payload, BaseModel) else payload
     body = json.dumps(jsonable_encoder(data), ensure_ascii=False, sort_keys=True).encode()
-    return _cached(request, body, "application/json")
+    return _cached(request, body, "application/json", **headers)
 
 
 def _site(db: Session, slug: str) -> PublicSite:
@@ -148,6 +166,16 @@ def get_site(request: Request, db: PublicDb, slug: str) -> Response:
         .where(PublicIndicator.municipality_id == site.municipality_id)
         .order_by(PublicIndicator.position)
     )
+    contents = db.execute(
+        select(PublicContentCopy.dashboard_key, PublicContentCopy.data).where(
+            PublicContentCopy.municipality_id == site.municipality_id
+        )
+    )
+    datasets = db.scalars(
+        select(PublicDatasetCopy)
+        .where(PublicDatasetCopy.municipality_id == site.municipality_id)
+        .order_by(PublicDatasetCopy.title, PublicDatasetCopy.key)
+    )
     reports = db.scalars(
         select(PublicReport)
         .where(PublicReport.municipality_id == site.municipality_id)
@@ -165,6 +193,16 @@ def get_site(request: Request, db: PublicDb, slug: str) -> Response:
                 for row in dashboards
             ],
             indicators=[row.data for row in indicators],
+            contents={row.dashboard_key: row.data for row in contents},
+            datasets=[
+                PublicDatasetOut(
+                    key=row.key,
+                    dashboard_key=row.dashboard_key,
+                    title=row.title,
+                    updated_at=row.updated_at,
+                )
+                for row in datasets
+            ],
             reports=[
                 PublicReportOut(
                     year=row.year, month=row.month, version=row.version, closed_at=row.closed_at
@@ -187,6 +225,29 @@ def get_indicator(request: Request, db: PublicDb, slug: str, indicator_key: str)
     if row is None:
         raise not_found()
     return _json(request, row.data)
+
+
+@router.get("/{slug}/datasets/{key}")
+def get_dataset(request: Request, db: PublicDb, slug: str, key: str) -> Response:
+    """A published file of open data, as JSON."""
+    site = _site(db, slug)
+    row = db.scalar(
+        select(PublicDatasetCopy).where(
+            PublicDatasetCopy.municipality_id == site.municipality_id,
+            PublicDatasetCopy.key == key,
+        )
+    )
+    if row is None:
+        raise not_found()
+    # Shown by a browser and read by other sites' programs: it is open data.
+    return _json(
+        request,
+        row.data,
+        **{
+            "Content-Disposition": f'inline; filename="{site.slug}-{row.key}.json"',
+            "Access-Control-Allow-Origin": "*",
+        },
+    )
 
 
 @router.get("/{slug}/reports/{year}/{month}")

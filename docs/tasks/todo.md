@@ -133,7 +133,7 @@ to start using it, but it is also the largest.
 |---|---|---|---|---|
 | 08 | Municipality lifecycle | suspend/resume done; **export, restore, delete, isolation audit pending** | large | none |
 | 09 | Production deployment, backups, verified restore | not started | large | 08 helps (export is a second kind of backup); needs Docker |
-| 06 | Bulk data import | not started | very large | none; benefits from 08's archive code for undo |
+| 06 | Bulk data import | **pipeline built with task 11** (2026-12-04): importers of people, projects, environment and procedures, deduplication and background work pending | large | none |
 
 ### 08, rest: export, restore, delete, isolation audit
 Brief: `08-municipality-lifecycle.md`.
@@ -173,7 +173,8 @@ Brief: `09-production-deployment.md`.
     in emails.
 
 ### 06: bulk data import
-Brief: `06-bulk-import.md`.
+Brief: `06-bulk-import.md`. The pipeline exists (`platform/imports`, built with task 11): the brief's
+first section says what is left.
 - **Finished when:** the sample files in `backend/tests/imports/files/` give exactly the counts in
   their `.expected.json`; an import of 20,000 rows completes in the background with visible progress;
   undo removes exactly what the import created and refuses if a record was edited afterwards.
@@ -253,7 +254,7 @@ judged. Numbers continue from 09.
 | # | Proposal | Seen in | Size | Priority |
 |---|---|---|---|---|
 | 10 | Built-up area dashboard (GeoMiner) | the project's own plan | large | high: already agreed, waits for two answers |
-| 11 | Budget execution and public budget | OpenGov, ClearGov, Mendoza | large | high |
+| 11 | Budget execution and public budget - DONE | OpenGov, ClearGov, Mendoza | large | built |
 | 12 | Open data catalogue | national guide, *Estado Abierto* | medium | high |
 | 13 | Resident surveys feeding indicators | Zencity, ClearGov | medium | medium |
 | 14 | Public service-request intake and tracking | 311-style portals, *Concepción Transparente* | medium | high |
@@ -268,7 +269,7 @@ judged. Numbers continue from 09.
 | 26 | Job board and applicants | IPPL (Empleo verde, Desarrollo económico) | medium | low |
 | 27 | Health care records | IPPL (Salud perinatal) | large | not recommended |
 | 28 | Annual self-assessment against the IPPL | IPPL (the 39 self-diagnostics) | large | medium; blocked by the rights question |
-| 29 | Tenders and public procurement (OCDS export) | OCDS, IPPL (Compras gubernamentales) | large | medium; depends on 11 |
+| 29 | Tenders and public procurement (OCDS export) - DONE | OCDS, IPPL (Compras gubernamentales) | large | medium; depends on 11 |
 | 30 | Assisted *transparencia activa* (the province's four datasets) | province's open-government plan, commitment 3 | small | high once 12 exists |
 
 Proposals 25 to 28 come from `docs/ippl/analysis.md` (2026-12-03): they are the gaps the 39 IPPL
@@ -289,8 +290,13 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   `geominer/config.py` only knows Noetinger (3,086 parcels, urban ones under 3,000 m²).
 - **Validate by hand:** compare the total estimated area for one block with GeoMiner's own output.
 
-### 11. Budget execution and public budget
-- **Brief:** `11-budget-execution-and-public-budget.md`.
+### 11. Budget execution and public budget - DONE
+
+Built on 2026-12-04: `11-budget.md` and
+`docs/superpowers/specs/2026-12-04-budget-dashboard-design.md`. Left for a person: send
+`docs/budget/questions-for-municipality.md` and load a real file of a closed year. Candidates that
+wait for the answers: accrued as a phase, modifications from a file, files with a column per month.
+
 - **What:** the municipality loads its budget by area and period (planned, committed, paid) and sees
   execution against plan, with a public page that shows where the money goes. The two big vendors
   (OpenGov, ClearGov) are built around this; most requests from residents and from provincial control
@@ -325,6 +331,11 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   The province runs CKAN (no `data.json`) and already lists Noetinger with the four *transparencia
   activa* datasets it asks municipalities for (see 30). Publish numbers as numbers, CSV next to XLSX,
   and the monthly indicator history as a time series (`time_index` extension).
+
+- **What there is already** (built with 25): a dashboard offers files with `PublicContent.datasets`,
+  they are published by choice and copied to `public_datasets`, and the public page lists and serves
+  them. The OCDS file of the purchases is the first. What is left: the other datasets, the `data.json`
+  catalogue with licence and description, and CSV.
 
 ### 13. Resident surveys feeding indicators
 - **What:** the municipality builds a short survey (a few questions, rating or choice), shares a public
@@ -476,8 +487,12 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
   Atención Ciudadana, Profesionalización, Transformación Digital, Desarrollo Económico, Alumbrado
   Público.
 
-### 29. Tenders and public procurement (OCDS export)
+### 29. Tenders and public procurement (OCDS export) - DONE
 - **Brief:** `29-tenders-and-procurement.md`.
+- **Built on 2026-12-05:** design in `docs/superpowers/specs/2026-12-05-procurement-dashboard-design.md`. Left for a
+  person: ask Open Contracting Partnership for the ocid prefix, confirm `AR-CUIT` and the names of the
+  methods, and try the file in the OCDS Data Review Tool. Candidates: items and documents of a call,
+  OC4IDS for works, loading purchases from a spreadsheet.
 - **What:** the municipality records each tender (planning, call, award, contract, delivery) and
   publishes it. Tables and code lists follow the Open Contracting Data Standard 1.1.5 so each tender
   can be exported as an OCDS release without rework; works can also link to a project (OC4IDS
@@ -519,7 +534,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
 0. (21, 20 and 19 Phase A are built.) Send `docs/cidi/questions-for-province.md` now, since its answer takes time.
 1. By hand: F5, F13, F14, F16 and the first IDECOR import (section 0).
 2. 08 (rest) → 09: trust the data and the installation.
-3. 06 import, then 11 budget and 12 open data (both need data in the system).
+3. 06 import (the rest) and 12 open data. (11 budget and 25 purchases are built.)
 4. 14 public intake and 17 alerts (small, visible to residents and to the mayor).
 5. 10, 13, 15, 16 by demand. 18 only on request.
 6. 22 to 24 when the province's CiDi specification arrives (19B first, it proves the connection).

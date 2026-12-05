@@ -40,6 +40,24 @@ it('explains the maps dashboard to whoever can open it', async () => {
   expect(shown().join('|')).not.toContain(topic('settings'))
 })
 
+it('explains the budget dashboard to whoever can open it', async () => {
+  renderApp(<HelpPage />, { me: makeMe({ dashboards: { budget: 'viewer' } }) })
+
+  await userEvent.click(await screen.findByRole('button', { name: topic('budget') }))
+
+  await waitFor(() => expect(screen.getByText(t('guide.sections.budget.body.2'))).toBeVisible())
+  expect(shown().join('|')).not.toContain(topic('maps'))
+})
+
+it('explains the purchases to whoever can open them', async () => {
+  renderApp(<HelpPage />, { me: makeMe({ dashboards: { procurement: 'viewer' } }) })
+
+  await userEvent.click(await screen.findByRole('button', { name: topic('procurement') }))
+
+  await waitFor(() => expect(screen.getByText(t('guide.sections.procurement.body.3'))).toBeVisible())
+  expect(shown().join('|')).not.toContain(topic('budget'))
+})
+
 it('adds what only the administrators of a municipality do', async () => {
   renderApp(<HelpPage />, { me: makeMe({ isAdmin: true }) })
 

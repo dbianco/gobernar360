@@ -36,6 +36,11 @@ it('writes money in pesos without cents', () => {
   expect(formatMoney(null)).toBe('—')
 })
 
+it('writes money of another currency, and with its cents when they matter', () => {
+  expect(formatMoney('1234.5', 'USD')).toMatch(/^US\$\s?1\.235$/)
+  expect(formatMoney('1234.5', 'ARS', 2)).toMatch(/^\$\s?1\.234,50$/)
+})
+
 it('writes ISO dates as day/month/year', () => {
   expect(formatDate('2026-03-09')).toBe('09/03/2026')
   expect(formatDate(null)).toBe('—')
@@ -49,9 +54,11 @@ it('writes documents with dots', () => {
   expect(formatDni(null)).toBe('—')
 })
 
-it('gives today in the browser time zone', () => {
+it('gives today in Argentine time', () => {
   vi.useFakeTimers()
-  vi.setSystemTime(new Date(2026, 0, 5, 23, 30))
-
+  vi.setSystemTime(new Date('2026-01-06T02:59:59Z'))
   expect(todayIso()).toBe('2026-01-05')
+
+  vi.setSystemTime(new Date('2026-01-06T03:00:00Z'))
+  expect(todayIso()).toBe('2026-01-06')
 })

@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`titles the tooltip with the month, or with nothing over no bar > screen at the end 1`] = `
+"[Gastos por mes]
+Gastos por mes
+Ver como tabla
+[Pagado legend icon]
+Pagado
+Ene
+$ 0
+$ 0,8
+$ 1,5
+$ 2,3
+$ 3
+$ 0"
+`;
+
+exports[`titles the tooltip with the month, or with nothing over no bar > screen at the start 1`] = `
+"[Gastos por mes]
+Gastos por mes
+Ver como tabla
+[Pagado legend icon]
+Pagado
+Ene
+$ 0
+$ 0,8
+$ 1,5
+$ 2,3
+$ 3
+$ 0"
+`;

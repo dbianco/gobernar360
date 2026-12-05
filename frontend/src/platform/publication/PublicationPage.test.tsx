@@ -20,6 +20,7 @@ const STATE = {
         { key: 'projects.delayed', name: 'x', unit: null, aggregate: true, published: true },
         { key: 'projects.active', name: 'x', unit: null, aggregate: false, published: false },
       ],
+      item_groups: [],
     },
     {
       key: 'social',
@@ -28,7 +29,32 @@ const STATE = {
       indicators: [
         { key: 'social.people', name: 'x', unit: null, aggregate: true, published: false },
       ],
+      item_groups: [],
     },
+  ],
+}
+
+const BUDGET = {
+  key: 'budget',
+  name: 'Presupuesto',
+  published: true,
+  indicators: [],
+  item_groups: [
+    {
+      title: 'Años',
+      hint: 'Cada uno por separado.',
+      items: [{ key: 'budget:b-1', label: '2026', published: true }],
+    },
+    {
+      title: 'Áreas',
+      hint: '',
+      items: [
+        { key: 'area:a-1', label: 'Obras', published: false },
+        { key: 'area:a-2', label: 'Salud', published: true },
+      ],
+    },
+    // Nothing to choose from yet.
+    { title: 'Vacío', hint: '', items: [] },
   ],
 }
 
@@ -110,4 +136,48 @@ it('publishes and unpublishes dashboards and indicators at once', async () => {
   await waitFor(() => expect(indicators).toHaveLength(1))
   expect(dashboards[0].body).toEqual({ published: true })
   expect(indicators[0].body).toEqual({ published: false })
+})
+
+it('publishes each of the other things a dashboard offers', async () => {
+  mockApi('get', '/publication', { ...STATE, dashboards: [BUDGET] })
+  renderApp(<PublicationPage />, { me: makeMe({ isAdmin: true }) })
+  const area = mockApi('put', '/publication/dashboards/budget/items/area%3Aa-1', STATE)
+  const year = mockApi('put', '/publication/dashboards/budget/items/budget%3Ab-1', STATE)
+  const user = userEvent.setup()
+  const item = (name: string) =>
+    screen.getByRole('checkbox', { name: t('publication.indicator', { name }) })
+
+  expect(await screen.findByRole('group', { name: 'Años' })).toHaveTextContent('Cada uno por separado.')
+  expect(screen.getByText(t('publication.choices.budget'))).toBeInTheDocument()
+  expect(screen.queryByRole('group', { name: 'Vacío' })).not.toBeInTheDocument()
+  expect(item('Obras')).not.toBeChecked()
+  expect(item('Salud')).toBeChecked()
+  await user.click(item('Obras'))
+  await waitFor(() => expect(area).toHaveLength(1))
+  await user.click(item('2026'))
+
+  await waitFor(() => expect(year).toHaveLength(1))
+  expect(area[0].body).toEqual({ published: true })
+  expect(year[0].body).toEqual({ published: false })
+})
+
+it('offers nothing else of a dashboard that is not published', async () => {
+  mockApi('get', '/publication', { ...STATE, dashboards: [{ ...BUDGET, published: false }] })
+  renderApp(<PublicationPage />, { me: makeMe({ isAdmin: true }) })
+
+  expect(
+    await screen.findByRole('checkbox', { name: t('publication.indicator', { name: 'Obras' }) }),
+  ).toBeDisabled()
+})
+
+it('says why something cannot be published', async () => {
+  mockApi('get', '/publication', { ...STATE, dashboards: [BUDGET] })
+  renderApp(<PublicationPage />, { me: makeMe({ isAdmin: true }) })
+  mockApiError('put', '/publication/dashboards/budget/items/:key', 422, 'published_personal_data')
+
+  await userEvent.click(
+    await screen.findByRole('checkbox', { name: t('publication.indicator', { name: 'Obras' }) }),
+  )
+
+  expect(await screen.findByText(t('errors.published_personal_data'))).toBeInTheDocument()
 })

@@ -7,7 +7,7 @@ communes). Each dashboard is an independent module, enabled per municipality
 and granted per user. Today it ships the platform base (municipalities, users,
 per-dashboard access, people registry, monthly status lights, accounts by email with
 notifications and single sign-on, zones and maps), the Projects, Environment, Economic, Social,
-Procedures, Complaints, Cabinet and Maps dashboards, and a general overview.
+Procedures, Complaints, Cabinet, Maps, Budget and Purchases dashboards, and a general overview.
 
 - Platform and Projects: design `docs/superpowers/specs/2026-11-18-gobernar360-platform-design.md`,
   plan `docs/superpowers/plans/2026-11-18-platform-base-and-projects-dashboard.md`
@@ -47,6 +47,12 @@ Procedures, Complaints, Cabinet and Maps dashboards, and a general overview.
 - Maps (proof of concept with Noetinger): design
   `docs/superpowers/specs/2026-11-27-maps-dashboard-design.md`, plan
   `docs/superpowers/plans/2026-11-27-maps-dashboard.md`
+- Budget, and loading from spreadsheets: design
+  `docs/superpowers/specs/2026-12-04-budget-dashboard-design.md`, task `docs/tasks/11-budget.md`;
+  what to ask the municipality, `docs/budget/questions-for-municipality.md`
+- Purchases and open contracting data: design
+  `docs/superpowers/specs/2026-12-05-procurement-dashboard-design.md`, task
+  `docs/tasks/29-tenders-and-procurement.md`
 - Functional reference: `tableros-de-gestion-portal-ril.md`
 
 ## Quick start
@@ -89,7 +95,11 @@ use only; never load it into a database with real data (`seed-demo --reset`
 deletes everything first). Noetinger's demo includes twelve months of indicator
 history and targets for this year and the last, closed reports of earlier months (last
 month is left open) and its public page at `/p/noetinger` with two dashboards published and
-no indicator or report yet. Comuna Demo has neither.
+no indicator or report yet. Comuna Demo has neither. Noetinger has last year's budget and this
+year's, loaded up to last month and not published; Comuna Demo has the Budget dashboard empty, to
+try loading the sample files of `backend/tests/imports/files` (`budget_lines.csv`, then
+`budget_execution.csv`). Noetinger has purchases in every state, none of them published; Comuna
+Demo has the dashboard and none.
 
 The public page reads through its own database role, `gobernar360_public`, created by
 `db/init` on a fresh database or by the migrations otherwise. Its default password matches
@@ -493,6 +503,74 @@ pública): the page itself, each dashboard's lights, each indicator, and each cl
   one of their first names) or one of their document numbers cannot be published.
 - When the operator disables a dashboard, what was published of it is forgotten: enabling
   it again publishes nothing until the administrator chooses.
+- A dashboard may offer more than lights and indicators: of the budget, the administrator
+  chooses the years, the views and the areas.
+
+### Budget
+
+The municipality's budget of each year, its monthly execution and what of it is published.
+
+- **Classifications are data.** Each municipality keeps its own (areas, programmes, purpose and
+  function, object of expense, source...) in *Parámetros*, and may start from the usual ones. Each
+  says which fiscal concept it stands for, so the budget can be compared and exported whatever
+  they are called. The areas are the entries of the first one of who spends.
+- **Amounts** are decimals with the budget's currency, never floats, and are rounded only to be
+  shown. Each line has its approved amount, its modifications with their date and act, and what it
+  moved each month (not the year to date): committed and paid, or estimated and collected.
+- **Current amount**: approved plus the modifications up to the month. Execution is measured
+  against it. A line is *exceeded* when it committed more than it has.
+- **Loading** is from the municipality's own spreadsheets (see below): the lines of a year, and
+  their monthly execution. If the amounts are the year to date, say so when loading the file.
+- **Correcting amounts.** With the *editor* level, *Partidas* → *Corregir importes* (or the line's
+  page) changes the approved amount and any month together. Decimals may be typed with a comma or
+  a dot and the form says how it read them. Percentages are never typed: they are worked out from
+  the amounts, and the form shows what they become. A reason
+  may be given, and when editing the line's data too.
+- **History.** The line's page lists every change, and whoever sees the dashboard may read it: who,
+  when, whether by hand, with a file or undoing one, each value before and after, and the reason.
+  It goes when its line is deleted.
+- **Public page.** Nothing is shown until the administrator chooses at least a year, a view (the
+  citizen's budget, the approved budget by area, the execution by quarter) and an area. Only the
+  chosen areas are added up and the page says when some are missing. A text that names somebody of
+  the people registry is refused.
+- **Monthly report**: the execution by area to the month.
+- **Projects** may say which line they are charged to.
+- *Resumen* downloads the lines as a CSV and the whole budget as a tabular data package.
+
+### Purchases (Compras)
+
+Tenders, price comparisons and direct purchases, from the need to the last payment, with the names
+and codes of the Open Contracting Data Standard (OCDS 1.1.5).
+
+- **A process** is in planning, planned, active, complete, unsuccessful, cancelled or withdrawn.
+  Each change of state says since when, so an old purchase can be loaded. A direct purchase already
+  made is one form.
+- **Suppliers and tenderers** are actors of the Economic dashboard, by name or CUIT. One whose CUIT
+  begins with 30, 33 or 34 is an organisation and is named to whoever sees the purchase; anybody else
+  is a person, named only to members with access to Economic and never outside. An actor that offered
+  or sold something cannot be deleted.
+- **Offers are reserved** until there is an award in force: before that only editors see who offered,
+  how many and how much, and which award is proposed. Internal notes and reasons are always theirs.
+- **Links**: the budget line that pays for it and the project it is part of, for members who see
+  those dashboards.
+- **Amounts** are in the process's currency and are never added across currencies. Indicators are in
+  pesos; an award counts in the year of its date.
+- **Alert**: an email when a call is about to close. How many days before is in *Parámetros*.
+- **Open data**: each process downloads as an OCDS release and a year as a release package. Its
+  identifier begins with `GOBERNAR360_OCDS_PREFIX`, a placeholder until Open Contracting Partnership
+  gives the installation its own.
+- **Public page**: the processes an administrator chooses, one by one, and, if they choose it too,
+  the OCDS file of those same processes, at `/api/public/<slug>/datasets/procurement-ocds`.
+
+### Loading from a spreadsheet
+
+`platform/imports`, today used by the budget. Give it an `.xlsx` or a `.csv` (any separator,
+UTF-8 or Windows), up to 5 MB and 10,000 rows, and say which column is each thing; usual names are
+recognised and the columns can be remembered for the next file. Every row is checked by the rules
+of a typed record and shown with what would become of it: new, changed, the same, or rejected with
+the reason. Nothing is loaded until it is confirmed, then every accepted row or none is. The same
+file again changes nothing. A file given as the wrong kind is recognised and can be read as the
+right one. An import can be undone while nobody changed or used what it loaded.
 
 ### Table header help
 
@@ -512,6 +590,8 @@ file. `dashboards/tableHeaders.test.ts` fails when a dashboard table uses a plai
    `dashboards.<key>` in `backend/src/gobernar360/locales/es-AR.json`.
    To email its administrators about events, give the module `alert_kinds` and `get_alerts`.
    To let commitments point at its records, give it `linkable`.
+   To load its records from a spreadsheet, give it `importable`; to publish something besides
+   lights and indicators, `public_content`.
    To put its records on the map, see *Located records* in `CLAUDE.md`.
    Helpers shared by dashboards live in `platform` (`tenant_crud`, `api_types`, `csv_export`).
 2. Frontend: create `src/dashboards/<key>/` with a default-exported routes component and add an

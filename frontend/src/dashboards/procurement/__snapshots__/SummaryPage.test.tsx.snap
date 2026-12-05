@@ -1,0 +1,759 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`goes to another year and another currency, and downloads the year in OCDS > screen at the end 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2026
+2025
+Moneda
+ARS
+USD
+Descargar las compras de 2026 en OCDS
+Adjudicado
+$ 1.000.000
+3 adjudicaciones
+Contratado
+$ 900.000
+De esas adjudicaciones.
+Pagado
+$ 300.000
+De esos contratos, hasta hoy.
+Entregas atrasadas
+1
+De todos los contratos vigentes.
+[Reciben ofertas]
+Reciben ofertas
+Luminarias
+Licitación pública
+25/11/2026, 10:00
+Residuos
+Licitación con precalificación
+11/12/2026
+[Compras del año por estado]
+Compras del año por estado
+En curso
+2
+Adjudicada
+3
+[Cómo se compró]
+Cómo se compró
+Modalidad
+[Qué significa Modalidad]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Licitación pública
+1
+$ 900.000
+90 %
+Contratación directa
+2
+$ 100.000
+10 %
+[Qué se compró]
+Qué se compró
+Qué es
+[Qué significa Qué es]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Obras
+3
+$ 1.000.000
+100 %
+[A quién se le compró más]
+A quién se le compró más
+Proveedor
+[Qué significa Proveedor]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+2
+$ 950.000
+95 %
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+$ 50.000
+5 %"
+`;
+
+exports[`goes to another year and another currency, and downloads the year in OCDS > screen at the start 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`says how much was bought, how, what and from whom > screen at the end 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2026
+2025
+Descargar las compras de 2026 en OCDS
+Adjudicado
+$ 1.000.000
+3 adjudicaciones
+Contratado
+$ 900.000
+De esas adjudicaciones.
+Pagado
+$ 300.000
+De esos contratos, hasta hoy.
+Entregas atrasadas
+1
+De todos los contratos vigentes.
+[Reciben ofertas]
+Reciben ofertas
+Luminarias
+Licitación pública
+25/11/2026, 10:00
+Residuos
+Licitación con precalificación
+11/12/2026
+[Compras del año por estado]
+Compras del año por estado
+En curso
+2
+Adjudicada
+3
+[Cómo se compró]
+Cómo se compró
+Modalidad
+[Qué significa Modalidad]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Licitación pública
+1
+$ 900.000
+90 %
+Contratación directa
+2
+$ 100.000
+10 %
+[Qué se compró]
+Qué se compró
+Qué es
+[Qué significa Qué es]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Obras
+3
+$ 1.000.000
+100 %
+[A quién se le compró más]
+A quién se le compró más
+Proveedor
+[Qué significa Proveedor]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+2
+$ 950.000
+95 %
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+$ 50.000
+5 %"
+`;
+
+exports[`says how much was bought, how, what and from whom > screen at the start 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`says when a year has nothing, without hiding the others > screen at the end 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2026
+2025
+Adjudicado
+$ 0
+0 adjudicaciones
+Contratado
+$ 900.000
+De esas adjudicaciones.
+Pagado
+$ 300.000
+De esos contratos, hasta hoy.
+Entregas atrasadas
+1
+De todos los contratos vigentes.
+[Reciben ofertas]
+Reciben ofertas
+Hoy no hay ningún llamado abierto.
+[Compras del año por estado]
+Compras del año por estado
+Sin datos para mostrar.
+[Cómo se compró]
+Cómo se compró
+Sin datos para mostrar.
+[Qué se compró]
+Qué se compró
+Sin datos para mostrar.
+[A quién se le compró más]
+A quién se le compró más
+Sin datos para mostrar."
+`;
+
+exports[`says when a year has nothing, without hiding the others > screen at the start 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`says why the summary cannot be shown > screen at the end 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+No tenés permiso para realizar esta acción."
+`;
+
+exports[`says why the summary cannot be shown > screen at the start 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`shows the calls that are open and leads to the purchases of each state > screen at the end 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2026
+2025
+Descargar las compras de 2026 en OCDS
+Adjudicado
+$ 1.000.000
+3 adjudicaciones
+Contratado
+$ 900.000
+De esas adjudicaciones.
+Pagado
+$ 300.000
+De esos contratos, hasta hoy.
+Entregas atrasadas
+1
+De todos los contratos vigentes.
+[Reciben ofertas]
+Reciben ofertas
+Luminarias
+Licitación pública
+25/11/2026, 10:00
+Residuos
+Licitación con precalificación
+11/12/2026
+[Compras del año por estado]
+Compras del año por estado
+En curso
+2
+Adjudicada
+3
+[Cómo se compró]
+Cómo se compró
+Modalidad
+[Qué significa Modalidad]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Licitación pública
+1
+$ 900.000
+90 %
+Contratación directa
+2
+$ 100.000
+10 %
+[Qué se compró]
+Qué se compró
+Qué es
+[Qué significa Qué es]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Obras
+3
+$ 1.000.000
+100 %
+[A quién se le compró más]
+A quién se le compró más
+Proveedor
+[Qué significa Proveedor]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+2
+$ 950.000
+95 %
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+$ 50.000
+5 %"
+`;
+
+exports[`shows the calls that are open and leads to the purchases of each state > screen at the start 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`tells a editor what to do while there are no purchases > screen at the end 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Todavía no hay compras cargadas
+Cargar la primera"
+`;
+
+exports[`tells a editor what to do while there are no purchases > screen at the start 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`tells a viewer what to do while there are no purchases > screen at the end 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Todavía no hay compras cargadas
+Cuando alguien cargue una, la vas a ver acá."
+`;
+
+exports[`tells a viewer what to do while there are no purchases > screen at the start 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;

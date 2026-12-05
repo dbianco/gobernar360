@@ -19,16 +19,19 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 # Importing the model modules registers their tables on Base.metadata.
+import gobernar360.dashboards.budget.models  # noqa: E402, F401
 import gobernar360.dashboards.cabinet.models  # noqa: E402, F401
 import gobernar360.dashboards.complaints.models  # noqa: E402, F401
 import gobernar360.dashboards.economic.models  # noqa: E402, F401
 import gobernar360.dashboards.environment.models  # noqa: E402, F401
 import gobernar360.dashboards.maps.models  # noqa: E402, F401
 import gobernar360.dashboards.procedures.models  # noqa: E402, F401
+import gobernar360.dashboards.procurement.models  # noqa: E402, F401
 import gobernar360.dashboards.projects.models  # noqa: E402, F401
 import gobernar360.dashboards.social.models  # noqa: E402, F401
 import gobernar360.platform.commitment_models  # noqa: E402, F401
 import gobernar360.platform.geo.models  # noqa: E402, F401
+import gobernar360.platform.imports.models  # noqa: E402, F401
 import gobernar360.platform.models  # noqa: E402, F401
 import gobernar360.platform.resident_notice_models  # noqa: E402, F401
 from gobernar360.core.config import get_settings  # noqa: E402

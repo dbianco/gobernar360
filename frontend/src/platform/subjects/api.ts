@@ -11,15 +11,24 @@ export function useSubjectKinds() {
   })
 }
 
-/** Subjects of one kind that match a search; none until a kind is chosen. */
-export function useSubjectSearch(kind: SubjectKind | null, q: string) {
+/** The kind of record money comes from (budget lines), when the person may see any. */
+export function useFundsKind(): SubjectKind | null {
+  return useSubjectKinds().data?.find((kind) => kind.funds) ?? null
+}
+
+/** The kind of record that is a project, when the person may see any. */
+export function useProjectKind(): SubjectKind | null {
+  return useSubjectKinds().data?.find((kind) => kind.project) ?? null
+}
+
+/** Subjects of one kind that match a search. */
+export function useSubjectSearch(kind: SubjectKind, q: string) {
   return useQuery({
     queryKey: ['subjects', 'search', kind, q],
     queryFn: () =>
       api<Subject[]>('/subjects/search', {
-        query: { dashboard_key: kind?.dashboard_key, kind: kind?.kind, q, limit: 24 },
+        query: { dashboard_key: kind.dashboard_key, kind: kind.kind, q, limit: 24 },
       }),
-    enabled: kind !== null,
     // Keep the options on screen while the next search loads.
     placeholderData: (previous) => previous,
   })

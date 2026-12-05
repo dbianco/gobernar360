@@ -33,4 +33,4 @@ def _describe(ctx: RequestContext, ids: Collection[uuid.UUID]) -> list[SubjectRe
     return [_record(*row) for row in rows]
 
 
-LINKABLE = LinkableRecord(kind=PROJECT, search=_search, describe=_describe)
+LINKABLE = LinkableRecord(kind=PROJECT, search=_search, describe=_describe, project=True)

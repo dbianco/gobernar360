@@ -15,7 +15,7 @@ export interface PublicIndicator {
   name: string
   dashboard_key: string
   unit: IndicatorUnit
-  higher_is_better: boolean
+  higher_is_better: boolean | null
   value: number | null
   value_below: number | null
   previous_value: number | null
@@ -27,6 +27,65 @@ export interface PublicIndicator {
   target: number | null
   on_track: boolean | null
   series: PublicPoint[]
+}
+
+/** An area's expenses of the year up to a month. Amounts are decimals as text. */
+export interface PublicExecution {
+  current: string
+  committed: string
+  paid: string
+  committed_ratio: number | null
+  paid_ratio: number | null
+}
+
+/** What is published of the budget of a year: only the views the municipality chose. */
+export interface PublicBudget {
+  year: number
+  currency: string
+  ordinance: string
+  /** Whether the areas shown are the whole budget. */
+  complete: boolean
+  /** Whole units of every 100 that go to each area. */
+  citizen?: { name: string; description: string; share: number }[]
+  approved?: { total: string; areas: { name: string; approved: string }[] }
+  execution?: {
+    /** The last month loaded. */
+    through: number
+    quarters: {
+      quarter: number
+      through: number
+      committed: string
+      paid: string
+      to_date: PublicExecution
+    }[]
+    areas: ({ name: string } & PublicExecution)[]
+  }
+}
+
+/** A published purchase. Amounts are decimals as text. */
+export interface PublicTender {
+  number: number
+  year: number
+  reference: string
+  title: string
+  status: 'planned' | 'active' | 'cancelled' | 'unsuccessful' | 'complete'
+  method: 'open' | 'selective' | 'limited' | 'direct'
+  method_details: string
+  category: 'goods' | 'works' | 'services'
+  currency: string
+  opens_on: string | null
+  closes_on: string | null
+  closes_at: string | null
+  /** Without a supplier when it is a person, who is not named. */
+  awards: { date: string; value: string; supplier: string | null }[]
+}
+
+/** A file of open data, at `/datasets/{key}`. */
+export interface PublicDataset {
+  key: string
+  dashboard_key: string
+  title: string
+  updated_at: string
 }
 
 export interface PublicSite {
@@ -41,5 +100,8 @@ export interface PublicSite {
     lights: { year: number; month: number; color: StatusColor }[]
   }[]
   indicators: PublicIndicator[]
+  /** What each dashboard shows besides lights and indicators. */
+  contents: { budget?: { budgets: PublicBudget[] }; procurement?: { tenders: PublicTender[] } }
+  datasets: PublicDataset[]
   reports: { year: number; month: number; version: number; closed_at: string }[]
 }

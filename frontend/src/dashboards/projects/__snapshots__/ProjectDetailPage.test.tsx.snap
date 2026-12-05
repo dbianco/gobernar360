@@ -54,6 +54,58 @@ Agregar hito"
 
 exports[`keeps the project when the deletion is cancelled > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`names the budget line a project is charged to, with the way there > screen at the end 1`] = `
+"Volver a proyectos
+Pavimentación
+En implementación
+Prioridad
+A
+Editar
+Eliminar
+Avance
+:
+0 %
+Sin descripción.
+Eje
+Ciudad inclusiva
+Objetivo
+—
+Dependencia
+Obras Públicas
+Responsable
+—
+Programa
+—
+Año
+2024
+Fecha de inicio
+—
+Fecha de fin
+—
+Presupuesto planificado
+$ 0
+Presupuesto ejecutado
+$ 0
+Partida del presupuesto
+1.01 · Pavimento (2026)
+Objetivos de Desarrollo Sostenible
+—
+[Ubicación]
+Ubicación
+Ubicar en el mapa
+Todavía no tiene ubicación en el mapa.
+Hitos
+Este proyecto todavía no tiene hitos.
+[Hito]
+(Hito)
+[Fecha comprometida]
+(dd/mm/aaaa)
+[Abrir calendario]
+Agregar hito"
+`;
+
+exports[`names the budget line a project is charged to, with the way there > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`offers editing and deleting only to those who load data > screen at the end 1`] = `
 "Volver a proyectos
 Pavimentación
@@ -462,3 +514,55 @@ Ana Gómez, para el 30/11/2026"
 `;
 
 exports[`shows the commitments taken about the project > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`tells whoever cannot see the budget only that there is a line > screen at the end 1`] = `
+"Volver a proyectos
+Pavimentación
+En implementación
+Prioridad
+A
+Editar
+Eliminar
+Avance
+:
+0 %
+Sin descripción.
+Eje
+Ciudad inclusiva
+Objetivo
+—
+Dependencia
+Obras Públicas
+Responsable
+—
+Programa
+—
+Año
+2024
+Fecha de inicio
+—
+Fecha de fin
+—
+Presupuesto planificado
+$ 0
+Presupuesto ejecutado
+$ 0
+Partida del presupuesto
+Una partida del presupuesto al que no tenés acceso
+Objetivos de Desarrollo Sostenible
+—
+[Ubicación]
+Ubicación
+Ubicar en el mapa
+Todavía no tiene ubicación en el mapa.
+Hitos
+Este proyecto todavía no tiene hitos.
+[Hito]
+(Hito)
+[Fecha comprometida]
+(dd/mm/aaaa)
+[Abrir calendario]
+Agregar hito"
+`;
+
+exports[`tells whoever cannot see the budget only that there is a line > screen at the start 1`] = `"[Cargando…]"`;

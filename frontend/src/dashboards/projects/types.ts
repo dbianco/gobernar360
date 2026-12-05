@@ -1,3 +1,5 @@
+import type { Subject, SubjectRef } from '../../platform/subjects/types'
+
 export type Priority = 'A+' | 'A' | 'B' | 'C'
 export type StoredStatus = 'not_started' | 'in_progress' | 'finished'
 export type EffectiveStatus = StoredStatus | 'delayed'
@@ -64,6 +66,8 @@ export interface Project {
   end_date: string | null
   planned_budget: string
   executed_budget: string
+  /** The budget line it is charged to, as the signed-in person may see it. */
+  budget_line: Subject | null
   status: StoredStatus
   effective_status: EffectiveStatus
   progress: number
@@ -92,6 +96,8 @@ export interface ProjectInput {
   status: StoredStatus
   manual_progress: number | null
   sdgs: number[]
+  /** Left out, the project stays charged to what it was. */
+  budget_line?: SubjectRef | null
 }
 
 export interface Indicator {

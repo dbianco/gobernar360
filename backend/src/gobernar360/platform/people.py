@@ -67,14 +67,14 @@ def cuil_check_digit(first_ten: str) -> int | None:
     return None if digit == 10 else digit
 
 
-def _strip_cuil(value: Any) -> Any:
+def strip_cuil(value: Any) -> Any:
     """People type it as 20-12345678-6; a blank one means the person has none."""
     if isinstance(value, str):
         return re.sub(r"[-.\s]", "", value) or None
     return value
 
 
-def _check_cuil(value: str) -> str:
+def check_cuil(value: str) -> str:
     if not CUIL_PATTERN.fullmatch(value):
         raise ValueError("must have 11 digits")
     if cuil_check_digit(value[:10]) != int(value[10]):
@@ -82,7 +82,7 @@ def _check_cuil(value: str) -> str:
     return value
 
 
-Cuil = Annotated[str, BeforeValidator(_strip_cuil), AfterValidator(_check_cuil)]
+Cuil = Annotated[str, BeforeValidator(strip_cuil), AfterValidator(check_cuil)]
 PersonName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 
 
@@ -100,7 +100,7 @@ class PersonIn(BaseModel):
     first_name: PersonName
     last_name: PersonName
     dni: Annotated[Dni | None, BeforeValidator(_strip_dni)] = None
-    cuil: Annotated[Cuil | None, BeforeValidator(_strip_cuil)] = None
+    cuil: Annotated[Cuil | None, BeforeValidator(strip_cuil)] = None
     birth_date: date | None = None
     phone: Phone = ""
     email: Email = ""
@@ -114,7 +114,7 @@ class PersonPatch(PatchModel):
     first_name: PersonName | None = None
     last_name: PersonName | None = None
     dni: Annotated[Dni | None, BeforeValidator(_strip_dni)] = None
-    cuil: Annotated[Cuil | None, BeforeValidator(_strip_cuil)] = None
+    cuil: Annotated[Cuil | None, BeforeValidator(strip_cuil)] = None
     birth_date: date | None = None
     phone: Phone | None = None
     email: Email | None = None

@@ -1,4 +1,5 @@
 const LOCALE = 'es-AR'
+const TIME_ZONE = 'America/Argentina/Buenos_Aires'
 export const EMPTY = '—'
 
 export function formatNumber(value: number | null | undefined, maximumFractionDigits = 1): string {
@@ -18,12 +19,18 @@ export function formatRatio(value: number | null | undefined): string {
   return formatPercent(value * 100)
 }
 
-export function formatMoney(value: string | number | null | undefined): string {
+/** An amount of money, in whole units unless its cents are asked for. */
+export function formatMoney(
+  value: string | number | null | undefined,
+  currency = 'ARS',
+  decimals = 0,
+): string {
   if (value === null || value === undefined) return EMPTY
   return new Intl.NumberFormat(LOCALE, {
     style: 'currency',
-    currency: 'ARS',
-    maximumFractionDigits: 0,
+    currency,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
   }).format(Number(value))
 }
 
@@ -39,7 +46,7 @@ export function formatDateTime(value: string | null | undefined): string {
   if (!value) return EMPTY
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat(LOCALE, {
-      timeZone: 'America/Argentina/Buenos_Aires',
+      timeZone: TIME_ZONE,
       day: '2-digit',
       month: '2-digit',
       year: 'numeric',
@@ -58,11 +65,13 @@ export function formatDni(dni: string | null): string {
   return dni ? dni.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : EMPTY
 }
 
-/** Today's date as YYYY-MM-DD in the browser's time zone. */
+/**
+ * Today's date as YYYY-MM-DD in Argentine time, which is what the API goes by: a browser set to
+ * another time zone would offer tomorrow's date and have it refused.
+ */
 export function todayIso(): string {
-  const now = new Date()
-  const pad = (value: number) => String(value).padStart(2, '0')
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+  // Swedish writes dates as ISO does.
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: TIME_ZONE }).format(new Date())
 }
 
 /** The date of an ISO timestamp, in the browser's time zone, as DD/MM/YYYY. */

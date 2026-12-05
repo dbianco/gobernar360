@@ -42,7 +42,7 @@ test('a member opens the map, filters it and opens a record from it', async ({ p
   await login(page, 'lectura@noetinger.test')
   await open(page, 'Económico', 'Mapa')
   await expect(map(page, 'Mapa de actores económicos')).toBeVisible()
-  await expect(page.getByText('11 registros en el área visible.')).toBeVisible()
+  await expect(page.getByText('15 registros en el área visible.')).toBeVisible()
   // Zones and records are there although the background is not.
   await expect(page.getByText('No se pudo cargar el fondo del mapa.', { exact: false })).toBeVisible()
   await expect(map(page, 'Mapa de actores económicos').getByText('Centro')).toBeVisible()
@@ -66,10 +66,10 @@ test('points cluster and separate, and panning loads only the visible area', asy
   await login(page, 'lectura@noetinger.test')
   await open(page, 'Económico', 'Mapa')
   const frame = map(page, 'Mapa de actores económicos')
-  await expect(page.getByText('11 registros en el área visible.')).toBeVisible()
+  await expect(page.getByText('15 registros en el área visible.')).toBeVisible()
 
   // Out, until they are all one cluster.
-  const everything = mark(page, /^11 registros juntos/)
+  const everything = mark(page, /^15 registros juntos/)
   for (let step = 0; step < 8 && !(await everything.isVisible()); step += 1) {
     await page.getByRole('button', { name: 'Alejar' }).click()
     await page.waitForTimeout(400)

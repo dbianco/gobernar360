@@ -1,0 +1,56 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`does not send -5 > screen at the end 1`] = `
+"Importe
+Se lee $ 5,00
+ok"
+`;
+
+exports[`does not send -5 > screen at the start 1`] = `
+"Importe
+ok"
+`;
+
+exports[`does not send 1,234567 > screen at the end 1`] = `
+"Importe
+Se lee $ 5,00
+ok"
+`;
+
+exports[`does not send 1,234567 > screen at the start 1`] = `
+"Importe
+ok"
+`;
+
+exports[`does not send mil > screen at the end 1`] = `
+"Importe
+Se lee $ 5,00
+ok"
+`;
+
+exports[`does not send mil > screen at the start 1`] = `
+"Importe
+ok"
+`;
+
+exports[`says how it understood an amount and then writes it that way > screen at the end 1`] = `
+"Importe
+Se lee $ 1.234,50
+ok"
+`;
+
+exports[`says how it understood an amount and then writes it that way > screen at the start 1`] = `
+"Importe
+ok"
+`;
+
+exports[`takes away where it may > screen at the end 1`] = `
+"Importe
+Se lee -$ 5,00
+ok"
+`;
+
+exports[`takes away where it may > screen at the start 1`] = `
+"Importe
+ok"
+`;

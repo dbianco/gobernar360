@@ -108,6 +108,14 @@ def invalid_transition(message: str) -> ApiError:
     return ApiError(409, "invalid_transition", message)
 
 
+def process_state(message: str) -> ApiError:
+    return ApiError(409, "process_state", message)
+
+
+def offer_exists() -> ApiError:
+    return ApiError(409, "offer_exists", "They already made an offer.")
+
+
 def case_not_open() -> ApiError:
     return ApiError(409, "case_not_open", "The complaint is no longer open.")
 
@@ -171,6 +179,14 @@ def personal_data() -> ApiError:
         422,
         "personal_data",
         "A comment of the report names a person or a document number of the registry.",
+    )
+
+
+def published_personal_data() -> ApiError:
+    return ApiError(
+        422,
+        "published_personal_data",
+        "Something published names a person or a document number of the registry.",
     )
 
 
@@ -261,6 +277,44 @@ def map_area_unknown() -> ApiError:
         409,
         "map_area_unknown",
         "The municipality has neither its urban radius nor zones: there is no area to ask for.",
+    )
+
+
+# Why a file cannot be read as a spreadsheet, for whoever reads the API's answer.
+_IMPORT_FILE_REASONS = {
+    "old_excel": "It is in the old Excel format (.xls): save it as .xlsx or .csv.",
+    "not_a_spreadsheet": "It is not a spreadsheet (.xlsx or .csv).",
+    "empty": "It has no rows.",
+    "too_large": "It is larger than {limit} MB.",
+    "too_many_rows": "It has more than {limit} rows.",
+    "too_many_columns": "It has more than {limit} columns.",
+}
+
+
+def import_file_invalid(reason: str, **params: int) -> ApiError:
+    message = _IMPORT_FILE_REASONS[reason].format(**params)
+    return ApiError(413 if reason == "too_large" else 422, f"import_file_{reason}", message)
+
+
+def import_finished() -> ApiError:
+    return ApiError(409, "import_finished", "The import was already applied, undone or abandoned.")
+
+
+def import_not_ready() -> ApiError:
+    return ApiError(422, "import_not_ready", "The file has nothing to load yet.")
+
+
+def import_outdated() -> ApiError:
+    return ApiError(
+        409, "import_outdated", "The data changed since the file was checked. Review it again."
+    )
+
+
+def import_changed() -> ApiError:
+    return ApiError(
+        409,
+        "import_changed",
+        "Some of what the import loaded was changed or used since, so it cannot be undone.",
     )
 
 

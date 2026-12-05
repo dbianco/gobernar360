@@ -6,12 +6,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from gobernar360.core.config import Settings, get_settings
 from gobernar360.core.errors import error_response, install_error_handlers
 from gobernar360.dashboards import (
+    budget,
     cabinet,
     complaints,
     economic,
     environment,
     maps,
     procedures,
+    procurement,
     projects,
     registry,
     social,
@@ -40,6 +42,7 @@ from gobernar360.platform.geo import (
     reference_router,
     zones_router,
 )
+from gobernar360.platform.imports import router as imports_router
 
 CSRF_HEADER = "x-requested-with"
 CSRF_HEADER_VALUE = "gobernar360"
@@ -57,6 +60,8 @@ def register_dashboards() -> None:
         complaints.module,
         cabinet.module,
         maps.module,
+        budget.module,
+        procurement.module,
     ):
         registry.register(module)
 
@@ -134,6 +139,7 @@ def create_app() -> FastAPI:
     api.include_router(subjects_router.router)
     api.include_router(directory.router)
     api.include_router(commitments_router.router)
+    api.include_router(imports_router.router)
     api.include_router(zones_router.router)
     api.include_router(background_router.router)
     api.include_router(profile_router.router)

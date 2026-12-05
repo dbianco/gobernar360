@@ -14,6 +14,7 @@ from pydantic import (
 )
 
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel, Year
+from gobernar360.platform.subjects import SubjectIn, SubjectOut
 
 Money = Annotated[
     Decimal,
@@ -127,13 +128,23 @@ class ProjectIn(BaseModel):
     status: StoredStatus = "not_started"
     manual_progress: Progress | None = None
     sdgs: list[SdgNumber] = []
+    # The budget line it is charged to.
+    budget_line: SubjectIn | None = None
 
 
 class ProjectPatch(PatchModel):
     """Only the fields present in the request are changed; the term cannot be changed."""
 
     nullable = frozenset(
-        {"objective_id", "owner_id", "program_id", "start_date", "end_date", "manual_progress"}
+        {
+            "objective_id",
+            "owner_id",
+            "program_id",
+            "start_date",
+            "end_date",
+            "manual_progress",
+            "budget_line",
+        }
     )
 
     name: Name | None = None
@@ -152,6 +163,7 @@ class ProjectPatch(PatchModel):
     status: StoredStatus | None = None
     manual_progress: Progress | None = None
     sdgs: list[SdgNumber] | None = None
+    budget_line: SubjectIn | None = None
 
 
 class MilestoneIn(BaseModel):
@@ -197,6 +209,8 @@ class ProjectOut(BaseModel):
     end_date: date | None
     planned_budget: Money
     executed_budget: Money
+    # The budget line it is charged to, as whoever asks may see it.
+    budget_line: SubjectOut | None
     status: StoredStatus
     effective_status: EffectiveStatus
     progress: int

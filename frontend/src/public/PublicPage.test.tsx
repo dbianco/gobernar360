@@ -1,10 +1,11 @@
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
 
 import App from '../App'
 import { renderApp, t } from '../test/render'
 import { mockApi, mockApiError } from '../test/server'
-import type { PublicIndicator, PublicSite } from './types'
+import type { PublicBudget, PublicIndicator, PublicSite } from './types'
 
 const point = (month: number, value: number | null, below: number | null = null) => ({
   year: 2026,
@@ -63,6 +64,8 @@ const SITE: PublicSite = {
     },
   ],
   indicators: [DELAYED, RATIO],
+  contents: {},
+  datasets: [],
   reports: [{ year: 2026, month: 10, version: 2, closed_at: '2026-11-03T12:00:00Z' }],
 }
 
@@ -194,4 +197,155 @@ it('says why the page cannot be shown when it fails', async () => {
   expect(
     screen.queryByRole('heading', { name: t('public.notFoundTitle') }),
   ).not.toBeInTheDocument()
+})
+
+const execution = (committed: string, paid: string, ratio: number) => ({
+  current: '1000.00',
+  committed,
+  paid,
+  committed_ratio: ratio,
+  paid_ratio: ratio / 2,
+})
+
+const BUDGET: PublicBudget = {
+  year: 2026,
+  currency: 'ARS',
+  ordinance: 'Ordenanza 45/2025',
+  complete: true,
+  citizen: [
+    { name: 'Obras', description: 'Calles y plazas.', share: 62 },
+    { name: 'Salud', description: '', share: 37 },
+    { name: 'Archivo', description: '', share: 1 },
+    { name: 'Museo', description: '', share: 0 },
+  ],
+  approved: {
+    total: '1000.49',
+    areas: [
+      { name: 'Obras', approved: '620.49' },
+      { name: 'Salud', approved: '380.00' },
+    ],
+  },
+  execution: {
+    through: 5,
+    quarters: [
+      { quarter: 1, through: 3, committed: '200.00', paid: '100.00', to_date: execution('200.00', '100.00', 0.2) },
+      { quarter: 2, through: 5, committed: '100.00', paid: '50.00', to_date: execution('300.00', '150.00', 0.3) },
+    ],
+    areas: [{ name: 'Obras', ...execution('300.00', '150.00', 0.3) }],
+  },
+}
+
+const copy = (key: string, options = {}) => t(`public.contents.budget.${key}`, options)
+
+async function budgetSection(...budgets: PublicBudget[]) {
+  mockApi('get', '/public/noetinger', { ...SITE, contents: { budget: { budgets } } })
+  renderPublic()
+  return within(await screen.findByRole('region', { name: copy('title') }))
+}
+
+it('says in plain words where the money goes', async () => {
+  const section = await budgetSection(BUDGET)
+
+  expect(section.getByRole('heading', { name: 'Presupuesto 2026' })).toBeInTheDocument()
+  expect(section.getByText(copy('ordinance', { ordinance: 'Ordenanza 45/2025' }))).toBeVisible()
+  const citizen = within(section.getByRole('region', { name: copy('citizen') }))
+  expect(citizen.getByText(/^De cada \$\s100 del presupuesto aprobado para 2026:$/)).toBeVisible()
+  expect(citizen.getByText(/^\$\s62 van a Obras$/)).toBeVisible()
+  expect(citizen.getByText('Calles y plazas.')).toBeVisible()
+  expect(citizen.getByText(/^\$\s1 va a Archivo$/)).toBeVisible()
+  expect(citizen.getByText(/^menos de \$\s1 va a Museo$/)).toBeVisible()
+  expect(section.queryByText(copy('partial'))).not.toBeInTheDocument()
+})
+
+it('shows the approved budget and its execution by quarter and by area', async () => {
+  const section = await budgetSection(BUDGET)
+
+  const approved = within(section.getByRole('region', { name: copy('approved') }))
+  expect(approved.getByRole('row', { name: /^Obras \$\s620 62 %$/ })).toBeInTheDocument()
+  expect(approved.getByRole('row', { name: /^Total \$\s1\.000/ })).toBeInTheDocument()
+  const spent = within(section.getByRole('region', { name: copy('execution') }))
+  expect(spent.getByText(copy('executionIntro', { month: 'mayo' }))).toBeVisible()
+  expect(
+    spent.getByRole('row', { name: /^Enero a marzo \$\s200 \$\s100 20 % 10 %$/ }),
+  ).toBeInTheDocument()
+  // The quarter still being loaded says so.
+  expect(spent.getByRole('row', { name: /^Abril a junio \(cargado hasta mayo\)/ })).toBeVisible()
+  expect(spent.getByRole('row', { name: /^Obras \$\s1\.000 \$\s300 30 %/ })).toBeInTheDocument()
+})
+
+it('says when some areas are missing, and does not pretend to be the whole', async () => {
+  const section = await budgetSection({
+    ...BUDGET,
+    ordinance: '',
+    complete: false,
+    execution: undefined,
+    approved: { total: '0.00', areas: [{ name: 'Obras', approved: '0.00' }] },
+  })
+
+  expect(section.getByText(copy('partial'))).toBeVisible()
+  expect(section.getByText(/aprobados para las áreas publicadas en 2026/)).toBeVisible()
+  expect(section.getByRole('row', { name: new RegExp(copy('totalPartial')) })).toBeVisible()
+  expect(section.queryByRole('region', { name: copy('execution') })).not.toBeInTheDocument()
+  // Nothing to be a share of.
+  expect(section.getByRole('row', { name: /^Obras \$\s0 —$/ })).toBeVisible()
+})
+
+it('lets a reader choose among the published years', async () => {
+  const older: PublicBudget = {
+    ...BUDGET,
+    year: 2025,
+    citizen: undefined,
+    execution: undefined,
+  }
+  const section = await budgetSection(BUDGET, older)
+
+  await userEvent.setup().selectOptions(section.getByLabelText(copy('year')), '2025')
+
+  expect(section.getByRole('heading', { name: 'Presupuesto 2025' })).toBeInTheDocument()
+  expect(section.queryByRole('region', { name: copy('citizen') })).not.toBeInTheDocument()
+})
+
+it('shows the purchases that were published and the files of open data', async () => {
+  mockApi('get', '/public/noetinger', {
+    ...SITE,
+    contents: {
+      procurement: {
+        tenders: [
+          {
+            number: 1,
+            year: 2026,
+            reference: '',
+            title: 'Pavimento',
+            status: 'active',
+            method: 'open',
+            method_details: '',
+            category: 'works',
+            currency: 'ARS',
+            opens_on: null,
+            closes_on: '2026-12-15',
+            closes_at: null,
+            awards: [],
+          },
+        ],
+      },
+    },
+    datasets: [
+      {
+        key: 'procurement-ocds',
+        dashboard_key: 'procurement',
+        title: 'Compras en el formato OCDS',
+        updated_at: '2026-11-20T15:00:00Z',
+      },
+    ],
+  } satisfies PublicSite)
+  renderPublic()
+
+  expect(await screen.findByRole('article', { name: 'Pavimento' })).toBeInTheDocument()
+  const files = within(screen.getByRole('region', { name: t('public.datasets') }))
+  expect(files.getByText('Compras en el formato OCDS')).toBeInTheDocument()
+  expect(files.getByText(t('public.datasetUpdated', { date: '20/11/2026' }))).toBeInTheDocument()
+  expect(files.getByRole('link', { name: t('public.datasetDownload') })).toHaveAttribute(
+    'href',
+    '/api/public/noetinger/datasets/procurement-ocds',
+  )
 })

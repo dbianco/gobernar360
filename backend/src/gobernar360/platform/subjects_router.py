@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from gobernar360.dashboards.registry import MONTH
 from gobernar360.platform import commitments, subjects
 from gobernar360.platform.access import Context
-from gobernar360.platform.api_types import OrmModel, Year
+from gobernar360.platform.api_types import Year
 from gobernar360.platform.clock import Today
 from gobernar360.platform.commitment_rules import OVERDUE, effective_state
 from gobernar360.platform.listing import SearchText
@@ -21,9 +21,13 @@ router = APIRouter(prefix="/subjects", tags=["subjects"])
 Key = Annotated[str, Query(max_length=50)]
 
 
-class KindOut(OrmModel):
+class KindOut(BaseModel):
     dashboard_key: str
     kind: str
+    # Whether they are money something can be charged to: a budget line.
+    funds: bool
+    # Whether they are projects something can be part of.
+    project: bool
 
 
 class SubjectCommitmentOut(BaseModel):
@@ -61,7 +65,15 @@ def _about(
 @router.get("/kinds")
 def list_kinds(ctx: Context) -> list[KindOut]:
     """What the member may link to: their dashboards' months and declared records."""
-    return [KindOut(dashboard_key=key, kind=kind) for key, kind in subjects.visible_kinds(ctx)]
+    return [
+        KindOut(
+            dashboard_key=key,
+            kind=kind,
+            funds=subjects.holds_funds(key, kind),
+            project=subjects.is_project(key, kind),
+        )
+        for key, kind in subjects.visible_kinds(ctx)
+    ]
 
 
 @router.get("/search")

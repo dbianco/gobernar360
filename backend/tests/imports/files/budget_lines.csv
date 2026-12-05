@@ -1,0 +1,14 @@
+COMUNA DEMO - PRESUPUESTO GENERAL 2026
+
+Partida;Denominación;Tipo;Cód. Área;Área;Finalidad: código;Finalidad;Objeto del gasto: código;Objeto del gasto;Crédito original
+91.20.01;Personal de obras;Gasto;91;Obras y Servicios;3;Servicios sociales;1;Gastos en personal;182.500.000,00
+91.20.02;Ripio y materiales;Gasto;91;Obras y Servicios;3;Servicios sociales;2;Bienes de consumo;64.300.000,50
+91.20.03;Cordón cuneta calle Córdoba;Gasto;91;Obras y Servicios;3;Servicios sociales;4;Bienes de uso;95.000.000,00
+92.30.01;Personal del dispensario;Gasto;92;Salud y Acción Social;3;Servicios sociales;1;Gastos en personal;121.000.000,00
+92.30.02;Medicamentos;Gasto;92;Salud y Acción Social;3;Servicios sociales;2;Bienes de consumo;38.750.000,25
+93.10.01;Personal administrativo;Gasto;93;Administración;1;Administración gubernamental;1;Gastos en personal;88.400.000,00
+93.10.02;Servicios públicos y seguros;Gasto;93;Administración;1;Administración gubernamental;3;Servicios no personales;29.050.000,00
+93.10.03;Intereses de préstamos;Gasto;93;Administración;5;Deuda pública;7;Servicio de la deuda y disminución de otros pasivos;11.000.000,00
+71.01;Tasa por servicios a la propiedad;Recurso;;;;;;;148.000.000,00
+71.02;Comercio e industria;Recurso;;;;;;;92.000.000,75
+72.01;Coparticipación provincial;Recurso;;;;;;;390.000.000,00

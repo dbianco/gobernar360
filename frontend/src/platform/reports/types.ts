@@ -17,7 +17,7 @@ export interface ReportSummary {
 export interface ReportIndicator {
   key: string
   name: string
-  unit: 'percent' | 'ratio' | null
+  unit: 'percent' | 'ratio' | 'money' | null
   value: number | null
   target: number | null
   on_track: boolean | null

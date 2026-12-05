@@ -1,0 +1,64 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`draws both phases of each month, with their names and their amounts > screen at the end 1`] = `
+"[Gastos por mes]
+Gastos por mes
+Ver como tabla
+Enero
+Comprometido
+:
+$ 45.000.000
+Pagado
+:
+$ 15.000.000
+[Pagado legend icon]
+Pagado
+[Comprometido legend icon]
+Comprometido
+Ene
+Feb
+Mar
+Abr
+May
+Jun
+Jul
+Ago
+Sep
+Oct
+Nov
+Dic
+$ 0
+$15 M
+$30 M
+$45 M
+$60 M
+$ 0"
+`;
+
+exports[`draws both phases of each month, with their names and their amounts > screen at the start 1`] = `
+"[Gastos por mes]
+Gastos por mes
+Ver como tabla
+[Pagado legend icon]
+Pagado
+[Comprometido legend icon]
+Comprometido
+Ene
+Feb
+Mar
+Abr
+May
+Jun
+Jul
+Ago
+Sep
+Oct
+Nov
+Dic
+$ 0
+$15 M
+$30 M
+$45 M
+$60 M
+$ 0"
+`;

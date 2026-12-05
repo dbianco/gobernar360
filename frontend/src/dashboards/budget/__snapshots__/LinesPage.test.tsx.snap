@@ -1,0 +1,1303 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`adds a line with an entry of each classification that applies to it > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`adds a line with an entry of each classification that applies to it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`adds a resource, which has no area > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`adds a resource, which has no area > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`corrects the amounts of a line from the list > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`corrects the amounts of a line from the list > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`deletes a whole year only after asking, and only for administrators > screen at the end 1`] = `
+"Presupuesto
+2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Eliminar presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`deletes a whole year only after asking, and only for administrators > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`edits a budget, whose year stays > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`edits a budget, whose year stays > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`goes to another year > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`goes to another year > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`lets whoever loads data start the first budget > screen at the end 1`] = `
+"Nuevo presupuesto
+Todavía no hay un presupuesto cargado"
+`;
+
+exports[`lets whoever loads data start the first budget > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`lists the lines of the budget with what each has left > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`lists the lines of the budget with what each has left > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`offers whoever only reads nothing to change > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5"
+`;
+
+exports[`offers whoever only reads nothing to change > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`opens with the filters of its address, as the summary links them > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`opens with the filters of its address, as the summary links them > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says what the percentage of "" is > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`says what the percentage of "" is > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says what the percentage of "expense" is > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`says what the percentage of "expense" is > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says what the percentage of "resource" is > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Recaudado (%)
+[Qué significa Recaudado (%)]
+Lo recaudado sobre lo que se espera recaudar en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`says what the percentage of "resource" is > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why a budget was not created, and closes on cancel and with Escape > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`says why a budget was not created, and closes on cancel and with Escape > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why a budget was not deleted > screen at the end 1`] = `
+"No tenés permiso para realizar esta acción.
+Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Eliminar presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`says why a budget was not deleted > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why a line was not added, and closes on cancel > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`says why a line was not added, and closes on cancel > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why the lines or the budgets cannot be shown > screen at the end 1`] = `
+"No se encontró el registro.
+Nuevo presupuesto"
+`;
+
+exports[`says why the lines or the budgets cannot be shown > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`searches and filters on the server > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+[Borrar la búsqueda]
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`searches and filters on the server > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`starts the budget of another year and shows it > screen at the end 1`] = `
+"Presupuesto
+2027
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`starts the budget of another year and shows it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`takes the most general of the classifications of who spends as the areas > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`takes the most general of the classifications of who spends as the areas > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`tells an empty budget from a search that finds nothing > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+[Borrar la búsqueda]
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+No hay partidas que coincidan."
+`;
+
+exports[`tells an empty budget from a search that finds nothing > screen at the start 1`] = `"[Cargando…]"`;

@@ -1,0 +1,835 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`begins a purchase and opens it > screen at the end 1`] = `"ficha"`;
+
+exports[`begins a purchase and opens it > screen at the start 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+[Cargando…]"
+`;
+
+exports[`lists the purchases with what is known of each > screen at the end 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+Nueva compra
+Cargar compra directa
+N.º
+[Qué significa N.º]
+Número que le da la plataforma. No se repite.
+Compra
+[Qué significa Compra]
+Qué se compra, con su expediente y su año.
+Modalidad
+[Qué significa Modalidad]
+Cómo se compra.
+Estado
+[Qué significa Estado]
+En qué punto está.
+Cierre
+[Qué significa Cierre]
+Hasta cuándo recibe ofertas.
+Estimado
+[Qué significa Estimado]
+Lo que se espera gastar.
+Adjudicado
+[Qué significa Adjudicado]
+La suma de sus adjudicaciones vigentes.
+Proveedor
+[Qué significa Proveedor]
+A quién se le adjudicó.
+7
+Pavimento
+Licitación 3/2026 · 2026
+Licitación pública
+En curso
+10/11/2026, 10:00
+Abierto
+$ 1.000.000
+—
+—
+6
+Uniformes
+2026
+Cotejo de precios
+Adjudicada
+—
+—
+$ 950
+Hormigones del Sudeste SA
+Una persona: su nombre lo ve quien tiene acceso a Económico
+Descargar la lista (CSV)"
+`;
+
+exports[`lists the purchases with what is known of each > screen at the start 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+[Cargando…]"
+`;
+
+exports[`loads a direct purchase already made, in one go > screen at the end 1`] = `"ficha"`;
+
+exports[`loads a direct purchase already made, in one go > screen at the start 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+[Cargando…]"
+`;
+
+exports[`offers whoever only reads nothing to load > screen at the end 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+N.º
+[Qué significa N.º]
+Número que le da la plataforma. No se repite.
+Compra
+[Qué significa Compra]
+Qué se compra, con su expediente y su año.
+Modalidad
+[Qué significa Modalidad]
+Cómo se compra.
+Estado
+[Qué significa Estado]
+En qué punto está.
+Cierre
+[Qué significa Cierre]
+Hasta cuándo recibe ofertas.
+Estimado
+[Qué significa Estimado]
+Lo que se espera gastar.
+Adjudicado
+[Qué significa Adjudicado]
+La suma de sus adjudicaciones vigentes.
+Proveedor
+[Qué significa Proveedor]
+A quién se le adjudicó.
+7
+Pavimento
+Licitación 3/2026 · 2026
+Licitación pública
+En curso
+10/11/2026, 10:00
+$ 1.000.000
+—
+—
+Descargar la lista (CSV)"
+`;
+
+exports[`offers whoever only reads nothing to load > screen at the start 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+[Cargando…]"
+`;
+
+exports[`opens with the filters of its address, as the summary links them > screen at the end 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+Nueva compra
+Cargar compra directa
+N.º
+[Qué significa N.º]
+Número que le da la plataforma. No se repite.
+Compra
+[Qué significa Compra]
+Qué se compra, con su expediente y su año.
+Modalidad
+[Qué significa Modalidad]
+Cómo se compra.
+Estado
+[Qué significa Estado]
+En qué punto está.
+Cierre
+[Qué significa Cierre]
+Hasta cuándo recibe ofertas.
+Estimado
+[Qué significa Estimado]
+Lo que se espera gastar.
+Adjudicado
+[Qué significa Adjudicado]
+La suma de sus adjudicaciones vigentes.
+Proveedor
+[Qué significa Proveedor]
+A quién se le adjudicó.
+7
+Pavimento
+Licitación 3/2026 · 2026
+Licitación pública
+En curso
+10/11/2026, 10:00
+$ 1.000.000
+—
+—
+Descargar la lista (CSV)"
+`;
+
+exports[`opens with the filters of its address, as the summary links them > screen at the start 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+[Cargando…]"
+`;
+
+exports[`says why a purchase was not saved, and closes on cancel and with Escape > screen at the end 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+Nueva compra
+Cargar compra directa
+N.º
+[Qué significa N.º]
+Número que le da la plataforma. No se repite.
+Compra
+[Qué significa Compra]
+Qué se compra, con su expediente y su año.
+Modalidad
+[Qué significa Modalidad]
+Cómo se compra.
+Estado
+[Qué significa Estado]
+En qué punto está.
+Cierre
+[Qué significa Cierre]
+Hasta cuándo recibe ofertas.
+Estimado
+[Qué significa Estimado]
+Lo que se espera gastar.
+Adjudicado
+[Qué significa Adjudicado]
+La suma de sus adjudicaciones vigentes.
+Proveedor
+[Qué significa Proveedor]
+A quién se le adjudicó.
+7
+Pavimento
+Licitación 3/2026 · 2026
+Licitación pública
+En curso
+10/11/2026, 10:00
+$ 1.000.000
+—
+—
+Descargar la lista (CSV)"
+`;
+
+exports[`says why a purchase was not saved, and closes on cancel and with Escape > screen at the start 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+[Cargando…]"
+`;
+
+exports[`says why the list cannot be shown > screen at the end 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+Nueva compra
+Cargar compra directa
+No tenés permiso para realizar esta acción."
+`;
+
+exports[`says why the list cannot be shown > screen at the start 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+[Cargando…]"
+`;
+
+exports[`searches and filters on the server, and downloads the same > screen at the end 1`] = `
+"Buscar
+(Qué se compra o expediente)
+[Borrar la búsqueda]
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+Nueva compra
+Cargar compra directa
+N.º
+[Qué significa N.º]
+Número que le da la plataforma. No se repite.
+Compra
+[Qué significa Compra]
+Qué se compra, con su expediente y su año.
+Modalidad
+[Qué significa Modalidad]
+Cómo se compra.
+Estado
+[Qué significa Estado]
+En qué punto está.
+Cierre
+[Qué significa Cierre]
+Hasta cuándo recibe ofertas.
+Estimado
+[Qué significa Estimado]
+Lo que se espera gastar.
+Adjudicado
+[Qué significa Adjudicado]
+La suma de sus adjudicaciones vigentes.
+Proveedor
+[Qué significa Proveedor]
+A quién se le adjudicó.
+7
+Pavimento
+Licitación 3/2026 · 2026
+Licitación pública
+En curso
+10/11/2026, 10:00
+$ 1.000.000
+—
+—
+Descargar la lista (CSV)"
+`;
+
+exports[`searches and filters on the server, and downloads the same > screen at the start 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+[Cargando…]"
+`;
+
+exports[`tells a list without purchases from a search that finds none > screen at the end 1`] = `
+"Buscar
+(Qué se compra o expediente)
+[Borrar la búsqueda]
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+Nueva compra
+Cargar compra directa
+No hay compras que coincidan."
+`;
+
+exports[`tells a list without purchases from a search that finds none > screen at the start 1`] = `
+"Buscar
+(Qué se compra o expediente)
+Año
+Todos
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Estado
+Todos
+En planificación
+Programada
+En curso
+Adjudicada
+Desierta
+Cancelada
+Retirada
+Modalidad
+Todos
+Licitación pública
+Licitación con precalificación
+Concurso de precios o licitación privada
+Contratación directa
+Qué es
+Todos
+Bienes
+Obras
+Servicios
+[Cargando…]"
+`;

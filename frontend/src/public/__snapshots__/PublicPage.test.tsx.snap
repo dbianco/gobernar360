@@ -1,5 +1,61 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`lets a reader choose among the published years > screen at the end 1`] = `
+"Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Proyectos retrasados
+[Qué significa Proyectos retrasados]
+Menos de 5
+[Proyectos retrasados en los últimos 12 meses]
+Meta: 4
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+−0,8 p.p. respecto del mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Presupuesto]
+Presupuesto 2025
+Aprobado por Ordenanza 45/2025.
+Año
+2026
+2025
+[Presupuesto aprobado por área]
+Presupuesto aprobado por área
+Área
+Aprobado
+Del total
+Obras
+$ 620
+62 %
+Salud
+$ 380
+38 %
+Total
+$ 1.000
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`lets a reader choose among the published years > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`lists the published reports to download > screen at the end 1`] = `
 "Municipio
 Noetinger
@@ -36,6 +92,100 @@ Publicado con gobernar360."
 `;
 
 exports[`lists the published reports to download > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says in plain words where the money goes > screen at the end 1`] = `
+"Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Proyectos retrasados
+[Qué significa Proyectos retrasados]
+Menos de 5
+[Proyectos retrasados en los últimos 12 meses]
+Meta: 4
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+−0,8 p.p. respecto del mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Presupuesto]
+Presupuesto 2026
+Aprobado por Ordenanza 45/2025.
+[¿A dónde va la plata?]
+¿A dónde va la plata?
+De cada $ 100 del presupuesto aprobado para 2026:
+$ 62 van a Obras
+Calles y plazas.
+$ 37 van a Salud
+$ 1 va a Archivo
+menos de $ 1 va a Museo
+[Presupuesto aprobado por área]
+Presupuesto aprobado por área
+Área
+Aprobado
+Del total
+Obras
+$ 620
+62 %
+Salud
+$ 380
+38 %
+Total
+$ 1.000
+[Cómo se va gastando]
+Cómo se va gastando
+Comprometido es lo que el municipio ya decidió gastar; pagado, lo que ya salió de la caja. Datos cargados hasta mayo.
+Por trimestre
+Trimestre
+Comprometido
+Pagado
+Comprometido en el año (%)
+Pagado en el año (%)
+Enero a marzo
+$ 200
+$ 100
+20 %
+10 %
+Abril a junio (cargado hasta mayo)
+$ 100
+$ 50
+30 %
+15 %
+Por área, en lo que va del año
+Área
+Presupuesto vigente
+Comprometido
+Comprometido (%)
+Pagado
+Pagado (%)
+Obras
+$ 1.000
+$ 300
+30 %
+$ 150
+15 %
+El presupuesto vigente es el aprobado más los cambios hechos durante el año.
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`says in plain words where the money goes > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says so while no report has been published, and shows no empty section > screen at the end 1`] = `
 "Municipio
@@ -87,6 +237,64 @@ Publicado con gobernar360."
 `;
 
 exports[`says when a target is met > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says when some areas are missing, and does not pretend to be the whole > screen at the end 1`] = `
+"Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Proyectos retrasados
+[Qué significa Proyectos retrasados]
+Menos de 5
+[Proyectos retrasados en los últimos 12 meses]
+Meta: 4
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+−0,8 p.p. respecto del mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Presupuesto]
+Presupuesto 2026
+Incluye solo las áreas que el municipio publica: no es el presupuesto entero.
+[¿A dónde va la plata?]
+¿A dónde va la plata?
+De cada $ 100 aprobados para las áreas publicadas en 2026:
+$ 62 van a Obras
+Calles y plazas.
+$ 37 van a Salud
+$ 1 va a Archivo
+menos de $ 1 va a Museo
+[Presupuesto aprobado por área]
+Presupuesto aprobado por área
+Área
+Aprobado
+Del total
+Obras
+$ 0
+—
+Total de las áreas publicadas
+$ 0
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`says when some areas are missing, and does not pretend to be the whole > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says why the page cannot be shown when it fails > screen at the end 1`] = `"No tenés permiso para realizar esta acción."`;
 
@@ -202,6 +410,153 @@ Publicado con gobernar360."
 `;
 
 exports[`shows ratios with their change and target > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows the approved budget and its execution by quarter and by area > screen at the end 1`] = `
+"Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Proyectos retrasados
+[Qué significa Proyectos retrasados]
+Menos de 5
+[Proyectos retrasados en los últimos 12 meses]
+Meta: 4
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+−0,8 p.p. respecto del mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Presupuesto]
+Presupuesto 2026
+Aprobado por Ordenanza 45/2025.
+[¿A dónde va la plata?]
+¿A dónde va la plata?
+De cada $ 100 del presupuesto aprobado para 2026:
+$ 62 van a Obras
+Calles y plazas.
+$ 37 van a Salud
+$ 1 va a Archivo
+menos de $ 1 va a Museo
+[Presupuesto aprobado por área]
+Presupuesto aprobado por área
+Área
+Aprobado
+Del total
+Obras
+$ 620
+62 %
+Salud
+$ 380
+38 %
+Total
+$ 1.000
+[Cómo se va gastando]
+Cómo se va gastando
+Comprometido es lo que el municipio ya decidió gastar; pagado, lo que ya salió de la caja. Datos cargados hasta mayo.
+Por trimestre
+Trimestre
+Comprometido
+Pagado
+Comprometido en el año (%)
+Pagado en el año (%)
+Enero a marzo
+$ 200
+$ 100
+20 %
+10 %
+Abril a junio (cargado hasta mayo)
+$ 100
+$ 50
+30 %
+15 %
+Por área, en lo que va del año
+Área
+Presupuesto vigente
+Comprometido
+Comprometido (%)
+Pagado
+Pagado (%)
+Obras
+$ 1.000
+$ 300
+30 %
+$ 150
+15 %
+El presupuesto vigente es el aprobado más los cambios hechos durante el año.
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`shows the approved budget and its execution by quarter and by area > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows the purchases that were published and the files of open data > screen at the end 1`] = `
+"Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Proyectos retrasados
+[Qué significa Proyectos retrasados]
+Menos de 5
+[Proyectos retrasados en los últimos 12 meses]
+Meta: 4
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+−0,8 p.p. respecto del mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+[Pavimento]
+Pavimento
+Licitación pública · Obras
+En curso
+· Presentación de ofertas: hasta el 15/12/2026
+[Datos abiertos]
+Datos abiertos
+Archivos para descargar y reutilizar, en formatos que cualquier programa puede leer.
+Compras en el formato OCDS
+actualizado el 20/11/2026
+Descargar JSON
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`shows the purchases that were published and the files of open data > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows what the municipality published to anyone > screen at the end 1`] = `
 "Municipio

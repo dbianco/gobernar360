@@ -217,6 +217,7 @@ def test_each_kind_can_be_turned_off_in_the_account(client):
     assert client.get("/api/auth/notifications").json() == [
         {"kind": "status_light_missing", "enabled": False},
         {"kind": "milestone_overdue", "enabled": True},
+        {"kind": "tender_closing", "enabled": True},
     ]
 
 
@@ -404,10 +405,11 @@ def test_turning_a_kind_on_or_off_is_one_s_own_and_only_of_that_kind(client):
     def settings():
         return {s["kind"]: s["enabled"] for s in client.get("/api/auth/notifications").json()}
 
-    assert settings() == {"milestone_overdue": True, "status_light_missing": False}
+    others = {"status_light_missing": False, "tender_closing": True}
+    assert settings() == others | {"milestone_overdue": True}
     client.cookies.clear()
     login(client, "otra@noetinger.test")
-    assert settings() == {"milestone_overdue": False, "status_light_missing": False}
+    assert settings() == others | {"milestone_overdue": False}
 
 
 def test_a_kind_that_does_not_exist_is_not_found(client):

@@ -43,12 +43,16 @@ def create_entity[T](ctx: RequestContext, entity: T, changes: dict[str, Any]) ->
     return entity
 
 
-def update_entity[T](ctx: RequestContext, entity: T, changes: dict[str, Any]) -> T:
+def update_entity[T](
+    ctx: RequestContext, entity: T, changes: dict[str, Any], trace: dict[str, Any] | None = None
+) -> T:
+    """Write the changes. `trace` is what the audit log keeps when it is not the same: amounts
+    as text, which plain encoding would turn into floats."""
     for field, value in changes.items():
         setattr(entity, field, value)
     apply_audit_fields(ctx, entity, creating=False)
     ctx.db.flush()
-    record_change(ctx, "update", entity, jsonable_encoder(changes))
+    record_change(ctx, "update", entity, jsonable_encoder(changes) if trace is None else trace)
     return entity
 
 

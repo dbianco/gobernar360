@@ -1,0 +1,1048 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`goes to the summary from an address that does not exist > screen at the end 1`] = `
+"Presupuesto
+Resumen
+Partidas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Presupuesto
+2026
+2025
+Hasta
+Enero
+Febrero
+Marzo
+Abril
+Mayo
+Junio
+Julio
+Agosto
+Septiembre
+Octubre
+Noviembre
+Diciembre
+Descargar partidas (CSV)
+Descargar como paquete de datos (ZIP)
+[Gastos]
+Gastos
+Presupuesto vigente
+$ 1.200
+$ 1.000 aprobado, $ 200 en modificaciones
+Comprometido
+$ 600
+50 % del vigente
+Pagado
+$ 300
+25 % del vigente
+Queda por comprometer
+$ 600
+1 partida se pasó de lo que tiene
+[Recursos]
+Recursos
+Estimado para el año
+$ 1.000
+Recaudado
+$ 400
+40 % de lo estimado
+Queda por recaudar
+$ 600
+[Gastos por área]
+Gastos por área
+Área
+[Qué significa Área]
+Entrada de la clasificación. Las áreas abren sus partidas.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido
+[Qué significa Comprometido]
+Lo que ya se decidió gastar y se comprometió con alguien, acumulado del año.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Pagado
+[Qué significa Pagado]
+Lo que efectivamente se pagó, acumulado del año.
+Pagado (%)
+[Qué significa Pagado (%)]
+Lo pagado sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+Obras
+2 partidas
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+Sin área
+1 partida
+$ 1.200
+$ 1.300
+108,3 %
+$ 300
+25 %
+-$ 100
+Total
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+[Gastos por mes]
+Gastos por mes
+Ver como tabla
+[Recursos por mes]
+Recursos por mes
+Ver como tabla
+[Otras formas de verlo]
+Otras formas de verlo
+Clasificación
+Función
+Fuente
+Rubro
+Sin datos para mostrar."
+`;
+
+exports[`goes to the summary from an address that does not exist > screen at the start 1`] = `
+"Presupuesto
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`is one of the dashboards of the application > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Presupuesto
+Ayuda
+Presupuesto
+Resumen
+Partidas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Presupuesto
+2026
+2025
+Hasta
+Enero
+Febrero
+Marzo
+Abril
+Mayo
+Junio
+Julio
+Agosto
+Septiembre
+Octubre
+Noviembre
+Diciembre
+Descargar partidas (CSV)
+Descargar como paquete de datos (ZIP)
+[Gastos]
+Gastos
+Presupuesto vigente
+$ 1.200
+$ 1.000 aprobado, $ 200 en modificaciones
+Comprometido
+$ 600
+50 % del vigente
+Pagado
+$ 300
+25 % del vigente
+Queda por comprometer
+$ 600
+1 partida se pasó de lo que tiene
+[Recursos]
+Recursos
+Estimado para el año
+$ 1.000
+Recaudado
+$ 400
+40 % de lo estimado
+Queda por recaudar
+$ 600
+[Gastos por área]
+Gastos por área
+Área
+[Qué significa Área]
+Entrada de la clasificación. Las áreas abren sus partidas.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido
+[Qué significa Comprometido]
+Lo que ya se decidió gastar y se comprometió con alguien, acumulado del año.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Pagado
+[Qué significa Pagado]
+Lo que efectivamente se pagó, acumulado del año.
+Pagado (%)
+[Qué significa Pagado (%)]
+Lo pagado sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+Obras
+2 partidas
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+Sin área
+1 partida
+$ 1.200
+$ 1.300
+108,3 %
+$ 300
+25 %
+-$ 100
+Total
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+[Gastos por mes]
+Gastos por mes
+Ver como tabla
+[Recursos por mes]
+Recursos por mes
+Ver como tabla
+[Otras formas de verlo]
+Otras formas de verlo
+Clasificación
+Función
+Fuente
+Rubro
+Sin datos para mostrar."
+`;
+
+exports[`is one of the dashboards of the application > screen at the start 1`] = `
+"Presupuesto
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`keeps a editor out of parameters > screen at the end 1`] = `
+"Presupuesto
+Resumen
+Partidas
+Cargar archivos
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`keeps a editor out of parameters > screen at the start 1`] = `
+"Presupuesto
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`keeps a viewer out of load > screen at the end 1`] = `
+"Presupuesto
+Resumen
+Partidas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`keeps a viewer out of load > screen at the start 1`] = `
+"Presupuesto
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`moves between sections with the tabs > screen at the end 1`] = `
+"Presupuesto
+Resumen
+Partidas
+Cargar archivos
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Presupuesto
+2026
+2025
+Hasta
+Enero
+Febrero
+Marzo
+Abril
+Mayo
+Junio
+Julio
+Agosto
+Septiembre
+Octubre
+Noviembre
+Diciembre
+Descargar partidas (CSV)
+Descargar como paquete de datos (ZIP)
+[Gastos]
+Gastos
+Presupuesto vigente
+$ 1.200
+$ 1.000 aprobado, $ 200 en modificaciones
+Comprometido
+$ 600
+50 % del vigente
+Pagado
+$ 300
+25 % del vigente
+Queda por comprometer
+$ 600
+1 partida se pasó de lo que tiene
+[Recursos]
+Recursos
+Estimado para el año
+$ 1.000
+Recaudado
+$ 400
+40 % de lo estimado
+Queda por recaudar
+$ 600
+[Gastos por área]
+Gastos por área
+Área
+[Qué significa Área]
+Entrada de la clasificación. Las áreas abren sus partidas.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido
+[Qué significa Comprometido]
+Lo que ya se decidió gastar y se comprometió con alguien, acumulado del año.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Pagado
+[Qué significa Pagado]
+Lo que efectivamente se pagó, acumulado del año.
+Pagado (%)
+[Qué significa Pagado (%)]
+Lo pagado sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+Obras
+2 partidas
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+Sin área
+1 partida
+$ 1.200
+$ 1.300
+108,3 %
+$ 300
+25 %
+-$ 100
+Total
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+[Gastos por mes]
+Gastos por mes
+Ver como tabla
+[Recursos por mes]
+Recursos por mes
+Ver como tabla
+[Otras formas de verlo]
+Otras formas de verlo
+Clasificación
+Función
+Fuente
+Rubro
+Sin datos para mostrar."
+`;
+
+exports[`moves between sections with the tabs > screen at the start 1`] = `
+"Presupuesto
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`offers a admin the sections they can use > screen at the end 1`] = `
+"Presupuesto
+Resumen
+Partidas
+Cargar archivos
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Presupuesto
+2026
+2025
+Hasta
+Enero
+Febrero
+Marzo
+Abril
+Mayo
+Junio
+Julio
+Agosto
+Septiembre
+Octubre
+Noviembre
+Diciembre
+Descargar partidas (CSV)
+Descargar como paquete de datos (ZIP)
+[Gastos]
+Gastos
+Presupuesto vigente
+$ 1.200
+$ 1.000 aprobado, $ 200 en modificaciones
+Comprometido
+$ 600
+50 % del vigente
+Pagado
+$ 300
+25 % del vigente
+Queda por comprometer
+$ 600
+1 partida se pasó de lo que tiene
+[Recursos]
+Recursos
+Estimado para el año
+$ 1.000
+Recaudado
+$ 400
+40 % de lo estimado
+Queda por recaudar
+$ 600
+[Gastos por área]
+Gastos por área
+Área
+[Qué significa Área]
+Entrada de la clasificación. Las áreas abren sus partidas.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido
+[Qué significa Comprometido]
+Lo que ya se decidió gastar y se comprometió con alguien, acumulado del año.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Pagado
+[Qué significa Pagado]
+Lo que efectivamente se pagó, acumulado del año.
+Pagado (%)
+[Qué significa Pagado (%)]
+Lo pagado sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+Obras
+2 partidas
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+Sin área
+1 partida
+$ 1.200
+$ 1.300
+108,3 %
+$ 300
+25 %
+-$ 100
+Total
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+[Gastos por mes]
+Gastos por mes
+Ver como tabla
+[Recursos por mes]
+Recursos por mes
+Ver como tabla
+[Otras formas de verlo]
+Otras formas de verlo
+Clasificación
+Función
+Fuente
+Rubro
+Sin datos para mostrar."
+`;
+
+exports[`offers a admin the sections they can use > screen at the start 1`] = `
+"Presupuesto
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`offers a editor the sections they can use > screen at the end 1`] = `
+"Presupuesto
+Resumen
+Partidas
+Cargar archivos
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Presupuesto
+2026
+2025
+Hasta
+Enero
+Febrero
+Marzo
+Abril
+Mayo
+Junio
+Julio
+Agosto
+Septiembre
+Octubre
+Noviembre
+Diciembre
+Descargar partidas (CSV)
+Descargar como paquete de datos (ZIP)
+[Gastos]
+Gastos
+Presupuesto vigente
+$ 1.200
+$ 1.000 aprobado, $ 200 en modificaciones
+Comprometido
+$ 600
+50 % del vigente
+Pagado
+$ 300
+25 % del vigente
+Queda por comprometer
+$ 600
+1 partida se pasó de lo que tiene
+[Recursos]
+Recursos
+Estimado para el año
+$ 1.000
+Recaudado
+$ 400
+40 % de lo estimado
+Queda por recaudar
+$ 600
+[Gastos por área]
+Gastos por área
+Área
+[Qué significa Área]
+Entrada de la clasificación. Las áreas abren sus partidas.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido
+[Qué significa Comprometido]
+Lo que ya se decidió gastar y se comprometió con alguien, acumulado del año.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Pagado
+[Qué significa Pagado]
+Lo que efectivamente se pagó, acumulado del año.
+Pagado (%)
+[Qué significa Pagado (%)]
+Lo pagado sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+Obras
+2 partidas
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+Sin área
+1 partida
+$ 1.200
+$ 1.300
+108,3 %
+$ 300
+25 %
+-$ 100
+Total
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+[Gastos por mes]
+Gastos por mes
+Ver como tabla
+[Recursos por mes]
+Recursos por mes
+Ver como tabla
+[Otras formas de verlo]
+Otras formas de verlo
+Clasificación
+Función
+Fuente
+Rubro
+Sin datos para mostrar."
+`;
+
+exports[`offers a editor the sections they can use > screen at the start 1`] = `
+"Presupuesto
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`offers a viewer the sections they can use > screen at the end 1`] = `
+"Presupuesto
+Resumen
+Partidas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Presupuesto
+2026
+2025
+Hasta
+Enero
+Febrero
+Marzo
+Abril
+Mayo
+Junio
+Julio
+Agosto
+Septiembre
+Octubre
+Noviembre
+Diciembre
+Descargar partidas (CSV)
+Descargar como paquete de datos (ZIP)
+[Gastos]
+Gastos
+Presupuesto vigente
+$ 1.200
+$ 1.000 aprobado, $ 200 en modificaciones
+Comprometido
+$ 600
+50 % del vigente
+Pagado
+$ 300
+25 % del vigente
+Queda por comprometer
+$ 600
+1 partida se pasó de lo que tiene
+[Recursos]
+Recursos
+Estimado para el año
+$ 1.000
+Recaudado
+$ 400
+40 % de lo estimado
+Queda por recaudar
+$ 600
+[Gastos por área]
+Gastos por área
+Área
+[Qué significa Área]
+Entrada de la clasificación. Las áreas abren sus partidas.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido
+[Qué significa Comprometido]
+Lo que ya se decidió gastar y se comprometió con alguien, acumulado del año.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Pagado
+[Qué significa Pagado]
+Lo que efectivamente se pagó, acumulado del año.
+Pagado (%)
+[Qué significa Pagado (%)]
+Lo pagado sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+Obras
+2 partidas
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+Sin área
+1 partida
+$ 1.200
+$ 1.300
+108,3 %
+$ 300
+25 %
+-$ 100
+Total
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+[Gastos por mes]
+Gastos por mes
+Ver como tabla
+[Recursos por mes]
+Recursos por mes
+Ver como tabla
+[Otras formas de verlo]
+Otras formas de verlo
+Clasificación
+Función
+Fuente
+Rubro
+Sin datos para mostrar."
+`;
+
+exports[`offers a viewer the sections they can use > screen at the start 1`] = `
+"Presupuesto
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;

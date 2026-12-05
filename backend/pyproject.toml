@@ -13,6 +13,7 @@ dependencies = [
     "fastapi>=0.164.0",
     "httpx2>=2.16.2",
     "nh3>=0.3",
+    "openpyxl>=3.1.5",
     "fpdf2>=2.8.9",
     "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
@@ -32,10 +33,13 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "import-linter>=2.16",
+    "jsonschema>=4.26",
     "mutmut>=3.8",
     "pypdf>=7.1.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1",
+    "rfc3339-validator>=0.1.4",
+    "rfc3986-validator>=0.1.1",
     "ruff>=0.17.5",
 ]
 

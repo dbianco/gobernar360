@@ -1,10 +1,10 @@
-/** None is a plain count or amount; "percent" is already in percent; "ratio" is 0..1. */
-export type IndicatorUnit = 'percent' | 'ratio' | null
+/** None is a plain count or amount; "percent" is already in percent; "ratio" is 0..1; "money" is pesos. */
+export type IndicatorUnit = 'percent' | 'ratio' | 'money' | null
 
 export interface IndicatorDefinition {
   key: string
   unit: IndicatorUnit
-  higher_is_better: boolean
+  higher_is_better: boolean | null
   /** Whether its past months can be rebuilt from dated records. */
   reconstructible: boolean
 }
