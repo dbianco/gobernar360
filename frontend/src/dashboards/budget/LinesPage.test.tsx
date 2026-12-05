@@ -91,6 +91,19 @@ it('searches and filters on the server', async () => {
   await waitFor(() => expect(requests.at(-1)!.url.searchParams.get('kind')).toBeNull())
 })
 
+it.each([
+  ['', 'executedRatio'],
+  ['expense', 'committedRatio'],
+  ['resource', 'collectedRatio'],
+])('says what the percentage of "%s" is', async (kind, ratio) => {
+  mockLines()
+  renderBudget(<LinesPage />, { route: `${ROUTE}?kind=${kind}` })
+
+  const named = t(`budget.figures.${ratio}`)
+  const headers = await screen.findAllByRole('columnheader')
+  expect(headers.some((header) => header.textContent.startsWith(named))).toBe(true)
+})
+
 it('opens with the filters of its address, as the summary links them', async () => {
   const requests = mockLines()
   renderBudget(<LinesPage />, { route: `${ROUTE}?year=2025&kind=expense&category_id=a-1` })
@@ -147,6 +160,8 @@ it('adds a line with an entry of each classification that applies to it', async 
   await user.selectOptions(modal.getByLabelText('Área'), 'a-2')
   await user.selectOptions(modal.getByLabelText('Fuente'), 's-1')
   expect(modal.queryByLabelText('Rubro')).not.toBeInTheDocument()
+  // Nothing is being corrected yet.
+  expect(modal.queryByLabelText(t('budget.reason.label'))).not.toBeInTheDocument()
   await user.click(modal.getByRole('button', { name: t('app.save') }))
 
   await waitFor(() => expect(requests).toHaveLength(1))
@@ -222,7 +237,7 @@ it('corrects the amounts of a line from the list', async () => {
   await user.click(modal.getByRole('button', { name: t('app.save') }))
 
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-  expect(requests.map(({ body }) => body)).toEqual([{ approved: '1500.50' }])
+  expect(requests.map(({ body }) => body)).toEqual([{ approved: '1500.50', reason: '' }])
   // Nothing typed is left for the next time.
   await user.click(button(named))
   modal = await dialog(t('budget.amounts.title'))

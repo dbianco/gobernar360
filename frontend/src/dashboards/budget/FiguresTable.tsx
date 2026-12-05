@@ -80,8 +80,11 @@ export function FiguresTable(props: {
             <HelpTh help={t(`budget.help.figures.${isExpense ? 'committed' : 'collected'}`)} ta="right">
               {label(isExpense ? 'committed' : 'collected')}
             </HelpTh>
-            <HelpTh help={t('budget.help.figures.ratio')} ta="right">
-              {label('ratio')}
+            <HelpTh
+              help={t(`budget.help.figures.${isExpense ? 'committedRatio' : 'collectedRatio'}`)}
+              ta="right"
+            >
+              {label(isExpense ? 'committedRatio' : 'collectedRatio')}
             </HelpTh>
             {isExpense && (
               <>

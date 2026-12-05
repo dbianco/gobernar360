@@ -8,6 +8,7 @@ import { HelpTh } from '../../platform/HelpTh'
 import { amountText, cents, pesos, readAmount } from './amounts'
 import { send, useAction, useLine } from './api'
 import { MoneyInput } from './MoneyInput'
+import { ReasonInput } from './ReasonInput'
 import { type LineDetail, PHASES, type Phase } from './types'
 
 const cell = (month: number, phase: Phase) => `${month}/${phase}`
@@ -48,6 +49,7 @@ function AmountsForm({ line, onDone }: { line: LineDetail; onDone: () => void })
       ),
     ),
   )
+  const [reason, setReason] = useState('')
   const label = (key: string, options = {}) => t(`budget.amounts.${key}`, options)
   const isExpense = line.kind === 'expense'
   // Nothing is executed before its month starts; what is expected of it can be said.
@@ -66,8 +68,12 @@ function AmountsForm({ line, onDone }: { line: LineDetail; onDone: () => void })
   const readable = [approved, ...Object.values(values)].every(
     (typed) => !typed.trim() || 'amount' in readAmount(typed),
   )
+  // To four decimals, as the API gives them: otherwise the same amounts could read 23,2 here and
+  // 23,3 in the list.
   const ratio = (part: bigint) =>
-    formatRatio(readable && current > 0n ? pesos(part) / pesos(current) : null)
+    formatRatio(
+      readable && current > 0n ? Number((pesos(part) / pesos(current)).toFixed(4)) : null,
+    )
   const money = (value: bigint) => formatMoney(pesos(value), line.currency, 2)
   const result = (value: bigint) => (readable ? money(value) : t('app.none'))
   const phaseName = (phase: Phase) => t(`budget.phases.${phase}`)
@@ -92,7 +98,7 @@ function AmountsForm({ line, onDone }: { line: LineDetail; onDone: () => void })
     event.preventDefault()
     const body = corrections()
     if (Object.keys(body).length === 0) return onDone()
-    if (await action.run(() => send('PUT', `/lines/${line.id}/amounts`, body))) onDone()
+    if (await action.run(() => send('PUT', `/lines/${line.id}/amounts`, { ...body, reason }))) onDone()
   }
 
   return (
@@ -174,7 +180,7 @@ function AmountsForm({ line, onDone }: { line: LineDetail; onDone: () => void })
           <Stack gap="xs">
             <SimpleGrid cols={isExpense ? 3 : 2}>
               <Result
-                label={`${t('budget.figures.ratio')} (${phaseName(isExpense ? 'committed' : 'collected').toLowerCase()})`}
+                label={t(`budget.figures.${isExpense ? 'committedRatio' : 'collectedRatio'}`)}
                 now={ratio(executed)}
                 before={formatRatio(line.figures.executed_ratio)}
               />
@@ -196,6 +202,7 @@ function AmountsForm({ line, onDone }: { line: LineDetail; onDone: () => void })
             </Text>
           </Stack>
         </Paper>
+        <ReasonInput value={reason} onChange={setReason} />
         <Group justify="flex-end">
           <Button variant="default" onClick={onDone}>
             {t('app.cancel')}

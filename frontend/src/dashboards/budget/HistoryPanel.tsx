@@ -62,6 +62,11 @@ function Changes({ event, line }: { event: LineEvent; line: Line }) {
           {all ? label('less') : label('more', { count: hidden })}
         </Button>
       )}
+      {event.reason && (
+        <Text size="sm" fs="italic" style={{ overflowWrap: 'anywhere' }}>
+          {label('reason', { reason: event.reason })}
+        </Text>
+      )}
     </>
   )
 }

@@ -44,6 +44,8 @@ Cofog = Literal["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]
 Code = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50)]
 OptionalCode = Annotated[str, StringConstraints(strip_whitespace=True, max_length=50)]
 Reference = Annotated[str, StringConstraints(strip_whitespace=True, max_length=200)]
+# Why something was corrected, for the line's history.
+Reason = Annotated[str, StringConstraints(strip_whitespace=True, max_length=300)]
 Description = Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)]
 Currency = Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]
 Level = Annotated[int, Field(ge=1, le=9)]
@@ -142,6 +144,7 @@ class LinePatch(PatchModel):
     name: Name | None = None
     approved: Money | None = None
     category_ids: list[uuid.UUID] | None = None
+    reason: Reason = ""
 
 
 class CategoryRef(BaseModel):
@@ -227,6 +230,7 @@ class AmountsIn(BaseModel):
     approved: Money | None = None
     # By the month's number.
     months: dict[MonthNumber, MonthIn] = {}
+    reason: Reason = ""
 
 
 class MonthOut(ExpenseAmounts, ResourceAmounts):
@@ -254,6 +258,7 @@ class LineEventOut(OrmModel):
     author: str
     source: Literal["manual", "import", "undo"]
     file_name: str
+    reason: str
     created: bool
     changes: list[ChangeOut]
 

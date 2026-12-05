@@ -77,7 +77,11 @@ def compared(before: dict[str, str], after: dict[str, str]) -> list[Change]:
 
 
 def record(
-    ctx: RequestContext, line_id: uuid.UUID, changes: list[Change], created: bool = False
+    ctx: RequestContext,
+    line_id: uuid.UUID,
+    changes: list[Change],
+    created: bool = False,
+    reason: str = "",
 ) -> None:
     """Add what somebody just changed by hand. A form saved as it was leaves nothing."""
     if not changes and not created:
@@ -89,6 +93,7 @@ def record(
             user_id=ctx.user.id,
             author=ctx.user.full_name,
             source=MANUAL,
+            reason=reason,
             created=created,
             changes=[asdict(change) for change in changes],
         )

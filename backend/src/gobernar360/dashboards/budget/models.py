@@ -306,6 +306,8 @@ class LineEvent(TenantMixin, Base):
     file_name: Mapped[str] = mapped_column(
         String(200), nullable=False, default="", server_default=""
     )
+    # Why, in the words of whoever corrected it by hand; a file has its name.
+    reason: Mapped[str] = mapped_column(String(300), nullable=False, default="", server_default="")
     # Whether it is how the line began.
     created: Mapped[bool] = mapped_column(Boolean, nullable=False)
     # [{"field", "detail", "before", "after"}], values as text; see `history.Change`.

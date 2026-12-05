@@ -3067,7 +3067,7 @@
           "Antes de cargar se ve qué pasaría con cada fila y los totales para comparar con el papel. Las filas con problemas se rechazan con su motivo y se pueden descargar para corregirlas. Cargar dos veces el mismo archivo no duplica nada, y una carga se puede deshacer mientras nadie haya cambiado después lo que trajo.",
           "Si los importes de la planilla son acumulados desde enero, elegí esa opción al cargarla: la plataforma guarda lo de cada mes.",
           "Si un importe quedó mal, por ejemplo por una coma o un punto en la planilla, quien tiene nivel de carga puede corregirlo desde \"Partidas\" con \"Corregir importes\": lo aprobado y lo de cada mes, todo junto. Los porcentajes se calculan con esos importes, así que se corrigen solos.",
-          "La ficha de cada partida tiene su historial: quién la cambió, cuándo, si fue a mano o con un archivo, y qué valores tenía antes y después.",
+          "La ficha de cada partida tiene su historial: quién la cambió, cuándo, si fue a mano o con un archivo, y qué valores tenía antes y después. Al corregir a mano se puede escribir el motivo, que queda ahí.",
           "Las modificaciones del año (aumentos y recortes) se cargan en la ficha de cada partida, con su fecha y la norma que las decidió. El presupuesto vigente es lo aprobado más esas modificaciones.",
           "Un proyecto puede decir de qué partida sale su plata: se elige al editar el proyecto, si tenés acceso a los dos tableros.",
           "En \"Página pública\" quien administra el municipio elige qué se publica del presupuesto: los años, las áreas y qué se muestra de ellas (el presupuesto ciudadano, lo aprobado por área y la ejecución por trimestre). Lo que no se elige no aparece, ni se puede deducir de un total."
@@ -3212,7 +3212,9 @@
       "collected": "Recaudado",
       "paid": "Pagado",
       "available": "Queda",
-      "ratio": "Ejecución",
+      "committedRatio": "Comprometido (%)",
+      "collectedRatio": "Recaudado (%)",
+      "executedRatio": "Comprometido o recaudado (%)",
       "paidRatio": "Pagado (%)",
       "total": "Total"
     },
@@ -3244,6 +3246,11 @@
       "currencyHint": "Código de tres letras: ARS para pesos.",
       "ordinance": "Ordenanza que lo aprobó",
       "ordinanceHint": "Por ejemplo, Ordenanza 45/2025. Se ve en la página pública si publicás el presupuesto."
+    },
+    "reason": {
+      "label": "Motivo del cambio",
+      "hint": "Opcional. Queda en el historial de la partida.",
+      "example": "Por ejemplo, error de coma en la planilla"
     },
     "lineForm": {
       "kind": "Tipo",
@@ -3313,7 +3320,9 @@
         "estimated": "Lo que se espera recaudar en todo el año, con sus modificaciones.",
         "committed": "Lo que ya se decidió gastar y se comprometió con alguien, acumulado del año.",
         "collected": "Lo que ingresó, acumulado del año.",
-        "ratio": "Lo comprometido (o recaudado) sobre el total del año.",
+        "committedRatio": "Lo comprometido sobre el presupuesto vigente.",
+        "collectedRatio": "Lo recaudado sobre lo que se espera recaudar en el año.",
+        "executedRatio": "De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.",
         "paid": "Lo que efectivamente se pagó, acumulado del año.",
         "paidRatio": "Lo pagado sobre el presupuesto vigente.",
         "available": "Lo que falta comprometer o recaudar. En rojo si ya se pasó."
@@ -3345,7 +3354,7 @@
         "when": "Fecha y hora del cambio.",
         "who": "La persona que lo hizo.",
         "how": "A mano desde la pantalla, con una planilla, o al deshacer una planilla.",
-        "what": "Cada dato, con el valor anterior y el nuevo."
+        "what": "Cada dato, con el valor anterior y el nuevo, y el motivo si lo escribieron."
       }
     },
     "amounts": {
@@ -3386,6 +3395,7 @@
         "estimatedYear": "Estimado para el año",
         "modification": "Modificación"
       },
+      "reason": "Motivo: {{reason}}",
       "change": "{{what}}: {{before}} → {{after}}",
       "began": "{{what}}: {{after}}",
       "nothing": "sin dato",

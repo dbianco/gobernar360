@@ -90,6 +90,10 @@ Asked for after the first version: a file may come with a comma or a dot in the 
   account), when, how (by hand, a file, undoing it) and the list of values before and after, as
   text. The audit log was not enough: it keeps only the new values, it is read by administrators
   alone, and one correction is several of its rows.
+- **A reason** may be written when correcting amounts or a line's data. It is optional, so that
+  nobody writes "x" to get past it. Modifications have their act instead, and files their name.
+- The percentage's column is named after what it measures: *Comprometido (%)* for expenses,
+  *Recaudado (%)* for resources, and both where they are listed together.
 - Undoing a file adds to the history instead of erasing it. Files loaded before the table existed
   were added to it by its migration; what had been typed by then was not, since nobody kept what it
   replaced.

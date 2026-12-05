@@ -185,6 +185,7 @@ test('an amount that went in wrong is corrected, and the line says who did it', 
   const result = dialog.getByRole('region', { name: 'Cómo queda' })
   await expect(result.getByText(/^antes .* %$/)).toHaveCount(2)
   const ratio = (await result.getByText(/^[\d,]+ %$/).first().textContent())!
+  await dialog.getByRole('textbox', { name: 'Motivo del cambio' }).fill('Error de coma')
   await dialog.getByRole('button', { name: 'Guardar' }).click()
   await expect(dialog).toHaveCount(0)
   await expect(line).toContainText(ratio)
@@ -194,6 +195,7 @@ test('an amount that went in wrong is corrected, and the line says who did it', 
     .getByRole('region', { name: 'Historial de cambios' })
     .getByRole('row', { name: /A mano/ })
   await expect(change).toContainText('Admin')
+  await expect(change).toContainText('Motivo: Error de coma')
   await expect(change).toContainText(`Aprobado: $ ${before.approved} → $ 1.000.000.000,25`)
   await expect(change).toContainText(`Pagado de enero: $ ${before.paid} → $ 1.234,50`)
   await expect(page.getByRole('row', { name: /^Enero/ })).toContainText('1.234,50')

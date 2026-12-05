@@ -95,7 +95,7 @@ it('corrects the amounts of the line, and shows the change in its history', asyn
   await user.click(modal.getByRole('button', { name: t('app.save') }))
 
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-  expect(requests[0].body).toEqual({ months: { 1: { paid: '350.50' } } })
+  expect(requests[0].body).toEqual({ months: { 1: { paid: '350.50' } }, reason: '' })
   await waitFor(() => expect(history).toHaveLength(2))
   expect(loads.length).toBeGreaterThan(1)
 })
@@ -181,6 +181,7 @@ it('edits the line, which stays in its budget and of its kind', async () => {
   expect(modal.queryByLabelText(form('kind'))).not.toBeInTheDocument()
   await waitFor(() => expect(modal.getByLabelText('Área')).toHaveValue('a-1'))
   await user.selectOptions(modal.getByLabelText('Función'), '')
+  await user.type(modal.getByRole('textbox', { name: t('budget.reason.label') }), 'Mal cargada')
   await user.click(modal.getByRole('button', { name: t('app.save') }))
 
   await waitFor(() => expect(requests).toHaveLength(1))
@@ -189,6 +190,7 @@ it('edits the line, which stays in its budget and of its kind', async () => {
     name: 'Pavimento',
     approved: '1000.00',
     category_ids: ['a-1'],
+    reason: 'Mal cargada',
   })
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   await user.click(edit())

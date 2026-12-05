@@ -52,6 +52,9 @@ function LinesTable({ budget, canEdit }: { budget: Budget; canEdit: boolean }) {
   const label = (key: string) => t(`budget.list.${key}`)
   const help = (key: string) => t(`budget.help.${key}`)
   const money = (value: string | null) => formatMoney(value, budget.currency)
+  // Both kinds together share the column of what each one executed.
+  const ratio =
+    { expense: 'committedRatio', resource: 'collectedRatio' }[filters.kind] ?? 'executedRatio'
   const filtered = q !== '' || filters.kind !== '' || filters.category_id !== ''
 
   function filter(changes: Record<string, string>) {
@@ -110,8 +113,8 @@ function LinesTable({ budget, canEdit }: { budget: Budget; canEdit: boolean }) {
                 <HelpTh help={help('figures.current')} ta="right">
                   {t('budget.figures.current')}
                 </HelpTh>
-                <HelpTh help={help('figures.ratio')} ta="right">
-                  {t('budget.figures.ratio')}
+                <HelpTh help={help(`figures.${ratio}`)} ta="right">
+                  {t(`budget.figures.${ratio}`)}
                 </HelpTh>
                 <HelpTh help={help('figures.available')} ta="right">
                   {t('budget.figures.available')}

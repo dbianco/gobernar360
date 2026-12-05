@@ -33,9 +33,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -104,9 +104,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -175,9 +175,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -245,9 +245,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -316,9 +316,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -386,9 +386,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -464,9 +464,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -532,9 +532,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -596,9 +596,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -634,6 +634,219 @@ Corregir importes"
 
 exports[`opens with the filters of its address, as the summary links them > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`says what the percentage of "" is > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`says what the percentage of "" is > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says what the percentage of "expense" is > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`says what the percentage of "expense" is > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says what the percentage of "resource" is > screen at the end 1`] = `
+"Presupuesto
+2026
+2025
+Aprobado por Ordenanza 45/2025
+Agregar partida
+Datos del presupuesto
+Nuevo presupuesto
+Buscar
+(Código o nombre de la partida)
+Tipo
+Gastos y recursos
+Gastos
+Recursos
+Área
+Todas las áreas
+Obras
+Salud
+Código
+[Qué significa Código]
+Código de la partida en el presupuesto del municipio. Abre su ficha.
+Partida
+[Qué significa Partida]
+Nombre de la partida.
+Tipo
+[Qué significa Tipo]
+Gasto o recurso.
+Área
+[Qué significa Área]
+Área que gasta. Los recursos no tienen.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Recaudado (%)
+[Qué significa Recaudado (%)]
+Lo recaudado sobre lo que se espera recaudar en el año.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+1.01
+Pavimento
+Gasto
+Obras
+$ 1.200
+50 %
+$ 600
+[Corregir los importes de Pavimento]
+Corregir importes
+1.02
+Luces
+Excedida
+Gasto
+Obras
+$ 1.200
+50 %
+-$ 100
+[Corregir los importes de Luces]
+Corregir importes
+11
+Tasas
+Recurso
+—
+$ 1.000
+40 %
+-$ 5
+[Corregir los importes de Tasas]
+Corregir importes"
+`;
+
+exports[`says what the percentage of "resource" is > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`says why a budget was not created, and closes on cancel and with Escape > screen at the end 1`] = `
 "Presupuesto
 2026
@@ -667,9 +880,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -740,9 +953,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -809,9 +1022,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -888,9 +1101,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -960,9 +1173,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.
@@ -1031,9 +1244,9 @@ Gasto o recurso.
 Vigente
 [Qué significa Vigente]
 Lo aprobado más las modificaciones hasta el mes elegido.
-Ejecución
-[Qué significa Ejecución]
-Lo comprometido (o recaudado) sobre el total del año.
+Comprometido o recaudado (%)
+[Qué significa Comprometido o recaudado (%)]
+De un gasto, lo comprometido sobre el presupuesto vigente. De un recurso, lo recaudado sobre lo que se espera en el año.
 Queda
 [Qué significa Queda]
 Lo que falta comprometer o recaudar. En rojo si ya se pasó.

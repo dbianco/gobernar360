@@ -47,6 +47,27 @@ it('shows the amounts of a line and what comes out of them', async () => {
   expect(result()).toHaveTextContent('25 %')
 })
 
+it('says nothing was different before while nothing is corrected', async () => {
+  const line = makeDetail()
+  // 23.2453 %, which the API gives as 0.2325 and everything else shows as 23,3.
+  line.months[0] = { ...line.months[0], committed: '42887500.00', paid: '34310000.00' }
+  line.figures = {
+    approved: '184500000.00',
+    modifications: '0.00',
+    current: '184500000.00',
+    executed: '42887500.00',
+    paid: '34310000.00',
+    available: '141612500.00',
+    executed_ratio: 0.2325,
+    paid_ratio: 0.186,
+  }
+  renderModal(line)
+  await approved()
+
+  expect(result()).toHaveTextContent('23,3 %')
+  expect(result()).not.toHaveTextContent('antes')
+})
+
 it('works the percentages out again while an amount is corrected', async () => {
   renderModal()
   const user = userEvent.setup()
@@ -75,6 +96,7 @@ it('sends only what was corrected', async () => {
   await retype(user, cell('paid', 'marzo'), '0')
   // The same amount, written in another way.
   await retype(user, cell('paid', 'enero'), '300')
+  await user.type(screen.getByRole('textbox', { name: t('budget.reason.label') }), 'Error de coma')
   await user.click(save())
 
   await waitFor(() => expect(onClose).toHaveBeenCalledOnce())
@@ -83,6 +105,7 @@ it('sends only what was corrected', async () => {
     {
       approved: '1234.56',
       months: { 1: { committed: null }, 3: { committed: '-5.10', paid: '0.00' } },
+      reason: 'Error de coma',
     },
   ])
 })
@@ -149,6 +172,7 @@ it('corrects what a resource was expected to bring and what it brought', async (
   await waitFor(() => expect(requests).toHaveLength(1))
   expect(requests[0].body).toEqual({
     months: { 1: { collected: '500.00' }, 12: { estimated: '90.00' } },
+    reason: '',
   })
 })
 

@@ -6,6 +6,7 @@ import { errorMessage } from '../../platform/errorMessage'
 import { amountText, readAmount } from './amounts'
 import { send, useAction, useCategories, useClassifications } from './api'
 import { MoneyInput } from './MoneyInput'
+import { ReasonInput } from './ReasonInput'
 import { type Budget, LINE_KINDS, type Line, type LineKind } from './types'
 
 /** Creates a line of a budget, or edits one, which stays in its budget and of its kind. */
@@ -24,6 +25,7 @@ export function LineForm(props: {
   const [code, setCode] = useState(line?.code ?? '')
   const [name, setName] = useState(line?.name ?? '')
   const [approved, setApproved] = useState(amountText(line?.figures.approved ?? null))
+  const [reason, setReason] = useState('')
   // The entry of each classification, by the classification's id.
   const [entries, setEntries] = useState<Record<string, string>>(() =>
     Object.fromEntries((line?.categories ?? []).map((entry) => [entry.classification_id, entry.id])),
@@ -45,7 +47,7 @@ export function LineForm(props: {
     }
     const saved = await action.run(() =>
       line
-        ? send<Line>('PATCH', `/lines/${line.id}`, fields)
+        ? send<Line>('PATCH', `/lines/${line.id}`, { ...fields, reason })
         : send<Line>('POST', '/lines', { budget_id: props.budget.id, kind, ...fields }),
     )
     if (saved) props.onSaved(saved)
@@ -109,6 +111,7 @@ export function LineForm(props: {
             />
           ))}
         </SimpleGrid>
+        {line && <ReasonInput value={reason} onChange={setReason} />}
         <Group justify="flex-end">
           <Button variant="default" onClick={props.onCancel}>
             {t('app.cancel')}

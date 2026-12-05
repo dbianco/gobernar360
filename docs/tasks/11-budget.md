@@ -45,8 +45,8 @@ By hand, after `uv run gobernar360 seed-demo --reset`:
 6. Open the project *Pavimentación de la calle San Martín*: it names the line it is charged to.
 7. As `carga@noetinger.test`, *Partidas* → *Corregir importes* on a line: type `1234.5` in a month
    and `1.234` in another and read what the form says under each; the percentages change with them.
-   Save it. The line's page has the change under *Historial de cambios*, with your name and the
-   values before and after. As `lectura@noetinger.test` there is the history and no button.
+   Write a reason and save. The line's page has the change under *Historial de cambios*, with your name and the
+   values before and after, and the reason. As `lectura@noetinger.test` there is the history and no button.
 
 ## Other notes
 

@@ -70,6 +70,26 @@ def test_correcting_amounts_says_who_when_and_each_value_before_and_after(client
     ]
 
 
+def test_a_correction_keeps_the_reason_given(client):
+    line = make_line(make_budget(signed_in(client)), approved="10.00")
+    url = f"{BASE}/lines/{line.id}"
+
+    client.put(f"{url}/amounts", json={"approved": "1", "reason": " Error de coma "})
+    client.patch(url, json={"name": "Otro", "reason": "Mal escrito"})
+    client.put(f"{url}/amounts", json={"approved": "2"})
+    # Without a change there is nothing to explain.
+    client.put(f"{url}/amounts", json={"approved": "2", "reason": "x"})
+    client.patch(url, json={"reason": "x"})
+
+    assert [event["reason"] for event in _events(client, line.id)] == [
+        "",
+        "Mal escrito",
+        "Error de coma",
+    ]
+    too_long = {"approved": "3", "reason": "x" * 301}
+    assert client.put(f"{url}/amounts", json=too_long).status_code == 422
+
+
 def test_saving_a_line_as_it_was_leaves_no_entry(client):
     municipality = signed_in(client)
     [works] = areas_of(municipality, "Obras")

@@ -283,7 +283,7 @@ def get_line(line_id: uuid.UUID, ctx: Viewer) -> LineDetail:
 @router.patch("/lines/{line_id}")
 def update_line(line_id: uuid.UUID, payload: LinePatch, ctx: Editor) -> LineDetail:
     line = get_or_404(ctx, Line, line_id)
-    changes = payload.model_dump(exclude_unset=True, exclude={"category_ids"})
+    changes = payload.model_dump(exclude_unset=True, exclude={"category_ids", "reason"})
     edits = [
         Change(name, history.plain(getattr(line, name)), history.plain(value))
         for name, value in changes.items()
@@ -296,7 +296,8 @@ def update_line(line_id: uuid.UUID, payload: LinePatch, ctx: Editor) -> LineDeta
         _update(ctx, line, changes, payload)
     except IntegrityError as error:
         raise conflict(SAME_LINE) from error
-    history.record(ctx, line.id, edits + history.compared(entries, history.entries_of(line)))
+    edits += history.compared(entries, history.entries_of(line))
+    history.record(ctx, line.id, edits, reason=payload.reason)
     publication.refresh_content(ctx, KEY)
     return _detail(ctx, line)
 
@@ -419,7 +420,7 @@ def correct_amounts(
         _update(ctx, line, {"approved": payload.approved}, {"approved": f"{payload.approved:.2f}"})
     for month, movements in sorted(payload.months.items()):
         changes += _write_month(ctx, line, month, movements)
-    history.record(ctx, line.id, changes)
+    history.record(ctx, line.id, changes, reason=payload.reason)
     publication.refresh_content(ctx, KEY)
     return _detail(ctx, line)
 

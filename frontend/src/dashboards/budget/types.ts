@@ -102,6 +102,8 @@ export interface LineEvent {
   author: string
   source: 'manual' | 'import' | 'undo'
   file_name: string
+  /** Why it was corrected by hand, when they said so. */
+  reason: string
   /** Whether it is how the line began. */
   created: boolean
   changes: LineChange[]

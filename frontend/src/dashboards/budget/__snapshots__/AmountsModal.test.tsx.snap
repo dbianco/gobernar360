@@ -56,13 +56,16 @@ Total del año
 $ 170,00
 $ 500,00
 [Cómo queda]
-Ejecución (recaudado)
+Recaudado (%)
 50 %
 antes 40 %
 Queda por recaudar
 $ 500,00
 antes $ 600,00
 Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Motivo del cambio
+Opcional. Queda en el historial de la partida.
+(Por ejemplo, error de coma en la planilla)
 Cancelar
 Guardar"
 `;
@@ -131,7 +134,7 @@ Total del año
 —
 —
 [Cómo queda]
-Ejecución (comprometido)
+Comprometido (%)
 —
 antes 50 %
 Pagado (%)
@@ -141,6 +144,9 @@ Queda por comprometer
 —
 antes $ 600,00
 Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Motivo del cambio
+Opcional. Queda en el historial de la partida.
+(Por ejemplo, error de coma en la planilla)
 Cancelar
 Guardar"
 `;
@@ -209,7 +215,7 @@ Total del año
 $ 600,25
 $ 300,00
 [Cómo queda]
-Ejecución (comprometido)
+Comprometido (%)
 292,8 %
 antes 50 %
 Pagado (%)
@@ -219,6 +225,9 @@ Queda por comprometer
 -$ 395,25
 antes $ 600,00
 Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Motivo del cambio
+Opcional. Queda en el historial de la partida.
+(Por ejemplo, error de coma en la planilla)
 Cancelar
 Guardar"
 `;
@@ -284,7 +293,7 @@ Total del año
 $ 600,25
 $ 300,00
 [Cómo queda]
-Ejecución (comprometido)
+Comprometido (%)
 50 %
 Pagado (%)
 25 %
@@ -292,6 +301,9 @@ Queda por comprometer
 $ 599,75
 antes $ 600,00
 Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Motivo del cambio
+Opcional. Queda en el historial de la partida.
+(Por ejemplo, error de coma en la planilla)
 Cancelar
 Guardar"
 `;
@@ -381,7 +393,7 @@ Total del año
 $ 600,25
 $ 300,00
 [Cómo queda]
-Ejecución (comprometido)
+Comprometido (%)
 50 %
 Pagado (%)
 25 %
@@ -389,11 +401,90 @@ Queda por comprometer
 $ 599,75
 antes $ 600,00
 Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Motivo del cambio
+Opcional. Queda en el historial de la partida.
+(Por ejemplo, error de coma en la planilla)
 Cancelar
 Guardar"
 `;
 
 exports[`lets the months of 2027 be executed: false > screen at the start 1`] = `
+"Corregir importes
+[Cargando…]"
+`;
+
+exports[`says nothing was different before while nothing is corrected > screen at the end 1`] = `
+"Corregir importes
+1.01 · Pavimento (presupuesto 2026)
+Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
+Importe aprobado
+*
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+[Comprometido de enero]
+[Pagado de enero]
+Febrero
+[Comprometido de febrero]
+[Pagado de febrero]
+Marzo
+[Comprometido de marzo]
+[Pagado de marzo]
+Abril
+[Comprometido de abril]
+[Pagado de abril]
+Mayo
+[Comprometido de mayo]
+[Pagado de mayo]
+Junio
+[Comprometido de junio]
+[Pagado de junio]
+Julio
+[Comprometido de julio]
+[Pagado de julio]
+Agosto
+[Comprometido de agosto]
+[Pagado de agosto]
+Septiembre
+[Comprometido de septiembre]
+[Pagado de septiembre]
+Octubre
+[Comprometido de octubre]
+[Pagado de octubre]
+Noviembre
+[Comprometido de noviembre]
+[Pagado de noviembre]
+Diciembre
+[Comprometido de diciembre]
+(Todavía no empezó)
+[Pagado de diciembre]
+(Todavía no empezó)
+Total del año
+$ 42.887.500,00
+$ 34.310.000,00
+[Cómo queda]
+Comprometido (%)
+23,3 %
+Pagado (%)
+18,6 %
+Queda por comprometer
+$ 141.612.500,00
+Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Motivo del cambio
+Opcional. Queda en el historial de la partida.
+(Por ejemplo, error de coma en la planilla)
+Cancelar
+Guardar"
+`;
+
+exports[`says nothing was different before while nothing is corrected > screen at the start 1`] = `
 "Corregir importes
 [Cargando…]"
 `;
@@ -466,7 +557,7 @@ Total del año
 $ 600,25
 $ 300,00
 [Cómo queda]
-Ejecución (comprometido)
+Comprometido (%)
 50 %
 Pagado (%)
 25 %
@@ -474,6 +565,9 @@ Queda por comprometer
 $ 599,75
 antes $ 600,00
 Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Motivo del cambio
+Opcional. Queda en el historial de la partida.
+(Por ejemplo, error de coma en la planilla)
 Cancelar
 Guardar"
 `;
@@ -541,7 +635,7 @@ Total del año
 -$ 5,10
 $ 300,00
 [Cómo queda]
-Ejecución (comprometido)
+Comprometido (%)
 -0,4 %
 antes 50 %
 Pagado (%)
@@ -551,6 +645,9 @@ Queda por comprometer
 $ 1.439,66
 antes $ 600,00
 Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Motivo del cambio
+Opcional. Queda en el historial de la partida.
+(Por ejemplo, error de coma en la planilla)
 Cancelar
 Guardar"
 `;
@@ -618,7 +715,7 @@ Total del año
 $ 600,25
 $ 300,00
 [Cómo queda]
-Ejecución (comprometido)
+Comprometido (%)
 50 %
 Pagado (%)
 25 %
@@ -626,6 +723,9 @@ Queda por comprometer
 $ 599,75
 antes $ 600,00
 Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Motivo del cambio
+Opcional. Queda en el historial de la partida.
+(Por ejemplo, error de coma en la planilla)
 Cancelar
 Guardar"
 `;
@@ -694,7 +794,7 @@ Total del año
 $ 700,75
 $ 600,00
 [Cómo queda]
-Ejecución (comprometido)
+Comprometido (%)
 350,4 %
 antes 50 %
 Pagado (%)
@@ -704,6 +804,9 @@ Queda por comprometer
 -$ 500,75
 antes $ 600,00
 Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.
+Motivo del cambio
+Opcional. Queda en el historial de la partida.
+(Por ejemplo, error de coma en la planilla)
 Cancelar
 Guardar"
 `;

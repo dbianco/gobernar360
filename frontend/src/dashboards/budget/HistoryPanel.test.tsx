@@ -24,6 +24,7 @@ function makeEvent(overrides: Partial<LineEvent> = {}): LineEvent {
     author: 'Ana Pérez',
     source: 'manual',
     file_name: '',
+    reason: '',
     created: false,
     changes: [change('approved', '1000.00', '1200.50')],
     ...overrides,
@@ -44,6 +45,7 @@ const rows = async () => {
 it('says who changed what, when and how', async () => {
   renderHistory([
     makeEvent({
+      reason: 'Error de coma',
       changes: [
         change('approved', '1000.00', '1200.50'),
         change('paid', '300.00', null, '1'),
@@ -73,6 +75,8 @@ it('says who changed what, when and how', async () => {
   // Emptied is not zero.
   expect(within(manual).getByText(/^Pagado de enero: \$\s300,00 → sin dato$/)).toBeInTheDocument()
   expect(within(manual).getByText('Nombre: Pavimento → Pavimento urbano')).toBeInTheDocument()
+  expect(within(manual).getByText(label('reason', { reason: 'Error de coma' }))).toBeVisible()
+  expect(file).not.toHaveTextContent('Motivo')
   expect(file).toHaveTextContent(label('sources.import', { file: 'ejecucion.xlsx' }))
   expect(
     within(file).getByText(/^Comprometido de septiembre: sin dato → -\$\s5,10$/),
