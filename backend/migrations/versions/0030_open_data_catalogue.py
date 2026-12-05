@@ -155,7 +155,9 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Downgrade schema."""
-    op.drop_index(op.f("ix_public_catalog_datasets_municipality_id"), table_name="public_catalog_datasets")
+    op.drop_index(
+        op.f("ix_public_catalog_datasets_municipality_id"), table_name="public_catalog_datasets"
+    )
     op.drop_table("public_catalog_datasets")
     op.drop_index(op.f("ix_public_catalogs_municipality_id"), table_name="public_catalogs")
     op.drop_table("public_catalogs")

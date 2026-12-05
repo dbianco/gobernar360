@@ -431,10 +431,6 @@ def names_a_person(ctx: RequestContext, text: str) -> bool:
     return person_finder(ctx)(text)
 
 
-def names_a_person(ctx: RequestContext, text: str) -> bool:
-    return names_anybody(ctx, [text])
-
-
 def publish_report(ctx: RequestContext, report: MonthlyReport) -> None:
     """Mark a closed report published and copy its public rendition, if the page is on."""
     if any(names_a_person(ctx, text) for text in report.comments.values()):

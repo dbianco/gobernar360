@@ -24,7 +24,12 @@ from gobernar360.platform.open_data.contract import (
 )
 from gobernar360.platform.open_data.vocabulary import MONTHLY
 
-UNITS = {None: "Cantidad", "percent": "Porcentaje", "ratio": "Proporción de 0 a 1"}
+UNITS = {
+    None: "Cantidad",
+    "percent": "Porcentaje",
+    "ratio": "Proporción de 0 a 1",
+    "money": "Pesos",
+}
 TIME_INDEX = DatasetColumn("indice_tiempo", DATE, "Primer día del mes.")
 
 

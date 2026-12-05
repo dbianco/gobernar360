@@ -132,7 +132,7 @@ class PublicSiteOut(BaseModel):
     datasets: list[PublicDatasetOut]
     reports: list[PublicReportOut]
     # How many datasets its open-data catalogue has.
-    datasets: int
+    catalog_datasets: int
 
 
 class ColumnOut(BaseModel):
@@ -150,7 +150,7 @@ class DownloadOut(BaseModel):
     bytes: int | None
 
 
-class PublicDatasetOut(BaseModel):
+class PublicCatalogDatasetOut(BaseModel):
     key: str
     title: str
     description: str
@@ -180,7 +180,7 @@ class PublicCatalogOut(BaseModel):
     publisher_name: str
     publisher_email: str
     license: LicenseOut
-    datasets: list[PublicDatasetOut]
+    datasets: list[PublicCatalogDatasetOut]
 
 
 def _cached(request: Request, body: bytes, media_type: str, **headers: str) -> Response:
@@ -262,7 +262,7 @@ def get_site(request: Request, db: PublicDb, slug: str) -> Response:
                 )
                 for row in reports
             ],
-            datasets=db.scalar(
+            catalog_datasets=db.scalar(
                 select(func.count()).where(PublicDataset.municipality_id == site.municipality_id)
             ),
         ),
@@ -281,29 +281,6 @@ def get_indicator(request: Request, db: PublicDb, slug: str, indicator_key: str)
     if row is None:
         raise not_found()
     return _json(request, row.data)
-
-
-@router.get("/{slug}/datasets/{key}")
-def get_dataset(request: Request, db: PublicDb, slug: str, key: str) -> Response:
-    """A published file of open data, as JSON."""
-    site = _site(db, slug)
-    row = db.scalar(
-        select(PublicDatasetCopy).where(
-            PublicDatasetCopy.municipality_id == site.municipality_id,
-            PublicDatasetCopy.key == key,
-        )
-    )
-    if row is None:
-        raise not_found()
-    # Shown by a browser and read by other sites' programs: it is open data.
-    return _json(
-        request,
-        row.data,
-        **{
-            "Content-Disposition": f'inline; filename="{site.slug}-{row.key}.json"',
-            "Access-Control-Allow-Origin": "*",
-        },
-    )
 
 
 @router.get("/{slug}/reports/{year}/{month}")
@@ -402,7 +379,7 @@ def get_catalog(request: Request, db: PublicDb, slug: str) -> Response:
             publisher_email=catalog.publisher_email,
             license=LicenseOut(name=license_.name, url=license_.url),
             datasets=[
-                PublicDatasetOut(
+                PublicCatalogDatasetOut(
                     key=row.dataset_key,
                     title=row.data["title"],
                     description=row.data["description"],
@@ -444,3 +421,29 @@ def get_dataset_api(request: Request, db: PublicDb, slug: str, dataset_key: str)
     if not dataset.data["api"]:
         raise not_found()
     return _json(request, profile.api_description(site.slug, catalog, dataset))
+
+
+# Registered after the catalogue's `/datasets/{key}.csv` and `.json`: `{key}` would take them too.
+
+
+@router.get("/{slug}/datasets/{key}")
+def get_dataset(request: Request, db: PublicDb, slug: str, key: str) -> Response:
+    """A published file of open data, as JSON."""
+    site = _site(db, slug)
+    row = db.scalar(
+        select(PublicDatasetCopy).where(
+            PublicDatasetCopy.municipality_id == site.municipality_id,
+            PublicDatasetCopy.key == key,
+        )
+    )
+    if row is None:
+        raise not_found()
+    # Shown by a browser and read by other sites' programs: it is open data.
+    return _json(
+        request,
+        row.data,
+        **{
+            "Content-Disposition": f'inline; filename="{site.slug}-{row.key}.json"',
+            "Access-Control-Allow-Origin": "*",
+        },
+    )

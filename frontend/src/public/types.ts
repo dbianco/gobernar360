@@ -105,7 +105,7 @@ export interface PublicSite {
   datasets: PublicDataset[]
   reports: { year: number; month: number; version: number; closed_at: string }[]
   /** How many datasets its open-data catalogue has. */
-  datasets: number
+  catalog_datasets: number
 }
 
 export interface PublicDataset {

@@ -78,8 +78,10 @@ class DemoDataset:
 
 @contextmanager
 def budget_dashboard():
-    """Installs the dashboard `budget` for as long as a test lasts."""
+    """Installs a made-up dashboard `budget` for as long as a test lasts, over the real one."""
     dataset = DemoDataset()
+    installed = registry.get_module("budget")
+    registry.unregister("budget")  # the made-up one goes last, as the tests expect
     registry.register(
         DashboardModule(
             key="budget",
@@ -93,7 +95,10 @@ def budget_dashboard():
     try:
         yield dataset
     finally:
+        # The real Budget dashboard is installed in the app: put it back.
         registry.unregister("budget")
+        if installed is not None:
+            registry.register(installed)
 
 
 def add(*rows):

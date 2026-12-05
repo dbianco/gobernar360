@@ -272,19 +272,19 @@ def test_only_administrators_of_the_municipality_decide_what_is_published(client
 def test_a_dataset_is_published_and_withdrawn_at_once(client, anonymous):
     noetinger = open_catalog(client)
     add(facility(noetinger))
-    assert public(anonymous, "").json()["datasets"] == 0
+    assert public(anonymous, "").json()["catalog_datasets"] == 0
 
     state = publish(client, SCHOOLS).json()
 
     assert [d["key"] for d in state["datasets"] if d["published"]] == [SCHOOLS]
-    assert public(anonymous, "").json()["datasets"] == 1
+    assert public(anonymous, "").json()["catalog_datasets"] == 1
     assert on_page(anonymous).keys() == {SCHOOLS}
     for path in (".csv", ".json"):
         assert public(anonymous, f"/datasets/{SCHOOLS}{path}").status_code == 200
 
     publish(client, SCHOOLS, published=False)
 
-    assert public(anonymous, "").json()["datasets"] == 0
+    assert public(anonymous, "").json()["catalog_datasets"] == 0
     for path in (".csv", ".json"):
         assert public(anonymous, f"/datasets/{SCHOOLS}{path}").status_code == 404
     # An empty catalogue, not a missing one: portals learn the dataset is gone.

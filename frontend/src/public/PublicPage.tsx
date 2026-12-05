@@ -149,10 +149,10 @@ export function PublicPage() {
             ))}
           </Stack>
 
-          {data.datasets > 0 && (
+          {data.catalog_datasets > 0 && (
             <Stack gap="sm" component="section" aria-label={t('public.openData')}>
               <Title order={2}>{t('public.openData')}</Title>
-              <Text>{t('public.openDataBody', { count: data.datasets })}</Text>
+              <Text>{t('public.openDataBody', { count: data.catalog_datasets })}</Text>
               <Anchor component={Link} to={`/p/${data.slug}/datos`}>
                 {t('public.openDataLink')}
               </Anchor>
