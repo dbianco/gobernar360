@@ -52,7 +52,7 @@ Procedures, Complaints, Cabinet, Maps, Budget and Purchases dashboards, and a ge
   what to ask the municipality, `docs/budget/questions-for-municipality.md`
 - Purchases and open contracting data: design
   `docs/superpowers/specs/2026-12-05-procurement-dashboard-design.md`, task
-  `docs/tasks/25-procurement.md`
+  `docs/tasks/29-tenders-and-procurement.md`
 - Functional reference: `tableros-de-gestion-portal-ril.md`
 
 ## Quick start

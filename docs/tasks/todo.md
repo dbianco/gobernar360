@@ -265,7 +265,16 @@ judged. Numbers continue from 09.
 | 22 | Verified resident identity with CiDi | CiDi levels (`docs/cidi/`) | medium | medium; unlocks 13, 14, 18 |
 | 23 | Digital signature of minutes and reports | CiDi level 3 | medium | low until question 17 of `docs/cidi/questions-for-province.md` is answered |
 | 24 | Staff sign-in with CiDi | CiDi, existing SSO (task 01) | small | low |
-| 25 | Tenders and public procurement (OCDS) - DONE | OCDS, `docs/standards/` | large | built |
+| 25 | Road incidents and traffic fines register | IPPL (Seguridad vial, Movilidad urbana) | medium | medium |
+| 26 | Job board and applicants | IPPL (Empleo verde, Desarrollo económico) | medium | low |
+| 27 | Health care records | IPPL (Salud perinatal) | large | not recommended |
+| 28 | Annual self-assessment against the IPPL | IPPL (the 39 self-diagnostics) | large | medium; blocked by the rights question |
+| 29 | Tenders and public procurement (OCDS export) - DONE | OCDS, IPPL (Compras gubernamentales) | large | medium; depends on 11 |
+| 30 | Assisted *transparencia activa* (the province's four datasets) | province's open-government plan, commitment 3 | small | high once 12 exists |
+
+Proposals 25 to 28 come from `docs/ippl/analysis.md` (2026-12-03): they are the gaps the 39 IPPL
+self-diagnostics ask about that no proposal above covers. They take the numbers 25 to 28 because
+13 to 16 were already used.
 
 ### 10. Built-up area dashboard ("Superficie edificada", with GeoMiner)
 - **What:** a dashboard fed by the GeoMiner pipeline (`/Users/daniel/src/geominer`): parcels, building
@@ -299,8 +308,14 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
 - **Validate by hand:** publish one area, open the public page signed out, check the numbers against
   the file.
 - **Depends on:** 06 (loading a budget by hand is not realistic).
+- **Standards and evidence:** `docs/standards/README.md` section 4 and `docs/standards/cordoba.md`.
+  No single international schema exists; the province publishes budget, quarterly execution and
+  *presupuesto ciudadano* on its transparency portal as a model of what to show. Still unknown: the
+  budget classifier and the account format the municipality and its own Tribunal de Cuentas use
+  (Constitution of Córdoba, arts. 183-184); ask before fixing the columns of the load file.
 
 ### 12. Open data catalogue
+- **Brief:** `12-open-data-catalogue.md`.
 - **What:** the municipality chooses which datasets to publish (aggregated, no personal data), gets a
   public catalogue with descriptions, update date and licence, CSV and JSON downloads and an API
   description. Use the metadata layout of the national open-data portal (a `data.json` catalogue) so
@@ -311,6 +326,11 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
   its last update.
 - **Validate by hand:** publish two datasets, download them signed out, open the catalogue file in a
   validator.
+- **Standards and evidence:** the national metadata profile is verified (extension of DCAT-AP) and
+  its JSON schemas are in `docs/standards/schemas/ar-metadata-profile/`; see `docs/standards/cordoba.md`.
+  The province runs CKAN (no `data.json`) and already lists Noetinger with the four *transparencia
+  activa* datasets it asks municipalities for (see 30). Publish numbers as numbers, CSV next to XLSX,
+  and the monthly indicator history as a time series (`time_index` extension).
 
 - **What there is already** (built with 25): a dashboard offers files with `PublicContent.datasets`,
   they are published by choice and copied to `public_datasets`, and the public page lists and serves
@@ -378,6 +398,7 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
 
 
 ### 22. Verified resident identity with CiDi (levels 1 and 2)
+- **Brief:** `22-cidi-resident-identity.md`.
 - **What:** a resident signs in with CiDi to use the public parts proposed above (14 intake,
   13 surveys, 18 voting): the request is tied to a verified person without them typing a DNI, and
   one answer or vote per person is enforceable. Ask for **level 2** (identity verified by the
@@ -391,6 +412,7 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
   first.
 
 ### 23. Digital signature of minutes and monthly reports (CiDi level 3)
+- **Brief:** `23-digital-signature-minutes-and-reports.md`.
 - **What:** closing the cabinet's minutes (task 04) and a monthly report (task 05) freezes their
   content; signing them with the signatory's certificate would give them the value of a signed
   document. Level 3 is "holder of a digital-signature certificate" (`docs/cidi/reference.md` §2).
@@ -400,6 +422,7 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
   (question 17). It may turn out to be a separate task about PDF signature with a local token.
 
 ### 24. Staff sign-in with CiDi
+- **Brief:** `24-cidi-staff-sign-in.md`.
 - **What:** municipal staff sign in with their CiDi account instead of a password. Single sign-on
   by OpenID Connect already exists (task 01: only existing, active accounts with a provider-verified
   email are signed in, nothing is created), so this is mostly a second provider if CiDi does not
@@ -409,13 +432,100 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
   the municipality can turn it on or off (`sso_enabled`).
 - **Blocked by:** questions 6 to 9.
 
-### 25. Tenders and public procurement - DONE
+### 25. Road incidents and traffic fines register
+- **Brief:** `25-road-incidents-and-fines.md`.
+- **What:** a located register of road incidents (date, place, kind, people hurt, vehicles) and of
+  traffic fines, with a map, breakdown by zone and a monthly summary. It is a *located record*
+  (`LocatedMixin`, `located` in the module): maps, zones and the zone profile come with the contract.
+  The IPPL ask for it in 17 questions (Seguridad vial, Movilidad urbana) and no proposal covers it.
+- **Judged by:** an incident is placed by the same code as any located record; counts by zone hide
+  small figures (`suppression.py`); people involved are never returned below the sensitive-record
+  level (`individual_level`); the summary and the CSV reproduce each other; a test searches the
+  public copies for names and plates.
+- **Validate by hand:** load a month of incidents from the municipality's own sheet and read the map
+  with the municipality; ask which of its fields it already keeps.
+- **Risk:** plates, names and health data are personal data. Decide what is stored (maybe only
+  counts and the kind of vehicle) before building. The module is the first one in the platform that
+  could hold data about people who are not residents.
 
-Built on 2026-12-05: `25-procurement.md` and
-`docs/superpowers/specs/2026-12-05-procurement-dashboard-design.md`. Left for a person: ask Open
-Contracting Partnership for the ocid prefix, confirm `AR-CUIT` and the names of the methods, and try
-the file in the OCDS Data Review Tool. Candidates: items and documents of a call, OC4IDS for works,
-loading purchases from a spreadsheet.
+### 26. Job board and applicants
+- **Brief:** `26-job-board-and-applicants.md`.
+- **What:** the municipality publishes job offers and receives applicants (a small bolsa de
+  trabajo), linked to the Economic dashboard's registry of actors. Asked by 8 IPPL questions.
+- **Judged by:** applicants are stored in the people registry (`platform/people.py`) with the usual
+  rules for personal data; an offer without its employer in the registry is refused; the public
+  page lists only open offers and no applicant data.
+- **Note:** only worth building if a municipality runs such a service today; check first whether the
+  provincial employment programmes already cover it.
+
+### 27. Health care records (not recommended)
+- **Brief:** `27-health-care-records.md`.
+- **What:** appointments, consultations and clinical history of the municipal health centre. Three
+  IPPL questions touch it.
+- **Why not:** clinical data is the most sensitive there is, the platform's access model is made for
+  management indicators, and the province already runs its own health systems. Listed only so the
+  gap is not rediscovered. If a municipality asks, start from *aggregated counts loaded by hand*
+  (consultations per month and per centre) as an indicator of the Social dashboard, not a record.
+
+### 28. Annual self-assessment against the IPPL
+- **Brief:** `28-ippl-self-assessment.md`.
+- **What:** each municipality answers yes/no questionnaires on its public policies (the IPPL, or
+  our own inspired by their topics), with a support document or link per answer, a score per
+  dimension and the history year to year. The answers the platform can compute from its own data
+  (5 % of 2,251 questions, `docs/ippl/analysis.md`) are filled in automatically with their
+  evidence; the 87 % that only staff can affirm (ordinances, protocols, plans) are answered by hand
+  and kept with their document; the 8 % gaps point at the proposals above.
+- **Judged by:** a questionnaire is a versioned set of questions and dimensions (not code); an
+  answer records who gave it, when and the evidence; derived answers update when the data does and
+  say where they come from; the score per dimension equals the count of yes answers; last year's
+  answers are kept and compared; nothing is published without the administrator's choice.
+- **Build from:** a general questionnaire engine shared with resident surveys (13), so the two do
+  not become two table sets.
+- **Blocked by:** the rights to use the IPPL questions. The PDFs come from `portalril.org` and their
+  terms are unknown: ask the publisher before putting their text in the product; otherwise write our
+  own questionnaires on the same topics. Start with five indices where the platform answers most:
+  Atención Ciudadana, Profesionalización, Transformación Digital, Desarrollo Económico, Alumbrado
+  Público.
+
+### 29. Tenders and public procurement (OCDS export) - DONE
+- **Brief:** `29-tenders-and-procurement.md`.
+- **Built on 2026-12-05:** design in `docs/superpowers/specs/2026-12-05-procurement-dashboard-design.md`. Left for a
+  person: ask Open Contracting Partnership for the ocid prefix, confirm `AR-CUIT` and the names of the
+  methods, and try the file in the OCDS Data Review Tool. Candidates: items and documents of a call,
+  OC4IDS for works, loading purchases from a spreadsheet.
+- **What:** the municipality records each tender (planning, call, award, contract, delivery) and
+  publishes it. Tables and code lists follow the Open Contracting Data Standard 1.1.5 so each tender
+  can be exported as an OCDS release without rework; works can also link to a project (OC4IDS
+  idea). The budget line is the link to 11 (`planning.budget`) and the project to the Projects
+  dashboard, through the linkable-subject contract, not an import between dashboards.
+- **Judged by:** the export of a sample tender validates against `docs/standards/schemas/release-schema.json`;
+  states and methods use the OCDS code lists (open, selective, limited, direct); suppliers are
+  organisations of the Economic registry and a supplier that is a person is shown only as the
+  organisation allows; the public copy follows the rules of `publication.py` (nothing that names a
+  person).
+- **Why it is worth it:** the provincial procurement portal links to finished tenders but offers no
+  structured download and no OCDS (`docs/standards/cordoba.md`); a municipality that publishes it
+  would be ahead of the province. The IPPL on public purchasing and tenders also ask for it.
+- **Depends on:** 11 (budget lines). Related to 22 to 24: the province's procurement portal already
+  works with CiDi.
+- **Open:** which law and which register of suppliers the municipality follows (the provincial
+  Law 10.155 applies to the province; the municipality's own ordinance has not been read).
+
+### 30. Assisted *transparencia activa* (the province's four datasets)
+- **Brief:** `30-assisted-transparencia-activa.md`.
+- **What:** the province invites municipalities and communes to publish four datasets on its open
+  data portal: staff list (nómina de funcionarios), salary scale, budget ordinance and tariff
+  ordinance. Noetinger already published them in August 2025, by hand. The platform keeps them up
+  to date from data it holds and produces the files in the province's template (see the columns in
+  `docs/standards/cordoba.md`), CSV and XLSX, numbers as numbers.
+- **Judged by:** the files have the template's columns; the salary scale is generated from the
+  municipality's own table, with a new dated version when it changes; the municipality chooses what
+  is published and the **staff list is only published with an explicit decision** (it is personal
+  data of officials; default: position, category and base salary only); the dated files appear in
+  the open data catalogue (12).
+- **Open:** how the province takes new versions (by hand on its CKAN, or by harvesting a catalogue);
+  ask its Secretaría de Gobierno Abierto, and ask for its *Protocolo y Manual de Apertura de Datos*,
+  which is the provincial standard and was not found online.
 
 ---
 
@@ -428,6 +538,8 @@ loading purchases from a spreadsheet.
 4. 14 public intake and 17 alerts (small, visible to residents and to the mayor).
 5. 10, 13, 15, 16 by demand. 18 only on request.
 6. 22 to 24 when the province's CiDi specification arrives (19B first, it proves the connection).
+7. 28 after 13 (shared questionnaire engine) and the answer about the IPPL rights; 25 and 26 by demand; 27 not.
+8. 30 right after 12 (small, and the municipality already publishes these by hand); 29 after 11.
 
 ## Sources for section 3
 

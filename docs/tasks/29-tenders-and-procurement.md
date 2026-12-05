@@ -1,4 +1,4 @@
-# Task 25: Tenders and public procurement (Compras, OCDS) - DONE
+# Task 29: Tenders and public procurement (Compras, OCDS) - DONE
 
 Built on 2026-12-05. Design: `docs/superpowers/specs/2026-12-05-procurement-dashboard-design.md`.
 
