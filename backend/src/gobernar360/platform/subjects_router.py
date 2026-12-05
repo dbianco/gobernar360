@@ -26,6 +26,8 @@ class KindOut(BaseModel):
     kind: str
     # Whether they are money something can be charged to: a budget line.
     funds: bool
+    # Whether they are projects something can be part of.
+    project: bool
 
 
 class SubjectCommitmentOut(BaseModel):
@@ -64,7 +66,12 @@ def _about(
 def list_kinds(ctx: Context) -> list[KindOut]:
     """What the member may link to: their dashboards' months and declared records."""
     return [
-        KindOut(dashboard_key=key, kind=kind, funds=subjects.holds_funds(key, kind))
+        KindOut(
+            dashboard_key=key,
+            kind=kind,
+            funds=subjects.holds_funds(key, kind),
+            project=subjects.is_project(key, kind),
+        )
         for key, kind in subjects.visible_kinds(ctx)
     ]
 

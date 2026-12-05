@@ -74,6 +74,7 @@ from gobernar360.platform.people import cuil_check_digit
 from gobernar360.platform.resident_notice_models import CidiConnection, CidiConnectionValue
 from gobernar360.seed import DEMO_PASSWORD, INFORMAL_COMMITMENTS, seed_demo
 from tests.factories import REPOSITORY, admin_session, login, make_user
+from tests.procurement.ocds_schema import assert_package
 
 
 def _count(session, model) -> int:
@@ -123,6 +124,7 @@ def test_seeded_accounts_can_sign_in_with_their_roles(client):
         {"key": "environment", "level": "editor"},
         {"key": "maps", "level": "editor"},
         {"key": "procedures", "level": "editor"},
+        {"key": "procurement", "level": "editor"},
         {"key": "projects", "level": "editor"},
         {"key": "social", "level": "editor"},
     ]
@@ -409,6 +411,7 @@ def test_seeded_noetinger_has_lights_in_every_dashboard(client):
         "procedures",
         "cabinet",
         "budget",
+        "procurement",
     }
     assert all(len(section["status"]) == 6 for section in overview)
     colors = {light["color"] for section in overview for light in section["status"]}
@@ -512,6 +515,9 @@ def test_seeded_noetinger_has_a_year_of_indicator_history_and_targets(client):
     for section in client.get("/api/overview").json():
         for indicator in section["indicators"]:
             values = [point["value"] for point in indicator["series"]]
+            if indicator["key"] == "procurement.open_share" and (today.month, today.day) < (1, 10):
+                # Nothing has been bought yet this year: there is no share of it.
+                values.pop()
             assert all(value is not None for value in values), indicator["key"]
             assert indicator["last_year_value"] is not None, indicator["key"]
     evolution = {
@@ -638,6 +644,52 @@ def test_the_sample_files_share_no_line_with_the_demo_budget():
     assert codes & demo == set()
 
 
+def test_seeded_purchases_are_in_every_state_and_valid_open_data(client):
+    seed_demo()
+    login(client, "admin@noetinger.test", DEMO_PASSWORD)
+    api = "/api/dashboards/procurement"
+
+    rows = client.get(f"{api}/tenders", params={"limit": 200}).json()["items"]
+    tenders = [client.get(f"{api}/tenders/{row['id']}").json() for row in rows]
+    package = client.get(f"{api}/export/releases.json").json()
+    summary = client.get(f"{api}/summary").json()
+
+    assert {row["status"] for row in rows} == {
+        "planning",
+        "planned",
+        "active",
+        "cancelled",
+        "unsuccessful",
+        "complete",
+    }
+    assert {row["method"] for row in rows} == {"open", "selective", "limited", "direct"}
+    assert_package(package)
+    count = len(rows)
+    assert len(package["releases"]) == count >= 15
+    # Loaded by the routes, they would be the same: the next number follows.
+    body = {"title": "Otra", "year": date.today().year, "method": "open", "category": "goods"}
+    assert client.post(f"{api}/tenders", json=body).json()["number"] == count + 1
+    # There is always something to look at: a call about to close, a proposal, a late delivery.
+    assert [call["title"] for call in summary["closing"]] == [
+        "Luminarias LED para el barrio Norte",
+        "Recolección y disposición de residuos",
+    ]
+    assert summary["overdue_milestones"] == 1
+    pending = [t for t in tenders if any(award["status"] == "pending" for award in t["awards"])]
+    assert [tender["title"] for tender in pending] == ["Camioneta para la guardia urbana"]
+    [linked] = [tender for tender in tenders if tender["project"]]
+    assert linked["project"]["label"] == "Pavimentación de la calle San Martín"
+    assert linked["budget_line"]["label"].startswith("01.20.03 · Pavimentación de calles")
+    # One supplier is a person: only whoever opens the registry knows who.
+    assert "Tornería Giménez" in {s["name"] for row in rows for s in row["suppliers"]}
+    assert "Giménez" not in json.dumps(package, ensure_ascii=False)
+    histories = [
+        client.get(f"{api}/tenders/{row['id']}/history", params={"limit": 200}).json()["items"]
+        for row in rows
+    ]
+    assert all(events[-1]["action"] == "created" for events in histories)
+
+
 def test_seeded_comuna_demo_has_no_reports_and_no_public_page(client):
     seed_demo()
     login(client, "admin@comuna-demo.test", DEMO_PASSWORD)
@@ -709,8 +761,12 @@ def test_nothing_published_or_reported_names_anyone_of_the_people_registry(clien
 
     assert len(page.json()["indicators"]) > 15
     assert len(page.json()["contents"]["budget"]["budgets"]) == 2
+    assert len(page.json()["contents"]["procurement"]["tenders"]) >= 14
+    dataset = client.get("/api/public/noetinger/datasets/procurement-ocds")
+    assert_package(dataset.json())
     for name, document in (
         ("public page", page.text),
+        ("open data", dataset.text),
         ("public report", _pdf_text(public_pdf)),
         ("internal report", _pdf_text(internal_pdf)),
     ):

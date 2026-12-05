@@ -1,4 +1,4 @@
-import { formatNumber, formatPercent, formatRatio } from '../format'
+import { formatMoney, formatNumber, formatPercent, formatRatio } from '../format'
 import type { IndicatorUnit } from './types'
 
 const MINUS = '\u2212'
@@ -9,10 +9,11 @@ export const indicatorLabelKey = (key: string) => `overview.indicators.${key}`
 /** The translation key of what an indicator measures. */
 export const indicatorDescriptionKey = (key: string) => `overview.descriptions.${key}`
 
-/** An indicator's value in its unit: "12", "42 %", "25,6 %". */
+/** An indicator's value in its unit: "12", "42 %", "25,6 %", "$ 1.500.000". */
 export function formatIndicator(value: number | null | undefined, unit: IndicatorUnit): string {
   if (unit === 'percent') return formatPercent(value)
   if (unit === 'ratio') return formatRatio(value)
+  if (unit === 'money') return formatMoney(value)
   return formatNumber(value, 2)
 }
 
@@ -24,6 +25,7 @@ export function formatAmount(value: number, unit: IndicatorUnit): string {
   const magnitude = Math.abs(value)
   if (unit === 'percent') return `${formatNumber(magnitude)} p.p.`
   if (unit === 'ratio') return `${formatNumber(magnitude * 100)} p.p.`
+  if (unit === 'money') return formatMoney(magnitude)
   return formatNumber(magnitude, 2)
 }
 
@@ -33,6 +35,12 @@ export function formatChange(value: number | null | undefined, unit: IndicatorUn
   const amount = formatAmount(value, unit)
   if (amount === formatAmount(0, unit)) return amount
   return `${value > 0 ? '+' : MINUS}${amount}`
+}
+
+/** The text that says which direction is better, under `indicators.detail`. */
+export function directionKey(higherIsBetter: boolean | null): string {
+  if (higherIsBetter === null) return 'neutral'
+  return higherIsBetter ? 'higherIsBetter' : 'lowerIsBetter'
 }
 
 export type Trend = 'better' | 'worse' | 'same' | 'neutral'

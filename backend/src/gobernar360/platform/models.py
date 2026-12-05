@@ -625,6 +625,22 @@ class PublicContentCopy(Base):
     data: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
 
 
+class PublicDatasetCopy(Base):
+    """A file of open data a dashboard offers, for anyone to download."""
+
+    __tablename__ = "public_datasets"
+    __table_args__ = (UniqueConstraint("municipality_id", "key"),)
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    municipality_id: Mapped[uuid.UUID] = _site_fk()
+    dashboard_key: Mapped[str] = mapped_column(String(50), nullable=False)
+    key: Mapped[str] = mapped_column(String(100), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    # When what it says last changed, not when it was copied.
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+
+
 class PublicReport(Base):
     __tablename__ = "public_reports"
     __table_args__ = (UniqueConstraint("municipality_id", "year", "month"),)

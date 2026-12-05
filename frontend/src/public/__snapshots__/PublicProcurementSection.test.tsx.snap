@@ -1,0 +1,228 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`is searched by what was bought or from whom, and by year > screen at the end 1`] = `
+"[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+Año
+Todos
+2026
+2025
+[Toner]
+Toner
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30"
+`;
+
+exports[`is searched by what was bought or from whom, and by year > screen at the start 1`] = `
+"[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+Año
+Todos
+2026
+2025
+[Pavimento]
+Pavimento
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Uniformes]
+Uniformes
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+[Toner]
+Toner
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30"
+`;
+
+exports[`names no person, and says so > screen at the end 1`] = `
+"[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+[Pavimento]
+Pavimento
+Compra directa por emergencia · Obras
+Adjudicada
+Adjudicado a una persona humana por $ 50, el 05/10/2026. El nombre no se publica."
+`;
+
+exports[`names no person, and says so > screen at the start 1`] = `
+"[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+[Pavimento]
+Pavimento
+Compra directa por emergencia · Obras
+Adjudicada
+Adjudicado a una persona humana por $ 50, el 05/10/2026. El nombre no se publica."
+`;
+
+exports[`says what was bought, how, when, for how much and from whom > screen at the end 1`] = `
+"[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+[Pavimento]
+Pavimento
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026."
+`;
+
+exports[`says what was bought, how, when, for how much and from whom > screen at the start 1`] = `
+"[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+[Pavimento]
+Pavimento
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026."
+`;
+
+exports[`shows a call that is open without any award > screen at the end 1`] = `
+"[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+[Pavimento]
+Pavimento
+Licitación 3/2026 · Licitación pública · Obras
+En curso
+· Presentación de ofertas: hasta el 30/09/2026, 10:30"
+`;
+
+exports[`shows a call that is open without any award > screen at the start 1`] = `
+"[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+[Pavimento]
+Pavimento
+Licitación 3/2026 · Licitación pública · Obras
+En curso
+· Presentación de ofertas: hasta el 30/09/2026, 10:30"
+`;
+
+exports[`shows many a page at a time, and asks no year when there is one > screen at the end 1`] = `
+"[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+[Compra 11]
+Compra 11
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Compra 12]
+Compra 12
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Cantidad por página]
+10 por página
+20 por página
+50 por página
+11–12 de 12
+Anterior
+Siguiente"
+`;
+
+exports[`shows many a page at a time, and asks no year when there is one > screen at the start 1`] = `
+"[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+[Compra 1]
+Compra 1
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Compra 2]
+Compra 2
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Compra 3]
+Compra 3
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Compra 4]
+Compra 4
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Compra 5]
+Compra 5
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Compra 6]
+Compra 6
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Compra 7]
+Compra 7
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Compra 8]
+Compra 8
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Compra 9]
+Compra 9
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Compra 10]
+Compra 10
+Licitación 3/2026 · Licitación pública · Obras
+Adjudicada
+· Presentación de ofertas: del 01/09/2026 al 30/09/2026, 10:30
+Adjudicado a Constructora Tres Ríos SRL por $ 900.000, el 05/10/2026.
+[Cantidad por página]
+10 por página
+20 por página
+50 por página
+1–10 de 12
+Anterior
+Siguiente"
+`;

@@ -26,6 +26,7 @@ import gobernar360.dashboards.economic.models  # noqa: E402, F401
 import gobernar360.dashboards.environment.models  # noqa: E402, F401
 import gobernar360.dashboards.maps.models  # noqa: E402, F401
 import gobernar360.dashboards.procedures.models  # noqa: E402, F401
+import gobernar360.dashboards.procurement.models  # noqa: E402, F401
 import gobernar360.dashboards.projects.models  # noqa: E402, F401
 import gobernar360.dashboards.social.models  # noqa: E402, F401
 import gobernar360.platform.commitment_models  # noqa: E402, F401

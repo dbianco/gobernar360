@@ -1,0 +1,988 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`goes to the summary from an address that does not exist > screen at the end 1`] = `
+"Compras
+Resumen
+Compras
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2026
+2025
+Descargar las compras de 2026 en OCDS
+Adjudicado
+$ 1.000.000
+3 adjudicaciones
+Contratado
+$ 900.000
+De esas adjudicaciones.
+Pagado
+$ 300.000
+De esos contratos, hasta hoy.
+Entregas atrasadas
+1
+De todos los contratos vigentes.
+[Reciben ofertas]
+Reciben ofertas
+Luminarias
+Licitación pública
+25/11/2026, 10:00
+Residuos
+Licitación con precalificación
+11/12/2026
+[Compras del año por estado]
+Compras del año por estado
+En curso
+2
+Adjudicada
+3
+[Cómo se compró]
+Cómo se compró
+Modalidad
+[Qué significa Modalidad]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Licitación pública
+1
+$ 900.000
+90 %
+Contratación directa
+2
+$ 100.000
+10 %
+[Qué se compró]
+Qué se compró
+Qué es
+[Qué significa Qué es]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Obras
+3
+$ 1.000.000
+100 %
+[A quién se le compró más]
+A quién se le compró más
+Proveedor
+[Qué significa Proveedor]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+2
+$ 950.000
+95 %
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+$ 50.000
+5 %"
+`;
+
+exports[`goes to the summary from an address that does not exist > screen at the start 1`] = `
+"Compras
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`is one of the dashboards of the application > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Compras
+Ayuda
+Compras
+Resumen
+Compras
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2026
+2025
+Descargar las compras de 2026 en OCDS
+Adjudicado
+$ 1.000.000
+3 adjudicaciones
+Contratado
+$ 900.000
+De esas adjudicaciones.
+Pagado
+$ 300.000
+De esos contratos, hasta hoy.
+Entregas atrasadas
+1
+De todos los contratos vigentes.
+[Reciben ofertas]
+Reciben ofertas
+Luminarias
+Licitación pública
+25/11/2026, 10:00
+Residuos
+Licitación con precalificación
+11/12/2026
+[Compras del año por estado]
+Compras del año por estado
+En curso
+2
+Adjudicada
+3
+[Cómo se compró]
+Cómo se compró
+Modalidad
+[Qué significa Modalidad]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Licitación pública
+1
+$ 900.000
+90 %
+Contratación directa
+2
+$ 100.000
+10 %
+[Qué se compró]
+Qué se compró
+Qué es
+[Qué significa Qué es]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Obras
+3
+$ 1.000.000
+100 %
+[A quién se le compró más]
+A quién se le compró más
+Proveedor
+[Qué significa Proveedor]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+2
+$ 950.000
+95 %
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+$ 50.000
+5 %"
+`;
+
+exports[`is one of the dashboards of the application > screen at the start 1`] = `
+"Compras
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`keeps an editor out of the parameters > screen at the end 1`] = `
+"Compras
+Resumen
+Compras
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`keeps an editor out of the parameters > screen at the start 1`] = `
+"Compras
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`moves between sections with the tabs > screen at the end 1`] = `
+"Compras
+Resumen
+Compras
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2026
+2025
+Descargar las compras de 2026 en OCDS
+Adjudicado
+$ 1.000.000
+3 adjudicaciones
+Contratado
+$ 900.000
+De esas adjudicaciones.
+Pagado
+$ 300.000
+De esos contratos, hasta hoy.
+Entregas atrasadas
+1
+De todos los contratos vigentes.
+[Reciben ofertas]
+Reciben ofertas
+Luminarias
+Licitación pública
+25/11/2026, 10:00
+Residuos
+Licitación con precalificación
+11/12/2026
+[Compras del año por estado]
+Compras del año por estado
+En curso
+2
+Adjudicada
+3
+[Cómo se compró]
+Cómo se compró
+Modalidad
+[Qué significa Modalidad]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Licitación pública
+1
+$ 900.000
+90 %
+Contratación directa
+2
+$ 100.000
+10 %
+[Qué se compró]
+Qué se compró
+Qué es
+[Qué significa Qué es]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Obras
+3
+$ 1.000.000
+100 %
+[A quién se le compró más]
+A quién se le compró más
+Proveedor
+[Qué significa Proveedor]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+2
+$ 950.000
+95 %
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+$ 50.000
+5 %"
+`;
+
+exports[`moves between sections with the tabs > screen at the start 1`] = `
+"Compras
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`offers a admin the sections they can use > screen at the end 1`] = `
+"Compras
+Resumen
+Compras
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2026
+2025
+Descargar las compras de 2026 en OCDS
+Adjudicado
+$ 1.000.000
+3 adjudicaciones
+Contratado
+$ 900.000
+De esas adjudicaciones.
+Pagado
+$ 300.000
+De esos contratos, hasta hoy.
+Entregas atrasadas
+1
+De todos los contratos vigentes.
+[Reciben ofertas]
+Reciben ofertas
+Luminarias
+Licitación pública
+25/11/2026, 10:00
+Residuos
+Licitación con precalificación
+11/12/2026
+[Compras del año por estado]
+Compras del año por estado
+En curso
+2
+Adjudicada
+3
+[Cómo se compró]
+Cómo se compró
+Modalidad
+[Qué significa Modalidad]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Licitación pública
+1
+$ 900.000
+90 %
+Contratación directa
+2
+$ 100.000
+10 %
+[Qué se compró]
+Qué se compró
+Qué es
+[Qué significa Qué es]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Obras
+3
+$ 1.000.000
+100 %
+[A quién se le compró más]
+A quién se le compró más
+Proveedor
+[Qué significa Proveedor]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+2
+$ 950.000
+95 %
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+$ 50.000
+5 %"
+`;
+
+exports[`offers a admin the sections they can use > screen at the start 1`] = `
+"Compras
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`offers a editor the sections they can use > screen at the end 1`] = `
+"Compras
+Resumen
+Compras
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2026
+2025
+Descargar las compras de 2026 en OCDS
+Adjudicado
+$ 1.000.000
+3 adjudicaciones
+Contratado
+$ 900.000
+De esas adjudicaciones.
+Pagado
+$ 300.000
+De esos contratos, hasta hoy.
+Entregas atrasadas
+1
+De todos los contratos vigentes.
+[Reciben ofertas]
+Reciben ofertas
+Luminarias
+Licitación pública
+25/11/2026, 10:00
+Residuos
+Licitación con precalificación
+11/12/2026
+[Compras del año por estado]
+Compras del año por estado
+En curso
+2
+Adjudicada
+3
+[Cómo se compró]
+Cómo se compró
+Modalidad
+[Qué significa Modalidad]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Licitación pública
+1
+$ 900.000
+90 %
+Contratación directa
+2
+$ 100.000
+10 %
+[Qué se compró]
+Qué se compró
+Qué es
+[Qué significa Qué es]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Obras
+3
+$ 1.000.000
+100 %
+[A quién se le compró más]
+A quién se le compró más
+Proveedor
+[Qué significa Proveedor]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+2
+$ 950.000
+95 %
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+$ 50.000
+5 %"
+`;
+
+exports[`offers a editor the sections they can use > screen at the start 1`] = `
+"Compras
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`offers a viewer the sections they can use > screen at the end 1`] = `
+"Compras
+Resumen
+Compras
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2026
+2025
+Descargar las compras de 2026 en OCDS
+Adjudicado
+$ 1.000.000
+3 adjudicaciones
+Contratado
+$ 900.000
+De esas adjudicaciones.
+Pagado
+$ 300.000
+De esos contratos, hasta hoy.
+Entregas atrasadas
+1
+De todos los contratos vigentes.
+[Reciben ofertas]
+Reciben ofertas
+Luminarias
+Licitación pública
+25/11/2026, 10:00
+Residuos
+Licitación con precalificación
+11/12/2026
+[Compras del año por estado]
+Compras del año por estado
+En curso
+2
+Adjudicada
+3
+[Cómo se compró]
+Cómo se compró
+Modalidad
+[Qué significa Modalidad]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Licitación pública
+1
+$ 900.000
+90 %
+Contratación directa
+2
+$ 100.000
+10 %
+[Qué se compró]
+Qué se compró
+Qué es
+[Qué significa Qué es]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Obras
+3
+$ 1.000.000
+100 %
+[A quién se le compró más]
+A quién se le compró más
+Proveedor
+[Qué significa Proveedor]
+Las adjudicaciones vigentes del año, agrupadas.
+Adjudicaciones
+[Qué significa Adjudicaciones]
+Cuántas adjudicaciones.
+Importe
+[Qué significa Importe]
+Cuánto suman.
+Del total
+[Qué significa Del total]
+Qué parte de lo adjudicado en el año.
+Constructora Tres Ríos SRL
+CUIT 30-70000001-6
+2
+$ 950.000
+95 %
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+$ 50.000
+5 %"
+`;
+
+exports[`offers a viewer the sections they can use > screen at the start 1`] = `
+"Compras
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Estado e indicadores de cada mes de 2026]
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;

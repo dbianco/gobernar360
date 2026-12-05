@@ -505,6 +505,59 @@ Publicado con gobernar360."
 
 exports[`shows the approved budget and its execution by quarter and by area > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`shows the purchases that were published and the files of open data > screen at the end 1`] = `
+"Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Proyectos retrasados
+[Qué significa Proyectos retrasados]
+Menos de 5
+[Proyectos retrasados en los últimos 12 meses]
+Meta: 4
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+−0,8 p.p. respecto del mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Compras y contrataciones]
+Compras y contrataciones
+Qué compra el municipio, cómo, cuánto paga y a quién.
+Buscar
+(Qué se compró o proveedor)
+[Pavimento]
+Pavimento
+Licitación pública · Obras
+En curso
+· Presentación de ofertas: hasta el 15/12/2026
+[Datos abiertos]
+Datos abiertos
+Archivos para descargar y reutilizar, en formatos que cualquier programa puede leer.
+Compras en el formato OCDS
+actualizado el 20/11/2026
+Descargar JSON
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`shows the purchases that were published and the files of open data > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`shows what the municipality published to anyone > screen at the end 1`] = `
 "Municipio
 Noetinger

@@ -1,8 +1,8 @@
 import { TextInput } from '@mantine/core'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { formatMoney } from '../../platform/format'
+import { formatMoney } from '../format'
 import { amountText, readAmount } from './amounts'
 
 /**
@@ -26,8 +26,9 @@ export function MoneyInput(props: {
 }) {
   const { t } = useTranslation()
   const input = useRef<HTMLInputElement>(null)
+  const [typed, setTyped] = useState(false)
   const { value, onChange, currency, allowNegative = false, ...field } = props
-  const label = (key: string, options = {}) => t(`budget.amounts.${key}`, options)
+  const label = (key: string, options = {}) => t(`app.money.${key}`, options)
   const reading = value.trim() ? readAmount(value) : null
 
   let problem = ''
@@ -49,12 +50,16 @@ export function MoneyInput(props: {
       value={value}
       error={problem || undefined}
       description={
-        // Once it is written the way it reads, there is nothing to clear up.
-        amount !== null && value !== amountText(amount)
+        // Once typed it stays, also when the field is left: if the line went away then, what is
+        // under it would move while it is being clicked, and the click be lost.
+        typed && amount !== null
           ? label('reads', { amount: formatMoney(amount, currency, 2) })
           : field.description
       }
-      onChange={(event) => onChange(event.currentTarget.value)}
+      onChange={(event) => {
+        setTyped(true)
+        onChange(event.currentTarget.value)
+      }}
       onBlur={() => amount !== null && onChange(amountText(amount))}
     />
   )

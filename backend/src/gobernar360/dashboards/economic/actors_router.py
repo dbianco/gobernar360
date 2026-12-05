@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from gobernar360.core.errors import conflict, not_found
-from gobernar360.dashboards.economic.access import Editor, Viewer
+from gobernar360.dashboards.economic.access import KEY, Editor, Viewer
 from gobernar360.dashboards.economic.geography import ActorFilters, actor_conditions
 from gobernar360.dashboards.economic.models import (
     Actor,
@@ -18,6 +18,7 @@ from gobernar360.dashboards.economic.models import (
     EconomicPerson,
     Sector,
 )
+from gobernar360.dashboards.economic.parties import ACTOR
 from gobernar360.dashboards.economic.schemas import (
     ActorDetail,
     ActorIn,
@@ -26,6 +27,7 @@ from gobernar360.dashboards.economic.schemas import (
     ActorPersonIn,
     ActorPersonOut,
 )
+from gobernar360.platform import publication, subjects
 from gobernar360.platform.access import RequestContext
 from gobernar360.platform.listing import Page, PagingParams, SearchText, page_of
 from gobernar360.platform.models import Person
@@ -97,13 +99,18 @@ def update_actor(actor_id: uuid.UUID, payload: ActorPatch, ctx: Editor) -> Actor
     _check_references(ctx, changes)
     update_entity(ctx, actor, changes)
     ctx.db.refresh(actor)
+    # Its name may be on the public page, in what the municipality bought from it.
+    publication.refresh_dependents(ctx)
     return actor
 
 
 @router.delete("/actors/{actor_id}", status_code=204)
 def delete_actor(actor_id: uuid.UUID, ctx: Editor) -> None:
-    """Links to people go with the actor; assignments keep it from being deleted."""
-    delete_entity(ctx, get_or_404(ctx, Actor, actor_id))
+    """Links to people go with the actor; assignments, and whatever the municipality bought from
+    it, keep it from being deleted."""
+    actor = get_or_404(ctx, Actor, actor_id)
+    subjects.refuse_if_used(ctx, KEY, ACTOR, actor.id)
+    delete_entity(ctx, actor)
 
 
 @router.post("/actors/{actor_id}/people", status_code=201)

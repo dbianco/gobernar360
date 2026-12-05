@@ -8,7 +8,8 @@
     "complaints": "Reclamos",
     "cabinet": "Gabinete",
     "maps": "Mapas",
-    "budget": "Presupuesto"
+    "budget": "Presupuesto",
+    "procurement": "Compras"
   },
   "months": {
     "1": "enero",
@@ -40,6 +41,9 @@
       },
       "budget": {
         "line": "Una partida del presupuesto al que no tenés acceso"
+      },
+      "procurement": {
+        "tender": "Una compra de un tablero al que no tenés acceso"
       }
     },
     "deleted": {
@@ -49,6 +53,9 @@
       },
       "budget": {
         "line": "Una partida que ya no existe"
+      },
+      "procurement": {
+        "tender": "Una compra que ya no existe"
       }
     }
   },
@@ -135,11 +142,16 @@
           "subject": "Novedades de tu reclamo {{code}}",
           "html": "<p>Hola, {{name}}:</p><p>{{municipality}} revisó tu reclamo <strong>{{code}}</strong> ({{type}}) y no le va a dar curso.</p><p>{{message}}</p><p>—<br>{{municipality}}<br>Este mensaje se envió automáticamente; no hace falta responderlo.</p>"
         }
+      },
+      "tender_closing": {
+        "subject": "Llamados por cerrar en {{municipality}}",
+        "html": "<p>Hola:</p><p>Estos llamados a ofertas de {{municipality}} están por cerrar:</p>{{items}}<p>Quien administra {{municipality}} en gobernar360 elige quiénes reciben estos avisos. Si tenés cuenta, podés dejar de recibirlos desde <a href=\"{{account_link}}\">Mi cuenta</a>.</p><p>—<br>gobernar360<br>Este mensaje se envió automáticamente; no hace falta responderlo.</p>"
       }
     },
     "items": {
       "status_light_missing": "<a href=\"{{link}}\">{{dashboard}}</a>",
-      "milestone_overdue": "<a href=\"{{link}}\">{{project}}</a>: «{{milestone}}», vencía el {{due_date}}."
+      "milestone_overdue": "<a href=\"{{link}}\">{{project}}</a>: «{{milestone}}», vencía el {{due_date}}.",
+      "tender_closing": "<a href=\"{{link}}\">{{tender}}</a>: recibe ofertas hasta el {{closes}}."
     },
     "test": {
       "subjectPrefix": "[Prueba] ",
@@ -263,6 +275,46 @@
         "expense_kind": "gasto",
         "resource_kind": "recurso",
         "entry": "Ejemplo de {{name}}"
+      }
+    }
+  },
+  "procurement": {
+    "closesAt": "{{date}} a las {{time}}",
+    "person": "Persona humana",
+    "methods": {
+      "open": "Licitación pública",
+      "selective": "Licitación con precalificados",
+      "limited": "Concurso de precios o licitación privada",
+      "direct": "Contratación directa"
+    },
+    "public": {
+      "dataset": "Compras en el formato OCDS",
+      "data": {
+        "title": "Datos abiertos",
+        "hint": "Un archivo para descargar con las compras elegidas abajo, en el estándar internacional de contrataciones abiertas (OCDS). Además de lo que muestra la página, dice de cada compra su descripción, su justificación, el importe estimado, los contratos, los pagos y las entregas y, desde que se adjudica, quiénes ofertaron. Nunca incluye notas internas ni nombres de personas.",
+        "ocds": "Archivo de datos abiertos (OCDS)",
+        "budget_line": "Partida del presupuesto de cada compra, en ese archivo",
+        "project": "Proyecto de cada compra, en ese archivo"
+      },
+      "tenders": {
+        "title": "Compras de {{year}}",
+        "hint": "De cada una se muestra qué se compró, cómo, las fechas, cuánto se adjudicó y a qué organización. Quiénes ofertaron no se muestra."
+      }
+    },
+    "ocds": {
+      "person": "Persona humana (no se publica su nombre)",
+      "amendment": "Se corrigió: {{fields}}.",
+      "fields": {
+        "title": "título",
+        "description": "descripción",
+        "method": "modalidad",
+        "method_details": "nombre de la modalidad",
+        "method_rationale": "justificación de la modalidad",
+        "category": "categoría",
+        "value": "importe estimado",
+        "opens_on": "fecha de apertura",
+        "closes_on": "fecha de cierre",
+        "closes_at": "hora de cierre"
       }
     }
   }

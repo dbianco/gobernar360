@@ -12,6 +12,7 @@ import * as budget from './budget/api'
 import * as economic from './economic/api'
 import * as environment from './environment/api'
 import * as procedures from './procedures/api'
+import * as procurement from './procurement/api'
 import * as projects from './projects/api'
 import * as social from './social/api'
 
@@ -95,6 +96,28 @@ it('a change in the budget also refreshes the columns of its files and the proje
     'imports',
     'subjects',
     'projects',
+  ])
+})
+
+it('a change in a purchase also refreshes what can be linked and published', async () => {
+  const requests = mockApi('get', '/dashboards/procurement/settings', { closing_alert_days: 3 })
+  const client = inCache(
+    <>
+      <Reads use={procurement.useSettings} name="settings" />
+      <Changes useAction={procurement.useAction} />
+    </>,
+  )
+  expect(await screen.findByText('settings: {"closing_alert_days":3}')).toBeInTheDocument()
+  const others = ['overview', 'subjects', 'publication', 'economic', 'budget']
+  for (const key of others) client.setQueryData([key], [])
+
+  await userEvent.setup().click(screen.getByRole('button', { name: 'change' }))
+
+  await waitFor(() => expect(requests).toHaveLength(2))
+  expect(others.filter((key) => client.getQueryState([key])?.isInvalidated)).toEqual([
+    'overview',
+    'subjects',
+    'publication',
   ])
 })
 

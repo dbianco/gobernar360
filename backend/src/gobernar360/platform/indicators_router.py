@@ -29,7 +29,7 @@ TARGET_LIMIT = 10**13
 class DefinitionOut(BaseModel):
     key: str
     unit: str | None
-    higher_is_better: bool
+    higher_is_better: bool | None
     reconstructible: bool
 
 

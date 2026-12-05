@@ -6,9 +6,9 @@ import { useConfirm } from '../../platform/confirmContext'
 import { DateField } from '../../platform/DateField'
 import { formatDate, formatMoney } from '../../platform/format'
 import { HelpTh } from '../../platform/HelpTh'
-import { amountText, readAmount } from './amounts'
+import { amountText, readAmount } from '../../platform/money/amounts'
+import { MoneyInput } from '../../platform/money/MoneyInput'
 import { send, useAction } from './api'
-import { MoneyInput } from './MoneyInput'
 import type { LineDetail, Modification } from './types'
 
 function ModificationForm(props: {

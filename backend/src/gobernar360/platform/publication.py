@@ -29,6 +29,7 @@ from gobernar360.platform.models import (
     Person,
     PublicContentCopy,
     PublicDashboard,
+    PublicDatasetCopy,
     PublicIndicator,
     PublicReport,
     PublicSettings,
@@ -191,22 +192,41 @@ def _copy_content(ctx: RequestContext, module: registry.DashboardModule) -> None
             select(PublishedItem.item_key).where(PublishedItem.dashboard_key == module.key)
         )
     )
-    data = module.public_content.build(ctx, chosen) if chosen else None
-    if data is None:
+    if not chosen:
         return
-    if names_anybody(ctx, _texts(data)):
+    content = module.public_content
+    data = content.build(ctx, chosen)
+    datasets = content.datasets(ctx, chosen) if content.datasets else []
+    shown = [text for piece in (data, *(each.data for each in datasets)) for text in _texts(piece)]
+    public_names = frozenset(content.organisations(ctx, chosen)) if content.organisations else ()
+    if names_anybody(ctx, (text for text in shown if text not in public_names)):
         raise published_personal_data()
-    ctx.db.add(
-        PublicContentCopy(municipality_id=ctx.municipality_id, dashboard_key=module.key, data=data)
-    )
-
-
-def _delete_contents(ctx: RequestContext, *conditions: Any) -> None:
-    ctx.db.execute(
-        delete(PublicContentCopy).where(
-            PublicContentCopy.municipality_id == ctx.municipality_id, *conditions
+    if data is not None:
+        ctx.db.add(
+            PublicContentCopy(
+                municipality_id=ctx.municipality_id, dashboard_key=module.key, data=data
+            )
         )
-    )
+    for dataset in datasets:
+        ctx.db.add(
+            PublicDatasetCopy(
+                municipality_id=ctx.municipality_id,
+                dashboard_key=module.key,
+                key=dataset.key,
+                title=dataset.title,
+                updated_at=dataset.updated_at,
+                data=dataset.data,
+            )
+        )
+
+
+def _delete_contents(ctx: RequestContext, dashboard_key: str | None = None) -> None:
+    """Remove the copies of one dashboard, or of all."""
+    for model in (PublicContentCopy, PublicDatasetCopy):
+        copies = delete(model).where(model.municipality_id == ctx.municipality_id)
+        if dashboard_key is not None:
+            copies = copies.where(model.dashboard_key == dashboard_key)
+        ctx.db.execute(copies)
 
 
 def _copy_contents(ctx: RequestContext) -> None:
@@ -220,10 +240,35 @@ def refresh_content(ctx: RequestContext, dashboard_key: str) -> None:
     `public_content` calls it in the transaction of every change to what it can show."""
     if _site(ctx) is None:
         return
-    _delete_contents(ctx, PublicContentCopy.dashboard_key == dashboard_key)
+    _delete_contents(ctx, dashboard_key)
     for module in _published_modules(ctx):
         if module.key == dashboard_key:
             _copy_content(ctx, module)
+    ctx.db.flush()
+
+
+def _copy_or_withdraw(ctx: RequestContext, module: registry.DashboardModule) -> None:
+    """Write what a dashboard shows when nobody who could correct it is waiting for an answer:
+    if a text names somebody, nothing is left published."""
+    try:
+        _copy_content(ctx, module)
+    except ApiError:
+        logger.warning(
+            "What %s publishes in municipality %s was withdrawn: a text names a person.",
+            module.key,
+            ctx.municipality_id,
+        )
+
+
+def refresh_dependents(ctx: RequestContext) -> None:
+    """Write again what is shown by the dashboards that need records of others, after one of
+    those changed: a company's name is in what the municipality bought from it."""
+    if _site(ctx) is None:
+        return
+    for module in _published_modules(ctx):
+        if module.needs is not None and module.public_content is not None:
+            _delete_contents(ctx, module.key)
+            _copy_or_withdraw(ctx, module)
     ctx.db.flush()
 
 
@@ -296,18 +341,9 @@ def refresh_indicators(ctx: RequestContext, today: date) -> None:
     _copy_dashboards(ctx, settings, today)
     _delete_contents(ctx)
     for module in _published_modules(ctx):
-        if module.public_content is None:
-            continue
         # Somebody may have joined the registry with the name of something already published.
-        # Nobody is waiting for an answer here, so it is withdrawn instead of refused.
-        try:
-            _copy_content(ctx, module)
-        except ApiError:
-            logger.warning(
-                "What %s publishes in municipality %s was withdrawn: a text names a person.",
-                module.key,
-                ctx.municipality_id,
-            )
+        if module.public_content is not None:
+            _copy_or_withdraw(ctx, module)
     ctx.db.flush()
 
 

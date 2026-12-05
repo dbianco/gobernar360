@@ -65,6 +65,7 @@ const SITE: PublicSite = {
   ],
   indicators: [DELAYED, RATIO],
   contents: {},
+  datasets: [],
   reports: [{ year: 2026, month: 10, version: 2, closed_at: '2026-11-03T12:00:00Z' }],
 }
 
@@ -302,4 +303,49 @@ it('lets a reader choose among the published years', async () => {
 
   expect(section.getByRole('heading', { name: 'Presupuesto 2025' })).toBeInTheDocument()
   expect(section.queryByRole('region', { name: copy('citizen') })).not.toBeInTheDocument()
+})
+
+it('shows the purchases that were published and the files of open data', async () => {
+  mockApi('get', '/public/noetinger', {
+    ...SITE,
+    contents: {
+      procurement: {
+        tenders: [
+          {
+            number: 1,
+            year: 2026,
+            reference: '',
+            title: 'Pavimento',
+            status: 'active',
+            method: 'open',
+            method_details: '',
+            category: 'works',
+            currency: 'ARS',
+            opens_on: null,
+            closes_on: '2026-12-15',
+            closes_at: null,
+            awards: [],
+          },
+        ],
+      },
+    },
+    datasets: [
+      {
+        key: 'procurement-ocds',
+        dashboard_key: 'procurement',
+        title: 'Compras en el formato OCDS',
+        updated_at: '2026-11-20T15:00:00Z',
+      },
+    ],
+  } satisfies PublicSite)
+  renderPublic()
+
+  expect(await screen.findByRole('article', { name: 'Pavimento' })).toBeInTheDocument()
+  const files = within(screen.getByRole('region', { name: t('public.datasets') }))
+  expect(files.getByText('Compras en el formato OCDS')).toBeInTheDocument()
+  expect(files.getByText(t('public.datasetUpdated', { date: '20/11/2026' }))).toBeInTheDocument()
+  expect(files.getByRole('link', { name: t('public.datasetDownload') })).toHaveAttribute(
+    'href',
+    '/api/public/noetinger/datasets/procurement-ocds',
+  )
 })

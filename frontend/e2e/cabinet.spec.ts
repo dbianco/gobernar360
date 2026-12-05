@@ -18,7 +18,10 @@ const MONTHS = [
   'Noviembre',
   'Diciembre',
 ]
-const now = new Date()
+// In Argentina, as the API goes by, whatever time zone the tests run in.
+const now = new Date(
+  new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' }),
+)
 const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1)
 const MONTH = MONTHS[lastMonth.getMonth()]
 const LIGHT_ITEM = `Ambiental, ${MONTH.toLowerCase()} de ${lastMonth.getFullYear()}`

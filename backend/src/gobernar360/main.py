@@ -13,6 +13,7 @@ from gobernar360.dashboards import (
     environment,
     maps,
     procedures,
+    procurement,
     projects,
     registry,
     social,
@@ -60,6 +61,7 @@ def register_dashboards() -> None:
         cabinet.module,
         maps.module,
         budget.module,
+        procurement.module,
     ):
         registry.register(module)
 

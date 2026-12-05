@@ -108,6 +108,14 @@ def invalid_transition(message: str) -> ApiError:
     return ApiError(409, "invalid_transition", message)
 
 
+def process_state(message: str) -> ApiError:
+    return ApiError(409, "process_state", message)
+
+
+def offer_exists() -> ApiError:
+    return ApiError(409, "offer_exists", "They already made an offer.")
+
+
 def case_not_open() -> ApiError:
     return ApiError(409, "case_not_open", "The complaint is no longer open.")
 

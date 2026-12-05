@@ -105,6 +105,7 @@ from gobernar360.platform.subjects import Subject, month_ref
 from gobernar360.platform.tenant_crud import create_entity
 from gobernar360.seed_budget import CHARGED_PROJECT, seed_budget
 from gobernar360.seed_complaints import seed_commune_complaints, seed_complaints
+from gobernar360.seed_procurement import seed_procurement
 
 DEMO_PASSWORD = "gobernar360-demo"
 PROJECTS = "projects"
@@ -116,6 +117,7 @@ COMPLAINTS = "complaints"
 CABINET = "cabinet"
 MAPS = "maps"
 BUDGET = "budget"
+PROCUREMENT = "procurement"
 
 # Status lights of the current month and the five before it, newest first.
 STATUS_LIGHTS = {
@@ -127,6 +129,7 @@ STATUS_LIGHTS = {
     COMPLAINTS: ("red", "yellow", "yellow", "red", "yellow", "green"),
     CABINET: ("green", "green", "yellow", "green", "yellow", "green"),
     BUDGET: ("green", "yellow", "green", "green", "yellow", "green"),
+    PROCUREMENT: ("green", "yellow", "green", "green", "yellow", "green"),
 }
 # Dashboards whose lights were added to existing demo databases in one go.
 FIRST_LIT_DASHBOARDS = (PROJECTS, ENVIRONMENT, ECONOMIC, SOCIAL)
@@ -153,6 +156,7 @@ DEMO_TARGETS: dict[str, Callable[[Number], Number]] = {
     "budget.committed_ratio": lambda value: 0.95,
     "budget.collected_ratio": lambda value: 0.95,
     "budget.exceeded_lines": lambda value: 0,
+    "procurement.open_share": lambda value: 0.8,
 }
 
 PROCEDURE_AREAS = (
@@ -1677,6 +1681,13 @@ def _seed_noetinger_budget(municipality_id, today: date) -> None:
         _add_lights(db, municipality_id, BUDGET, today)
 
 
+def _seed_noetinger_procurement(municipality_id, today: date) -> None:
+    """Purchases in every state, one of them for a project and its budget line."""
+    with tenant_session(municipality_id) as db:
+        seed_procurement(db, municipality_id, today)
+        _add_lights(db, municipality_id, PROCUREMENT, today)
+
+
 def _past_value(definition: IndicatorDefinition, today_value: Number | None, months_ago: int):
     """A plausible value for a past month: a slow improvement up to today, with some wobble."""
     if today_value is None:
@@ -2196,6 +2207,8 @@ def _seed_newer_dashboards(today: date) -> bool:
         _enable_noetinger_maps(),
         # After the projects: one of them is charged to one of its lines.
         _seed_newer_dashboard(BUDGET, _seed_noetinger_budget, today),
+        # After the economic one, whose actors sell, and the project and the line it is for.
+        _seed_newer_dashboard(PROCUREMENT, _seed_noetinger_procurement, today),
         # Last: it records what every dashboard above holds.
         _seed_noetinger_history(today),
         # From that history.

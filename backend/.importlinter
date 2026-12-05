@@ -16,6 +16,7 @@ modules =
     gobernar360.dashboards.cabinet
     gobernar360.dashboards.maps
     gobernar360.dashboards.budget
+    gobernar360.dashboards.procurement
 
 [importlinter:contract:platform-does-not-depend-on-dashboards]
 name = Core and platform do not depend on any dashboard module
@@ -33,3 +34,4 @@ forbidden_modules =
     gobernar360.dashboards.cabinet
     gobernar360.dashboards.maps
     gobernar360.dashboards.budget
+    gobernar360.dashboards.procurement

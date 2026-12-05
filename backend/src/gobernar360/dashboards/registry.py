@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from typing import TYPE_CHECKING, Any, Literal
 
 from fastapi import APIRouter
@@ -27,8 +27,8 @@ class SummaryIndicator:
     unit: str | None = None
 
 
-# Units an indicator can have; None is a plain count or amount.
-UNITS = (None, "percent", "ratio")
+# Units an indicator can have; None is a plain count or amount, and "money" is pesos.
+UNITS = (None, "percent", "ratio", "money")
 
 
 @dataclass(frozen=True)
@@ -44,7 +44,8 @@ class IndicatorDefinition:
 
     key: str
     unit: str | None = None
-    higher_is_better: bool = True
+    # None when neither direction is better in itself: what was awarded, for example.
+    higher_is_better: bool | None = True
     reconstructible: bool = False
     # Its name, in Spanish, for documents and pages rendered on the server.
     name: str = ""
@@ -104,6 +105,33 @@ class SubjectRecord:
     label: str
     # Path in the web app, for whoever may open it.
     path: str
+    # How it is known outside the platform, e.g. a budget line by its year and code. Empty when
+    # it has nothing of the sort.
+    reference: str = ""
+
+
+@dataclass(frozen=True)
+class PartyRecord(SubjectRecord):
+    """Somebody to buy from. Whether it is an organisation or a person is in its tax number."""
+
+    # CUIT, digits only; empty when it is not known.
+    tax_id: str = ""
+
+
+@dataclass(frozen=True)
+class PartyRegistry:
+    """A kind of record that can be a party to a contract: a supplier, somebody who made an offer.
+
+    It is apart from `LinkableRecord` because who may know a party is decided otherwise, by
+    `platform.parties`. The functions only read the session's municipality.
+    """
+
+    kind: str
+    # Those that match the text typed, at most `limit`, in the order to offer them; organisations
+    # alone when the last argument says so.
+    search: Callable[[RequestContext, str, int, bool], list[PartyRecord]]
+    # Those with these ids; ids that do not exist in the municipality are left out.
+    describe: Callable[[RequestContext, Collection[uuid.UUID]], list[PartyRecord]]
 
 
 @dataclass(frozen=True)
@@ -123,6 +151,8 @@ class LinkableRecord:
     min_level: Literal["viewer", "editor", "admin"] = "viewer"
     # Whether the record is money that something else (a project's budget) can be charged to.
     funds: bool = False
+    # Whether it is a project that something else (a purchase) can be part of.
+    project: bool = False
 
     def __post_init__(self) -> None:
         if self.kind == MONTH:
@@ -157,17 +187,35 @@ class PublicChoiceGroup:
 
 
 @dataclass(frozen=True)
+class PublicDataset:
+    """A file of open data for anyone to download from the public page."""
+
+    # Unique in the whole platform: it is part of its address.
+    key: str
+    title: str
+    # When what it says last changed.
+    updated_at: datetime
+    # Plain JSON, downloaded as it is.
+    data: dict[str, Any]
+
+
+@dataclass(frozen=True)
 class PublicContent:
     """What a dashboard can show on the public page besides its lights and indicators.
 
-    The platform keeps what was chosen, copies what `build` gives to the public tables and
-    refuses it when any of its texts names somebody of the people registry.
+    The platform keeps what was chosen, copies what `build` and `datasets` give to the public
+    tables and refuses it when any of its texts names somebody of the people registry.
     """
 
     choices: Callable[[RequestContext], list[PublicChoiceGroup]]
     # Plain JSON holding only what is among the chosen keys; None when they come to nothing.
     # Keys that no longer exist are ignored.
     build: Callable[[RequestContext, frozenset[str]], dict[str, Any] | None]
+    # Files of open data, with the same rules.
+    datasets: Callable[[RequestContext, frozenset[str]], list[PublicDataset]] | None = None
+    # Names of organisations that are shown whole although they carry somebody's: "Juan Pérez
+    # S.R.L." is a company. Only texts equal to one of them are let through.
+    organisations: Callable[[RequestContext, frozenset[str]], Collection[str]] | None = None
 
 
 @dataclass(frozen=True)
@@ -197,6 +245,8 @@ class DashboardModule:
 
     # Records of this dashboard that others may point at.
     linkable: tuple[LinkableRecord, ...] = ()
+    # Records of this dashboard that others may buy from.
+    parties: tuple[PartyRegistry, ...] = ()
     # Where the commitments it recorded (`Commitment.source`) were taken, by their id.
     # Only members with access to the dashboard are shown the label and the path.
     get_commitment_origins: (
@@ -204,6 +254,10 @@ class DashboardModule:
     ) = None
     # What it can show on the public page besides its lights and indicators.
     public_content: PublicContent | None = None
+    # Whether something of this dashboard needs a record of another one, given its dashboard,
+    # its kind and its id. A record that is needed cannot be deleted (`subjects.refuse_if_used`).
+    # What it publishes is written again when such a record changes.
+    needs: Callable[[RequestContext, str, str, uuid.UUID], bool] | None = None
     # Records that can be loaded from a spreadsheet (`platform.imports`).
     importable: tuple[ImportableEntity, ...] = ()
     # Records with a place: they get maps, zones and breakdowns by zone from the platform.

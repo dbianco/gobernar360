@@ -7,26 +7,25 @@ import checks each row with these same shapes, so a file obeys what a form does.
 import uuid
 from datetime import date as Date
 from datetime import datetime
-from decimal import Decimal
 from typing import Annotated, Literal, Self
 
 from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
-    PlainSerializer,
     StringConstraints,
     model_validator,
 )
 
-from gobernar360.platform.api_types import Name, OrmModel, PatchModel, Year
-
-# Only as JSON: inside the API an amount stays a decimal.
-_as_text = PlainSerializer(lambda value: f"{value:.2f}", return_type=str, when_used="json")
-# Approved amounts: not negative.
-Money = Annotated[Decimal, Field(ge=0, max_digits=18, decimal_places=2), _as_text]
-# Movements and modifications: a release or a cut is negative.
-SignedMoney = Annotated[Decimal, Field(max_digits=18, decimal_places=2), _as_text]
+from gobernar360.platform.api_types import (
+    Currency,
+    Money,
+    Name,
+    OrmModel,
+    PatchModel,
+    SignedMoney,
+    Year,
+)
 
 Kind = Literal["expense", "resource"]
 Concept = Literal[
@@ -47,7 +46,6 @@ Reference = Annotated[str, StringConstraints(strip_whitespace=True, max_length=2
 # Why something was corrected, for the line's history.
 Reason = Annotated[str, StringConstraints(strip_whitespace=True, max_length=300)]
 Description = Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)]
-Currency = Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]
 Level = Annotated[int, Field(ge=1, le=9)]
 MonthNumber = Annotated[int, Field(ge=1, le=12)]
 

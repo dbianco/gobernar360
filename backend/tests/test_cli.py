@@ -245,6 +245,7 @@ def test_notify_queues_emails_and_delivers_them(notified, deliveries):
         "cabinet",
         "maps",
         "budget",
+        "procurement",
     }
 
 

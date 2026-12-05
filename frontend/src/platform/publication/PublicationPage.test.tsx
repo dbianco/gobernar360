@@ -148,7 +148,7 @@ it('publishes each of the other things a dashboard offers', async () => {
     screen.getByRole('checkbox', { name: t('publication.indicator', { name }) })
 
   expect(await screen.findByRole('group', { name: 'Años' })).toHaveTextContent('Cada uno por separado.')
-  expect(screen.getByText(t('publication.groupNeedsChoice'))).toBeInTheDocument()
+  expect(screen.getByText(t('publication.choices.budget'))).toBeInTheDocument()
   expect(screen.queryByRole('group', { name: 'Vacío' })).not.toBeInTheDocument()
   expect(item('Obras')).not.toBeChecked()
   expect(item('Salud')).toBeChecked()

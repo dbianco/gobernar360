@@ -1,5 +1,10 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`a change in a purchase also refreshes what can be linked and published > screen at the end 1`] = `
+"settings: {"closing_alert_days":3}
+change"
+`;
+
 exports[`a change in economic refreshes its screens and the overview, and no other dashboard > screen at the end 1`] = `
 "projects: [{"id":"projects"}]
 environment: [{"id":"environment"}]

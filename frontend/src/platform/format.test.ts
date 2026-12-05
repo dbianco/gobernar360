@@ -54,9 +54,11 @@ it('writes documents with dots', () => {
   expect(formatDni(null)).toBe('—')
 })
 
-it('gives today in the browser time zone', () => {
+it('gives today in Argentine time', () => {
   vi.useFakeTimers()
-  vi.setSystemTime(new Date(2026, 0, 5, 23, 30))
-
+  vi.setSystemTime(new Date('2026-01-06T02:59:59Z'))
   expect(todayIso()).toBe('2026-01-05')
+
+  vi.setSystemTime(new Date('2026-01-06T03:00:00Z'))
+  expect(todayIso()).toBe('2026-01-06')
 })

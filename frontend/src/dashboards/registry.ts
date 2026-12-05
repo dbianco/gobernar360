@@ -8,6 +8,7 @@ import {
   IconMap,
   IconMessageReport,
   IconReportMoney,
+  IconShoppingCart,
   type Icon,
 } from '@tabler/icons-react'
 import { type ComponentType, lazy, type LazyExoticComponent } from 'react'
@@ -99,6 +100,13 @@ export const dashboards: DashboardEntry[] = [
     icon: IconReportMoney,
     basePath: '/d/budget',
     routes: lazy(() => import('./budget/routes')),
+  },
+  {
+    key: 'procurement',
+    labelKey: 'procurement.title',
+    icon: IconShoppingCart,
+    basePath: '/d/procurement',
+    routes: lazy(() => import('./procurement/routes')),
   },
 ]
 

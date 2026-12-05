@@ -12,7 +12,7 @@ import {
   YAxis,
 } from 'recharts'
 
-import { formatChange, formatIndicator } from './format'
+import { directionKey, formatChange, formatIndicator } from './format'
 import { IndicatorInfo } from './IndicatorInfo'
 import type { IndicatorEvolution } from './types'
 
@@ -59,12 +59,7 @@ export function IndicatorDetail(props: {
   const hasTarget = indicator.series.some((point) => point.target !== null)
   const hasGaps = indicator.series.some((point) => point.value === null)
   const current = indicator.series[indicator.series.length - 1]
-  const direction =
-    indicator.higher_is_better === null
-      ? 'neutral'
-      : indicator.higher_is_better
-        ? 'higherIsBetter'
-        : 'lowerIsBetter'
+  const direction = directionKey(indicator.higher_is_better)
 
   return (
     <Modal.Root opened={props.opened} onClose={props.onClose} size="xl">

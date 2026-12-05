@@ -3,9 +3,9 @@ import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { errorMessage } from '../../platform/errorMessage'
-import { amountText, readAmount } from './amounts'
+import { amountText, readAmount } from '../../platform/money/amounts'
+import { MoneyInput } from '../../platform/money/MoneyInput'
 import { send, useAction, useCategories, useClassifications } from './api'
-import { MoneyInput } from './MoneyInput'
 import { ReasonInput } from './ReasonInput'
 import { type Budget, LINE_KINDS, type Line, type LineKind } from './types'
 

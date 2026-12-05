@@ -6,7 +6,7 @@ import { expect, it, vi } from 'vitest'
 import { renderApp, t } from '../../test/render'
 import { MoneyInput } from './MoneyInput'
 
-const label = (key: string, options = {}) => t(`budget.amounts.${key}`, options)
+const label = (key: string, options = {}) => t(`app.money.${key}`, options)
 
 function Field(props: Partial<ComponentProps<typeof MoneyInput>> & { onSubmit?: () => void }) {
   const { onSubmit, ...rest } = props
@@ -36,7 +36,8 @@ it('says how it understood an amount and then writes it that way', async () => {
   expect(input()).toHaveAccessibleDescription(/^Se lee \$\s1\.234,00$/)
   await user.tab()
   expect(input()).toHaveValue('1.234,00')
-  expect(screen.queryByText(/^Se lee/)).not.toBeInTheDocument()
+  // Nothing under the field moves when it is left: it is when the form is about to be sent.
+  expect(input()).toHaveAccessibleDescription(/^Se lee \$\s1\.234,00$/)
 
   await user.clear(input())
   await user.type(input(), '1234.5')

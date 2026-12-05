@@ -7,7 +7,7 @@ import { HelpTh } from '../HelpTh'
 import { YearSelect } from '../YearSelect'
 import { currentYear } from '../years'
 import { useSetTarget, useTargets } from './api'
-import { indicatorLabelKey } from './format'
+import { directionKey, indicatorLabelKey } from './format'
 import type { IndicatorTarget, IndicatorUnit } from './types'
 
 /** Ratios are typed as percentages: a target of 0.6 is entered as 60. */
@@ -44,11 +44,7 @@ function TargetRow(props: {
         {props.label}
       </Table.Th>
       <Table.Td>
-        {t(
-          item.higher_is_better
-            ? 'indicators.detail.higherIsBetter'
-            : 'indicators.detail.lowerIsBetter',
-        )}
+        {t(`indicators.detail.${directionKey(item.higher_is_better)}`)}
       </Table.Td>
       <Table.Td>
         <form onSubmit={submit}>
@@ -63,7 +59,7 @@ function TargetRow(props: {
               w={140}
               value={text}
               onChange={(event) => setText(event.currentTarget.value)}
-              rightSection={item.unit ? <Text size="xs">%</Text> : null}
+              rightSection={item.unit && item.unit !== 'money' ? <Text size="xs">%</Text> : null}
             />
             <Button type="submit" size="xs" variant="light" disabled={!changed || props.pending}>
               {t('indicators.targets.save')}

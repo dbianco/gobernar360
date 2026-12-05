@@ -133,6 +133,7 @@ def test_every_kind_of_email_is_listed_with_its_variables(admin_client):
         "password_reset",
         "status_light_missing",
         "milestone_overdue",
+        "tender_closing",
         "notice.complaint_resolved",
         "notice.complaint_rejected",
     ]

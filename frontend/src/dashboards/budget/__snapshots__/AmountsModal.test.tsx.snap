@@ -18,6 +18,7 @@ Lo de ese mes, no lo acumulado.
 Enero
 [Estimado de enero]
 [Recaudado de enero]
+Se lee $ 500,00
 Febrero
 [Estimado de febrero]
 [Recaudado de febrero]
@@ -50,6 +51,7 @@ Noviembre
 [Recaudado de noviembre]
 Diciembre
 [Estimado de diciembre]
+Se lee $ 90,00
 [Recaudado de diciembre]
 (Todavía no empezó)
 Total del año
@@ -163,7 +165,7 @@ Podés escribir los decimales con coma o con punto: debajo de cada importe se mu
 No tenés permiso para realizar esta acción.
 Importe aprobado
 *
-Además tiene $ 200,00 en modificaciones, que se cargan en la ficha de la partida.
+Se lee $ 5,00
 Mes
 [Qué significa Mes]
 Mes del año.
@@ -583,7 +585,7 @@ exports[`sends only what was corrected > screen at the end 1`] = `
 Podés escribir los decimales con coma o con punto: debajo de cada importe se muestra cómo se entendió.
 Importe aprobado
 *
-Además tiene $ 200,00 en modificaciones, que se cargan en la ficha de la partida.
+Se lee $ 1.234,56
 Mes
 [Qué significa Mes]
 Mes del año.
@@ -596,12 +598,15 @@ Lo de ese mes, no lo acumulado.
 Enero
 [Comprometido de enero]
 [Pagado de enero]
+Se lee $ 300,00
 Febrero
 [Comprometido de febrero]
 [Pagado de febrero]
 Marzo
 [Comprometido de marzo]
+Se lee -$ 5,10
 [Pagado de marzo]
+Se lee $ 0,00
 Abril
 [Comprometido de abril]
 [Pagado de abril]
@@ -754,6 +759,7 @@ Lo de ese mes, no lo acumulado.
 Enero
 [Comprometido de enero]
 [Pagado de enero]
+Se lee $ 600,00
 Febrero
 [Comprometido de febrero]
 Se lee $ 100,50

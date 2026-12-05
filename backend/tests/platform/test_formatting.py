@@ -41,6 +41,8 @@ def test_indicators_are_written_in_their_unit():
     assert format_indicator(43, "percent") == "43 %"
     assert format_indicator(0.4645, "ratio") == "46,5 %"
     assert format_indicator(3, None) == "3"
+    assert format_indicator(1234567.5, "money") == "$ 1.234.568"
+    assert format_indicator(-1200, "money") == "-$ 1.200"
 
 
 def test_changes_carry_their_sign_and_percentage_points():
@@ -50,6 +52,9 @@ def test_changes_carry_their_sign_and_percentage_points():
     assert format_change(3, "percent") == "+3 p.p."
     assert format_change(0, None) == "0"
     assert format_change(0.0001, "ratio") == "0 p.p."
+    assert format_change(1500, "money") == "+$ 1.500"
+    assert format_change(-1500, "money") == "-$ 1.500"
+    assert format_change(0.2, "money") == "$ 0"
 
 
 def test_dates_are_day_month_year():

@@ -54,7 +54,6 @@ from gobernar360.dashboards.budget.schemas import (
 )
 from gobernar360.platform import publication
 from gobernar360.platform.access import RequestContext
-from gobernar360.platform.audit import apply_audit_fields, record_change
 from gobernar360.platform.clock import Today
 from gobernar360.platform.listing import (
     Page,
@@ -78,13 +77,9 @@ def _update(
     ctx: RequestContext, entity: Any, changes: dict[str, Any], sent: BaseModel | dict[str, Any]
 ) -> None:
     """Like `update_entity`, with the trace as it was sent: amounts as text, never as floats."""
-    for name, value in changes.items():
-        setattr(entity, name, value)
-    apply_audit_fields(ctx, entity, creating=False)
-    ctx.db.flush()
     if isinstance(sent, BaseModel):
         sent = sent.model_dump(mode="json", exclude_unset=True)
-    record_change(ctx, "update", entity, sent)
+    update_entity(ctx, entity, changes, sent)
 
 
 # Budgets

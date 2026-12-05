@@ -265,6 +265,7 @@ judged. Numbers continue from 09.
 | 22 | Verified resident identity with CiDi | CiDi levels (`docs/cidi/`) | medium | medium; unlocks 13, 14, 18 |
 | 23 | Digital signature of minutes and reports | CiDi level 3 | medium | low until question 17 of `docs/cidi/questions-for-province.md` is answered |
 | 24 | Staff sign-in with CiDi | CiDi, existing SSO (task 01) | small | low |
+| 25 | Tenders and public procurement (OCDS) - DONE | OCDS, `docs/standards/` | large | built |
 
 ### 10. Built-up area dashboard ("Superficie edificada", with GeoMiner)
 - **What:** a dashboard fed by the GeoMiner pipeline (`/Users/daniel/src/geominer`): parcels, building
@@ -310,6 +311,11 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
   its last update.
 - **Validate by hand:** publish two datasets, download them signed out, open the catalogue file in a
   validator.
+
+- **What there is already** (built with 25): a dashboard offers files with `PublicContent.datasets`,
+  they are published by choice and copied to `public_datasets`, and the public page lists and serves
+  them. The OCDS file of the purchases is the first. What is left: the other datasets, the `data.json`
+  catalogue with licence and description, and CSV.
 
 ### 13. Resident surveys feeding indicators
 - **What:** the municipality builds a short survey (a few questions, rating or choice), shares a public
@@ -403,6 +409,14 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
   the municipality can turn it on or off (`sso_enabled`).
 - **Blocked by:** questions 6 to 9.
 
+### 25. Tenders and public procurement - DONE
+
+Built on 2026-12-05: `25-procurement.md` and
+`docs/superpowers/specs/2026-12-05-procurement-dashboard-design.md`. Left for a person: ask Open
+Contracting Partnership for the ocid prefix, confirm `AR-CUIT` and the names of the methods, and try
+the file in the OCDS Data Review Tool. Candidates: items and documents of a call, OC4IDS for works,
+loading purchases from a spreadsheet.
+
 ---
 
 ## Suggested sequence
@@ -410,7 +424,7 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
 0. (21, 20 and 19 Phase A are built.) Send `docs/cidi/questions-for-province.md` now, since its answer takes time.
 1. By hand: F5, F13, F14, F16 and the first IDECOR import (section 0).
 2. 08 (rest) → 09: trust the data and the installation.
-3. 06 import (the rest) and 12 open data. (11 budget is built.)
+3. 06 import (the rest) and 12 open data. (11 budget and 25 purchases are built.)
 4. 14 public intake and 17 alerts (small, visible to residents and to the mayor).
 5. 10, 13, 15, 16 by demand. 18 only on request.
 6. 22 to 24 when the province's CiDi specification arrives (19B first, it proves the connection).

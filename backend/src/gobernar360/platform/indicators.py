@@ -64,19 +64,23 @@ def plain(value: Decimal | Number | None) -> Number | None:
     return int(rounded) if rounded.is_integer() else rounded
 
 
-def deviation(value: Number | None, target: Number | None, higher_is_better: bool) -> float | None:
+def deviation(
+    value: Number | None, target: Number | None, higher_is_better: bool | None
+) -> float | None:
     """How far the value is on the good side of its target.
 
     Positive means better than the target and negative worse, whichever the direction:
-    6 delayed projects against a target of 4 is -2.
+    6 delayed projects against a target of 4 is -2. None when neither side is the good one.
     """
-    if value is None or target is None:
+    if value is None or target is None or higher_is_better is None:
         return None
     difference = value - target if higher_is_better else target - value
     return round(difference, DECIMALS)
 
 
-def on_track(value: Number | None, target: Number | None, higher_is_better: bool) -> bool | None:
+def on_track(
+    value: Number | None, target: Number | None, higher_is_better: bool | None
+) -> bool | None:
     gap = deviation(value, target, higher_is_better)
     return None if gap is None else gap >= 0
 
@@ -174,7 +178,7 @@ class IndicatorEvolution(BaseModel):
 
     key: str
     unit: str | None
-    # Null only for combined indicators where neither direction is better.
+    # Null when neither direction is better.
     higher_is_better: bool | None
     reconstructible: bool
     # Computed now, as of today.
@@ -207,7 +211,7 @@ def evolution(
     last_year = past.get(shift(current, -12))
     target = yearly_targets.get(today.year)
     higher_is_better = definition.higher_is_better
-    gap = deviation(value, target, higher_is_better) if higher_is_better is not None else None
+    gap = deviation(value, target, higher_is_better)
     series = [
         SeriesPoint(
             year=month[0],
@@ -230,9 +234,7 @@ def evolution(
         target=target,
         deviation=plain(gap),
         deviation_ratio=round(gap / abs(target), DECIMALS) if gap is not None and target else None,
-        on_track=on_track(value, target, higher_is_better)
-        if higher_is_better is not None
-        else None,
+        on_track=on_track(value, target, higher_is_better),
         series=series,
     )
 

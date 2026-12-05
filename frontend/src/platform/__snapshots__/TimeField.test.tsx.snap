@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`writes the hour it understood and does not send half of one > screen at the end 1`] = `
+"Hora
+(hh:mm)
+ok"
+`;
+
+exports[`writes the hour it understood and does not send half of one > screen at the start 1`] = `
+"Hora
+(hh:mm)
+ok"
+`;

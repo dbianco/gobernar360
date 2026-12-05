@@ -25,7 +25,7 @@ from pydantic import BaseModel, ConfigDict, StringConstraints
 from sqlalchemy import CheckConstraint, String, select, tuple_
 from sqlalchemy.orm import Mapped, mapped_column
 
-from gobernar360.core.errors import forbidden, invalid_reference
+from gobernar360.core.errors import forbidden, in_use, invalid_reference
 from gobernar360.dashboards import registry
 from gobernar360.dashboards.registry import MONTH, LinkableRecord, SubjectRecord
 from gobernar360.platform import status
@@ -200,6 +200,35 @@ def _months_out(
     }
 
 
+def records(
+    ctx: RequestContext, subjects: Iterable[Subject | None]
+) -> dict[Subject, SubjectRecord]:
+    """The records behind the subjects that still exist, whoever is asking. Only for copies that
+    decide on their own what may be told, as a file of open data; anything shown goes through
+    `present`."""
+    by_kind: dict[tuple[str, str], dict[uuid.UUID, Subject]] = {}
+    for subject in subjects:
+        record_id = None if subject is None else _parse_id(subject.ref)
+        if record_id is not None:
+            by_kind.setdefault((subject.dashboard_key, subject.kind), {})[record_id] = subject
+    return {
+        wanted[record.id]: record
+        for (dashboard_key, kind), wanted in by_kind.items()
+        if (linkable := _linkable(dashboard_key, kind)) is not None
+        for record in linkable.describe(ctx, list(wanted))
+    }
+
+
+def refuse_if_used(
+    ctx: RequestContext, dashboard_key: str, kind: str, record_id: uuid.UUID
+) -> None:
+    """Keep a record that another dashboard cannot do without: there is no foreign key behind a
+    link. A dashboard calls it before deleting a record of a kind others depend on."""
+    for module in registry.all_modules():
+        if module.needs is not None and module.needs(ctx, dashboard_key, kind, record_id):
+            raise in_use()
+
+
 def _record_out(dashboard_key: str, kind: str, record: SubjectRecord) -> SubjectOut:
     return SubjectOut(
         access="visible",
@@ -274,23 +303,32 @@ def holds_funds(dashboard_key: str, kind: str) -> bool:
     return record is not None and record.funds
 
 
+def is_project(dashboard_key: str, kind: str) -> bool:
+    """Whether subjects of the kind are projects something can be part of."""
+    record = _linkable(dashboard_key, kind)
+    return record is not None and record.project
+
+
 def resolve(
     ctx: RequestContext,
     payload: SubjectIn,
     today: date,
     field: str = "subject",
     funds: bool = False,
+    project: bool = False,
 ) -> Subject:
     """The subject a request body points at, once checked.
 
     It must exist in the municipality and be visible to the member. Both failures get the
     same answer, so trying references reveals nothing. With `funds`, it must also be money
-    something can be charged to.
+    something can be charged to; with `project`, a project something can be part of.
     """
     error = invalid_reference(f"{field} does not reference an existing record.")
     if not _sees(_levels(ctx), payload.dashboard_key, payload.kind):
         raise error
     if funds and not holds_funds(payload.dashboard_key, payload.kind):
+        raise error
+    if project and not is_project(payload.dashboard_key, payload.kind):
         raise error
     if payload.kind == MONTH:
         parsed = _parse_month(payload.ref)

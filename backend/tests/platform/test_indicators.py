@@ -94,6 +94,11 @@ def test_without_a_value_or_a_target_there_is_no_deviation():
     assert indicators.on_track(None, 4, higher_is_better=True) is None
 
 
+def test_when_neither_side_is_better_a_target_judges_nothing():
+    assert indicators.deviation(6, 4, higher_is_better=None) is None
+    assert indicators.on_track(6, 4, higher_is_better=None) is None
+
+
 # Evolution of a dashboard
 
 

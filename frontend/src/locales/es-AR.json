@@ -70,6 +70,16 @@
       "choose": "Escribí un nombre",
       "chooseSeveral": "Escribí nombres",
       "clear": "Quitar la persona"
+    },
+    "money": {
+      "reads": "Se lee {{amount}}",
+      "invalid": "No es un importe. Escribilo, por ejemplo, 1.234,56.",
+      "tooManyDecimals": "Tiene más de dos decimales.",
+      "negative": "No puede ser negativo."
+    },
+    "time": {
+      "placeholder": "hh:mm",
+      "invalid": "Escribí la hora, por ejemplo 10:30."
     }
   },
   "errors": {
@@ -135,7 +145,9 @@
     "import_finished": "Ese archivo ya se cargó, se deshizo o se descartó.",
     "import_not_ready": "El archivo no tiene nada para cargar.",
     "import_outdated": "Los datos cambiaron desde que se revisó el archivo. Se revisó de nuevo: mirá el resultado antes de cargarlo.",
-    "import_changed": "No se puede deshacer: algo de lo que cargó el archivo se cambió, se eliminó o se usó después."
+    "import_changed": "No se puede deshacer: algo de lo que cargó el archivo se cambió, se eliminó o se usó después.",
+    "process_state": "La compra no permite hacer eso en el estado en que está. Puede que alguien la haya cambiado recién: volvé a abrirla para ver cómo quedó.",
+    "offer_exists": "Esa organización ya tiene una oferta cargada en esta compra. Editá la que está."
   },
   "login": {
     "title": "Ingresar a la plataforma",
@@ -246,7 +258,10 @@
       "budget.committed_ratio": "Presupuesto comprometido",
       "budget.paid_ratio": "Presupuesto pagado",
       "budget.collected_ratio": "Recursos recaudados",
-      "budget.exceeded_lines": "Partidas excedidas"
+      "budget.exceeded_lines": "Partidas excedidas",
+      "procurement.open_tenders": "Procesos en curso",
+      "procurement.awarded_year": "Adjudicado en el año",
+      "procurement.open_share": "Adjudicado por licitación pública"
     },
     "descriptions": {
       "projects.active": "Proyectos de la gestión más reciente que no están finalizados: sin iniciar, en implementación o retrasados.",
@@ -289,7 +304,10 @@
       "budget.committed_ratio": "Lo comprometido en lo que va del año sobre el presupuesto vigente de gastos (lo aprobado más sus modificaciones).",
       "budget.paid_ratio": "Lo pagado en lo que va del año sobre el presupuesto vigente de gastos.",
       "budget.collected_ratio": "Lo recaudado en lo que va del año sobre los recursos estimados para todo el año.",
-      "budget.exceeded_lines": "Partidas de gastos que comprometieron más de lo que tienen."
+      "budget.exceeded_lines": "Partidas de gastos que comprometieron más de lo que tienen.",
+      "procurement.open_tenders": "Compras con el llamado abierto o en evaluación: ya empezaron y todavía no se adjudicaron del todo, ni se cancelaron ni quedaron desiertas.",
+      "procurement.awarded_year": "Suma de las adjudicaciones vigentes de lo que va del año, en pesos. Las hechas en otra moneda no se suman.",
+      "procurement.open_share": "Qué parte de lo adjudicado en el año, en pesos, se compró por licitación pública, donde cualquiera puede ofertar. El resto se compró por invitación, por concurso de precios o en forma directa. Más alto es mejor."
     },
     "lights": "Estado de los tableros",
     "combined": {
@@ -884,6 +902,10 @@
           "label": "Aviso: hitos vencidos",
           "description": "Lo reciben los destinatarios de los avisos cuando un hito de un proyecto pasa su fecha sin completarse."
         },
+        "tender_closing": {
+          "label": "Aviso: llamados por cerrar",
+          "description": "Lo reciben los destinatarios de los avisos cuando falta poco para que cierre un llamado a ofertas. Cuántos días antes se elige en los parámetros de Compras."
+        },
         "notice": {
           "complaint_resolved": {
             "label": "Aviso al vecino: reclamo resuelto",
@@ -1069,6 +1091,10 @@
         "milestone_overdue": {
           "label": "Hitos vencidos",
           "description": "Cuando un hito de un proyecto pasa su fecha sin completarse."
+        },
+        "tender_closing": {
+          "label": "Llamados por cerrar",
+          "description": "Cuando falta poco para que cierre un llamado a ofertas de Compras."
         }
       }
     }
@@ -1916,7 +1942,11 @@
     "indicator": "Publicar {{name}}",
     "notAggregate": "No es un indicador agregado: no se puede publicar.",
     "needsPage": "Activá la página para que se vea lo que elegís.",
-    "groupNeedsChoice": "Para que se vea algo hay que elegir al menos una opción de cada grupo."
+    "choices": {
+      "default": "Se muestra solo lo que elijas.",
+      "budget": "Para que se vea algo hay que elegir al menos una opción de cada grupo.",
+      "procurement": "Se muestran solo las compras que elijas, de a una. Las que están en planificación no se pueden publicar."
+    }
   },
   "public": {
     "subtitle": "Transparencia de la gestión",
@@ -1972,8 +2002,39 @@
         "paidRatio": "Pagado (%)",
         "currentNote": "El presupuesto vigente es el aprobado más los cambios hechos durante el año.",
         "totalPartial": "Total de las áreas publicadas"
+      },
+      "procurement": {
+        "title": "Compras y contrataciones",
+        "intro": "Qué compra el municipio, cómo, cuánto paga y a quién.",
+        "searchHint": "Qué se compró o proveedor",
+        "period": "Presentación de ofertas: del {{from}} al {{until}}",
+        "until": "Presentación de ofertas: hasta el {{until}}",
+        "awarded": "Adjudicado a {{supplier}} por {{amount}}, el {{date}}.",
+        "awardedPerson": "Adjudicado a una persona humana por {{amount}}, el {{date}}. El nombre no se publica.",
+        "statuses": {
+          "planned": "Programada",
+          "active": "En curso",
+          "complete": "Adjudicada",
+          "unsuccessful": "Desierta: no hubo ofertas que sirvieran",
+          "cancelled": "Cancelada"
+        },
+        "methods": {
+          "open": "Licitación pública",
+          "selective": "Licitación con precalificación",
+          "limited": "Concurso de precios o licitación privada",
+          "direct": "Contratación directa"
+        },
+        "categories": {
+          "goods": "Bienes",
+          "works": "Obras",
+          "services": "Servicios"
+        }
       }
-    }
+    },
+    "datasets": "Datos abiertos",
+    "datasetsIntro": "Archivos para descargar y reutilizar, en formatos que cualquier programa puede leer.",
+    "datasetUpdated": "actualizado el {{date}}",
+    "datasetDownload": "Descargar JSON"
   },
   "complaints": {
     "title": "Reclamos",
@@ -2330,6 +2391,9 @@
       },
       "budget": {
         "line": "partida"
+      },
+      "procurement": {
+        "tender": "compra"
       }
     },
     "restricted": {
@@ -2340,6 +2404,9 @@
       },
       "budget": {
         "line": "Una partida del presupuesto al que no tenés acceso"
+      },
+      "procurement": {
+        "tender": "Una compra de un tablero al que no tenés acceso"
       }
     },
     "deleted": {
@@ -2350,6 +2417,9 @@
       },
       "budget": {
         "line": "Una partida que ya no existe"
+      },
+      "procurement": {
+        "tender": "Una compra que ya no existe"
       }
     }
   },
@@ -3115,6 +3185,20 @@
           "El operador crea municipios, habilita los tableros de cada uno, suspende o reanuda un municipio y configura sus fuentes oficiales de geografía. No ve los datos de los tableros."
         ],
         "audience": "operator"
+      },
+      "procurement": {
+        "title": "Compras",
+        "body": [
+          "Sigue cada compra del municipio desde que hace falta hasta el último pago: licitaciones, concursos de precios y contrataciones directas. Los nombres de los estados y las modalidades siguen el estándar internacional de contrataciones abiertas (OCDS), así que lo que cargás ya queda listo para publicarse como datos abiertos.",
+          "Una compra empieza \"En planificación\", que es interna. Después se programa o se abre el llamado, se cargan las ofertas, se adjudica y, de cada adjudicación, se cargan el contrato u orden de compra, los pagos y las entregas. El estado se cambia con \"Cambiar estado\", con la fecha en que pasó: sirve también para cargar una compra vieja.",
+          "Si la compra directa ya está hecha, usá \"Cargar compra directa\": con un solo formulario queda la compra y a quién se le compró.",
+          "Los proveedores y los oferentes son los actores del tablero Económico: si falta uno, agregalo ahí con su CUIT. Con el CUIT se sabe si es una organización o una persona. El nombre de una organización lo ve cualquiera que vea Compras; el de una persona, solo quien tiene acceso a Económico, y nunca se publica.",
+          "Mientras no haya una adjudicación, quiénes ofertaron, cuánto y la propuesta de adjudicación los ven solo quienes tienen nivel de carga o administración. Las notas internas, siempre.",
+          "Una compra puede decir de qué partida del Presupuesto sale la plata y de qué proyecto es parte, si tenés acceso a esos tableros.",
+          "La ficha de cada compra tiene su historial: quién hizo qué, cuándo y por qué.",
+          "En \"Página pública\" quien administra el municipio elige qué compras se publican. De cada una se muestra qué se compró, cómo, las fechas, cuánto se adjudicó y a qué organización. Aparte se puede ofrecer el archivo de datos abiertos con esas mismas compras.",
+          "Cuando un llamado está por cerrar, la plataforma avisa por correo. Cuántos días antes se elige en \"Parámetros\"."
+        ]
       }
     }
   },
@@ -3368,10 +3452,6 @@
       "result": "Cómo queda",
       "ratioHint": "Los porcentajes no se escriben: se calculan con estos importes y se actualizan solos al corregirlos.",
       "was": "antes {{value}}",
-      "reads": "Se lee {{amount}}",
-      "invalid": "No es un importe. Escribilo, por ejemplo, 1.234,56.",
-      "tooManyDecimals": "Tiene más de dos decimales.",
-      "negative": "No puede ser negativo.",
       "future": "Todavía no empezó"
     },
     "history": {
@@ -3497,5 +3577,425 @@
     "otherKind": "Este archivo parece ser de «{{kind}}»",
     "otherKindHint": "Lo subiste como «{{kind}}», y por eso no se reconocen sus datos.",
     "readAs": "Revisarlo como {{kind}}"
+  },
+  "procurement": {
+    "title": "Compras",
+    "tabs": {
+      "summary": "Resumen",
+      "tenders": "Compras",
+      "parameters": "Parámetros"
+    },
+    "statuses": {
+      "tender": {
+        "planning": "En planificación",
+        "planned": "Programada",
+        "active": "En curso",
+        "complete": "Adjudicada",
+        "unsuccessful": "Desierta",
+        "cancelled": "Cancelada",
+        "withdrawn": "Retirada"
+      },
+      "offer": {
+        "valid": "Válida",
+        "disqualified": "Desestimada",
+        "withdrawn": "Retirada"
+      },
+      "award": {
+        "pending": "Propuesta",
+        "active": "Vigente",
+        "cancelled": "Anulada",
+        "unsuccessful": "No se concretó"
+      },
+      "contract": {
+        "pending": "Sin firmar",
+        "active": "Vigente",
+        "cancelled": "Anulado",
+        "terminated": "Terminado"
+      }
+    },
+    "methods": {
+      "open": "Licitación pública",
+      "selective": "Licitación con precalificación",
+      "limited": "Concurso de precios o licitación privada",
+      "direct": "Contratación directa"
+    },
+    "methodHints": {
+      "open": "Puede ofertar cualquiera.",
+      "selective": "Ofertan solo quienes pasaron una selección previa.",
+      "limited": "Se invita a algunos a ofertar.",
+      "direct": "Se le compra a uno, sin llamado."
+    },
+    "categories": {
+      "goods": "Bienes",
+      "works": "Obras",
+      "services": "Servicios"
+    },
+    "party": {
+      "restricted": "Una persona: su nombre lo ve quien tiene acceso a Económico",
+      "deleted": "Ya no está en el registro",
+      "taxId": "CUIT {{number}}",
+      "placeholder": "Escribí el nombre o el CUIT",
+      "searchHint": "Se busca entre los actores del tablero Económico. Si no aparece, agregalo ahí con su CUIT."
+    },
+    "reason": {
+      "label": "Motivo",
+      "hint": "Opcional y de uso interno. Queda en el historial de la compra."
+    },
+    "summary": {
+      "emptyTitle": "Todavía no hay compras cargadas",
+      "goToTenders": "Cargar la primera",
+      "emptyViewerBody": "Cuando alguien cargue una, la vas a ver acá.",
+      "currency": "Moneda",
+      "downloadReleases": "Descargar las compras de {{year}} en OCDS",
+      "awardedTotal": "Adjudicado",
+      "awardsCount_one": "{{count}} adjudicación",
+      "awardsCount_other": "{{count}} adjudicaciones",
+      "contracted": "Contratado",
+      "contractedHint": "De esas adjudicaciones.",
+      "paid": "Pagado",
+      "paidHint": "De esos contratos, hasta hoy.",
+      "overdue": "Entregas atrasadas",
+      "overdueHint": "De todos los contratos vigentes.",
+      "closing": "Reciben ofertas",
+      "noneClosing": "Hoy no hay ningún llamado abierto.",
+      "statuses": "Compras del año por estado",
+      "byMethod": "Cómo se compró",
+      "byCategory": "Qué se compró",
+      "bySupplier": "A quién se le compró más",
+      "awards": "Adjudicaciones",
+      "awarded": "Importe",
+      "share": "Del total"
+    },
+    "list": {
+      "searchHint": "Qué se compra o expediente",
+      "year": "Año",
+      "status": "Estado",
+      "method": "Modalidad",
+      "category": "Qué es",
+      "every": "Todos",
+      "create": "Nueva compra",
+      "createDirect": "Cargar compra directa",
+      "empty": "Todavía no hay compras cargadas.",
+      "nothingFound": "No hay compras que coincidan.",
+      "number": "N.º",
+      "title": "Compra",
+      "closes": "Cierre",
+      "value": "Estimado",
+      "awarded": "Adjudicado",
+      "supplier": "Proveedor",
+      "receiving": "Abierto",
+      "download": "Descargar la lista (CSV)"
+    },
+    "form": {
+      "createTitle": "Nueva compra",
+      "create": "Crear en planificación",
+      "editTitle": "Editar compra",
+      "directTitle": "Compra directa ya hecha",
+      "directHint": "Para una compra directa que ya se hizo: queda cargada y adjudicada. Si después hay que registrar la orden de compra y los pagos, se agregan en su ficha.",
+      "title": "Qué se compra",
+      "titleHint": "Es lo que se publica: no pongas nombres de personas.",
+      "reference": "Expediente o número",
+      "referenceExample": "Licitación Pública 3/2026",
+      "category": "Qué es",
+      "currency": "Moneda",
+      "currencyHint": "Código de tres letras: ARS para pesos.",
+      "currencyLocked": "No se puede cambiar: ya hay importes en ella.",
+      "description": "Descripción",
+      "openDataHint": "Va en los datos abiertos si la compra se publica.",
+      "method": "Modalidad",
+      "methodDetails": "Nombre de la modalidad en el municipio",
+      "methodDetailsHint": "Como la llama la ordenanza de contrataciones. Por ejemplo, cotejo de precios.",
+      "methodRationale": "Por qué se usa esa modalidad",
+      "methodRationaleHint": "Sobre todo en las directas. Va en los datos abiertos.",
+      "value": "Importe estimado",
+      "valueHint": "El presupuesto oficial, si ya se sabe.",
+      "opensOn": "Recibe ofertas desde",
+      "closesOn": "Cierre",
+      "closesAt": "Hora de cierre",
+      "rationale": "Para qué hace falta",
+      "rationaleHint": "Va en los datos abiertos si la compra se publica.",
+      "budget_line": "Partida del presupuesto",
+      "project": "Proyecto",
+      "internalNotes": "Notas internas",
+      "internalNotesHint": "Las leen solo quienes cargan o administran. Nunca se publican.",
+      "supplier": "Proveedor",
+      "date": "Fecha de la compra",
+      "paidValue": "Importe"
+    },
+    "moves": {
+      "title": "Cambiar estado",
+      "what": "Qué pasó",
+      "date": "Cuándo",
+      "to": {
+        "planning": "Volver a planificación",
+        "planned": "Programar",
+        "active": "Abrir el llamado",
+        "reopen": "Reabrir",
+        "complete": "Dar por adjudicada",
+        "unsuccessful": "Declarar desierta",
+        "cancelled": "Cancelar la compra",
+        "withdrawn": "Retirar: se cargó por error"
+      },
+      "hints": {
+        "planning": "Vuelve a ser interna: si estaba publicada, deja de verse.",
+        "planned": "Ya está decidida y tiene fecha, pero todavía no recibe ofertas.",
+        "active": "Empieza a recibir ofertas. Una compra directa empieza sin llamado.",
+        "reopen": "Vuelve a estar en curso, por ejemplo porque se anuló la adjudicación o hubo un error.",
+        "complete": "No queda nada por adjudicar. Los contratos, los pagos y las entregas se siguen cargando.",
+        "unsuccessful": "No hubo ofertas o ninguna sirvió.",
+        "cancelled": "El municipio decidió no seguir.",
+        "withdrawn": "Deja de contar y no se puede volver atrás. Si el municipio decidió no comprar, usá Cancelar la compra."
+      },
+      "blocked": {
+        "needsClosing": "Falta la fecha de cierre: quienes ofertan tienen que saber hasta cuándo hay tiempo. Cargala con Editar.",
+        "needsAward": "Todavía no hay ninguna adjudicación vigente.",
+        "needsDecision": "Hay una propuesta de adjudicación sin decidir: confirmala o descartala.",
+        "hasAward": "Tiene una adjudicación: primero anulala."
+      }
+    },
+    "detail": {
+      "back": "Volver a las compras",
+      "since": "desde el {{date}}",
+      "number": "N.º {{number}}",
+      "receiving": "Recibe ofertas hasta el {{until}}",
+      "deleteConfirm": "Se elimina «{{title}}». Su número no se vuelve a usar.",
+      "openData": "Datos abiertos",
+      "openDataHint": "Su identificador en el estándar OCDS y lo que se puede contar de ella, sin notas internas ni nombres de personas.",
+      "downloadRelease": "Descargar en OCDS"
+    },
+    "offers": {
+      "title": "Ofertas",
+      "add": "Cargar oferta",
+      "edit": "Editar oferta",
+      "reserved": "Quiénes ofertaron se sabe cuando se adjudica.",
+      "reservedHint": "Hasta que haya una adjudicación las ven solo quienes cargan o administran.",
+      "empty": "No hay ofertas cargadas.",
+      "tenderer": "Oferente",
+      "receivedOn": "Recibida",
+      "status": "Estado",
+      "amount": "Importe",
+      "amountHint": "Vacío si no tiene un precio único.",
+      "notes": "Notas",
+      "notesHint": "Internas: no se publican ni las ve quien solo lee.",
+      "deleteConfirm": "Se elimina la oferta de {{name}}. Si la retiró quien la hizo, mejor cambiale el estado a Retirada.",
+      "editNamed": "Editar la oferta de {{name}}",
+      "deleteNamed": "Eliminar la oferta de {{name}}"
+    },
+    "awards": {
+      "title": "Adjudicaciones, contratos y entregas",
+      "add": "Adjudicar",
+      "edit": "Editar adjudicación",
+      "empty": "Todavía no se adjudicó.",
+      "winner": "Oferta ganadora",
+      "winnerHint": "De las ofertas válidas.",
+      "noValidOffers": "No hay ninguna oferta válida entre las que podés elegir.",
+      "supplier": "Proveedor",
+      "date": "Fecha",
+      "value": "Importe adjudicado",
+      "description": "Qué se adjudica",
+      "descriptionHint": "Si es solo una parte. Por ejemplo, renglones 1 a 4. Va en los datos abiertos.",
+      "proposal": "Es una propuesta, falta decidir",
+      "proposalHint": "Por ejemplo, una preadjudicación. La ven solo quienes cargan o administran.",
+      "completes": "No queda nada más por adjudicar",
+      "completesHint": "La compra pasa a Adjudicada.",
+      "proposedOn": "Propuesta el {{date}}",
+      "awardedOn": "El {{date}}",
+      "endedOn": "Hasta el {{date}}",
+      "moves": {
+        "active": "Confirmar adjudicación",
+        "cancelled": "Anular adjudicación",
+        "unsuccessful": "Descartar propuesta"
+      },
+      "moveHints": {
+        "active": "Desde ese día se sabe quiénes ofertaron.",
+        "cancelled": "Deja de contar. Las ofertas vuelven a quedar reservadas.",
+        "unsuccessful": "No se adjudica a esta oferta."
+      }
+    },
+    "contracts": {
+      "add": "Cargar contrato u orden de compra",
+      "edit": "Editar contrato",
+      "delete": "Eliminar contrato",
+      "deleteConfirm": "Se elimina {{name}}.",
+      "unnamed": "Contrato",
+      "reference": "Número",
+      "referenceExample": "Orden de compra 118/2026",
+      "description": "Descripción",
+      "value": "Importe",
+      "signedOn": "Firmado el",
+      "signedOnHint": "Vacío si todavía no se firmó.",
+      "startsOn": "Empieza",
+      "endsOn": "Termina",
+      "signed": "Firmado el {{date}}",
+      "unsigned": "Sin firmar",
+      "period": "Del {{from}} al {{to}}",
+      "ended": "Terminó el {{date}}",
+      "paid": "Pagado: {{amount}} ({{ratio}})",
+      "overpaid": "Se pagó más que el importe del contrato. Si hubo una ampliación, corregí el importe.",
+      "moveDate": "Cuándo",
+      "moves": {
+        "active": "Retomar",
+        "cancelled": "Anular",
+        "terminated": "Dar por terminado"
+      },
+      "moveHints": {
+        "active": "Vuelve a estar vigente.",
+        "cancelled": "No se va a firmar.",
+        "terminated": "Se cumplió o se rescindió. Si quedan pagos, se pueden seguir cargando."
+      }
+    },
+    "payments": {
+      "add": "Cargar pago",
+      "edit": "Editar pago",
+      "date": "Fecha de pago",
+      "amount": "Pagado",
+      "reference": "Comprobante",
+      "referenceHint": "Por ejemplo, el número de la orden de pago. No se publica.",
+      "editNamed": "Editar el pago del {{date}}",
+      "deleteNamed": "Eliminar el pago del {{date}}"
+    },
+    "milestones": {
+      "add": "Agregar entrega",
+      "edit": "Editar entrega",
+      "name": "Entrega",
+      "nameExample": "Cinco cuadras terminadas",
+      "dueOn": "Para el",
+      "metOn": "Cumplida el",
+      "overdue": "Atrasada",
+      "editNamed": "Editar la entrega {{name}}",
+      "deleteNamed": "Eliminar la entrega {{name}}"
+    },
+    "history": {
+      "title": "Historial",
+      "hint": "Quién hizo qué, cuándo y por qué.",
+      "hintViewer": "Los estados por los que pasó.",
+      "when": "Cuándo",
+      "who": "Quién",
+      "whatColumn": "Qué",
+      "what": {
+        "tender": {
+          "created": "Se cargó la compra",
+          "updated": "Se editó la compra",
+          "deleted": "Se eliminó la compra",
+          "moved": "Cambió de estado"
+        },
+        "offer": {
+          "created": "Se cargó una oferta",
+          "updated": "Se editó una oferta",
+          "deleted": "Se eliminó una oferta",
+          "moved": "Cambió una oferta"
+        },
+        "award": {
+          "created": "Se cargó una adjudicación",
+          "updated": "Se editó una adjudicación",
+          "deleted": "Se eliminó una adjudicación",
+          "moved": "Cambió una adjudicación"
+        },
+        "contract": {
+          "created": "Se cargó un contrato",
+          "updated": "Se editó un contrato",
+          "deleted": "Se eliminó un contrato",
+          "moved": "Cambió un contrato"
+        },
+        "payment": {
+          "created": "Se cargó un pago",
+          "updated": "Se editó un pago",
+          "deleted": "Se eliminó un pago",
+          "moved": "Cambió un pago"
+        },
+        "milestone": {
+          "created": "Se agregó una entrega",
+          "updated": "Se editó una entrega",
+          "deleted": "Se eliminó una entrega",
+          "moved": "Cambió una entrega"
+        }
+      },
+      "state": "{{state}} desde el {{date}}",
+      "change": "{{field}}: {{before}} → {{after}}",
+      "began": "{{field}}: {{after}}",
+      "was": "{{field}}: {{before}}",
+      "linkChanged": "Cambió: {{field}}",
+      "nothing": "sin dato",
+      "reason": "Motivo: {{reason}}",
+      "fields": {
+        "title": "Qué se compra",
+        "reference": "Expediente o número",
+        "description": "Descripción",
+        "year": "Año",
+        "category": "Qué es",
+        "currency": "Moneda",
+        "method": "Modalidad",
+        "method_details": "Nombre de la modalidad",
+        "method_rationale": "Por qué esa modalidad",
+        "value": "Importe",
+        "opens_on": "Recibe ofertas desde",
+        "closes_on": "Cierre",
+        "closes_at": "Hora de cierre",
+        "rationale": "Para qué hace falta",
+        "internal_notes": "Notas internas",
+        "budget_line": "Partida del presupuesto",
+        "project": "Proyecto",
+        "received_on": "Recibida",
+        "amount": "Importe",
+        "status": "Estado",
+        "notes": "Notas",
+        "date": "Fecha",
+        "signed_on": "Firmado el",
+        "starts_on": "Empieza",
+        "ends_on": "Termina",
+        "due_on": "Para el",
+        "met_on": "Cumplida el"
+      }
+    },
+    "parameters": {
+      "title": "Cómo compra el municipio",
+      "buyerName": "Nombre del municipio como comprador",
+      "buyerNameHint": "Así figura en los datos abiertos. Vacío: el nombre del municipio.",
+      "buyerTaxId": "CUIT del municipio",
+      "buyerTaxIdHint": "Lo identifica en los datos abiertos.",
+      "taxIdPattern": "Once números, con o sin guiones.",
+      "alertDays": "Avisar cuántos días antes de que cierre un llamado",
+      "alertDaysHint": "El aviso llega por correo. Con 0 llega el mismo día.",
+      "saved": "Guardado."
+    },
+    "help": {
+      "list": {
+        "number": "Número que le da la plataforma. No se repite.",
+        "title": "Qué se compra, con su expediente y su año.",
+        "method": "Cómo se compra.",
+        "status": "En qué punto está.",
+        "closes": "Hasta cuándo recibe ofertas.",
+        "value": "Lo que se espera gastar.",
+        "awarded": "La suma de sus adjudicaciones vigentes.",
+        "supplier": "A quién se le adjudicó."
+      },
+      "summary": {
+        "group": "Las adjudicaciones vigentes del año, agrupadas.",
+        "awards": "Cuántas adjudicaciones.",
+        "awarded": "Cuánto suman.",
+        "share": "Qué parte de lo adjudicado en el año."
+      },
+      "offers": {
+        "tenderer": "Quién ofertó.",
+        "receivedOn": "Cuándo se recibió.",
+        "status": "Válida, desestimada por la comisión o retirada por quien la hizo.",
+        "amount": "Lo que ofertó. La más baja de las válidas, en negrita."
+      },
+      "milestones": {
+        "name": "Qué tiene que entregar el proveedor.",
+        "dueOn": "Hasta cuándo tiene tiempo.",
+        "metOn": "Cuándo lo entregó."
+      },
+      "payments": {
+        "date": "Cuándo se pagó.",
+        "reference": "El papel del pago. No se publica.",
+        "amount": "Cuánto se pagó."
+      },
+      "history": {
+        "when": "Cuándo se cargó.",
+        "who": "Quién lo cargó.",
+        "what": "Qué hizo y, si lo escribió, por qué."
+      }
+    }
   }
 }

@@ -21,6 +21,7 @@ import { formatTimestampDate } from '../platform/format'
 import { StatusCard } from '../platform/status/StatusCard'
 import { PublicBudgetSection } from './PublicBudgetSection'
 import { PublicIndicatorCard } from './PublicIndicatorCard'
+import { PublicProcurementSection } from './PublicProcurementSection'
 import type { PublicSite } from './types'
 
 /**
@@ -91,6 +92,35 @@ export function PublicPage() {
           )}
 
           {data.contents.budget && <PublicBudgetSection budgets={data.contents.budget.budgets} />}
+
+          {data.contents.procurement && (
+            <PublicProcurementSection tenders={data.contents.procurement.tenders} />
+          )}
+
+          {data.datasets.length > 0 && (
+            <Stack gap="sm" component="section" aria-label={t('public.datasets')}>
+              <Title order={2}>{t('public.datasets')}</Title>
+              <Text>{t('public.datasetsIntro')}</Text>
+              {data.datasets.map((dataset) => (
+                <Group key={dataset.key} gap="sm">
+                  <Text fw={500}>{dataset.title}</Text>
+                  <Text size="sm" c="dimmed">
+                    {t('public.datasetUpdated', {
+                      date: formatTimestampDate(dataset.updated_at),
+                    })}
+                  </Text>
+                  <Anchor
+                    href={downloadUrl(
+                      `/public/${encodeURIComponent(data.slug)}/datasets/${dataset.key}`,
+                    )}
+                    target="_blank"
+                  >
+                    {t('public.datasetDownload')}
+                  </Anchor>
+                </Group>
+              ))}
+            </Stack>
+          )}
 
           <Stack gap="sm" component="section" aria-label={t('public.reports')}>
             <Title order={2}>{t('public.reports')}</Title>

@@ -2,6 +2,7 @@
 
 exports[`does not send -5 > screen at the end 1`] = `
 "Importe
+Se lee $ 5,00
 ok"
 `;
 
@@ -12,6 +13,7 @@ ok"
 
 exports[`does not send 1,234567 > screen at the end 1`] = `
 "Importe
+Se lee $ 5,00
 ok"
 `;
 
@@ -22,6 +24,7 @@ ok"
 
 exports[`does not send mil > screen at the end 1`] = `
 "Importe
+Se lee $ 5,00
 ok"
 `;
 
@@ -43,6 +46,7 @@ ok"
 
 exports[`takes away where it may > screen at the end 1`] = `
 "Importe
+Se lee -$ 5,00
 ok"
 `;
 

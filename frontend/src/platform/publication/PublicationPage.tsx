@@ -199,7 +199,7 @@ export function PublicationPage() {
                   </Stack>
                   {dashboard.item_groups.length > 0 && (
                     <Text size="sm" c="dimmed" pl="xl" mt="xs">
-                      {label('groupNeedsChoice')}
+                      {t([`publication.choices.${dashboard.key}`, 'publication.choices.default'])}
                     </Text>
                   )}
                   {dashboard.item_groups

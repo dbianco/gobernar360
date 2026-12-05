@@ -73,6 +73,11 @@ class Settings(BaseSettings):
     # under tests/maps/samples, so the API runs without the internet (end-to-end tests).
     idecor_mode: Literal["live", "fake"] = "live"
 
+    # Open contracting data (purchases dashboard): what identifies who publishes it, at the
+    # beginning of every process's identifier. Open Contracting Partnership gives each publisher
+    # its own; until this installation has one, this placeholder is not unique in the world.
+    ocds_prefix: str = "ocds-000000"
+
     # Fernet key that encrypts the secrets municipalities save. Without it none is accepted.
     secrets_key: str = ""
 

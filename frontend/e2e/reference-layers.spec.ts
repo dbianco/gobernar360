@@ -70,7 +70,7 @@ test('the satellite image is chosen, and without it the map stays usable', async
     page.getByText('La imagen satelital cubre solo la localidad', { exact: false }),
   ).toBeVisible()
   await expect(map.getByText('Centro', { exact: true })).toBeVisible()
-  await expect(page.getByText('11 registros en el área visible.')).toBeVisible()
+  await expect(page.getByText('15 registros en el área visible.')).toBeVisible()
   // The layer of the town, and the row before the column.
   expect(asked[0]).toMatch(
     /rest\/Localidades:Cordoba_Noetinger_2023\/raster\/EPSG:900913\/EPSG:900913:\d+\/\d+\/\d+\?format=image\/png$/,

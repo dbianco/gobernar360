@@ -28,6 +28,8 @@ export interface SubjectKind {
   kind: string
   /** Whether they are money something can be charged to: a budget line. */
   funds?: boolean
+  /** Whether they are projects something can be part of. */
+  project?: boolean
 }
 
 /** The reference of a subject that can be linked again, or null. */

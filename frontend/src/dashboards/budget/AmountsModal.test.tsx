@@ -130,7 +130,7 @@ it('does not send what is not an amount', async () => {
   await retype(user, cell('paid', 'enero'), '3OO')
   await user.click(save())
 
-  expect(screen.getByText(label('invalid'))).toBeInTheDocument()
+  expect(screen.getByText(t('app.money.invalid'))).toBeInTheDocument()
   // Nor does it say what would come out of it.
   expect(result()).toHaveTextContent(/—antes 50 %.*—antes 25 %.*—antes \$\s600,00/)
   expect(onClose).not.toHaveBeenCalled()

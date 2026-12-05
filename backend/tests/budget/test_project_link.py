@@ -178,7 +178,7 @@ def test_lines_are_searched_by_code_and_name_those_of_the_latest_year_first(clie
 
     kinds = client.get("/api/subjects/kinds").json()
     assert [kind for kind in kinds if kind["funds"]] == [
-        {"dashboard_key": "budget", "kind": "line", "funds": True}
+        {"dashboard_key": "budget", "kind": "line", "funds": True, "project": False}
     ]
     for words in ("1.01", "pavim", ""):
         params = {"dashboard_key": "budget", "kind": "line", "q": words}

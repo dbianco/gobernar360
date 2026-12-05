@@ -17,7 +17,11 @@ def _records(ctx: RequestContext, query: Select) -> list[SubjectRecord]:
     """The year is part of the name: the same code is a different line every year."""
     return [
         SubjectRecord(
-            id=line_id, label=f"{code} · {name} ({year})", path=f"/d/budget/lines/{line_id}"
+            id=line_id,
+            label=f"{code} · {name} ({year})",
+            path=f"/d/budget/lines/{line_id}",
+            # The two columns that identify it in the budget's own open data.
+            reference=f"{year}/{code}",
         )
         for line_id, code, name, year in ctx.db.execute(query)
     ]

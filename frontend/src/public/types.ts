@@ -15,7 +15,7 @@ export interface PublicIndicator {
   name: string
   dashboard_key: string
   unit: IndicatorUnit
-  higher_is_better: boolean
+  higher_is_better: boolean | null
   value: number | null
   value_below: number | null
   previous_value: number | null
@@ -62,6 +62,32 @@ export interface PublicBudget {
   }
 }
 
+/** A published purchase. Amounts are decimals as text. */
+export interface PublicTender {
+  number: number
+  year: number
+  reference: string
+  title: string
+  status: 'planned' | 'active' | 'cancelled' | 'unsuccessful' | 'complete'
+  method: 'open' | 'selective' | 'limited' | 'direct'
+  method_details: string
+  category: 'goods' | 'works' | 'services'
+  currency: string
+  opens_on: string | null
+  closes_on: string | null
+  closes_at: string | null
+  /** Without a supplier when it is a person, who is not named. */
+  awards: { date: string; value: string; supplier: string | null }[]
+}
+
+/** A file of open data, at `/datasets/{key}`. */
+export interface PublicDataset {
+  key: string
+  dashboard_key: string
+  title: string
+  updated_at: string
+}
+
 export interface PublicSite {
   slug: string
   name: string
@@ -75,6 +101,7 @@ export interface PublicSite {
   }[]
   indicators: PublicIndicator[]
   /** What each dashboard shows besides lights and indicators. */
-  contents: { budget?: { budgets: PublicBudget[] } }
+  contents: { budget?: { budgets: PublicBudget[] }; procurement?: { tenders: PublicTender[] } }
+  datasets: PublicDataset[]
   reports: { year: number; month: number; version: number; closed_at: string }[]
 }
