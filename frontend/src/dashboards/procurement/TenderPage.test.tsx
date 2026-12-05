@@ -122,7 +122,7 @@ it('shows whoever only reads what is not reserved, and nothing to change', async
   expect(screen.getByText(text('party.restricted'))).toBeInTheDocument()
   expect(screen.getByText(text('history.hintViewer'))).toBeInTheDocument()
   // Besides the explanations of the columns, there is nothing to press.
-  const buttons = screen.getAllByRole('button').map((button) => button.getAttribute('aria-label'))
+  const buttons = (await screen.findAllByRole('button')).map((button) => button.getAttribute('aria-label'))
   expect(buttons.filter((name) => !name?.startsWith('Qué significa'))).toEqual([])
 })
 
