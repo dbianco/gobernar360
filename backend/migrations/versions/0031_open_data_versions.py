@@ -1,7 +1,7 @@
 """open_data_versions
 
-Revision ID: 0027
-Revises: 0026
+Revision ID: 0031
+Revises: 0030
 Create Date: 2026-12-04 17:35:06
 
 Managing the open data (task 12): the municipality's own datasets and the texts and files it
@@ -18,8 +18,8 @@ from sqlalchemy.dialects import postgresql
 from gobernar360.core.db import enable_public_copy_rls, enable_tenant_rls
 
 # revision identifiers, used by Alembic.
-revision: str = "0027"
-down_revision: str | Sequence[str] | None = "0026"
+revision: str = "0031"
+down_revision: str | Sequence[str] | None = "0030"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
@@ -161,11 +161,12 @@ def upgrade() -> None:
         ),
     )
     op.add_column(
-        "public_datasets", sa.Column("data_modified_at", sa.DateTime(timezone=True), nullable=True)
+        "public_catalog_datasets",
+        sa.Column("data_modified_at", sa.DateTime(timezone=True), nullable=True),
     )
     op.execute(
         """
-        UPDATE public_datasets AS public SET
+        UPDATE public_catalog_datasets AS public SET
             data_modified_at = modified_at,
             data = data || jsonb_build_object('version', jsonb_build_object(
                 'number', 1, 'published_at', to_json(issued_at), 'author', pending_author
@@ -175,12 +176,12 @@ def upgrade() -> None:
             AND kept.dataset_key = public.dataset_key
         """
     )
-    op.alter_column("public_datasets", "data_modified_at", nullable=False)
+    op.alter_column("public_catalog_datasets", "data_modified_at", nullable=False)
 
 
 def downgrade() -> None:
     """Downgrade schema."""
-    op.drop_column("public_datasets", "data_modified_at")
+    op.drop_column("public_catalog_datasets", "data_modified_at")
     op.drop_column("memberships", "manages_open_data")
     op.create_table(
         "published_datasets",
