@@ -19,6 +19,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from gobernar360.core.db import AuditMixin, Base, TenantMixin, uuid_pk
 from gobernar360.platform.geo.located import LINE, POINT, LocatedMixin
+from gobernar360.platform.subjects import SubjectMixin, subject_check
 
 PRIORITIES = ("A+", "A", "B", "C")
 STORED_STATUSES = ("not_started", "in_progress", "finished")
@@ -127,7 +128,9 @@ class Owner(TenantMixin, AuditMixin, Base):
     full_name: Mapped[str] = _name()
 
 
-class Project(LocatedMixin, TenantMixin, AuditMixin, Base):
+class Project(LocatedMixin, SubjectMixin, TenantMixin, AuditMixin, Base):
+    """A project of the plan. Its subject is what its budget is charged to: a budget line."""
+
     __tablename__ = "projects_projects"
     # A line, for works along a street.
     location_kinds = (POINT, LINE)
@@ -138,6 +141,7 @@ class Project(LocatedMixin, TenantMixin, AuditMixin, Base):
         CheckConstraint("planned_budget >= 0", name="planned_budget_not_negative"),
         CheckConstraint("executed_budget >= 0", name="executed_budget_not_negative"),
         CheckConstraint("GeometryType(location) IN ('POINT', 'LINESTRING')", name="location_kind"),
+        subject_check(),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()

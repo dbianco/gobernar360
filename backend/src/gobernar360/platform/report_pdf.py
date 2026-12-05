@@ -9,6 +9,7 @@ black-and-white print still tells them apart.
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
+from decimal import Decimal
 from typing import Any
 
 from fpdf import FPDF, FontFace
@@ -35,6 +36,8 @@ INK = (33, 37, 41)
 MUTED = (110, 110, 110)
 RULE = (190, 190, 190)
 HEADER_FILL = (235, 235, 235)
+# How a dashboard's table lines up each kind of column; the rest are centred.
+TABLE_ALIGN = {"text": "LEFT", "money": "RIGHT", "ratio": "RIGHT"}
 # Indicator table: name, value, previous month, change, target, state, twelve months.
 COLUMNS = (
     ("Indicador", 48),
@@ -371,7 +374,7 @@ class _Renderer:
             return
         kinds = [column["kind"] for column in table["columns"]]
         # Text columns share what dates and numbers leave.
-        fixed = {"date": 28, "number": 30}
+        fixed = {"date": 28, "number": 30, "money": 32, "ratio": 17}
         free = WIDTH - sum(fixed.get(kind, 0) for kind in kinds)
         text_columns = max(1, kinds.count("text"))
         widths = [fixed.get(kind, free / text_columns) for kind in kinds]
@@ -381,6 +384,11 @@ class _Renderer:
                 return format_date(value)
             if kind == "number":
                 return format_number(value)
+            if kind == "money":
+                # Kept to the cent in the report's content; a table of millions reads in pesos.
+                return EMPTY if value is None else format_number(Decimal(value), 0)
+            if kind == "ratio":
+                return format_indicator(value, "ratio")
             return _text(str(value) if value is not None else EMPTY)
 
         self._font(9)
@@ -388,7 +396,7 @@ class _Renderer:
         pdf.set_fill_color(255, 255, 255)
         with pdf.table(
             col_widths=widths,
-            text_align=["LEFT" if kind == "text" else "CENTER" for kind in kinds],
+            text_align=[TABLE_ALIGN.get(kind, "CENTER") for kind in kinds],
             line_height=4.6,
             headings_style=FontFace(emphasis="BOLD", fill_color=HEADER_FILL),
             borders_layout="HORIZONTAL_LINES",

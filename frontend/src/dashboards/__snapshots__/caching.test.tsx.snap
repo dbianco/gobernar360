@@ -45,6 +45,11 @@ procedures: [{"id":"procedures"}]
 change"
 `;
 
+exports[`a change in the budget also refreshes the columns of its files and the projects charged to it > screen at the end 1`] = `
+"budgets: [{"id":"b"}]
+change"
+`;
+
 exports[`a status light refreshes the strips and the overview > screen at the end 1`] = `
 "projects: []
 social: [{"month":1,"color":"red"}]

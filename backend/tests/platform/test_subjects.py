@@ -194,10 +194,10 @@ def test_the_kinds_offered_are_those_the_member_may_see(client):
     cabinet_member(client, others={"demo": "editor"}, enable=ENABLED)
 
     assert client.get("/api/subjects/kinds").json() == [
-        {"dashboard_key": "cabinet", "kind": "month"},
-        {"dashboard_key": "demo", "kind": "month"},
-        {"dashboard_key": "demo", "kind": "thing"},
-        {"dashboard_key": "demo", "kind": "secret"},
+        {"dashboard_key": "cabinet", "kind": "month", "funds": False},
+        {"dashboard_key": "demo", "kind": "month", "funds": False},
+        {"dashboard_key": "demo", "kind": "thing", "funds": False},
+        {"dashboard_key": "demo", "kind": "secret", "funds": False},
     ]
 
 

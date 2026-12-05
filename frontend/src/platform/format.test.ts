@@ -36,6 +36,11 @@ it('writes money in pesos without cents', () => {
   expect(formatMoney(null)).toBe('—')
 })
 
+it('writes money of another currency, and with its cents when they matter', () => {
+  expect(formatMoney('1234.5', 'USD')).toMatch(/^US\$\s?1\.235$/)
+  expect(formatMoney('1234.5', 'ARS', 2)).toMatch(/^\$\s?1\.234,50$/)
+})
+
 it('writes ISO dates as day/month/year', () => {
   expect(formatDate('2026-03-09')).toBe('09/03/2026')
   expect(formatDate(null)).toBe('—')

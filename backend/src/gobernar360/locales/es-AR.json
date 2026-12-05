@@ -7,7 +7,8 @@
     "procedures": "Trámites",
     "complaints": "Reclamos",
     "cabinet": "Gabinete",
-    "maps": "Mapas"
+    "maps": "Mapas",
+    "budget": "Presupuesto"
   },
   "months": {
     "1": "enero",
@@ -36,12 +37,18 @@
       "record": "Un registro de un tablero al que no tenés acceso",
       "projects": {
         "project": "Un proyecto al que no tenés acceso"
+      },
+      "budget": {
+        "line": "Una partida del presupuesto al que no tenés acceso"
       }
     },
     "deleted": {
       "record": "Un registro que ya no existe",
       "projects": {
         "project": "Un proyecto que ya no existe"
+      },
+      "budget": {
+        "line": "Una partida que ya no existe"
       }
     }
   },
@@ -140,6 +147,123 @@
       "code": "1234",
       "type": "Alumbrado público",
       "message": "Este es el mensaje que escribe quien atendió el reclamo."
+    }
+  },
+  "budget": {
+    "public": {
+      "years": {
+        "title": "Años",
+        "hint": "El presupuesto de cada año se publica por separado."
+      },
+      "views": {
+        "title": "Qué se muestra",
+        "hint": "De los años y las áreas elegidos.",
+        "citizen": "Presupuesto ciudadano: de cada $100, cuánto va a cada área",
+        "approved": "Presupuesto aprobado por área",
+        "execution": "Ejecución por trimestre y por área"
+      },
+      "areas": {
+        "title": "Áreas",
+        "hint": "Solo se suman las áreas elegidas. Si falta alguna, la página lo aclara sin decir cuál ni cuánto."
+      }
+    }
+  },
+  "imports": {
+    "column": "Columna {{letter}}",
+    "line": "Fila",
+    "reason": "Motivo",
+    "problems": {
+      "required": "Falta el dato.",
+      "too_long": "Es demasiado largo: admite hasta {{limit}} caracteres.",
+      "negative": "No puede ser negativo.",
+      "too_large": "Es demasiado grande.",
+      "too_many_decimals": "«{{value}}» tiene más de dos decimales.",
+      "invalid": "«{{value}}» no es válido.",
+      "not_an_amount": "«{{value}}» no es un importe.",
+      "not_a_month": "«{{value}}» no es un mes.",
+      "other_year": "«{{value}}» no es de {{year}}.",
+      "other_month": "Dice {{value}} y el archivo se carga como {{month}}.",
+      "future_month": "El mes de {{month}} todavía no empezó.",
+      "not_a_kind": "«{{value}}» no es gasto ni recurso.",
+      "repeated_line": "Ya está en la fila {{line}} del archivo.",
+      "no_budget": "No hay un presupuesto cargado.",
+      "unknown_line": "No hay una partida «{{value}}» de {{kind}} en el presupuesto {{year}}.",
+      "unknown_entry": "«{{value}}» no está en {{classification}}. Solo un administrador del tablero puede agregarlo.",
+      "repeated_entry": "Hay más de una entrada llamada «{{value}}»: usá el código.",
+      "entry_of_other_kind": "{{classification}} no se usa para {{kind}}.",
+      "phase_of_other_kind": "No corresponde a {{kind}}.",
+      "later_months_loaded": "Ya está cargado {{month}}: con importes acumulados, corregí desde este mes hasta ese en el mismo archivo."
+    },
+    "budget": {
+      "lines": {
+        "name": "Partidas del presupuesto",
+        "description": "El presupuesto aprobado de un año: una fila por partida, con su código, su nombre, el importe y cómo se clasifica."
+      },
+      "execution": {
+        "name": "Ejecución mensual",
+        "description": "Lo comprometido y pagado de cada gasto, y lo estimado y recaudado de cada recurso, mes por mes."
+      },
+      "kinds": {
+        "expense": "Gastos",
+        "resource": "Recursos"
+      },
+      "phases": {
+        "committed": "Comprometido",
+        "paid": "Pagado",
+        "estimated": "Estimado",
+        "collected": "Recaudado"
+      },
+      "fields": {
+        "code": "Código de partida",
+        "name": "Nombre de la partida",
+        "approved": "Aprobado",
+        "kind": "Gasto o recurso",
+        "month": "Mes",
+        "category_code": "{{classification}}: código",
+        "category_name": "{{classification}}: nombre"
+      },
+      "options": {
+        "year": "Año del presupuesto",
+        "year_hint": "Si todavía no hay un presupuesto de ese año, se crea.",
+        "budget": "Presupuesto",
+        "no_budget": "Ninguno todavía",
+        "line_kind": "Las filas son",
+        "line_kind_hint": "Para las filas que no lo digan en una columna.",
+        "create_entries": "Agregar las áreas, funciones y demás que no existan",
+        "create_entries_hint": "Si no, esas filas se rechazan.",
+        "month": "Mes",
+        "month_column": "El que dice cada fila",
+        "month_hint": "Si el archivo entero es de un mes, elegilo acá.",
+        "amounts": "Los importes son",
+        "amounts_month": "De cada mes",
+        "amounts_to_date": "Acumulados desde enero",
+        "amounts_hint": "Si son acumulados, se les resta lo ya cargado de los meses anteriores."
+      },
+      "notes": {
+        "no_budget": "Todavía no hay ningún presupuesto. Cargá primero el archivo de partidas.",
+        "unknown_lines": "Partidas del archivo que no están en el presupuesto {{year}}: {{count}} ({{codes}}). Si faltan, cargá primero un archivo de partidas que las tenga; si no, revisá que el archivo sea de este municipio y de este año.",
+        "replaced": "Filas que reemplazan importes ya cargados: {{count}}.",
+        "renamed": "Partidas que ya existen con otro nombre, y lo cambian: {{count}} ({{names}}). Si no son las mismas partidas, no cargues el archivo.",
+        "undivided": "{{count}} filas no tienen meses anteriores cargados: todo lo acumulado queda en el mes de la fila. Para ver cada mes, cargá antes los anteriores.",
+        "new_budget": "Se crea el presupuesto {{year}}.",
+        "lines_not_in_file": "{{count}} partidas del presupuesto {{year}} no están en el archivo: quedan como están.",
+        "new_entries": "{{classification}}: se agregan {{count}} ({{names}}).",
+        "many_new_entries": "{{classification}}: se agregan {{count}} ({{names}} y {{more}} más)."
+      },
+      "totals": {
+        "expense": "Gastos aprobados",
+        "expense_rejected": "Gastos de las filas rechazadas",
+        "resource": "Recursos estimados",
+        "resource_rejected": "Recursos de las filas rechazadas",
+        "phase": "Total {{phase}}"
+      },
+      "example": {
+        "expense": "Sueldos del personal de planta",
+        "resource": "Tasa por servicios a la propiedad",
+        "expense_kind": "gasto",
+        "resource_kind": "recurso",
+        "entry": "Ejemplo de {{name}}"
+      }
     }
   }
 }

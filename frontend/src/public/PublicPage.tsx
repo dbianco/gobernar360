@@ -19,6 +19,7 @@ import { dashboards as installed } from '../dashboards/registry'
 import { errorMessage } from '../platform/errorMessage'
 import { formatTimestampDate } from '../platform/format'
 import { StatusCard } from '../platform/status/StatusCard'
+import { PublicBudgetSection } from './PublicBudgetSection'
 import { PublicIndicatorCard } from './PublicIndicatorCard'
 import type { PublicSite } from './types'
 
@@ -88,6 +89,8 @@ export function PublicPage() {
               </SimpleGrid>
             </Stack>
           )}
+
+          {data.contents.budget && <PublicBudgetSection budgets={data.contents.budget.budgets} />}
 
           <Stack gap="sm" component="section" aria-label={t('public.reports')}>
             <Title order={2}>{t('public.reports')}</Title>

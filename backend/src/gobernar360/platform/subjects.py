@@ -268,16 +268,29 @@ def present(ctx: RequestContext, subjects: Iterable[Subject | None]) -> dict[Sub
     return {subject: _redacted(levels, out) for subject, out in describe(ctx, subjects).items()}
 
 
+def holds_funds(dashboard_key: str, kind: str) -> bool:
+    """Whether subjects of the kind are money something can be charged to."""
+    record = _linkable(dashboard_key, kind)
+    return record is not None and record.funds
+
+
 def resolve(
-    ctx: RequestContext, payload: SubjectIn, today: date, field: str = "subject"
+    ctx: RequestContext,
+    payload: SubjectIn,
+    today: date,
+    field: str = "subject",
+    funds: bool = False,
 ) -> Subject:
     """The subject a request body points at, once checked.
 
     It must exist in the municipality and be visible to the member. Both failures get the
-    same answer, so trying references reveals nothing.
+    same answer, so trying references reveals nothing. With `funds`, it must also be money
+    something can be charged to.
     """
     error = invalid_reference(f"{field} does not reference an existing record.")
     if not _sees(_levels(ctx), payload.dashboard_key, payload.kind):
+        raise error
+    if funds and not holds_funds(payload.dashboard_key, payload.kind):
         raise error
     if payload.kind == MONTH:
         parsed = _parse_month(payload.ref)

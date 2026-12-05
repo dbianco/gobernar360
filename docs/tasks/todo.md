@@ -133,7 +133,7 @@ to start using it, but it is also the largest.
 |---|---|---|---|---|
 | 08 | Municipality lifecycle | suspend/resume done; **export, restore, delete, isolation audit pending** | large | none |
 | 09 | Production deployment, backups, verified restore | not started | large | 08 helps (export is a second kind of backup); needs Docker |
-| 06 | Bulk data import | not started | very large | none; benefits from 08's archive code for undo |
+| 06 | Bulk data import | **pipeline built with task 11** (2026-12-04): importers of people, projects, environment and procedures, deduplication and background work pending | large | none |
 
 ### 08, rest: export, restore, delete, isolation audit
 Brief: `08-municipality-lifecycle.md`.
@@ -173,7 +173,8 @@ Brief: `09-production-deployment.md`.
     in emails.
 
 ### 06: bulk data import
-Brief: `06-bulk-import.md`.
+Brief: `06-bulk-import.md`. The pipeline exists (`platform/imports`, built with task 11): the brief's
+first section says what is left.
 - **Finished when:** the sample files in `backend/tests/imports/files/` give exactly the counts in
   their `.expected.json`; an import of 20,000 rows completes in the background with visible progress;
   undo removes exactly what the import created and refuses if a record was edited afterwards.
@@ -253,7 +254,7 @@ judged. Numbers continue from 09.
 | # | Proposal | Seen in | Size | Priority |
 |---|---|---|---|---|
 | 10 | Built-up area dashboard (GeoMiner) | the project's own plan | large | high: already agreed, waits for two answers |
-| 11 | Budget execution and public budget | OpenGov, ClearGov, Mendoza | large | high |
+| 11 | Budget execution and public budget - DONE | OpenGov, ClearGov, Mendoza | large | built |
 | 12 | Open data catalogue | national guide, *Estado Abierto* | medium | high |
 | 13 | Resident surveys feeding indicators | Zencity, ClearGov | medium | medium |
 | 14 | Public service-request intake and tracking | 311-style portals, *Concepción Transparente* | medium | high |
@@ -279,7 +280,13 @@ judged. Numbers continue from 09.
   `geominer/config.py` only knows Noetinger (3,086 parcels, urban ones under 3,000 m²).
 - **Validate by hand:** compare the total estimated area for one block with GeoMiner's own output.
 
-### 11. Budget execution and public budget
+### 11. Budget execution and public budget - DONE
+
+Built on 2026-12-04: `11-budget.md` and
+`docs/superpowers/specs/2026-12-04-budget-dashboard-design.md`. Left for a person: send
+`docs/budget/questions-for-municipality.md` and load a real file of a closed year. Candidates that
+wait for the answers: accrued as a phase, modifications from a file, files with a column per month.
+
 - **What:** the municipality loads its budget by area and period (planned, committed, paid) and sees
   execution against plan, with a public page that shows where the money goes. The two big vendors
   (OpenGov, ClearGov) are built around this; most requests from residents and from provincial control
@@ -403,7 +410,7 @@ judged. Numbers continue from 09.
 0. (21, 20 and 19 Phase A are built.) Send `docs/cidi/questions-for-province.md` now, since its answer takes time.
 1. By hand: F5, F13, F14, F16 and the first IDECOR import (section 0).
 2. 08 (rest) → 09: trust the data and the installation.
-3. 06 import, then 11 budget and 12 open data (both need data in the system).
+3. 06 import (the rest) and 12 open data. (11 budget is built.)
 4. 14 public intake and 17 alerts (small, visible to residents and to the mayor).
 5. 10, 13, 15, 16 by demand. 18 only on request.
 6. 22 to 24 when the province's CiDi specification arrives (19B first, it proves the connection).

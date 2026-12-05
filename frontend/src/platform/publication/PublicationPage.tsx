@@ -31,11 +31,19 @@ interface IndicatorChoice {
   published: boolean
 }
 
+/** Other things of a dashboard that can be shown, e.g. the areas of its budget. */
+interface ItemGroup {
+  title: string
+  hint: string
+  items: { key: string; label: string; published: boolean }[]
+}
+
 interface DashboardChoice {
   key: string
   name: string
   published: boolean
   indicators: IndicatorChoice[]
+  item_groups: ItemGroup[]
 }
 
 interface Publication {
@@ -129,10 +137,8 @@ export function PublicationPage() {
   const action = useAction([KEY])
   const label = (key: string, options = {}) => t(`publication.${key}`, options)
   const data = publication.data
-  const choose = (kind: 'dashboards' | 'indicators', key: string, published: boolean) =>
-    void action.run(() =>
-      api(`/publication/${kind}/${key}`, { method: 'PUT', body: { published } }),
-    )
+  const choose = (path: string, published: boolean) =>
+    void action.run(() => api(`/publication/${path}`, { method: 'PUT', body: { published } }))
 
   return (
     <Stack>
@@ -169,7 +175,7 @@ export function PublicationPage() {
                     checked={dashboard.published}
                     disabled={action.pending}
                     onChange={(event) =>
-                      choose('dashboards', dashboard.key, event.currentTarget.checked)
+                      choose(`dashboards/${dashboard.key}`, event.currentTarget.checked)
                     }
                   />
                   <Stack gap={6} pl="xl">
@@ -185,12 +191,51 @@ export function PublicationPage() {
                             !dashboard.published || !indicator.aggregate || action.pending
                           }
                           onChange={(event) =>
-                            choose('indicators', indicator.key, event.currentTarget.checked)
+                            choose(`indicators/${indicator.key}`, event.currentTarget.checked)
                           }
                         />
                       )
                     })}
                   </Stack>
+                  {dashboard.item_groups.length > 0 && (
+                    <Text size="sm" c="dimmed" pl="xl" mt="xs">
+                      {label('groupNeedsChoice')}
+                    </Text>
+                  )}
+                  {dashboard.item_groups
+                    .filter((group) => group.items.length > 0)
+                    .map((group) => (
+                      <Stack
+                        key={group.title}
+                        gap={6}
+                        pl="xl"
+                        role="group"
+                        aria-label={group.title}
+                      >
+                        <div>
+                          <Text size="sm" fw={600}>
+                            {group.title}
+                          </Text>
+                          <Text size="xs" c="dimmed">
+                            {group.hint}
+                          </Text>
+                        </div>
+                        {group.items.map((item) => (
+                          <Checkbox
+                            key={item.key}
+                            label={label('indicator', { name: item.label })}
+                            checked={item.published}
+                            disabled={!dashboard.published || action.pending}
+                            onChange={(event) =>
+                              choose(
+                                `dashboards/${dashboard.key}/items/${encodeURIComponent(item.key)}`,
+                                event.currentTarget.checked,
+                              )
+                            }
+                          />
+                        ))}
+                      </Stack>
+                    ))}
                 </Stack>
               </Paper>
             ))}

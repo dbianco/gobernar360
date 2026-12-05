@@ -19,6 +19,8 @@ export type Query = Record<string, string | number | boolean | null | undefined>
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   body?: unknown
+  /** Sent as it is, instead of a JSON body. */
+  file?: Blob
   query?: Query
   /** Cancels the request, e.g. when the map moved on before it was answered. */
   signal?: AbortSignal
@@ -56,7 +58,8 @@ export async function api<T = unknown>(path: string, options: RequestOptions = {
     // The API rejects unsafe requests without this header (CSRF protection).
     'X-Requested-With': 'gobernar360',
   }
-  if (options.body !== undefined) headers['Content-Type'] = 'application/json'
+  if (options.file) headers['Content-Type'] = 'application/octet-stream'
+  else if (options.body !== undefined) headers['Content-Type'] = 'application/json'
 
   let response: Response
   try {
@@ -64,7 +67,8 @@ export async function api<T = unknown>(path: string, options: RequestOptions = {
       method: options.method ?? 'GET',
       credentials: 'include',
       headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      body:
+        options.file ?? (options.body === undefined ? undefined : JSON.stringify(options.body)),
       signal: options.signal,
     })
   } catch {

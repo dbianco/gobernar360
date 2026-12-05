@@ -174,6 +174,14 @@ def personal_data() -> ApiError:
     )
 
 
+def published_personal_data() -> ApiError:
+    return ApiError(
+        422,
+        "published_personal_data",
+        "Something published names a person or a document number of the registry.",
+    )
+
+
 def slug_taken() -> ApiError:
     return ApiError(409, "slug_taken", "Another municipality already uses this public address.")
 
@@ -261,6 +269,44 @@ def map_area_unknown() -> ApiError:
         409,
         "map_area_unknown",
         "The municipality has neither its urban radius nor zones: there is no area to ask for.",
+    )
+
+
+# Why a file cannot be read as a spreadsheet, for whoever reads the API's answer.
+_IMPORT_FILE_REASONS = {
+    "old_excel": "It is in the old Excel format (.xls): save it as .xlsx or .csv.",
+    "not_a_spreadsheet": "It is not a spreadsheet (.xlsx or .csv).",
+    "empty": "It has no rows.",
+    "too_large": "It is larger than {limit} MB.",
+    "too_many_rows": "It has more than {limit} rows.",
+    "too_many_columns": "It has more than {limit} columns.",
+}
+
+
+def import_file_invalid(reason: str, **params: int) -> ApiError:
+    message = _IMPORT_FILE_REASONS[reason].format(**params)
+    return ApiError(413 if reason == "too_large" else 422, f"import_file_{reason}", message)
+
+
+def import_finished() -> ApiError:
+    return ApiError(409, "import_finished", "The import was already applied, undone or abandoned.")
+
+
+def import_not_ready() -> ApiError:
+    return ApiError(422, "import_not_ready", "The file has nothing to load yet.")
+
+
+def import_outdated() -> ApiError:
+    return ApiError(
+        409, "import_outdated", "The data changed since the file was checked. Review it again."
+    )
+
+
+def import_changed() -> ApiError:
+    return ApiError(
+        409,
+        "import_changed",
+        "Some of what the import loaded was changed or used since, so it cannot be undone.",
     )
 
 

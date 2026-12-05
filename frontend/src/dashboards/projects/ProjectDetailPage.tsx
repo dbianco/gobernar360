@@ -22,6 +22,7 @@ import { SubjectCommitments } from '../../platform/commitments/SubjectCommitment
 import { errorMessage } from '../../platform/errorMessage'
 import { formatDate, formatMoney, formatPercent } from '../../platform/format'
 import { hasLevel } from '../../platform/access'
+import { SubjectLabel } from '../../platform/subjects/SubjectLabel'
 import { LocationPanel } from '../../platform/geo/LocationPanel'
 import { send, useAction, useProject } from './api'
 import { PROJECTS } from './located'
@@ -36,7 +37,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
       <Text size="xs" c="dimmed">
         {label}
       </Text>
-      <Text>{children}</Text>
+      {/* A link to another record is not only text. */}
+      <Text component="div">{children}</Text>
     </div>
   )
 }
@@ -122,6 +124,11 @@ export function ProjectDetailPage() {
               <Field label={label('endDate')}>{formatDate(data.end_date)}</Field>
               <Field label={label('plannedBudget')}>{formatMoney(data.planned_budget)}</Field>
               <Field label={label('executedBudget')}>{formatMoney(data.executed_budget)}</Field>
+              {data.budget_line && (
+                <Field label={label('budgetLine')}>
+                  <SubjectLabel subject={data.budget_line} />
+                </Field>
+              )}
               <Field label={label('sdgs')}>
                 {data.sdgs.length === 0
                   ? t('app.none')

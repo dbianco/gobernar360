@@ -25,7 +25,13 @@ from gobernar360.core.config import get_settings
 from gobernar360.core.db import get_public_db
 from gobernar360.core.errors import not_found, rate_limited
 from gobernar360.platform.api_types import Year
-from gobernar360.platform.models import PublicDashboard, PublicIndicator, PublicReport, PublicSite
+from gobernar360.platform.models import (
+    PublicContentCopy,
+    PublicDashboard,
+    PublicIndicator,
+    PublicReport,
+    PublicSite,
+)
 
 WINDOW_SECONDS = 60
 
@@ -109,6 +115,8 @@ class PublicSiteOut(BaseModel):
     small_count_threshold: int
     dashboards: list[PublicDashboardOut]
     indicators: list[dict[str, Any]]
+    # What each dashboard shows besides those, by its key: the budget, for example.
+    contents: dict[str, dict[str, Any]]
     reports: list[PublicReportOut]
 
 
@@ -148,6 +156,11 @@ def get_site(request: Request, db: PublicDb, slug: str) -> Response:
         .where(PublicIndicator.municipality_id == site.municipality_id)
         .order_by(PublicIndicator.position)
     )
+    contents = db.execute(
+        select(PublicContentCopy.dashboard_key, PublicContentCopy.data).where(
+            PublicContentCopy.municipality_id == site.municipality_id
+        )
+    )
     reports = db.scalars(
         select(PublicReport)
         .where(PublicReport.municipality_id == site.municipality_id)
@@ -165,6 +178,7 @@ def get_site(request: Request, db: PublicDb, slug: str) -> Response:
                 for row in dashboards
             ],
             indicators=[row.data for row in indicators],
+            contents={row.dashboard_key: row.data for row in contents},
             reports=[
                 PublicReportOut(
                     year=row.year, month=row.month, version=row.version, closed_at=row.closed_at

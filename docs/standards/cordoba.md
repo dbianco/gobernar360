@@ -110,7 +110,7 @@ Fuente: <https://datosgobar.github.io/paquete-apertura-datos/guia-subnacionales/
 ## 6. Pendientes
 
 - Pedir a la Secretaría de Gobierno Abierto el **Protocolo y Manual de Apertura de Datos** y el **Perfil de Datos del Gobierno de Córdoba**: son el estándar provincial.
-- Preguntar en la Municipalidad de Noetinger qué normas y formatos usa su Tribunal de Cuentas, y qué clasificador presupuestario aplica.
+- Preguntar en la Municipalidad de Noetinger qué normas y formatos usa su Tribunal de Cuentas, y qué clasificador presupuestario aplica: las preguntas están en `docs/budget/questions-for-municipality.md`.
 - Leer la ley orgánica municipal que rige a Noetinger y la nueva ley de acceso a la información cuando se publique.
 - Abrir la sección «Clasificadores presupuestarios» del Portal de Transparencia y la «Caja de herramientas» (kits de gestión municipal).
 - Bajar la *Guía de entidades interoperables* (códigos de municipios) y la documentación de Georef.

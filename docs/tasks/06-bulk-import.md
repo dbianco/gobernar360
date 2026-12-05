@@ -1,5 +1,23 @@
 # Task 06: Bulk data import
 
+## State on 2026-12-04: the pipeline is built, the importers are not
+
+Task 11 needed it and built it in `backend/src/gobernar360/platform/imports` and
+`frontend/src/platform/imports` (design:
+`docs/superpowers/specs/2026-12-04-budget-dashboard-design.md`, "Loading"). Of what follows, there
+is already: staged import with columns mapped and remembered, validation with a report per row and
+its download, references resolved and created with the right level, atomic apply, undo, history and
+the contract through the registry. The budget's two files are its first importers.
+
+Left for this task:
+
+- Importers for people (Economic and Social), projects with milestones, environmental values and
+  procedures with requirements.
+- People deduplication and choosing what to do with conflicts, per row or for the whole file.
+- Files of more than 10,000 rows: applying in the background with visible progress. Today the
+  request does it (about 12 s to apply 10,000 rows).
+- Deleting drafts nobody finished: they keep their file until someone discards them.
+
 ## Task description
 
 Everything in gobernar360 is typed in by hand, one record at a time. A municipality

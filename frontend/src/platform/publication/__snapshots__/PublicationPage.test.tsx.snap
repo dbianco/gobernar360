@@ -1,8 +1,44 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`offers nothing else of a dashboard that is not published > screen at the end 1`] = `
+"Página pública
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
+[La página]
+La página
+Página pública activa
+Dirección
+*
+Letras minúsculas, números y guiones.
+/p/
+Mostrar como «menos de N» las cantidades menores a
+*
+Protege a las personas detrás de números chicos. 0 o 1 no oculta nada.
+Guardar
+Ver la página pública
+[Qué se publica]
+Qué se publica
+Publicar Presupuesto
+Sus semáforos de los últimos 12 meses.
+Para que se vea algo hay que elegir al menos una opción de cada grupo.
+[Años]
+Años
+Cada uno por separado.
+Publicar 2026
+[Áreas]
+Áreas
+Publicar Obras
+Publicar Salud"
+`;
+
+exports[`offers nothing else of a dashboard that is not published > screen at the start 1`] = `
+"Página pública
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
+[Cargando…]"
+`;
+
 exports[`publishes and unpublishes dashboards and indicators at once > screen at the end 1`] = `
 "Página pública
-Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador. Los informes se publican desde Informes.
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
 [La página]
 La página
 Página pública activa
@@ -29,13 +65,49 @@ Publicar Personas asistidas"
 
 exports[`publishes and unpublishes dashboards and indicators at once > screen at the start 1`] = `
 "Página pública
-Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador. Los informes se publican desde Informes.
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
+[Cargando…]"
+`;
+
+exports[`publishes each of the other things a dashboard offers > screen at the end 1`] = `
+"Página pública
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
+[La página]
+La página
+Página pública activa
+Dirección
+*
+Letras minúsculas, números y guiones.
+/p/
+Mostrar como «menos de N» las cantidades menores a
+*
+Protege a las personas detrás de números chicos. 0 o 1 no oculta nada.
+Guardar
+Ver la página pública
+[Qué se publica]
+Qué se publica
+Publicar Presupuesto
+Sus semáforos de los últimos 12 meses.
+Para que se vea algo hay que elegir al menos una opción de cada grupo.
+[Años]
+Años
+Cada uno por separado.
+Publicar 2026
+[Áreas]
+Áreas
+Publicar Obras
+Publicar Salud"
+`;
+
+exports[`publishes each of the other things a dashboard offers > screen at the start 1`] = `
+"Página pública
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
 [Cargando…]"
 `;
 
 exports[`saves the page settings > screen at the end 1`] = `
 "Página pública
-Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador. Los informes se publican desde Informes.
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
 [La página]
 La página
 Página pública activa
@@ -63,13 +135,13 @@ Publicar Personas asistidas"
 
 exports[`saves the page settings > screen at the start 1`] = `
 "Página pública
-Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador. Los informes se publican desde Informes.
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
 [Cargando…]"
 `;
 
 exports[`says so when the address is taken > screen at the end 1`] = `
 "Página pública
-Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador. Los informes se publican desde Informes.
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
 Esa dirección ya la usa otro municipio. Elegí otra.
 [La página]
 La página
@@ -97,13 +169,50 @@ Publicar Personas asistidas"
 
 exports[`says so when the address is taken > screen at the start 1`] = `
 "Página pública
-Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador. Los informes se publican desde Informes.
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
+[Cargando…]"
+`;
+
+exports[`says why something cannot be published > screen at the end 1`] = `
+"Página pública
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
+Algo de lo que se publica nombra a una persona o un número de documento del padrón. Cambiá ese texto o dejá de publicarlo.
+[La página]
+La página
+Página pública activa
+Dirección
+*
+Letras minúsculas, números y guiones.
+/p/
+Mostrar como «menos de N» las cantidades menores a
+*
+Protege a las personas detrás de números chicos. 0 o 1 no oculta nada.
+Guardar
+Ver la página pública
+[Qué se publica]
+Qué se publica
+Publicar Presupuesto
+Sus semáforos de los últimos 12 meses.
+Para que se vea algo hay que elegir al menos una opción de cada grupo.
+[Años]
+Años
+Cada uno por separado.
+Publicar 2026
+[Áreas]
+Áreas
+Publicar Obras
+Publicar Salud"
+`;
+
+exports[`says why something cannot be published > screen at the start 1`] = `
+"Página pública
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
 [Cargando…]"
 `;
 
 exports[`shows the page settings and what is published > screen at the end 1`] = `
 "Página pública
-Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador. Los informes se publican desde Informes.
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
 [La página]
 La página
 Página pública activa
@@ -130,6 +239,6 @@ Publicar Personas asistidas"
 
 exports[`shows the page settings and what is published > screen at the start 1`] = `
 "Página pública
-Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador. Los informes se publican desde Informes.
+Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
 [Cargando…]"
 `;

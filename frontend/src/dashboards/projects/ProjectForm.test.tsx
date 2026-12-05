@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 
+import type { Subject } from '../../platform/subjects/types'
 import { choosePerson } from '../../test/person'
 import { t } from '../../test/render'
 import { mockApi, mockApiError } from '../../test/server'
@@ -258,4 +259,92 @@ it('says so when a catalog of the form cannot be loaded', async () => {
   mockApiError('get', `${BASE}/departments`, 500, 'generic')
 
   expect(await screen.findByText(t('errors.generic'))).toBeInTheDocument()
+})
+
+// The budget line a project is charged to belongs to another dashboard.
+
+const PAVEMENT: Subject = {
+  access: 'visible',
+  kind: 'line',
+  dashboard_key: 'budget',
+  ref: 'l-1',
+  label: '1.01 · Pavimento (2026)',
+  path: '/d/budget/lines/l-1',
+  color: null,
+}
+const HEALTH: Subject = { ...PAVEMENT, ref: 'l-2', label: '2.01 · Médicos (2026)' }
+const lineBox = () => screen.findByRole('combobox', { name: label('budgetLine') })
+
+function withBudget() {
+  mockApi('get', '/subjects/kinds', [
+    { dashboard_key: 'projects', kind: 'month', funds: false },
+    { dashboard_key: 'budget', kind: 'line', funds: true },
+  ])
+  return mockApi('get', '/subjects/search', [PAVEMENT, HEALTH])
+}
+
+async function save(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole('button', { name: t('app.save') }))
+}
+
+it('charges a project to a budget line found by typing', async () => {
+  const searches = withBudget()
+  const requests = mockApi('patch', `${BASE}/projects/pr-1`, makeProject())
+  const onSaved = vi.fn()
+  renderProjects(<ProjectForm project={makeProject()} onSaved={onSaved} onCancel={vi.fn()} />)
+  const user = userEvent.setup()
+  await catalogsLoaded()
+
+  await user.type(await lineBox(), 'Méd')
+  await waitFor(() => expect(searches.at(-1)?.url.searchParams.get('q')).toBe('Méd'))
+  await user.click(await screen.findByRole('option', { name: HEALTH.label! }))
+  await save(user)
+
+  await waitFor(() => expect(onSaved).toHaveBeenCalled())
+  expect(requests[0].body).toMatchObject({
+    budget_line: { dashboard_key: 'budget', kind: 'line', ref: 'l-2' },
+  })
+})
+
+it('keeps the line a project is charged to, and can take it away', async () => {
+  withBudget()
+  const requests = mockApi('patch', `${BASE}/projects/pr-1`, makeProject())
+  const project = makeProject({ budget_line: PAVEMENT })
+  renderProjects(<ProjectForm project={project} onSaved={vi.fn()} onCancel={vi.fn()} />)
+  const user = userEvent.setup()
+  await catalogsLoaded()
+
+  expect(await lineBox()).toHaveValue(PAVEMENT.label!)
+  await save(user)
+  await waitFor(() => expect(requests).toHaveLength(1))
+  const clear = (await lineBox()).parentElement!.querySelector('button')!
+  await user.click(clear)
+  await save(user)
+
+  await waitFor(() => expect(requests).toHaveLength(2))
+  expect(requests.map(({ body }) => (body as { budget_line: unknown }).budget_line)).toEqual([
+    { dashboard_key: 'budget', kind: 'line', ref: 'l-1' },
+    null,
+  ])
+})
+
+it('says nothing of the line of a project to whoever cannot see the budget', async () => {
+  const requests = mockApi('patch', `${BASE}/projects/pr-1`, makeProject())
+  const restricted: Subject = {
+    ...PAVEMENT,
+    access: 'restricted',
+    ref: null,
+    label: null,
+    path: null,
+  }
+  const project = makeProject({ budget_line: restricted })
+  renderProjects(<ProjectForm project={project} onSaved={vi.fn()} onCancel={vi.fn()} />)
+  const user = userEvent.setup()
+  await catalogsLoaded()
+
+  expect(screen.queryByRole('combobox', { name: label('budgetLine') })).not.toBeInTheDocument()
+  await save(user)
+
+  await waitFor(() => expect(requests).toHaveLength(1))
+  expect(requests[0].body).not.toHaveProperty('budget_line')
 })

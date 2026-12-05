@@ -25,6 +25,7 @@ from gobernar360.platform.models import (
     PublicSettings,
     PublishedDashboard,
     PublishedIndicator,
+    PublishedItem,
 )
 from gobernar360.platform.tenant_crud import create_entity, delete_entity, update_entity
 
@@ -49,11 +50,26 @@ class IndicatorChoice(BaseModel):
     published: bool
 
 
+class ItemChoice(BaseModel):
+    key: str
+    label: str
+    published: bool
+
+
+class ItemGroup(BaseModel):
+    """Other things of a dashboard that can be shown, e.g. the areas of its budget."""
+
+    title: str
+    hint: str
+    items: list[ItemChoice]
+
+
 class DashboardChoice(BaseModel):
     key: str
     name: str
     published: bool
     indicators: list[IndicatorChoice]
+    item_groups: list[ItemGroup]
 
 
 class PublicationOut(BaseModel):
@@ -73,10 +89,36 @@ class PublishIn(BaseModel):
     published: bool
 
 
+def _item_groups(
+    ctx: RequestContext, module: registry.DashboardModule, chosen: set[tuple[str, str]]
+) -> list[ItemGroup]:
+    if module.public_content is None:
+        return []
+    return [
+        ItemGroup(
+            title=group.title,
+            hint=group.hint,
+            items=[
+                ItemChoice(
+                    key=choice.key,
+                    label=choice.label,
+                    published=(module.key, choice.key) in chosen,
+                )
+                for choice in group.choices
+            ],
+        )
+        for group in module.public_content.choices(ctx)
+    ]
+
+
 def _state(ctx: RequestContext) -> PublicationOut:
     settings = publication.settings_of(ctx)
     dashboards = set(ctx.db.scalars(select(PublishedDashboard.dashboard_key)))
     chosen = set(ctx.db.scalars(select(PublishedIndicator.indicator_key)))
+    items = set(
+        tuple(row)
+        for row in ctx.db.execute(select(PublishedItem.dashboard_key, PublishedItem.item_key))
+    )
     enabled = registry.monthly_keys(enabled_dashboard_keys(ctx.db, ctx.municipality_id))
     return PublicationOut(
         enabled=settings.enabled if settings else False,
@@ -97,6 +139,7 @@ def _state(ctx: RequestContext) -> PublicationOut:
                     )
                     for definition in module.indicators
                 ],
+                item_groups=_item_groups(ctx, module, items),
             )
             for module in registry.all_modules()
             if module.key in enabled
@@ -139,7 +182,7 @@ def _enabled_module(ctx: RequestContext, key: str) -> registry.DashboardModule:
 def publish_dashboard(
     ctx: Admin, today: Today, dashboard_key: str, body: PublishIn
 ) -> PublicationOut:
-    """Show a dashboard's lights; unpublishing it also unpublishes its indicators."""
+    """Show a dashboard's lights; unpublishing it also unpublishes its indicators and the rest."""
     _enabled_module(ctx, dashboard_key)
     row = ctx.db.scalar(
         select(PublishedDashboard).where(PublishedDashboard.dashboard_key == dashboard_key)
@@ -148,10 +191,41 @@ def publish_dashboard(
         fields = {"dashboard_key": dashboard_key}
         create_entity(ctx, PublishedDashboard(**fields), fields)
     elif not body.published and row is not None:
-        for indicator in ctx.db.scalars(
-            select(PublishedIndicator).where(PublishedIndicator.dashboard_key == dashboard_key)
-        ):
-            delete_entity(ctx, indicator)
+        for model in (PublishedIndicator, PublishedItem):
+            for chosen in ctx.db.scalars(select(model).where(model.dashboard_key == dashboard_key)):
+                delete_entity(ctx, chosen)
+        delete_entity(ctx, row)
+    publication.refresh_site(ctx, today)
+    return _state(ctx)
+
+
+def _require_published(ctx: RequestContext, dashboard_key: str) -> None:
+    published = ctx.db.scalar(
+        select(PublishedDashboard.id).where(PublishedDashboard.dashboard_key == dashboard_key)
+    )
+    if published is None:
+        raise dashboard_not_published()
+
+
+@router.put("/dashboards/{dashboard_key}/items/{item_key}")
+def publish_item(
+    ctx: Admin, today: Today, dashboard_key: str, item_key: str, body: PublishIn
+) -> PublicationOut:
+    """Show something else of a published dashboard: one of the choices it offers."""
+    module = _enabled_module(ctx, dashboard_key)
+    row = ctx.db.scalar(
+        select(PublishedItem).where(
+            PublishedItem.dashboard_key == dashboard_key, PublishedItem.item_key == item_key
+        )
+    )
+    if body.published and row is None:
+        offered = {item.key for group in _item_groups(ctx, module, set()) for item in group.items}
+        if item_key not in offered:
+            raise not_found("The dashboard has nothing to publish with that key.")
+        _require_published(ctx, dashboard_key)
+        fields = {"dashboard_key": dashboard_key, "item_key": item_key}
+        create_entity(ctx, PublishedItem(**fields), fields)
+    elif not body.published and row is not None:
         delete_entity(ctx, row)
     publication.refresh_site(ctx, today)
     return _state(ctx)
@@ -173,11 +247,7 @@ def publish_indicator(
     if body.published and row is None:
         if not definition.aggregate:
             raise not_aggregate()
-        published_dashboard = ctx.db.scalar(
-            select(PublishedDashboard.id).where(PublishedDashboard.dashboard_key == module.key)
-        )
-        if published_dashboard is None:
-            raise dashboard_not_published()
+        _require_published(ctx, module.key)
         fields = {"dashboard_key": module.key, "indicator_key": indicator_key}
         create_entity(ctx, PublishedIndicator(**fields), fields)
     elif not body.published and row is not None:

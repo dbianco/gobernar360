@@ -18,12 +18,18 @@ export function formatRatio(value: number | null | undefined): string {
   return formatPercent(value * 100)
 }
 
-export function formatMoney(value: string | number | null | undefined): string {
+/** An amount of money, in whole units unless its cents are asked for. */
+export function formatMoney(
+  value: string | number | null | undefined,
+  currency = 'ARS',
+  decimals = 0,
+): string {
   if (value === null || value === undefined) return EMPTY
   return new Intl.NumberFormat(LOCALE, {
     style: 'currency',
-    currency: 'ARS',
-    maximumFractionDigits: 0,
+    currency,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
   }).format(Number(value))
 }
 

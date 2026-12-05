@@ -6,7 +6,7 @@ import uuid
 from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 from datetime import date
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from fastapi import APIRouter
 
@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 
     from gobernar360.platform.access import RequestContext
     from gobernar360.platform.geo.contract import LocatedRecord
+    from gobernar360.platform.imports.contract import ImportableEntity
 
 
 @dataclass(frozen=True)
@@ -56,13 +57,14 @@ class IndicatorDefinition:
         return self.name or self.key
 
 
-REPORT_COLUMN_KINDS = ("text", "date", "number")
+REPORT_COLUMN_KINDS = ("text", "date", "number", "money", "ratio")
 
 
 @dataclass(frozen=True)
 class ReportColumn:
     title: str
-    # How the values are written in the report: dates as ISO strings.
+    # How the values are written in the report: dates as ISO strings; amounts of money as
+    # decimal strings, which the report keeps whole and rounds only when it is drawn.
     kind: str = "text"
 
 
@@ -119,6 +121,8 @@ class LinkableRecord:
     describe: Callable[[RequestContext, Collection[uuid.UUID]], list[SubjectRecord]]
     # Level on the declaring dashboard a member needs to know what the record is.
     min_level: Literal["viewer", "editor", "admin"] = "viewer"
+    # Whether the record is money that something else (a project's budget) can be charged to.
+    funds: bool = False
 
     def __post_init__(self) -> None:
         if self.kind == MONTH:
@@ -133,6 +137,37 @@ class CommitmentOrigin:
     # Path in the web app, for whoever may open it.
     path: str
     times_postponed: int = 0
+
+
+@dataclass(frozen=True)
+class PublicChoice:
+    """Something of a dashboard an administrator can show on the public page, or not."""
+
+    # Names it for good: it must never come to mean something else, or what was chosen once
+    # would publish it.
+    key: str
+    label: str
+
+
+@dataclass(frozen=True)
+class PublicChoiceGroup:
+    title: str
+    choices: tuple[PublicChoice, ...]
+    hint: str = ""
+
+
+@dataclass(frozen=True)
+class PublicContent:
+    """What a dashboard can show on the public page besides its lights and indicators.
+
+    The platform keeps what was chosen, copies what `build` gives to the public tables and
+    refuses it when any of its texts names somebody of the people registry.
+    """
+
+    choices: Callable[[RequestContext], list[PublicChoiceGroup]]
+    # Plain JSON holding only what is among the chosen keys; None when they come to nothing.
+    # Keys that no longer exist are ignored.
+    build: Callable[[RequestContext, frozenset[str]], dict[str, Any] | None]
 
 
 @dataclass(frozen=True)
@@ -167,6 +202,10 @@ class DashboardModule:
     get_commitment_origins: (
         Callable[[RequestContext, Collection[uuid.UUID]], dict[uuid.UUID, CommitmentOrigin]] | None
     ) = None
+    # What it can show on the public page besides its lights and indicators.
+    public_content: PublicContent | None = None
+    # Records that can be loaded from a spreadsheet (`platform.imports`).
+    importable: tuple[ImportableEntity, ...] = ()
     # Records with a place: they get maps, zones and breakdowns by zone from the platform.
     located: tuple[LocatedRecord, ...] = ()
     # Whether its administrators set a status light each month. One that does not (maps) has

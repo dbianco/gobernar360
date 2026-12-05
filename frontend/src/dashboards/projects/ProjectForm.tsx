@@ -16,6 +16,9 @@ import { useTranslation } from 'react-i18next'
 import { DateField } from '../../platform/DateField'
 import { errorMessage } from '../../platform/errorMessage'
 import { PersonSelect } from '../../platform/PersonSelect'
+import { useFundsKind } from '../../platform/subjects/api'
+import { SubjectSelect } from '../../platform/subjects/SubjectSelect'
+import { refOf } from '../../platform/subjects/types'
 import {
   send,
   useAction,
@@ -75,6 +78,10 @@ export function ProjectForm(props: {
   const departments = useDepartments()
   const owners = useOwners()
   const programs = usePrograms()
+  // Only whoever can see the budget chooses a line, and keeps or changes the one it has.
+  const funds = useFundsKind()
+  const linked = refOf(props.project?.budget_line) ? props.project!.budget_line : null
+  const [budgetLine, setBudgetLine] = useState(refOf(linked))
   const action = useAction()
   const catalogError = [axes, objectives, departments, owners, programs].find((q) => q.isError)
 
@@ -90,7 +97,8 @@ export function ProjectForm(props: {
 
   async function submit(event: FormEvent) {
     event.preventDefault()
-    const body = { ...values, sdgs: [...values.sdgs].sort((a, b) => a - b) }
+    const body: ProjectInput = { ...values, sdgs: [...values.sdgs].sort((a, b) => a - b) }
+    if (funds) body.budget_line = budgetLine
     const saved = await action.run(() =>
       props.project
         ? send<Project>('PATCH', `/projects/${props.project.id}`, body)
@@ -209,6 +217,15 @@ export function ProjectForm(props: {
             value={values.executed_budget}
             onChange={(event) => set('executed_budget', event.currentTarget.value)}
           />
+          {funds && (
+            <SubjectSelect
+              kind={funds}
+              initial={linked}
+              label={label('budgetLine')}
+              description={label('budgetLineHint')}
+              onChange={setBudgetLine}
+            />
+          )}
           {showManualProgress && (
             <TextInput
               label={label('manualProgress')}

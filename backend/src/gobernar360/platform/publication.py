@@ -1,19 +1,22 @@
 """What a municipality publishes, copied to the tables the public page reads.
 
 Publishing is opt-in at three levels: the page itself (`public_settings`), each dashboard
-and each indicator. The copies (`public_*`) are written here, in the municipality's own
+and each indicator or other thing the dashboard offers (`registry.PublicContent`, such as an
+area of the budget). The copies (`public_*`) are written here, in the municipality's own
 transaction, whenever the selection changes and on every snapshot run; the public routes
 read nothing else. Removing the site row removes everything published under it.
 """
 
+import logging
 import re
 import unicodedata
+from collections.abc import Iterable, Iterator
 from datetime import date
 from typing import Any
 
 from sqlalchemy import delete, select
 
-from gobernar360.core.errors import personal_data
+from gobernar360.core.errors import ApiError, personal_data, published_personal_data
 from gobernar360.dashboards import registry
 from gobernar360.platform import indicators
 from gobernar360.platform.access import RequestContext, enabled_dashboard_keys
@@ -24,6 +27,7 @@ from gobernar360.platform.models import (
     MonthlyReport,
     Municipality,
     Person,
+    PublicContentCopy,
     PublicDashboard,
     PublicIndicator,
     PublicReport,
@@ -31,10 +35,13 @@ from gobernar360.platform.models import (
     PublicSite,
     PublishedDashboard,
     PublishedIndicator,
+    PublishedItem,
 )
 from gobernar360.platform.report_pdf import ReportDocument, render_report
 
 LIGHT_MONTHS = 12
+
+logger = logging.getLogger(__name__)
 
 
 def settings_of(ctx: RequestContext) -> PublicSettings | None:
@@ -159,6 +166,67 @@ def _copy_dashboards(ctx: RequestContext, settings: PublicSettings, today: date)
             position += 1
 
 
+# Amounts of money travel as text: one can have the digits of a document number.
+_AMOUNT = re.compile(r"-?\d+\.\d\d")
+
+
+def _texts(data: Any) -> Iterator[str]:
+    """Every text inside plain JSON, leaving out amounts."""
+    if isinstance(data, str):
+        if not _AMOUNT.fullmatch(data):
+            yield data
+    elif isinstance(data, dict):
+        for value in data.values():
+            yield from _texts(value)
+    elif isinstance(data, list):
+        for value in data:
+            yield from _texts(value)
+
+
+def _copy_content(ctx: RequestContext, module: registry.DashboardModule) -> None:
+    """Write what the dashboard shows of what was chosen. Texts in it are typed by people (the
+    name of an area, what it does): one that names somebody of the registry is refused."""
+    chosen = frozenset(
+        ctx.db.scalars(
+            select(PublishedItem.item_key).where(PublishedItem.dashboard_key == module.key)
+        )
+    )
+    data = module.public_content.build(ctx, chosen) if chosen else None
+    if data is None:
+        return
+    if names_anybody(ctx, _texts(data)):
+        raise published_personal_data()
+    ctx.db.add(
+        PublicContentCopy(municipality_id=ctx.municipality_id, dashboard_key=module.key, data=data)
+    )
+
+
+def _delete_contents(ctx: RequestContext, *conditions: Any) -> None:
+    ctx.db.execute(
+        delete(PublicContentCopy).where(
+            PublicContentCopy.municipality_id == ctx.municipality_id, *conditions
+        )
+    )
+
+
+def _copy_contents(ctx: RequestContext) -> None:
+    for module in _published_modules(ctx):
+        if module.public_content is not None:
+            _copy_content(ctx, module)
+
+
+def refresh_content(ctx: RequestContext, dashboard_key: str) -> None:
+    """Write again what a published dashboard shows, after its data changed. A dashboard with
+    `public_content` calls it in the transaction of every change to what it can show."""
+    if _site(ctx) is None:
+        return
+    _delete_contents(ctx, PublicContentCopy.dashboard_key == dashboard_key)
+    for module in _published_modules(ctx):
+        if module.key == dashboard_key:
+            _copy_content(ctx, module)
+    ctx.db.flush()
+
+
 def _selection(ctx: RequestContext) -> dict[str, frozenset[str]]:
     """The published indicators of each published dashboard."""
     chosen = set(ctx.db.scalars(select(PublishedIndicator.indicator_key)))
@@ -184,7 +252,7 @@ def _copy_report(ctx: RequestContext, settings: PublicSettings, report: MonthlyR
 def forget_dashboards(ctx: RequestContext, keep: set[str]) -> None:
     """Drop what was chosen to publish of every dashboard not in `keep`: one the operator
     disables must not come back on the public page by itself when it is enabled again."""
-    for model in (PublishedIndicator, PublishedDashboard):
+    for model in (PublishedIndicator, PublishedItem, PublishedDashboard):
         ctx.db.execute(delete(model).where(model.dashboard_key.not_in(keep)))
     ctx.db.flush()
 
@@ -209,6 +277,7 @@ def refresh_site(ctx: RequestContext, today: date) -> None:
     )
     db.flush()
     _copy_dashboards(ctx, settings, today)
+    _copy_contents(ctx)
     for report in db.scalars(
         select(MonthlyReport).where(
             MonthlyReport.published.is_(True), MonthlyReport.status == "closed"
@@ -225,6 +294,20 @@ def refresh_indicators(ctx: RequestContext, today: date) -> None:
     if settings is None or not settings.enabled or _site(ctx) is None:
         return
     _copy_dashboards(ctx, settings, today)
+    _delete_contents(ctx)
+    for module in _published_modules(ctx):
+        if module.public_content is None:
+            continue
+        # Somebody may have joined the registry with the name of something already published.
+        # Nobody is waiting for an answer here, so it is withdrawn instead of refused.
+        try:
+            _copy_content(ctx, module)
+        except ApiError:
+            logger.warning(
+                "What %s publishes in municipality %s was withdrawn: a text names a person.",
+                module.key,
+                ctx.municipality_id,
+            )
     ctx.db.flush()
 
 
@@ -253,22 +336,31 @@ def _has_document(text: str, dni: str) -> bool:
     return False
 
 
-def names_a_person(ctx: RequestContext, text: str) -> bool:
-    """Whether a text has a document number or the name of someone in the registry: their
-    last name next to any of their first names, in either order."""
-    if not text.strip():
+def names_anybody(ctx: RequestContext, texts: Iterable[str]) -> bool:
+    """Whether any of the texts has a document number or the name of someone in the registry:
+    their last name next to any of their first names, in either order."""
+    checked = {text: f" {_normalized(text)} " for text in texts if text.strip()}
+    if not checked:
         return False
-    words = f" {_normalized(text)} "
     for first_name, last_name, dni, cuil in ctx.db.execute(
         select(Person.first_name, Person.last_name, Person.dni, Person.cuil)
     ):
-        if any(document and _has_document(text, document) for document in (dni, cuil)):
-            return True
         last = _normalized(last_name)
-        for first in _normalized(first_name).split():
-            if f" {first} {last} " in words or f" {last} {first} " in words:
+        names = [
+            name
+            for first in _normalized(first_name).split()
+            for name in (f" {first} {last} ", f" {last} {first} ")
+        ]
+        for text, words in checked.items():
+            if any(document and _has_document(text, document) for document in (dni, cuil)):
+                return True
+            if any(name in words for name in names):
                 return True
     return False
+
+
+def names_a_person(ctx: RequestContext, text: str) -> bool:
+    return names_anybody(ctx, [text])
 
 
 def publish_report(ctx: RequestContext, report: MonthlyReport) -> None:

@@ -103,6 +103,7 @@ from gobernar360.platform.resident_notice_models import (
 from gobernar360.platform.snapshots import snapshot_municipality
 from gobernar360.platform.subjects import Subject, month_ref
 from gobernar360.platform.tenant_crud import create_entity
+from gobernar360.seed_budget import CHARGED_PROJECT, seed_budget
 from gobernar360.seed_complaints import seed_commune_complaints, seed_complaints
 
 DEMO_PASSWORD = "gobernar360-demo"
@@ -114,6 +115,7 @@ PROCEDURES = "procedures"
 COMPLAINTS = "complaints"
 CABINET = "cabinet"
 MAPS = "maps"
+BUDGET = "budget"
 
 # Status lights of the current month and the five before it, newest first.
 STATUS_LIGHTS = {
@@ -124,6 +126,7 @@ STATUS_LIGHTS = {
     PROCEDURES: ("yellow", "yellow", "red", "yellow", "green", "green"),
     COMPLAINTS: ("red", "yellow", "yellow", "red", "yellow", "green"),
     CABINET: ("green", "green", "yellow", "green", "yellow", "green"),
+    BUDGET: ("green", "yellow", "green", "green", "yellow", "green"),
 }
 # Dashboards whose lights were added to existing demo databases in one go.
 FIRST_LIT_DASHBOARDS = (PROJECTS, ENVIRONMENT, ECONOMIC, SOCIAL)
@@ -147,6 +150,9 @@ DEMO_TARGETS: dict[str, Callable[[Number], Number]] = {
     "social.interventions_year": lambda value: max(1, round(value * 0.7)),
     "procedures.online": lambda value: value + 2,
     "procedures.online_ratio": lambda value: 0.3,
+    "budget.committed_ratio": lambda value: 0.95,
+    "budget.collected_ratio": lambda value: 0.95,
+    "budget.exceeded_lines": lambda value: 0,
 }
 
 PROCEDURE_AREAS = (
@@ -1660,6 +1666,17 @@ def _seed_noetinger_procedures(municipality_id, today: date) -> None:
         _add_lights(db, municipality_id, PROCEDURES, today)
 
 
+def _seed_noetinger_budget(municipality_id, today: date) -> None:
+    """Last year's budget and this year's, with a project charged to one of its lines."""
+    with tenant_session(municipality_id) as db:
+        line = seed_budget(db, municipality_id, today)
+        # An older demo database may have renamed or deleted it.
+        project = db.scalar(select(Project).where(Project.name == CHARGED_PROJECT).limit(1))
+        if project is not None:
+            project.subject = Subject(BUDGET, "line", str(line.id))
+        _add_lights(db, municipality_id, BUDGET, today)
+
+
 def _past_value(definition: IndicatorDefinition, today_value: Number | None, months_ago: int):
     """A plausible value for a past month: a slow improvement up to today, with some wobble."""
     if today_value is None:
@@ -2177,6 +2194,8 @@ def _seed_newer_dashboards(today: date) -> bool:
         _seed_newer_dashboard(CABINET, _seed_noetinger_cabinet, today),
         _seed_noetinger_commitments(today),
         _enable_noetinger_maps(),
+        # After the projects: one of them is charged to one of its lines.
+        _seed_newer_dashboard(BUDGET, _seed_noetinger_budget, today),
         # Last: it records what every dashboard above holds.
         _seed_noetinger_history(today),
         # From that history.

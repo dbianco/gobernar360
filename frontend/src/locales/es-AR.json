@@ -124,7 +124,18 @@
     "cuil_exists": "Otra persona ya tiene ese CUIL.",
     "cuil_dni_mismatch": "El CUIL no corresponde a ese DNI.",
     "cidi_not_ready": "Para usar CiDi falta completar la adhesión o los datos de la conexión.",
-    "secrets_key_missing": "Esta instalación no puede guardar claves: quien opera la plataforma tiene que configurar GOBERNAR360_SECRETS_KEY."
+    "secrets_key_missing": "Esta instalación no puede guardar claves: quien opera la plataforma tiene que configurar GOBERNAR360_SECRETS_KEY.",
+    "published_personal_data": "Algo de lo que se publica nombra a una persona o un número de documento del padrón. Cambiá ese texto o dejá de publicarlo.",
+    "import_file_old_excel": "El archivo está en el formato viejo de Excel (.xls). Guardalo como .xlsx o .csv y volvé a cargarlo.",
+    "import_file_not_a_spreadsheet": "El archivo no es una planilla. Tiene que ser .xlsx o .csv.",
+    "import_file_empty": "El archivo no tiene filas.",
+    "import_file_too_large": "El archivo es demasiado grande: el máximo es 5 MB.",
+    "import_file_too_many_rows": "El archivo tiene demasiadas filas: el máximo es 10.000. Cargalo en partes.",
+    "import_file_too_many_columns": "El archivo tiene demasiadas columnas: el máximo es 200.",
+    "import_finished": "Ese archivo ya se cargó, se deshizo o se descartó.",
+    "import_not_ready": "El archivo no tiene nada para cargar.",
+    "import_outdated": "Los datos cambiaron desde que se revisó el archivo. Se revisó de nuevo: mirá el resultado antes de cargarlo.",
+    "import_changed": "No se puede deshacer: algo de lo que cargó el archivo se cambió, se eliminó o se usó después."
   },
   "login": {
     "title": "Ingresar a la plataforma",
@@ -231,7 +242,11 @@
       "procedures.cidi": "Trámites con ingreso por CiDi",
       "procedures.cidi_ratio": "Proporción de trámites en línea que usan CiDi",
       "procedures.digital": "Trámites 100 % digitales",
-      "procedures.digital_ratio": "Proporción de trámites 100 % digitales"
+      "procedures.digital_ratio": "Proporción de trámites 100 % digitales",
+      "budget.committed_ratio": "Presupuesto comprometido",
+      "budget.paid_ratio": "Presupuesto pagado",
+      "budget.collected_ratio": "Recursos recaudados",
+      "budget.exceeded_lines": "Partidas excedidas"
     },
     "descriptions": {
       "projects.active": "Proyectos de la gestión más reciente que no están finalizados: sin iniciar, en implementación o retrasados.",
@@ -270,7 +285,11 @@
       "procedures.cidi": "Trámites vigentes en los que se ingresa con la cuenta provincial Ciudadano Digital (CiDi).",
       "procedures.cidi_ratio": "De los trámites vigentes que se pueden hacer en línea, la parte en la que se ingresa con CiDi.",
       "procedures.digital": "Trámites vigentes que se pueden iniciar en línea, tienen dirección web y no piden ningún requisito obligatorio en papel.",
-      "procedures.digital_ratio": "De todos los trámites vigentes, la parte que se puede hacer por completo desde la casa."
+      "procedures.digital_ratio": "De todos los trámites vigentes, la parte que se puede hacer por completo desde la casa.",
+      "budget.committed_ratio": "Lo comprometido en lo que va del año sobre el presupuesto vigente de gastos (lo aprobado más sus modificaciones).",
+      "budget.paid_ratio": "Lo pagado en lo que va del año sobre el presupuesto vigente de gastos.",
+      "budget.collected_ratio": "Lo recaudado en lo que va del año sobre los recursos estimados para todo el año.",
+      "budget.exceeded_lines": "Partidas de gastos que comprometieron más de lo que tienen."
     },
     "lights": "Estado de los tableros",
     "combined": {
@@ -369,7 +388,9 @@
       "manualProgressHint": "Se usa mientras el proyecto no tenga hitos.",
       "sdgs": "Objetivos de Desarrollo Sostenible",
       "choose": "Seleccionar…",
-      "unassigned": "Sin asignar"
+      "unassigned": "Sin asignar",
+      "budgetLine": "Partida del presupuesto",
+      "budgetLineHint": "De dónde sale la plata del proyecto."
     },
     "detail": {
       "back": "Volver a proyectos",
@@ -1879,7 +1900,7 @@
   },
   "publication": {
     "title": "Página pública",
-    "intro": "Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador. Los informes se publican desde Informes.",
+    "intro": "Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.",
     "pageSection": "La página",
     "enabled": "Página pública activa",
     "slug": "Dirección",
@@ -1894,7 +1915,8 @@
     "dashboardHint": "Sus semáforos de los últimos 12 meses.",
     "indicator": "Publicar {{name}}",
     "notAggregate": "No es un indicador agregado: no se puede publicar.",
-    "needsPage": "Activá la página para que se vea lo que elegís."
+    "needsPage": "Activá la página para que se vea lo que elegís.",
+    "groupNeedsChoice": "Para que se vea algo hay que elegir al menos una opción de cada grupo."
   },
   "public": {
     "subtitle": "Transparencia de la gestión",
@@ -1911,7 +1933,47 @@
     "note": "Los datos son agregados. Las cantidades de 1 a {{last}} se muestran como «menos de {{count}}».",
     "notFoundTitle": "Esta página no existe",
     "notFoundBody": "Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta.",
-    "poweredBy": "Publicado con gobernar360."
+    "poweredBy": "Publicado con gobernar360.",
+    "contents": {
+      "budget": {
+        "title": "Presupuesto",
+        "year": "Año",
+        "ordinance": "Aprobado por {{ordinance}}.",
+        "partial": "Incluye solo las áreas que el municipio publica: no es el presupuesto entero.",
+        "citizen": "¿A dónde va la plata?",
+        "citizenIntro": "De cada {{hundred}} del presupuesto aprobado para {{year}}:",
+        "citizenIntroPartial": "De cada {{hundred}} aprobados para las áreas publicadas en {{year}}:",
+        "goes_one": "{{amount}} va a {{area}}",
+        "goes_other": "{{amount}} van a {{area}}",
+        "goesLess": "menos de {{amount}} va a {{area}}",
+        "approved": "Presupuesto aprobado por área",
+        "area": "Área",
+        "amount": "Aprobado",
+        "total": "Total",
+        "share": "Del total",
+        "execution": "Cómo se va gastando",
+        "executionIntro": "Comprometido es lo que el municipio ya decidió gastar; pagado, lo que ya salió de la caja. Datos cargados hasta {{month}}.",
+        "quarters": "Por trimestre",
+        "quarter": "Trimestre",
+        "quarterNames": {
+          "1": "Enero a marzo",
+          "2": "Abril a junio",
+          "3": "Julio a septiembre",
+          "4": "Octubre a diciembre"
+        },
+        "untilMonth": "{{quarter}} (cargado hasta {{month}})",
+        "committed": "Comprometido",
+        "paid": "Pagado",
+        "toDate": "Comprometido en el año (%)",
+        "paidToDate": "Pagado en el año (%)",
+        "byArea": "Por área, en lo que va del año",
+        "current": "Presupuesto vigente",
+        "committedRatio": "Comprometido (%)",
+        "paidRatio": "Pagado (%)",
+        "currentNote": "El presupuesto vigente es el aprobado más los cambios hechos durante el año.",
+        "totalPartial": "Total de las áreas publicadas"
+      }
+    }
   },
   "complaints": {
     "title": "Reclamos",
@@ -2265,6 +2327,9 @@
       "record": "registro",
       "projects": {
         "project": "proyecto"
+      },
+      "budget": {
+        "line": "partida"
       }
     },
     "restricted": {
@@ -2272,6 +2337,9 @@
       "record": "Un registro de un tablero al que no tenés acceso",
       "projects": {
         "project": "Un proyecto al que no tenés acceso"
+      },
+      "budget": {
+        "line": "Una partida del presupuesto al que no tenés acceso"
       }
     },
     "deleted": {
@@ -2279,6 +2347,9 @@
       "record": "Un registro que ya no existe",
       "projects": {
         "project": "Un proyecto que ya no existe"
+      },
+      "budget": {
+        "line": "Una partida que ya no existe"
       }
     }
   },
@@ -2953,6 +3024,7 @@
           "Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.",
           "Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.",
           "Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.",
+          "Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.",
           "En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna."
         ]
       },
@@ -2984,6 +3056,19 @@
           "Tocá un elemento del mapa para ver sus datos. De cada capa se guardan solo los datos que sirven para leer el mapa: los de personas y los de contacto de comercios se descartan al llegar.",
           "Vistas guardadas: guardan con un nombre el mapa de fondo, las zonas, las capas y el lugar del mapa, y cada una tiene su enlace. Son privadas: solo las ve quien las guardó, salvo que active \"Compartir con el municipio\"; entonces las ven y las abren todos los que tienen acceso a Mapas. Quien no tiene acceso a Mapas no puede abrir el enlace, aunque la vista esté compartida.",
           "\"Descargar imagen\" baja una imagen PNG del mapa tal como se ve, con el nombre del municipio, el de la vista y la fecha. Si el mapa de fondo no permite guardarlo como imagen, se ofrece bajarla sin el fondo."
+        ]
+      },
+      "budget": {
+        "title": "El tablero Presupuesto",
+        "body": [
+          "Muestra el presupuesto del municipio de cada año y cómo se va ejecutando: cuánto hay, cuánto se comprometió, cuánto se pagó y cuánto queda, en total, por área y por mes. También los recursos: cuánto se esperaba recaudar y cuánto entró.",
+          "Antes de cargar nada, quien administra el tablero arma en \"Parámetros\" cómo clasifica el municipio su presupuesto (áreas, programas, finalidad, objeto del gasto, fuente). Puede empezar con las clasificaciones más usadas y cambiarlas.",
+          "En \"Cargar archivos\" se suben las planillas del municipio: una con las partidas aprobadas del año y otra con la ejecución de cada mes. Cada una tiene su planilla modelo, pero no hace falta usarla: se puede subir la propia y decir qué columna es cada dato.",
+          "Antes de cargar se ve qué pasaría con cada fila y los totales para comparar con el papel. Las filas con problemas se rechazan con su motivo y se pueden descargar para corregirlas. Cargar dos veces el mismo archivo no duplica nada, y una carga se puede deshacer mientras nadie haya cambiado después lo que trajo.",
+          "Si los importes de la planilla son acumulados desde enero, elegí esa opción al cargarla: la plataforma guarda lo de cada mes.",
+          "Las modificaciones del año (aumentos y recortes) se cargan en la ficha de cada partida, con su fecha y la norma que las decidió. El presupuesto vigente es lo aprobado más esas modificaciones.",
+          "Un proyecto puede decir de qué partida sale su plata: se elige al editar el proyecto, si tenés acceso a los dos tableros.",
+          "En \"Página pública\" quien administra el municipio elige qué se publica del presupuesto: los años, las áreas y qué se muestra de ellas (el presupuesto ciudadano, lo aprobado por área y la ejecución por trimestre). Lo que no se elige no aparece, ni se puede deducir de un total."
         ]
       },
       "notifications": {
@@ -3030,5 +3115,325 @@
         "audience": "operator"
       }
     }
+  },
+  "budget": {
+    "title": "Presupuesto",
+    "tabs": {
+      "summary": "Resumen",
+      "lines": "Partidas",
+      "load": "Cargar archivos",
+      "parameters": "Parámetros"
+    },
+    "kinds": {
+      "expense": "Gastos",
+      "resource": "Recursos"
+    },
+    "kind": {
+      "expense": "Gasto",
+      "resource": "Recurso"
+    },
+    "phases": {
+      "committed": "Comprometido",
+      "paid": "Pagado",
+      "estimated": "Estimado",
+      "collected": "Recaudado"
+    },
+    "concepts": {
+      "administrative": "Quién gasta (áreas)",
+      "programme": "Programa",
+      "functional": "Finalidad o función",
+      "object": "Objeto del gasto",
+      "economic": "Carácter económico",
+      "funding": "Fuente de financiamiento",
+      "revenue": "Origen del recurso",
+      "other": "Otra"
+    },
+    "appliesTo": {
+      "expense": "Gastos",
+      "resource": "Recursos",
+      "both": "Gastos y recursos"
+    },
+    "cofog": {
+      "01": "01 Servicios públicos generales",
+      "02": "02 Defensa",
+      "03": "03 Orden público y seguridad",
+      "04": "04 Asuntos económicos",
+      "05": "05 Protección del medio ambiente",
+      "06": "06 Vivienda y servicios comunitarios",
+      "07": "07 Salud",
+      "08": "08 Actividades recreativas, cultura y religión",
+      "09": "09 Educación",
+      "10": "10 Protección social"
+    },
+    "summary": {
+      "emptyTitle": "Todavía no hay un presupuesto cargado",
+      "goToLoad": "Cargar el presupuesto desde una planilla",
+      "emptyViewerBody": "Cuando alguien con nivel de carga lo agregue, lo vas a ver acá.",
+      "budget": "Presupuesto",
+      "through": "Hasta",
+      "notLoaded": "Sin ejecución cargada",
+      "downloadLines": "Descargar partidas (CSV)",
+      "downloadPackage": "Descargar como paquete de datos (ZIP)",
+      "expenses": "Gastos",
+      "resources": "Recursos",
+      "current": "Presupuesto vigente",
+      "currentHint": "{{approved}} aprobado, {{modifications}} en modificaciones",
+      "currentUnchanged": "Sin modificaciones desde que se aprobó",
+      "committed": "Comprometido",
+      "paid": "Pagado",
+      "available": "Queda por comprometer",
+      "ofCurrent": "{{ratio}} del vigente",
+      "exceeded_one": "{{count}} partida se pasó de lo que tiene",
+      "exceeded_other": "{{count}} partidas se pasaron de lo que tienen",
+      "noneExceeded": "Ninguna partida se pasó de lo que tiene",
+      "estimated": "Estimado para el año",
+      "collected": "Recaudado",
+      "pending": "Queda por recaudar",
+      "ofEstimated": "{{ratio}} de lo estimado",
+      "byArea": "Gastos por área",
+      "noAreas": "Para ver los gastos por área, agregá en Parámetros una clasificación de quién gasta.",
+      "months": "Gastos por mes",
+      "resourceMonths": "Recursos por mes",
+      "breakdown": "Otras formas de verlo",
+      "classification": "Clasificación",
+      "show": "Mostrar"
+    },
+    "figures": {
+      "name": "Nombre",
+      "without": "Sin clasificar",
+      "withoutArea": "Sin área",
+      "lines_one": "{{count}} partida",
+      "lines_other": "{{count}} partidas",
+      "current": "Vigente",
+      "estimated": "Estimado",
+      "committed": "Comprometido",
+      "collected": "Recaudado",
+      "paid": "Pagado",
+      "available": "Queda",
+      "ratio": "Ejecución",
+      "paidRatio": "Pagado (%)",
+      "total": "Total"
+    },
+    "chart": {
+      "month": "Mes"
+    },
+    "list": {
+      "searchHint": "Código o nombre de la partida",
+      "kind": "Tipo",
+      "allKinds": "Gastos y recursos",
+      "area": "Área",
+      "allAreas": "Todas las áreas",
+      "create": "Agregar partida",
+      "createTitle": "Nueva partida",
+      "empty": "No hay partidas que coincidan.",
+      "noLines": "Este presupuesto todavía no tiene partidas.",
+      "code": "Código",
+      "name": "Partida",
+      "newBudget": "Nuevo presupuesto",
+      "editBudget": "Datos del presupuesto",
+      "deleteBudget": "Eliminar presupuesto",
+      "deleteBudgetConfirm": "Se elimina el presupuesto {{year}} entero: sus partidas, sus modificaciones y su ejecución. No se puede deshacer.",
+      "ordinance": "Aprobado por {{ordinance}}",
+      "exceeded": "Excedida"
+    },
+    "budgetForm": {
+      "year": "Año",
+      "currency": "Moneda",
+      "currencyHint": "Código de tres letras: ARS para pesos.",
+      "ordinance": "Ordenanza que lo aprobó",
+      "ordinanceHint": "Por ejemplo, Ordenanza 45/2025. Se ve en la página pública si publicás el presupuesto."
+    },
+    "lineForm": {
+      "kind": "Tipo",
+      "code": "Código",
+      "name": "Nombre",
+      "approved": "Importe aprobado",
+      "estimated": "Importe estimado para el año",
+      "none": "Sin clasificar",
+      "editTitle": "Editar partida"
+    },
+    "line": {
+      "back": "Volver a las partidas",
+      "of": "Presupuesto {{year}}",
+      "deleteConfirm": "Se elimina la partida {{name}}.",
+      "approved": "Aprobado",
+      "estimatedYear": "Estimado para el año",
+      "months": "Ejecución mensual",
+      "monthsHint": "Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.",
+      "editMonth": "Editar {{month}}",
+      "month": "Mes",
+      "phaseOf": "{{phase}} de {{month}}",
+      "modifications": "Modificaciones",
+      "modificationsHint": "Aumentos y recortes desde que se aprobó el presupuesto.",
+      "noModifications": "No tuvo modificaciones.",
+      "addModification": "Agregar modificación",
+      "editModification": "Editar modificación",
+      "date": "Fecha",
+      "amount": "Importe",
+      "amountHint": "Con signo menos si es un recorte.",
+      "reference": "Ordenanza o decreto",
+      "editModificationNamed": "Editar la modificación del {{date}}",
+      "deleteModificationNamed": "Eliminar la modificación del {{date}}"
+    },
+    "parameters": {
+      "classifications": "Cómo se clasifica el presupuesto",
+      "classificationsHint": "Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.",
+      "empty": "Todavía no hay clasificaciones. Podés empezar con las más usadas, según el modelo nacional, y cambiarlas después.",
+      "useModel": "Empezar con las más usadas",
+      "add": "Agregar clasificación",
+      "edit": "Editar clasificación",
+      "editNamed": "Editar {{name}}",
+      "deleteNamed": "Eliminar {{name}}",
+      "name": "Nombre",
+      "concept": "Qué representa",
+      "conceptHint": "Sirve para comparar y exportar, la llame como la llame el municipio.",
+      "level": "Nivel",
+      "levelHint": "1 es el más general. Por ejemplo, la finalidad es 1 y la función es 2.",
+      "appliesTo": "Se usa para",
+      "entries_one": "{{count}} entrada",
+      "entries_other": "{{count}} entradas",
+      "entriesOf": "Entradas de {{name}}",
+      "noEntries": "No tiene entradas. También se agregan solas al cargar una planilla.",
+      "addEntry": "Agregar entrada",
+      "addEntryTo": "Agregar a {{name}}",
+      "editEntry": "Editar entrada",
+      "code": "Código",
+      "description": "En palabras simples",
+      "descriptionHint": "Qué hace, para los vecinos. Se ve en el presupuesto ciudadano si publicás el área. No nombres personas.",
+      "cofog": "Función internacional (COFOG)",
+      "cofogHint": "Para comparar con otros municipios y países.",
+      "noCofog": "Sin indicar",
+      "searchHint": "Código o nombre"
+    },
+    "help": {
+      "figures": {
+        "name": "Entrada de la clasificación. Las áreas abren sus partidas.",
+        "current": "Lo aprobado más las modificaciones hasta el mes elegido.",
+        "estimated": "Lo que se espera recaudar en todo el año, con sus modificaciones.",
+        "committed": "Lo que ya se decidió gastar y se comprometió con alguien, acumulado del año.",
+        "collected": "Lo que ingresó, acumulado del año.",
+        "ratio": "Lo comprometido (o recaudado) sobre el total del año.",
+        "paid": "Lo que efectivamente se pagó, acumulado del año.",
+        "paidRatio": "Lo pagado sobre el presupuesto vigente.",
+        "available": "Lo que falta comprometer o recaudar. En rojo si ya se pasó."
+      },
+      "chart": {
+        "month": "Mes del año.",
+        "amount": "Lo de ese mes, no lo acumulado."
+      },
+      "list": {
+        "code": "Código de la partida en el presupuesto del municipio. Abre su ficha.",
+        "name": "Nombre de la partida.",
+        "kind": "Gasto o recurso.",
+        "area": "Área que gasta. Los recursos no tienen."
+      },
+      "line": {
+        "month": "Mes del año.",
+        "phase": "Lo de ese mes, no lo acumulado.",
+        "date": "Desde cuándo rige.",
+        "amount": "Cuánto suma o, con signo menos, cuánto resta a la partida.",
+        "reference": "Norma que la decidió."
+      },
+      "entries": {
+        "code": "Código en el clasificador del municipio.",
+        "name": "Nombre de la entrada.",
+        "description": "Qué hace, en palabras simples: se ve en el presupuesto ciudadano.",
+        "cofog": "División de la clasificación internacional de funciones del gobierno."
+      }
+    }
+  },
+  "imports": {
+    "title": "Cargar desde una planilla",
+    "intro": "Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.",
+    "none": "Con tu nivel de acceso no podés cargar archivos.",
+    "template": "Descargar planilla modelo",
+    "templateOf": "Descargar planilla modelo: {{name}}",
+    "file": "Archivo de {{name}}",
+    "choose": "Elegir archivo…",
+    "upload": "Revisar",
+    "uploadNamed": "Revisar archivo de {{name}}",
+    "reading": "Cómo leer el archivo",
+    "sheet": "Hoja",
+    "headerRow": "Fila de los títulos",
+    "columns": "Qué columna es cada dato",
+    "field": "Dato",
+    "column": "Columna",
+    "sample": "Ejemplos",
+    "notInFile": "No está en el archivo",
+    "columnOf": "Columna de {{field}}",
+    "requiredMark": "obligatorio",
+    "remember": "Recordar estas columnas",
+    "rememberHint": "La próxima planilla con los mismos títulos las trae elegidas.",
+    "rememberName": "Nombre para recordarlas",
+    "remembered": "Se recordaron las columnas.",
+    "templates": "Columnas recordadas:",
+    "forgetNamed": "Olvidar las columnas de {{name}}",
+    "missing": "Falta elegir la columna de: {{fields}}.",
+    "result": "Qué pasaría al cargarlo",
+    "counts": {
+      "created": "Nuevas",
+      "updated": "Cambian",
+      "skipped": "Sin cambios",
+      "rejected": "Rechazadas"
+    },
+    "totals": "Compará estos totales con los de tu papel:",
+    "filter": "Ver",
+    "allRows": "Todas las filas",
+    "line": "Fila",
+    "row": "Qué es",
+    "action": "Resultado",
+    "problem": "Motivo",
+    "actions": {
+      "created": "Nueva",
+      "updated": "Cambia",
+      "skipped": "Sin cambios",
+      "rejected": "Rechazada"
+    },
+    "fieldProblem": "{{field}}: {{message}}",
+    "noRows": "No hay filas así.",
+    "downloadRejected": "Descargar las rechazadas para corregirlas",
+    "apply_one": "Cargar {{count}} fila",
+    "apply_other": "Cargar {{count}} filas",
+    "applyPartial_one": "{{count}} fila rechazada no se va a cargar. Podés corregirla y cargar el archivo de nuevo.",
+    "applyPartial_other": "{{count}} filas rechazadas no se van a cargar. Podés corregirlas y cargar el archivo de nuevo.",
+    "nothing": "No hay nada nuevo para cargar.",
+    "applied": "Listo: se cargó {{file}}.",
+    "discard": "Descartar",
+    "discardConfirm": "Se descarta {{file}}. No se carga nada.",
+    "history": "Archivos cargados",
+    "noHistory": "Todavía no se cargó ningún archivo.",
+    "kind": "Contenido",
+    "author": "Quién",
+    "date": "Cuándo",
+    "state": "Estado",
+    "statuses": {
+      "draft": "Sin terminar",
+      "applied": "Cargado",
+      "undone": "Deshecho"
+    },
+    "summary": "{{created}} nuevas, {{updated}} cambiadas, {{rejected}} rechazadas",
+    "resume": "Seguir",
+    "resumeNamed": "Seguir con {{file}}",
+    "undo": "Deshacer",
+    "undoNamed": "Deshacer {{file}}",
+    "undoConfirm": "Se quita todo lo que cargó {{file}} y lo que cambió vuelve a como estaba.",
+    "help": {
+      "field": "Dato que se puede cargar.",
+      "column": "Columna del archivo donde está.",
+      "sample": "Lo que dicen las primeras filas.",
+      "line": "Número de fila en la planilla.",
+      "row": "Código y nombre, para reconocerla.",
+      "action": "Qué pasa con la fila.",
+      "problem": "Por qué no se puede cargar.",
+      "file": "Nombre del archivo y qué contenía.",
+      "author": "Quién lo subió.",
+      "date": "Cuándo se cargó o, si no se cargó, cuándo se subió.",
+      "result": "Qué pasó con sus filas.",
+      "state": "Deshecho: se quitó todo lo que había cargado."
+    },
+    "outcome": "Filas",
+    "otherKind": "Este archivo parece ser de «{{kind}}»",
+    "otherKindHint": "Lo subiste como «{{kind}}», y por eso no se reconocen sus datos.",
+    "readAs": "Revisarlo como {{kind}}"
   }
 }

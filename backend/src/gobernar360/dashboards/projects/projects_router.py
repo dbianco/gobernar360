@@ -48,8 +48,10 @@ from gobernar360.dashboards.projects.schemas import (
     ProjectPatch,
 )
 from gobernar360.dashboards.projects.sdgs import SDG_NUMBERS
+from gobernar360.platform import subjects
 from gobernar360.platform.access import RequestContext
 from gobernar360.platform.clock import Today
+from gobernar360.platform.subjects import Subject, SubjectIn, SubjectOut
 from gobernar360.platform.tenant_crud import (
     create_entity,
     delete_entity,
@@ -89,7 +91,19 @@ def _ref(entity: Any) -> NamedRef | None:
     return NamedRef.model_validate(entity) if entity is not None else None
 
 
-def project_out(project: Project, today: date) -> ProjectOut:
+def projects_out(ctx: RequestContext, projects: list[Project], today: date) -> list[ProjectOut]:
+    """The projects as the member may see them: what they are charged to is another
+    dashboard's, and only whoever has that one knows what it is."""
+    seen = subjects.present(ctx, [project.subject for project in projects])
+    return [_project_out(project, seen.get(project.subject), today) for project in projects]
+
+
+def project_out(ctx: RequestContext, project: Project, today: date) -> ProjectOut:
+    [out] = projects_out(ctx, [project], today)
+    return out
+
+
+def _project_out(project: Project, budget_line: SubjectOut | None, today: date) -> ProjectOut:
     return ProjectOut(
         id=project.id,
         term_id=project.term_id,
@@ -106,6 +120,7 @@ def project_out(project: Project, today: date) -> ProjectOut:
         end_date=project.end_date,
         planned_budget=project.planned_budget,
         executed_budget=project.executed_budget,
+        budget_line=budget_line,
         status=project.status,
         effective_status=project_effective_status(project, today),
         progress=project_progress(project),
@@ -144,6 +159,11 @@ def _set_sdgs(ctx: RequestContext, project: Project, numbers: list[int]) -> None
         ProjectSdg(municipality_id=ctx.municipality_id, sdg_number=number)
         for number in sorted(wanted - {sdg.sdg_number for sdg in project.sdgs})
     ]
+
+
+def _budget_line(ctx: RequestContext, sent: SubjectIn | None, today: date) -> Subject | None:
+    """What a project is charged to, through the contract of linkable subjects."""
+    return sent and subjects.resolve(ctx, sent, today, "budget_line", funds=True)
 
 
 PROJECT_COLUMNS = (
@@ -209,23 +229,24 @@ def list_projects(
     projects = query_projects(
         ctx, today, term_id, year, axis_id, department_id, owner_id, priority, status
     )
-    return [project_out(project, today) for project in projects]
+    return projects_out(ctx, projects, today)
 
 
 @router.post("/projects", status_code=201)
 def create_project(payload: ProjectIn, ctx: Editor, today: Today) -> ProjectOut:
-    fields = payload.model_dump(exclude={"sdgs"})
+    fields = payload.model_dump(exclude={"sdgs", "budget_line"})
     _validate_project(ctx, fields)
     project = Project(**fields)
+    project.subject = _budget_line(ctx, payload.budget_line, today)
     _set_sdgs(ctx, project, payload.sdgs)
     create_entity(ctx, project, payload.model_dump())
     ctx.db.refresh(project)
-    return project_out(project, today)
+    return project_out(ctx, project, today)
 
 
 @router.get("/projects/{project_id}")
 def get_project(project_id: uuid.UUID, ctx: Viewer, today: Today) -> ProjectOut:
-    return project_out(get_or_404(ctx, Project, project_id), today)
+    return project_out(ctx, get_or_404(ctx, Project, project_id), today)
 
 
 @router.patch("/projects/{project_id}")
@@ -235,13 +256,17 @@ def update_project(
     project = get_or_404(ctx, Project, project_id)
     changes = payload.model_dump(exclude_unset=True)
     sdgs = changes.pop("sdgs", None)
+    # Left out of the request, it stays: whoever cannot see the budget edits the rest.
+    if "budget_line" in changes:
+        del changes["budget_line"]
+        changes["subject"] = _budget_line(ctx, payload.budget_line, today)
     merged = {column: getattr(project, column) for column in PROJECT_COLUMNS} | changes
     _validate_project(ctx, merged)
     if sdgs is not None:
         _set_sdgs(ctx, project, sdgs)
     update_entity(ctx, project, changes)
     ctx.db.refresh(project)
-    return project_out(project, today)
+    return project_out(ctx, project, today)
 
 
 @router.delete("/projects/{project_id}", status_code=204)

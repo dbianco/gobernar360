@@ -29,6 +29,39 @@ export interface PublicIndicator {
   series: PublicPoint[]
 }
 
+/** An area's expenses of the year up to a month. Amounts are decimals as text. */
+export interface PublicExecution {
+  current: string
+  committed: string
+  paid: string
+  committed_ratio: number | null
+  paid_ratio: number | null
+}
+
+/** What is published of the budget of a year: only the views the municipality chose. */
+export interface PublicBudget {
+  year: number
+  currency: string
+  ordinance: string
+  /** Whether the areas shown are the whole budget. */
+  complete: boolean
+  /** Whole units of every 100 that go to each area. */
+  citizen?: { name: string; description: string; share: number }[]
+  approved?: { total: string; areas: { name: string; approved: string }[] }
+  execution?: {
+    /** The last month loaded. */
+    through: number
+    quarters: {
+      quarter: number
+      through: number
+      committed: string
+      paid: string
+      to_date: PublicExecution
+    }[]
+    areas: ({ name: string } & PublicExecution)[]
+  }
+}
+
 export interface PublicSite {
   slug: string
   name: string
@@ -41,5 +74,7 @@ export interface PublicSite {
     lights: { year: number; month: number; color: StatusColor }[]
   }[]
   indicators: PublicIndicator[]
+  /** What each dashboard shows besides lights and indicators. */
+  contents: { budget?: { budgets: PublicBudget[] } }
   reports: { year: number; month: number; version: number; closed_at: string }[]
 }

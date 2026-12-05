@@ -1,0 +1,1104 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`adds a modification with its date and the act that decided it > screen at the end 1`] = `
+"Volver a las partidas
+1.01 · Pavimento
+Presupuesto 2026
+Gasto
+Editar
+Eliminar
+Área
+01 Obras
+Función
+3.9 Servicios urbanos
+Aprobado
+$ 1.000,00
+Vigente
+$ 1.200,00
+Comprometido
+$ 600,00
+50 %
+Queda por comprometer
+$ 600,00
+[Ejecución mensual]
+Ejecución mensual
+Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+$ 600,25
+$ 300,00
+[Editar enero]
+Editar
+Febrero
+—
+—
+[Editar febrero]
+Editar
+Marzo
+—
+—
+[Editar marzo]
+Editar
+Abril
+—
+—
+[Editar abril]
+Editar
+Mayo
+—
+—
+[Editar mayo]
+Editar
+Junio
+—
+—
+[Editar junio]
+Editar
+Julio
+—
+—
+[Editar julio]
+Editar
+Agosto
+—
+—
+[Editar agosto]
+Editar
+Septiembre
+—
+—
+[Editar septiembre]
+Editar
+Octubre
+—
+—
+[Editar octubre]
+Editar
+Noviembre
+—
+—
+[Editar noviembre]
+Editar
+Diciembre
+—
+—
+[Editar diciembre]
+Editar
+[Modificaciones]
+Modificaciones
+Agregar modificación
+Aumentos y recortes desde que se aprobó el presupuesto.
+Fecha
+[Qué significa Fecha]
+Desde cuándo rige.
+Importe
+[Qué significa Importe]
+Cuánto suma o, con signo menos, cuánto resta a la partida.
+Ordenanza o decreto
+[Qué significa Ordenanza o decreto]
+Norma que la decidió.
+15/04/2026
+$ 200,00
+Decreto 31
+[Editar la modificación del 15/04/2026]
+Editar
+[Eliminar la modificación del 15/04/2026]
+Eliminar
+02/05/2026
+-$ 20,50
+—
+[Editar la modificación del 02/05/2026]
+Editar
+[Eliminar la modificación del 02/05/2026]
+Eliminar"
+`;
+
+exports[`adds a modification with its date and the act that decided it > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`corrects a modification, and says why it could not > screen at the end 1`] = `
+"Volver a las partidas
+1.01 · Pavimento
+Presupuesto 2026
+Gasto
+Editar
+Eliminar
+Área
+01 Obras
+Función
+3.9 Servicios urbanos
+Aprobado
+$ 1.000,00
+Vigente
+$ 1.200,00
+Comprometido
+$ 600,00
+50 %
+Queda por comprometer
+$ 600,00
+[Ejecución mensual]
+Ejecución mensual
+Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+$ 600,25
+$ 300,00
+[Editar enero]
+Editar
+Febrero
+—
+—
+[Editar febrero]
+Editar
+Marzo
+—
+—
+[Editar marzo]
+Editar
+Abril
+—
+—
+[Editar abril]
+Editar
+Mayo
+—
+—
+[Editar mayo]
+Editar
+Junio
+—
+—
+[Editar junio]
+Editar
+Julio
+—
+—
+[Editar julio]
+Editar
+Agosto
+—
+—
+[Editar agosto]
+Editar
+Septiembre
+—
+—
+[Editar septiembre]
+Editar
+Octubre
+—
+—
+[Editar octubre]
+Editar
+Noviembre
+—
+—
+[Editar noviembre]
+Editar
+Diciembre
+—
+—
+[Editar diciembre]
+Editar
+[Modificaciones]
+Modificaciones
+Agregar modificación
+Aumentos y recortes desde que se aprobó el presupuesto.
+Fecha
+[Qué significa Fecha]
+Desde cuándo rige.
+Importe
+[Qué significa Importe]
+Cuánto suma o, con signo menos, cuánto resta a la partida.
+Ordenanza o decreto
+[Qué significa Ordenanza o decreto]
+Norma que la decidió.
+15/04/2026
+$ 200,00
+Decreto 31
+[Editar la modificación del 15/04/2026]
+Editar
+[Eliminar la modificación del 15/04/2026]
+Eliminar
+02/05/2026
+-$ 20,50
+—
+[Editar la modificación del 02/05/2026]
+Editar
+[Eliminar la modificación del 02/05/2026]
+Eliminar"
+`;
+
+exports[`corrects a modification, and says why it could not > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`deletes a modification after asking > screen at the end 1`] = `
+"Volver a las partidas
+1.01 · Pavimento
+Presupuesto 2026
+Gasto
+Editar
+Eliminar
+Área
+01 Obras
+Función
+3.9 Servicios urbanos
+Aprobado
+$ 1.000,00
+Vigente
+$ 1.200,00
+Comprometido
+$ 600,00
+50 %
+Queda por comprometer
+$ 600,00
+[Ejecución mensual]
+Ejecución mensual
+Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+$ 600,25
+$ 300,00
+[Editar enero]
+Editar
+Febrero
+—
+—
+[Editar febrero]
+Editar
+Marzo
+—
+—
+[Editar marzo]
+Editar
+Abril
+—
+—
+[Editar abril]
+Editar
+Mayo
+—
+—
+[Editar mayo]
+Editar
+Junio
+—
+—
+[Editar junio]
+Editar
+Julio
+—
+—
+[Editar julio]
+Editar
+Agosto
+—
+—
+[Editar agosto]
+Editar
+Septiembre
+—
+—
+[Editar septiembre]
+Editar
+Octubre
+—
+—
+[Editar octubre]
+Editar
+Noviembre
+—
+—
+[Editar noviembre]
+Editar
+Diciembre
+—
+—
+[Editar diciembre]
+Editar
+[Modificaciones]
+Modificaciones
+Agregar modificación
+Aumentos y recortes desde que se aprobó el presupuesto.
+No tenés permiso para realizar esta acción.
+Fecha
+[Qué significa Fecha]
+Desde cuándo rige.
+Importe
+[Qué significa Importe]
+Cuánto suma o, con signo menos, cuánto resta a la partida.
+Ordenanza o decreto
+[Qué significa Ordenanza o decreto]
+Norma que la decidió.
+15/04/2026
+$ 200,00
+Decreto 31
+[Editar la modificación del 15/04/2026]
+Editar
+[Eliminar la modificación del 15/04/2026]
+Eliminar
+02/05/2026
+-$ 20,50
+—
+[Editar la modificación del 02/05/2026]
+Editar
+[Eliminar la modificación del 02/05/2026]
+Eliminar"
+`;
+
+exports[`deletes a modification after asking > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`deletes the line after asking, and goes back to the list > screen at the end 1`] = `"lines"`;
+
+exports[`deletes the line after asking, and goes back to the list > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`edits the line, which stays in its budget and of its kind > screen at the end 1`] = `
+"Volver a las partidas
+1.01 · Pavimento
+Presupuesto 2026
+Gasto
+Editar
+Eliminar
+Área
+01 Obras
+Función
+3.9 Servicios urbanos
+Aprobado
+$ 1.000,00
+Vigente
+$ 1.200,00
+Comprometido
+$ 600,00
+50 %
+Queda por comprometer
+$ 600,00
+[Ejecución mensual]
+Ejecución mensual
+Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+$ 600,25
+$ 300,00
+[Editar enero]
+Editar
+Febrero
+—
+—
+[Editar febrero]
+Editar
+Marzo
+—
+—
+[Editar marzo]
+Editar
+Abril
+—
+—
+[Editar abril]
+Editar
+Mayo
+—
+—
+[Editar mayo]
+Editar
+Junio
+—
+—
+[Editar junio]
+Editar
+Julio
+—
+—
+[Editar julio]
+Editar
+Agosto
+—
+—
+[Editar agosto]
+Editar
+Septiembre
+—
+—
+[Editar septiembre]
+Editar
+Octubre
+—
+—
+[Editar octubre]
+Editar
+Noviembre
+—
+—
+[Editar noviembre]
+Editar
+Diciembre
+—
+—
+[Editar diciembre]
+Editar
+[Modificaciones]
+Modificaciones
+Agregar modificación
+Aumentos y recortes desde que se aprobó el presupuesto.
+Fecha
+[Qué significa Fecha]
+Desde cuándo rige.
+Importe
+[Qué significa Importe]
+Cuánto suma o, con signo menos, cuánto resta a la partida.
+Ordenanza o decreto
+[Qué significa Ordenanza o decreto]
+Norma que la decidió.
+15/04/2026
+$ 200,00
+Decreto 31
+[Editar la modificación del 15/04/2026]
+Editar
+[Eliminar la modificación del 15/04/2026]
+Eliminar
+02/05/2026
+-$ 20,50
+—
+[Editar la modificación del 02/05/2026]
+Editar
+[Eliminar la modificación del 02/05/2026]
+Eliminar"
+`;
+
+exports[`edits the line, which stays in its budget and of its kind > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`keeps a month open when it was not saved, and leaves it on cancel > screen at the end 1`] = `
+"Volver a las partidas
+1.01 · Pavimento
+Presupuesto 2026
+Gasto
+Editar
+Eliminar
+Área
+01 Obras
+Función
+3.9 Servicios urbanos
+Aprobado
+$ 1.000,00
+Vigente
+$ 1.200,00
+Comprometido
+$ 600,00
+50 %
+Queda por comprometer
+$ 600,00
+[Ejecución mensual]
+Ejecución mensual
+Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+$ 600,25
+$ 300,00
+[Editar enero]
+Editar
+Febrero
+—
+—
+[Editar febrero]
+Editar
+Marzo
+—
+—
+[Editar marzo]
+Editar
+Abril
+—
+—
+[Editar abril]
+Editar
+Mayo
+—
+—
+[Editar mayo]
+Editar
+Junio
+—
+—
+[Editar junio]
+Editar
+Julio
+—
+—
+[Editar julio]
+Editar
+Agosto
+—
+—
+[Editar agosto]
+Editar
+Septiembre
+—
+—
+[Editar septiembre]
+Editar
+Octubre
+—
+—
+[Editar octubre]
+Editar
+Noviembre
+—
+—
+[Editar noviembre]
+Editar
+Diciembre
+—
+—
+[Editar diciembre]
+Editar
+[Modificaciones]
+Modificaciones
+Agregar modificación
+Aumentos y recortes desde que se aprobó el presupuesto.
+Fecha
+[Qué significa Fecha]
+Desde cuándo rige.
+Importe
+[Qué significa Importe]
+Cuánto suma o, con signo menos, cuánto resta a la partida.
+Ordenanza o decreto
+[Qué significa Ordenanza o decreto]
+Norma que la decidió.
+15/04/2026
+$ 200,00
+Decreto 31
+[Editar la modificación del 15/04/2026]
+Editar
+[Eliminar la modificación del 15/04/2026]
+Eliminar
+02/05/2026
+-$ 20,50
+—
+[Editar la modificación del 02/05/2026]
+Editar
+[Eliminar la modificación del 02/05/2026]
+Eliminar"
+`;
+
+exports[`keeps a month open when it was not saved, and leaves it on cancel > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`says why a line cannot be shown > screen at the end 1`] = `
+"Volver a las partidas
+No se encontró el registro."
+`;
+
+exports[`says why a line cannot be shown > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`shows a resource with its own words > screen at the end 1`] = `
+"Volver a las partidas
+1.01 · Pavimento
+Presupuesto 2026
+Recurso
+Estimado para el año
+$ 1.000,00
+Vigente
+$ 1.000,00
+Recaudado
+$ 400,00
+40 %
+Queda por recaudar
+$ 600,00
+[Ejecución mensual]
+Ejecución mensual
+Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
+Mes
+[Qué significa Mes]
+Mes del año.
+Estimado
+[Qué significa Estimado]
+Lo de ese mes, no lo acumulado.
+Recaudado
+[Qué significa Recaudado]
+Lo de ese mes, no lo acumulado.
+Enero
+—
+—
+Febrero
+—
+—
+Marzo
+—
+—
+Abril
+—
+—
+Mayo
+—
+—
+Junio
+—
+—
+Julio
+—
+—
+Agosto
+—
+—
+Septiembre
+—
+—
+Octubre
+—
+—
+Noviembre
+—
+—
+Diciembre
+—
+—
+[Modificaciones]
+Modificaciones
+Aumentos y recortes desde que se aprobó el presupuesto.
+No tuvo modificaciones."
+`;
+
+exports[`shows a resource with its own words > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`shows the commitments taken about the line > screen at the end 1`] = `
+"Volver a las partidas
+1.01 · Pavimento
+Presupuesto 2026
+Gasto
+Editar
+Eliminar
+Área
+01 Obras
+Función
+3.9 Servicios urbanos
+Aprobado
+$ 1.000,00
+Vigente
+$ 1.200,00
+Comprometido
+$ 600,00
+50 %
+Queda por comprometer
+$ 600,00
+[Ejecución mensual]
+Ejecución mensual
+Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+$ 600,25
+$ 300,00
+[Editar enero]
+Editar
+Febrero
+—
+—
+[Editar febrero]
+Editar
+Marzo
+—
+—
+[Editar marzo]
+Editar
+Abril
+—
+—
+[Editar abril]
+Editar
+Mayo
+—
+—
+[Editar mayo]
+Editar
+Junio
+—
+—
+[Editar junio]
+Editar
+Julio
+—
+—
+[Editar julio]
+Editar
+Agosto
+—
+—
+[Editar agosto]
+Editar
+Septiembre
+—
+—
+[Editar septiembre]
+Editar
+Octubre
+—
+—
+[Editar octubre]
+Editar
+Noviembre
+—
+—
+[Editar noviembre]
+Editar
+Diciembre
+—
+—
+[Editar diciembre]
+Editar
+[Modificaciones]
+Modificaciones
+Agregar modificación
+Aumentos y recortes desde que se aprobó el presupuesto.
+Fecha
+[Qué significa Fecha]
+Desde cuándo rige.
+Importe
+[Qué significa Importe]
+Cuánto suma o, con signo menos, cuánto resta a la partida.
+Ordenanza o decreto
+[Qué significa Ordenanza o decreto]
+Norma que la decidió.
+15/04/2026
+$ 200,00
+Decreto 31
+[Editar la modificación del 15/04/2026]
+Editar
+[Eliminar la modificación del 15/04/2026]
+Eliminar
+02/05/2026
+-$ 20,50
+—
+[Editar la modificación del 02/05/2026]
+Editar
+[Eliminar la modificación del 02/05/2026]
+Eliminar
+[Compromisos pendientes]
+Compromisos pendientes
+Pedir la ampliación
+Leo, para el 01/12/2026"
+`;
+
+exports[`shows the commitments taken about the line > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`shows what a line is, what it has and how it is classified > screen at the end 1`] = `
+"Volver a las partidas
+1.01 · Pavimento
+Presupuesto 2026
+Gasto
+Editar
+Eliminar
+Área
+01 Obras
+Función
+3.9 Servicios urbanos
+Aprobado
+$ 1.000,00
+Vigente
+$ 1.200,00
+Comprometido
+$ 600,00
+50 %
+Queda por comprometer
+$ 600,00
+[Ejecución mensual]
+Ejecución mensual
+Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+$ 600,25
+$ 300,00
+[Editar enero]
+Editar
+Febrero
+—
+—
+[Editar febrero]
+Editar
+Marzo
+—
+—
+[Editar marzo]
+Editar
+Abril
+—
+—
+[Editar abril]
+Editar
+Mayo
+—
+—
+[Editar mayo]
+Editar
+Junio
+—
+—
+[Editar junio]
+Editar
+Julio
+—
+—
+[Editar julio]
+Editar
+Agosto
+—
+—
+[Editar agosto]
+Editar
+Septiembre
+—
+—
+[Editar septiembre]
+Editar
+Octubre
+—
+—
+[Editar octubre]
+Editar
+Noviembre
+—
+—
+[Editar noviembre]
+Editar
+Diciembre
+—
+—
+[Editar diciembre]
+Editar
+[Modificaciones]
+Modificaciones
+Agregar modificación
+Aumentos y recortes desde que se aprobó el presupuesto.
+Fecha
+[Qué significa Fecha]
+Desde cuándo rige.
+Importe
+[Qué significa Importe]
+Cuánto suma o, con signo menos, cuánto resta a la partida.
+Ordenanza o decreto
+[Qué significa Ordenanza o decreto]
+Norma que la decidió.
+15/04/2026
+$ 200,00
+Decreto 31
+[Editar la modificación del 15/04/2026]
+Editar
+[Eliminar la modificación del 15/04/2026]
+Eliminar
+02/05/2026
+-$ 20,50
+—
+[Editar la modificación del 02/05/2026]
+Editar
+[Eliminar la modificación del 02/05/2026]
+Eliminar"
+`;
+
+exports[`shows what a line is, what it has and how it is classified > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;
+
+exports[`writes what a month moved, as it was typed > screen at the end 1`] = `
+"Volver a las partidas
+1.01 · Pavimento
+Presupuesto 2026
+Gasto
+Editar
+Eliminar
+Área
+01 Obras
+Función
+3.9 Servicios urbanos
+Aprobado
+$ 1.000,00
+Vigente
+$ 1.200,00
+Comprometido
+$ 600,00
+50 %
+Queda por comprometer
+$ 600,00
+[Ejecución mensual]
+Ejecución mensual
+Lo de cada mes, no lo acumulado. Un importe negativo resta: por ejemplo, un compromiso que se anuló.
+Mes
+[Qué significa Mes]
+Mes del año.
+Comprometido
+[Qué significa Comprometido]
+Lo de ese mes, no lo acumulado.
+Pagado
+[Qué significa Pagado]
+Lo de ese mes, no lo acumulado.
+Enero
+$ 600,25
+$ 300,00
+[Editar enero]
+Editar
+Febrero
+—
+—
+[Editar febrero]
+Editar
+Marzo
+—
+—
+[Editar marzo]
+Editar
+Abril
+—
+—
+[Editar abril]
+Editar
+Mayo
+—
+—
+[Editar mayo]
+Editar
+Junio
+—
+—
+[Editar junio]
+Editar
+Julio
+—
+—
+[Editar julio]
+Editar
+Agosto
+—
+—
+[Editar agosto]
+Editar
+Septiembre
+—
+—
+[Editar septiembre]
+Editar
+Octubre
+—
+—
+[Editar octubre]
+Editar
+Noviembre
+—
+—
+[Editar noviembre]
+Editar
+Diciembre
+—
+—
+[Editar diciembre]
+Editar
+[Modificaciones]
+Modificaciones
+Agregar modificación
+Aumentos y recortes desde que se aprobó el presupuesto.
+Fecha
+[Qué significa Fecha]
+Desde cuándo rige.
+Importe
+[Qué significa Importe]
+Cuánto suma o, con signo menos, cuánto resta a la partida.
+Ordenanza o decreto
+[Qué significa Ordenanza o decreto]
+Norma que la decidió.
+15/04/2026
+$ 200,00
+Decreto 31
+[Editar la modificación del 15/04/2026]
+Editar
+[Eliminar la modificación del 15/04/2026]
+Eliminar
+02/05/2026
+-$ 20,50
+—
+[Editar la modificación del 02/05/2026]
+Editar
+[Eliminar la modificación del 02/05/2026]
+Eliminar"
+`;
+
+exports[`writes what a month moved, as it was typed > screen at the start 1`] = `
+"Volver a las partidas
+[Cargando…]"
+`;

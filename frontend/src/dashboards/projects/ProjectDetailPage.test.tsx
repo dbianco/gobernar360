@@ -198,3 +198,43 @@ it('shows the commitments taken about the project', async () => {
   expect(within(section).getByRole('link', { name: 'Certificar la obra' })).toBeInTheDocument()
   expect(requests).toHaveLength(1)
 })
+
+it('names the budget line a project is charged to, with the way there', async () => {
+  renderDetail(
+    makeProject({
+      budget_line: {
+        access: 'visible',
+        kind: 'line',
+        dashboard_key: 'budget',
+        ref: 'l-1',
+        label: '1.01 · Pavimento (2026)',
+        path: '/d/budget/lines/l-1',
+        color: null,
+      },
+    }),
+  )
+
+  expect(await screen.findByRole('link', { name: '1.01 · Pavimento (2026)' })).toHaveAttribute(
+    'href',
+    '/d/budget/lines/l-1',
+  )
+  expect(field('budgetLine')).toBe('1.01 · Pavimento (2026)')
+})
+
+it('tells whoever cannot see the budget only that there is a line', async () => {
+  renderDetail(
+    makeProject({
+      budget_line: {
+        access: 'restricted',
+        kind: 'line',
+        dashboard_key: 'budget',
+        ref: null,
+        label: null,
+        path: null,
+        color: null,
+      },
+    }),
+  )
+
+  expect(await screen.findByText(t('subjects.restricted.budget.line'))).toBeInTheDocument()
+})

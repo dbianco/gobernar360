@@ -548,6 +548,17 @@ class PublishedIndicator(TenantMixin, AuditMixin, Base):
     indicator_key: Mapped[str] = mapped_column(String(100), nullable=False)
 
 
+class PublishedItem(TenantMixin, AuditMixin, Base):
+    """Something a dashboard offers for the public page (`registry.PublicContent`), chosen."""
+
+    __tablename__ = "published_items"
+    __table_args__ = (UniqueConstraint("municipality_id", "dashboard_key", "item_key"),)
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    dashboard_key: Mapped[str] = mapped_column(String(50), nullable=False)
+    item_key: Mapped[str] = mapped_column(String(100), nullable=False)
+
+
 # Published copies. Written at publication time from the tenant tables; the public routes
 # read only these, through a role that cannot read anything else. Removing the site row
 # removes everything published under it.
@@ -598,6 +609,19 @@ class PublicIndicator(Base):
     indicator_key: Mapped[str] = mapped_column(String(100), nullable=False)
     position: Mapped[int] = mapped_column(Integer, nullable=False)
     # The evolution as shown to the public, small counts already masked.
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+
+
+class PublicContentCopy(Base):
+    """What a dashboard shows besides lights and indicators, e.g. the budget."""
+
+    __tablename__ = "public_contents"
+    __table_args__ = (UniqueConstraint("municipality_id", "dashboard_key"),)
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    municipality_id: Mapped[uuid.UUID] = _site_fk()
+    dashboard_key: Mapped[str] = mapped_column(String(50), nullable=False)
+    # Built by the dashboard from what was chosen. Amounts are decimal strings.
     data: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
 
 

@@ -1,0 +1,973 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`adds a classification of the municipality > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+Área
+Quién gasta (áreas) · Nivel 1 · Gastos
+Entradas de Área
+[Editar Área]
+Editar
+[Eliminar Área]
+Eliminar
+Función
+Finalidad o función · Nivel 2 · Gastos
+Entradas de Función
+[Editar Función]
+Editar
+[Eliminar Función]
+Eliminar
+Fuente
+Fuente de financiamiento · Nivel 1 · Gastos y recursos
+Entradas de Fuente
+[Editar Fuente]
+Editar
+[Eliminar Fuente]
+Eliminar
+Rubro
+Origen del recurso · Nivel 1 · Recursos
+Entradas de Rubro
+[Editar Rubro]
+Editar
+[Eliminar Rubro]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`adds a classification of the municipality > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`adds an area with its plain words > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+Área
+Quién gasta (áreas) · Nivel 1 · Gastos
+Entradas de Área
+[Editar Área]
+Editar
+[Eliminar Área]
+Eliminar
+[Entradas de Área]
+Buscar
+(Código o nombre)
+Código
+[Qué significa Código]
+Código en el clasificador del municipio.
+Nombre
+[Qué significa Nombre]
+Nombre de la entrada.
+En palabras simples
+[Qué significa En palabras simples]
+Qué hace, en palabras simples: se ve en el presupuesto ciudadano.
+01
+Obras
+Calles y plazas.
+[Editar Obras]
+Editar
+[Eliminar Obras]
+Eliminar
+—
+Salud
+—
+[Editar Salud]
+Editar
+[Eliminar Salud]
+Eliminar
+[Agregar a Área]
+Agregar entrada
+Función
+Finalidad o función · Nivel 2 · Gastos
+Entradas de Función
+[Editar Función]
+Editar
+[Eliminar Función]
+Eliminar
+Fuente
+Fuente de financiamiento · Nivel 1 · Gastos y recursos
+Entradas de Fuente
+[Editar Fuente]
+Editar
+[Eliminar Fuente]
+Eliminar
+Rubro
+Origen del recurso · Nivel 1 · Recursos
+Entradas de Rubro
+[Editar Rubro]
+Editar
+[Eliminar Rubro]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`adds an area with its plain words > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`deletes a classification after asking, unless it is in use > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+No se puede eliminar porque está siendo usado por otros registros.
+Área
+Quién gasta (áreas) · Nivel 1 · Gastos
+Entradas de Área
+[Editar Área]
+Editar
+[Eliminar Área]
+Eliminar
+Función
+Finalidad o función · Nivel 2 · Gastos
+Entradas de Función
+[Editar Función]
+Editar
+[Eliminar Función]
+Eliminar
+Fuente
+Fuente de financiamiento · Nivel 1 · Gastos y recursos
+Entradas de Fuente
+[Editar Fuente]
+Editar
+[Eliminar Fuente]
+Eliminar
+Rubro
+Origen del recurso · Nivel 1 · Recursos
+Entradas de Rubro
+[Editar Rubro]
+Editar
+[Eliminar Rubro]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`deletes a classification after asking, unless it is in use > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`edits a classification, and says why it could not > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+Área
+Quién gasta (áreas) · Nivel 1 · Gastos
+Entradas de Área
+[Editar Área]
+Editar
+[Eliminar Área]
+Eliminar
+Función
+Finalidad o función · Nivel 2 · Gastos
+Entradas de Función
+[Editar Función]
+Editar
+[Eliminar Función]
+Eliminar
+Fuente
+Fuente de financiamiento · Nivel 1 · Gastos y recursos
+Entradas de Fuente
+[Editar Fuente]
+Editar
+[Eliminar Fuente]
+Eliminar
+Rubro
+Origen del recurso · Nivel 1 · Recursos
+Entradas de Rubro
+[Editar Rubro]
+Editar
+[Eliminar Rubro]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`edits a classification, and says why it could not > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`says what each classification stands for > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+Área
+Quién gasta (áreas) · Nivel 1 · Gastos
+Entradas de Área
+[Editar Área]
+Editar
+[Eliminar Área]
+Eliminar
+Función
+Finalidad o función · Nivel 2 · Gastos
+Entradas de Función
+[Editar Función]
+Editar
+[Eliminar Función]
+Eliminar
+Fuente
+Fuente de financiamiento · Nivel 1 · Gastos y recursos
+Entradas de Fuente
+[Editar Fuente]
+Editar
+[Eliminar Fuente]
+Eliminar
+Rubro
+Origen del recurso · Nivel 1 · Recursos
+Entradas de Rubro
+[Editar Rubro]
+Editar
+[Eliminar Rubro]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`says what each classification stands for > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`says when a classification has no entries yet, or why they cannot be shown > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+Área
+Quién gasta (áreas) · Nivel 1 · Gastos
+Entradas de Área
+[Editar Área]
+Editar
+[Eliminar Área]
+Eliminar
+Función
+Finalidad o función · Nivel 2 · Gastos
+Entradas de Función
+[Editar Función]
+Editar
+[Eliminar Función]
+Eliminar
+Fuente
+Fuente de financiamiento · Nivel 1 · Gastos y recursos
+Entradas de Fuente
+[Editar Fuente]
+Editar
+[Eliminar Fuente]
+Eliminar
+[Entradas de Fuente]
+No tenés permiso para realizar esta acción.
+[Agregar a Fuente]
+Agregar entrada
+Rubro
+Origen del recurso · Nivel 1 · Recursos
+Entradas de Rubro
+[Editar Rubro]
+Editar
+[Eliminar Rubro]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`says when a classification has no entries yet, or why they cannot be shown > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`says which international function each function is > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+Área
+Quién gasta (áreas) · Nivel 1 · Gastos
+Entradas de Área
+[Editar Área]
+Editar
+[Eliminar Área]
+Eliminar
+Función
+Finalidad o función · Nivel 2 · Gastos
+Entradas de Función
+[Editar Función]
+Editar
+[Eliminar Función]
+Eliminar
+[Entradas de Función]
+Buscar
+(Código o nombre)
+Código
+[Qué significa Código]
+Código en el clasificador del municipio.
+Nombre
+[Qué significa Nombre]
+Nombre de la entrada.
+Función internacional (COFOG)
+[Qué significa Función internacional (COFOG)]
+División de la clasificación internacional de funciones del gobierno.
+3.9
+Servicios urbanos
+06 Vivienda y servicios comunitarios
+[Editar Servicios urbanos]
+Editar
+[Eliminar Servicios urbanos]
+Eliminar
+5.1
+Deuda
+—
+[Editar Deuda]
+Editar
+[Eliminar Deuda]
+Eliminar
+[Agregar a Función]
+Agregar entrada
+Fuente
+Fuente de financiamiento · Nivel 1 · Gastos y recursos
+Entradas de Fuente
+[Editar Fuente]
+Editar
+[Eliminar Fuente]
+Eliminar
+Rubro
+Origen del recurso · Nivel 1 · Recursos
+Entradas de Rubro
+[Editar Rubro]
+Editar
+[Eliminar Rubro]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`says which international function each function is > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`says why an entry was not saved or deleted > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+Área
+Quién gasta (áreas) · Nivel 1 · Gastos
+Entradas de Área
+[Editar Área]
+Editar
+[Eliminar Área]
+Eliminar
+[Entradas de Área]
+No se puede eliminar porque está siendo usado por otros registros.
+Buscar
+(Código o nombre)
+Código
+[Qué significa Código]
+Código en el clasificador del municipio.
+Nombre
+[Qué significa Nombre]
+Nombre de la entrada.
+En palabras simples
+[Qué significa En palabras simples]
+Qué hace, en palabras simples: se ve en el presupuesto ciudadano.
+01
+Obras
+Calles y plazas.
+[Editar Obras]
+Editar
+[Eliminar Obras]
+Eliminar
+—
+Salud
+—
+[Editar Salud]
+Editar
+[Eliminar Salud]
+Eliminar
+[Agregar a Área]
+Agregar entrada
+Función
+Finalidad o función · Nivel 2 · Gastos
+Entradas de Función
+[Editar Función]
+Editar
+[Eliminar Función]
+Eliminar
+Fuente
+Fuente de financiamiento · Nivel 1 · Gastos y recursos
+Entradas de Fuente
+[Editar Fuente]
+Editar
+[Eliminar Fuente]
+Eliminar
+Rubro
+Origen del recurso · Nivel 1 · Recursos
+Entradas de Rubro
+[Editar Rubro]
+Editar
+[Eliminar Rubro]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`says why an entry was not saved or deleted > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`says why the classifications cannot be shown > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+No tenés permiso para realizar esta acción.
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`says why the classifications cannot be shown > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`shows the entries of a classification with what residents are told of each area > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+Área
+Quién gasta (áreas) · Nivel 1 · Gastos
+Entradas de Área
+[Editar Área]
+Editar
+[Eliminar Área]
+Eliminar
+Función
+Finalidad o función · Nivel 2 · Gastos
+Entradas de Función
+[Editar Función]
+Editar
+[Eliminar Función]
+Eliminar
+Fuente
+Fuente de financiamiento · Nivel 1 · Gastos y recursos
+Entradas de Fuente
+[Editar Fuente]
+Editar
+[Eliminar Fuente]
+Eliminar
+Rubro
+Origen del recurso · Nivel 1 · Recursos
+Entradas de Rubro
+[Editar Rubro]
+Editar
+[Eliminar Rubro]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`shows the entries of a classification with what residents are told of each area > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`starts a municipality from the usual classifications > screen at the end 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+Todavía no hay clasificaciones. Podés empezar con las más usadas, según el modelo nacional, y cambiarlas después.
+Empezar con las más usadas
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`starts a municipality from the usual classifications > screen at the start 1`] = `
+"[Cómo se clasifica el presupuesto]
+Cómo se clasifica el presupuesto
+Cada municipio tiene su clasificador. Las columnas de las planillas que se cargan salen de acá.
+Agregar clasificación
+[Cargando…]
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;

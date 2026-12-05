@@ -11,6 +11,7 @@ from sqlalchemy import delete, func, select, update
 from gobernar360 import seed_complaints
 from gobernar360.core.db import platform_session, tenant_session
 from gobernar360.dashboards import registry
+from gobernar360.dashboards.budget.models import Line as BudgetLine
 from gobernar360.dashboards.cabinet.models import (
     AgendaItem,
     Attendee,
@@ -116,6 +117,7 @@ def test_seeded_accounts_can_sign_in_with_their_roles(client):
     operator = login(client, "operador@gobernar360.test", DEMO_PASSWORD).json()
 
     assert editor["dashboards"] == [
+        {"key": "budget", "level": "editor"},
         {"key": "cabinet", "level": "editor"},
         {"key": "economic", "level": "editor"},
         {"key": "environment", "level": "editor"},
@@ -406,6 +408,7 @@ def test_seeded_noetinger_has_lights_in_every_dashboard(client):
         "social",
         "procedures",
         "cabinet",
+        "budget",
     }
     assert all(len(section["status"]) == 6 for section in overview)
     colors = {light["color"] for section in overview for light in section["status"]}
@@ -587,7 +590,52 @@ def test_seeded_noetinger_has_closed_reports_and_a_public_page_with_nothing_else
     assert not any(i["published"] for d in publication["dashboards"] for i in d["indicators"])
     page = client.get("/api/public/noetinger").json()
     assert [d["key"] for d in page["dashboards"]] == ["projects", "social"]
-    assert (page["indicators"], page["reports"]) == ([], [])
+    assert (page["indicators"], page["reports"], page["contents"]) == ([], [], {})
+
+
+def test_seeded_budgets_are_balanced_and_one_project_is_charged_to_a_line(client):
+    seed_demo()
+    login(client, "lectura@noetinger.test", DEMO_PASSWORD)
+    api = "/api/dashboards/budget"
+    today = date.today()
+
+    last_year, this_year = (
+        client.get(f"{api}/summary", params={"year": year}).json()
+        for year in (today.year - 1, today.year)
+    )
+
+    for summary in (last_year, this_year):
+        assert summary["expenses"]["approved"] == summary["resources"]["approved"] != "0.00"
+        assert len(summary["by_area"]) == 8
+        assert all(area["id"] for area in summary["by_area"])
+    assert last_year["last_loaded_month"] == 12
+    # The month going on is not loaded yet.
+    assert this_year["last_loaded_month"] == (today.month - 1 or None)
+    assert 0.85 < last_year["expenses"]["executed_ratio"] < 1
+    charged = [
+        project["budget_line"]["label"]
+        for project in client.get("/api/dashboards/projects/projects").json()
+        if project["budget_line"]
+    ]
+    assert charged == [f"01.20.03 · Pavimentación de calles ({today.year})"]
+    # The other municipality has the dashboard and nothing in it, to try loading a file.
+    login(client, "admin@comuna-demo.test", DEMO_PASSWORD)
+    assert client.get(f"{api}/budgets").json() == []
+
+
+def test_the_sample_files_share_no_line_with_the_demo_budget():
+    """Loaded by mistake in Noetinger, they must not replace its amounts with another's."""
+    seed_demo()
+    sample = (REPOSITORY / "backend/tests/imports/files/budget_execution.csv").read_text(
+        "utf-8-sig"
+    )
+    codes = {row.split(";")[0] for row in sample.splitlines()[1:]}
+
+    with tenant_session(_noetinger_id()) as db:
+        demo = set(db.scalars(select(BudgetLine.code)))
+
+    assert len(codes) == 11 and len(demo) == 29
+    assert codes & demo == set()
 
 
 def test_seeded_comuna_demo_has_no_reports_and_no_public_page(client):
@@ -642,6 +690,9 @@ def test_nothing_published_or_reported_names_anyone_of_the_people_registry(clien
         client.put(f"/api/publication/dashboards/{dashboard['key']}", json={"published": True})
         for indicator in dashboard["indicators"]:
             client.put(f"/api/publication/indicators/{indicator['key']}", json={"published": True})
+        for item in (item for group in dashboard["item_groups"] for item in group["items"]):
+            url = f"/api/publication/dashboards/{dashboard['key']}/items/{item['key']}"
+            assert client.put(url, json={"published": True}).status_code == 200, item
     year, month = shift(month_of(date.today()), -1)
     report = client.post(
         f"/api/reports/{year}/{month}/close", json={"comments": {"social": "Mes tranquilo."}}
@@ -657,6 +708,7 @@ def test_nothing_published_or_reported_names_anyone_of_the_people_registry(clien
     internal_pdf = client.get(f"/api/reports/{report['id']}/pdf").content
 
     assert len(page.json()["indicators"]) > 15
+    assert len(page.json()["contents"]["budget"]["budgets"]) == 2
     for name, document in (
         ("public page", page.text),
         ("public report", _pdf_text(public_pdf)),
