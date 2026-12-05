@@ -142,7 +142,7 @@ export interface PublicVersion extends VersionRef {
   downloads: Download[]
 }
 
-export interface PublicDataset {
+export interface PublicCatalogDataset {
   key: string
   title: string
   description: string
@@ -171,5 +171,5 @@ export interface PublicCatalog {
   publisher_name: string
   publisher_email: string
   license: { name: string; url: string }
-  datasets: PublicDataset[]
+  datasets: PublicCatalogDataset[]
 }

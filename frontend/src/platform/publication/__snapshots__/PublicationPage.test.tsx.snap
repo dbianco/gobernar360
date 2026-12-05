@@ -27,7 +27,11 @@ Publicar 2026
 [Áreas]
 Áreas
 Publicar Obras
-Publicar Salud"
+Publicar Salud
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`offers nothing else of a dashboard that is not published > screen at the start 1`] = `
@@ -100,7 +104,11 @@ Publicar 2026
 [Áreas]
 Áreas
 Publicar Obras
-Publicar Salud"
+Publicar Salud
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`publishes each of the other things a dashboard offers > screen at the start 1`] = `
@@ -213,7 +221,11 @@ Publicar 2026
 [Áreas]
 Áreas
 Publicar Obras
-Publicar Salud"
+Publicar Salud
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`says why something cannot be published > screen at the start 1`] = `

@@ -465,6 +465,103 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
+exports[`explains the open data to whoever manages them, and nothing else of the administrators > screen at the end 1`] = `
+"Ayuda
+Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
+Primeros pasos
+Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
+Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
+El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Qué puedo hacer en cada tablero
+Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
+Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
+Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
+Resumen general
+Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
+El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Los tableros
+Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
+Económico: actores económicos, personas y las asignaciones que reciben.
+Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
+Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
+Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
+Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
+Compromisos
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
+Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
+La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
+Mapas y zonas
+Los registros con ubicación (proyectos, reclamos, hogares y otros) aparecen en un mapa dentro de su tablero. Para ubicar uno, usá el panel de ubicación de su pantalla.
+Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia de límites se guarda una versión nueva, así los períodos pasados conservan sus límites. Un punto exactamente sobre el borde entre dos zonas cuenta en las dos.
+En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
+El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
+Avisos y correos
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Datos abiertos
+El catálogo público de conjuntos de datos. Lo administran quienes administran el municipio y las personas a las que ellos les den el permiso «Gestiona los datos abiertos», en Configuración, Usuarios. Antes de publicar hay que completar su presentación: título, quién publica, un email de contacto y la licencia.
+Hay dos clases de conjuntos. Los que arma la plataforma (los indicadores de cada mes, las escuelas y los centros de salud de IDECOR) se actualizan solos. Los del municipio se crean con «Nuevo conjunto de datos» y se mantienen subiendo archivos CSV.
+Al subir un archivo se ve cómo se leyó cada columna y cómo lo va a ver el público. Las cantidades chicas de las columnas que cuentan casos y lo que coincide con alguien del padrón de personas salen vacíos. Si una columna parece tener datos de personas, hay que confirmar que se puede publicar.
+En la ficha se cambian el nombre público, la definición, la fuente, los temas, la frecuencia y la fecha de los datos.
+Cada cambio de algo que se muestra crea una versión, que queda en el historial público con su número, la fecha, lo que cambió y el nombre de quien lo hizo. Lo que la plataforma actualiza sola figura como actualización automática. Mientras un conjunto está oculto no se crean versiones: los cambios se publican juntos cuando se lo muestra.
+Si una versión anterior tenía algo que no debía publicarse, «Quitar sus archivos» los borra para siempre. En el historial queda que la versión existió.
+Para que el portal nacional de datos lea el catálogo, pasale la dirección del archivo data.json.
+Transparencia activa
+En Datos abiertos, Transparencia activa. Arma los cuatro conjuntos que la Provincia invita a publicar: nómina de funcionarios, escala salarial, ordenanza presupuestaria y ordenanza tarifaria. El resumen dice qué le falta a cada uno.
+Escala salarial: con cada aumento se crea una escala nueva, que empieza con los datos de la anterior. «Aumentar todos» le suma un porcentaje a todos los sueldos. Se guarda entera, como una sola versión.
+Nómina de funcionarios: se cargan las personas, pero por omisión salen solo los cargos con su categoría y su sueldo básico. Los nombres se publican únicamente si quien administra el municipio lo decide; queda registrado quién y cuándo, y se puede dar marcha atrás.
+Ordenanzas: una por año, con el PDF o con el enlace a donde está publicada.
+Si ya tenés los archivos que se hicieron a mano, «Traer de un archivo» los lee en la plantilla de la Provincia, guardados como CSV.
+Para la Provincia: el paquete trae lo que está publicado, con los nombres de las plantillas, y un LEEME para cargarlo en su portal."
+`;
+
+exports[`explains the open data to whoever manages them, and nothing else of the administrators > screen at the start 1`] = `
+"Ayuda
+Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
+Primeros pasos
+Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
+Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
+El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Qué puedo hacer en cada tablero
+Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
+Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
+Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
+Resumen general
+Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
+El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Los tableros
+Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
+Económico: actores económicos, personas y las asignaciones que reciben.
+Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
+Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
+Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
+Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
+Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
+Compromisos
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
+Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
+La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
+Mapas y zonas
+Los registros con ubicación (proyectos, reclamos, hogares y otros) aparecen en un mapa dentro de su tablero. Para ubicar uno, usá el panel de ubicación de su pantalla.
+Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia de límites se guarda una versión nueva, así los períodos pasados conservan sus límites. Un punto exactamente sobre el borde entre dos zonas cuenta en las dos.
+En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
+El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
+Avisos y correos
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+En "Mi cuenta" podés apagar cada tipo de aviso por email."
+`;
+
 exports[`explains the purchases to whoever can open them > screen at the end 1`] = `
 "Ayuda
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
@@ -541,101 +638,6 @@ Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los e
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
-En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
-Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
-Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
-Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
-La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
-Mapas y zonas
-Los registros con ubicación (proyectos, reclamos, hogares y otros) aparecen en un mapa dentro de su tablero. Para ubicar uno, usá el panel de ubicación de su pantalla.
-Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia de límites se guarda una versión nueva, así los períodos pasados conservan sus límites. Un punto exactamente sobre el borde entre dos zonas cuenta en las dos.
-En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
-El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
-Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
-`;
-
-exports[`explains the open data to whoever manages them, and nothing else of the administrators > screen at the end 1`] = `
-"Ayuda
-Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
-Primeros pasos
-Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
-Qué puedo hacer en cada tablero
-Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
-Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
-Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
-Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
-Los tableros
-Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
-Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
-Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
-Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
-Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
-Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
-Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
-En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
-Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
-Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
-Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
-La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
-Mapas y zonas
-Los registros con ubicación (proyectos, reclamos, hogares y otros) aparecen en un mapa dentro de su tablero. Para ubicar uno, usá el panel de ubicación de su pantalla.
-Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia de límites se guarda una versión nueva, así los períodos pasados conservan sus límites. Un punto exactamente sobre el borde entre dos zonas cuenta en las dos.
-En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
-El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
-Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
-En "Mi cuenta" podés apagar cada tipo de aviso por email.
-Datos abiertos
-El catálogo público de conjuntos de datos. Lo administran quienes administran el municipio y las personas a las que ellos les den el permiso «Gestiona los datos abiertos», en Configuración, Usuarios. Antes de publicar hay que completar su presentación: título, quién publica, un email de contacto y la licencia.
-Hay dos clases de conjuntos. Los que arma la plataforma (los indicadores de cada mes, las escuelas y los centros de salud de IDECOR) se actualizan solos. Los del municipio se crean con «Nuevo conjunto de datos» y se mantienen subiendo archivos CSV.
-Al subir un archivo se ve cómo se leyó cada columna y cómo lo va a ver el público. Las cantidades chicas de las columnas que cuentan casos y lo que coincide con alguien del padrón de personas salen vacíos. Si una columna parece tener datos de personas, hay que confirmar que se puede publicar.
-En la ficha se cambian el nombre público, la definición, la fuente, los temas, la frecuencia y la fecha de los datos.
-Cada cambio de algo que se muestra crea una versión, que queda en el historial público con su número, la fecha, lo que cambió y el nombre de quien lo hizo. Lo que la plataforma actualiza sola figura como actualización automática. Mientras un conjunto está oculto no se crean versiones: los cambios se publican juntos cuando se lo muestra.
-Si una versión anterior tenía algo que no debía publicarse, «Quitar sus archivos» los borra para siempre. En el historial queda que la versión existió.
-Para que el portal nacional de datos lea el catálogo, pasale la dirección del archivo data.json.
-Transparencia activa
-En Datos abiertos, Transparencia activa. Arma los cuatro conjuntos que la Provincia invita a publicar: nómina de funcionarios, escala salarial, ordenanza presupuestaria y ordenanza tarifaria. El resumen dice qué le falta a cada uno.
-Escala salarial: con cada aumento se crea una escala nueva, que empieza con los datos de la anterior. «Aumentar todos» le suma un porcentaje a todos los sueldos. Se guarda entera, como una sola versión.
-Nómina de funcionarios: se cargan las personas, pero por omisión salen solo los cargos con su categoría y su sueldo básico. Los nombres se publican únicamente si quien administra el municipio lo decide; queda registrado quién y cuándo, y se puede dar marcha atrás.
-Ordenanzas: una por año, con el PDF o con el enlace a donde está publicada.
-Si ya tenés los archivos que se hicieron a mano, «Traer de un archivo» los lee en la plantilla de la Provincia, guardados como CSV.
-Para la Provincia: el paquete trae lo que está publicado, con los nombres de las plantillas, y un LEEME para cargarlo en su portal."
-`;
-
-exports[`explains the open data to whoever manages them, and nothing else of the administrators > screen at the start 1`] = `
-"Ayuda
-Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
-Primeros pasos
-Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
-Qué puedo hacer en cada tablero
-Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
-Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
-Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
-Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
-Los tableros
-Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
-Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
-Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
-Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
-Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
-Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
-Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.

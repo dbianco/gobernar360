@@ -21,7 +21,7 @@ import { api, ApiError, downloadUrl } from '../api/client'
 import { errorMessage } from '../platform/errorMessage'
 import { formatBytes, formatDate, formatTimestampDate } from '../platform/format'
 import { DatasetHistory } from './DatasetHistory'
-import type { PublicCatalog, PublicDataset, PublicResource } from './types'
+import type { PublicCatalog, PublicCatalogDataset, PublicResource } from './types'
 
 /** The other files of a dataset, each with its formats: earlier scales, ordinances. */
 function Resources({ slug, resources }: { slug: string; resources: PublicResource[] }) {
@@ -68,7 +68,7 @@ function Resources({ slug, resources }: { slug: string; resources: PublicResourc
   )
 }
 
-function Dataset({ slug, dataset }: { slug: string; dataset: PublicDataset }) {
+function Dataset({ slug, dataset }: { slug: string; dataset: PublicCatalogDataset }) {
   const { t } = useTranslation()
   const label = (key: string, options = {}) => t(`public.catalog.${key}`, options)
 

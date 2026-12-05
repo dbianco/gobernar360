@@ -7,13 +7,13 @@ import { api, downloadUrl } from '../api/client'
 import { errorMessage } from '../platform/errorMessage'
 import { formatDateTime, formatTimestampDate } from '../platform/format'
 import { describeChanges } from '../platform/openData/changes'
-import type { PublicDataset, PublicVersion } from './types'
+import type { PublicCatalogDataset, PublicVersion } from './types'
 
 /**
  * The log of changes of a dataset, asked for when somebody opens it: each version with its
  * date, who made it, what changed and, when they are kept, its files.
  */
-export function DatasetHistory({ slug, dataset }: { slug: string; dataset: PublicDataset }) {
+export function DatasetHistory({ slug, dataset }: { slug: string; dataset: PublicCatalogDataset }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const base = `/public/${encodeURIComponent(slug)}`
