@@ -240,6 +240,15 @@ export function PublicationPage() {
               </Paper>
             ))}
           </Stack>
+          <Stack gap="xs" component="section" aria-label={label('openData')}>
+            <Title order={4}>{label('openData')}</Title>
+            <Text size="sm" c="dimmed" maw={820}>
+              {label('openDataHint')}
+            </Text>
+            <Anchor component={Link} to="/open-data">
+              {label('openDataLink')}
+            </Anchor>
+          </Stack>
         </>
       )}
     </Stack>

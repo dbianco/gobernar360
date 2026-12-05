@@ -38,8 +38,8 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     cors_origins: list[str] = ["http://localhost:5173"]
 
-    # Address of the web app as people open it: links in emails and the single sign-on
-    # callback are built from it.
+    # Address of the web app as people open it: links in emails, the single sign-on callback
+    # and the addresses in the open-data catalogues are built from it.
     app_url: str = "http://localhost:5173"
 
     # Outgoing email. The defaults point at the local mail catcher of docker-compose.yml.

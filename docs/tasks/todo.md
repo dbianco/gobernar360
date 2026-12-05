@@ -118,6 +118,8 @@ private or shared link, PNG capture, help, e2e. Follow-ups found in its reviews,
   (see the analysis' recommendation).
 
 For task 09 (noted in its brief on 2026-11-26):
+- **`GOBERNAR360_APP_URL` must be the public `https://` address**: besides emails, every address in
+  the open-data catalogues (task 12) starts with it, and the national portal follows them.
 - **C3. The content-security policy of task 09** must allow `geotematico01.conae.gov.ar` for tiles
   (task 21) and the OpenStreetMap tile hosts already used; add both to 09's hardening checklist.
 
@@ -255,7 +257,7 @@ judged. Numbers continue from 09.
 |---|---|---|---|---|
 | 10 | Built-up area dashboard (GeoMiner) | the project's own plan | large | high: already agreed, waits for two answers |
 | 11 | Budget execution and public budget - DONE | OpenGov, ClearGov, Mendoza | large | built |
-| 12 | Open data catalogue | national guide, *Estado Abierto* | medium | high |
+| 12 | Open data catalogue - DONE | national guide, *Estado Abierto* | medium | built on 2026-12-04 |
 | 13 | Resident surveys feeding indicators | Zencity, ClearGov | medium | medium |
 | 14 | Public service-request intake and tracking | 311-style portals, *Concepción Transparente* | medium | high |
 | 15 | Government plan and objectives tracker | ClearGov strategic planning, *Estado Abierto* plan tracker | medium | medium |
@@ -270,7 +272,7 @@ judged. Numbers continue from 09.
 | 27 | Health care records | IPPL (Salud perinatal) | large | not recommended |
 | 28 | Annual self-assessment against the IPPL | IPPL (the 39 self-diagnostics) | large | medium; blocked by the rights question |
 | 29 | Tenders and public procurement (OCDS export) - DONE | OCDS, IPPL (Compras gubernamentales) | large | medium; depends on 11 |
-| 30 | Assisted *transparencia activa* (the province's four datasets) | province's open-government plan, commitment 3 | small | high once 12 exists |
+| 30 | Assisted transparencia activa - DONE | the Province's commitment 3, `docs/standards/cordoba.md` | medium | built on 2026-12-04 |
 
 Proposals 25 to 28 come from `docs/ippl/analysis.md` (2026-12-03): they are the gaps the 39 IPPL
 self-diagnostics ask about that no proposal above covers. They take the numbers 25 to 28 because
@@ -314,28 +316,15 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
   budget classifier and the account format the municipality and its own Tribunal de Cuentas use
   (Constitution of Córdoba, arts. 183-184); ask before fixing the columns of the load file.
 
-### 12. Open data catalogue
-- **Brief:** `12-open-data-catalogue.md`.
-- **What:** the municipality chooses which datasets to publish (aggregated, no personal data), gets a
-  public catalogue with descriptions, update date and licence, CSV and JSON downloads and an API
-  description. Use the metadata layout of the national open-data portal (a `data.json` catalogue) so
-  the municipality can be harvested by it. Reuses the publication rules of task 05: nothing goes out that
-  `publication.names_a_person` would flag, and small counts are masked.
-- **Judged by:** a test fails when a dataset contains a free-text column; the catalogue file validates
-  against the national schema; downloads are rate-limited like the public page; each dataset lists
-  its last update.
-- **Validate by hand:** publish two datasets, download them signed out, open the catalogue file in a
-  validator.
-- **Standards and evidence:** the national metadata profile is verified (extension of DCAT-AP) and
-  its JSON schemas are in `docs/standards/schemas/ar-metadata-profile/`; see `docs/standards/cordoba.md`.
-  The province runs CKAN (no `data.json`) and already lists Noetinger with the four *transparencia
-  activa* datasets it asks municipalities for (see 30). Publish numbers as numbers, CSV next to XLSX,
-  and the monthly indicator history as a time series (`time_index` extension).
-
-- **What there is already** (built with 25): a dashboard offers files with `PublicContent.datasets`,
-  they are published by choice and copied to `public_datasets`, and the public page lists and serves
-  them. The OCDS file of the purchases is the first. What is left: the other datasets, the `data.json`
-  catalogue with licence and description, and CSV.
+### 12. Open data catalogue - DONE
+Built on 2026-12-04: [brief](12-open-data-catalogue.md), design
+`docs/superpowers/specs/2026-12-04-open-data-catalogue-design.md`. On offer: the indicator history
+(time series) and the health centres and schools of IDECOR. Left for others, through
+`DashboardModule.datasets`: budget by area (11). The four transparencia activa datasets are task 30.
+- **Files of a purchase:** a dashboard also offers files with `PublicContent.datasets` (the OCDS file of
+  Compras, `public_datasets`); they are not yet listed in this catalogue. Candidate: offer them through
+  `DashboardModule.datasets` too.
+Managing the data was added the same day: uploads, versions with a public log and a permission.
 
 ### 13. Resident surveys feeding indicators
 - **What:** the municipality builds a short survey (a few questions, rating or choice), shares a public
@@ -511,21 +500,10 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
 - **Open:** which law and which register of suppliers the municipality follows (the provincial
   Law 10.155 applies to the province; the municipality's own ordinance has not been read).
 
-### 30. Assisted *transparencia activa* (the province's four datasets)
-- **Brief:** `30-assisted-transparencia-activa.md`.
-- **What:** the province invites municipalities and communes to publish four datasets on its open
-  data portal: staff list (nómina de funcionarios), salary scale, budget ordinance and tariff
-  ordinance. Noetinger already published them in August 2025, by hand. The platform keeps them up
-  to date from data it holds and produces the files in the province's template (see the columns in
-  `docs/standards/cordoba.md`), CSV and XLSX, numbers as numbers.
-- **Judged by:** the files have the template's columns; the salary scale is generated from the
-  municipality's own table, with a new dated version when it changes; the municipality chooses what
-  is published and the **staff list is only published with an explicit decision** (it is personal
-  data of officials; default: position, category and base salary only); the dated files appear in
-  the open data catalogue (12).
-- **Open:** how the province takes new versions (by hand on its CKAN, or by harvesting a catalogue);
-  ask its Secretaría de Gobierno Abierto, and ask for its *Protocolo y Manual de Apertura de Datos*,
-  which is the provincial standard and was not found online.
+### 30. Assisted transparencia activa - DONE
+Built on 2026-12-04: [brief](30-assisted-transparencia-activa.md), design
+`docs/superpowers/specs/2026-12-04-transparencia-activa-design.md`. Waits for the Province's answer on
+two things: whether it takes the staff list without names, and how it wants to get the files.
 
 ---
 
@@ -534,7 +512,7 @@ wait for the answers: accrued as a phase, modifications from a file, files with 
 0. (21, 20 and 19 Phase A are built.) Send `docs/cidi/questions-for-province.md` now, since its answer takes time.
 1. By hand: F5, F13, F14, F16 and the first IDECOR import (section 0).
 2. 08 (rest) → 09: trust the data and the installation.
-3. 06 import (the rest) and 12 open data. (11 budget and 25 purchases are built.)
+3. 06 import (the rest). (11 budget, 12 open data and 29 purchases are built.)
 4. 14 public intake and 17 alerts (small, visible to residents and to the mayor).
 5. 10, 13, 15, 16 by demand. 18 only on request.
 6. 22 to 24 when the province's CiDi specification arrives (19B first, it proves the connection).

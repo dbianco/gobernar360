@@ -8,6 +8,7 @@ export function makeMe(
   options: {
     dashboards?: Record<string, AccessLevel>
     isAdmin?: boolean
+    managesOpenData?: boolean
     isOperator?: boolean
     municipalities?: (typeof NOETINGER)[]
     active?: string | null
@@ -28,6 +29,7 @@ export function makeMe(
     memberships: municipalities.map((municipality) => ({
       municipality,
       is_admin: options.isAdmin ?? false,
+      manages_open_data: options.managesOpenData ?? false,
     })),
     active_municipality_id:
       options.active === undefined ? (municipalities[0]?.id ?? null) : options.active,

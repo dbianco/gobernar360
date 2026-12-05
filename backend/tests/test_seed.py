@@ -1212,3 +1212,26 @@ def test_a_demo_without_its_second_municipality_has_no_notices_to_set_up():
         session.execute(update(Person).values(cuil=None))
 
     assert seed_demo() is False
+
+
+def test_seeded_transparency_is_loaded_and_not_published(client):
+    seed_demo()
+    login(client, "carga@noetinger.test", DEMO_PASSWORD)
+
+    found = client.get("/api/transparency").json()
+
+    states = {d["key"]: (d["rows"], d["published"]) for d in found["datasets"]}
+    assert states == {
+        "nomina-de-funcionarios": (7, False),
+        "escala-salarial": (6, False),
+        "ordenanza-presupuestaria": (2, False),
+        "ordenanza-tarifaria": (1, False),
+    }
+    # Something to do in the demo.
+    pending = [p["code"] for d in found["datasets"] for p in d["pending"]]
+    assert pending == ["missing_year"]
+    assert all(row["basic_salary"] for row in client.get("/api/transparency/staff").json()["rows"])
+    document = client.get(f"/api/transparency/ordinances/budget/{date.today().year}/file")
+    assert document.content.startswith(b"%PDF-")
+    # Loading the demo again adds nothing.
+    assert seed_demo() is False

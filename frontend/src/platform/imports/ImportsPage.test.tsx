@@ -89,7 +89,7 @@ it('sends the file as it is and shows what loading it would do', async () => {
   expect(uploads).toEqual([
     {
       name: 'partidas.csv',
-      type: 'application/octet-stream',
+      type: 'text/csv',
       body: 'Cta.;Detalle\n1;a\n',
     },
   ])

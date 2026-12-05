@@ -1,5 +1,83 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`does not mention a catalogue without datasets > screen at the end 1`] = `
+"Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Proyectos retrasados
+[Qué significa Proyectos retrasados]
+Menos de 5
+[Proyectos retrasados en los últimos 12 meses]
+Meta: 4
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+−0,8 p.p. respecto del mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`does not mention a catalogue without datasets > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`leads to the open-data catalogue when it has something > screen at the end 1`] = `
+"Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Proyectos retrasados
+[Qué significa Proyectos retrasados]
+Menos de 5
+[Proyectos retrasados en los últimos 12 meses]
+Meta: 4
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+−0,8 p.p. respecto del mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+[Datos abiertos]
+Datos abiertos
+2 conjuntos de datos para descargar y reutilizar libremente.
+Ver el catálogo de datos abiertos
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`leads to the open-data catalogue when it has something > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`lets a reader choose among the published years > screen at the end 1`] = `
 "Municipio
 Noetinger

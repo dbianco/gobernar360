@@ -1,0 +1,219 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`attaches the document of a year that has none > screen at the end 1`] = `
+"Una por año, con el texto aprobado: el PDF o el enlace a donde está publicado. Las de los años anteriores se conservan. El contenido del PDF sale tal cual: revisalo antes de adjuntarlo.
+[Ordenanzas presupuestarias]
+Ordenanzas presupuestarias
+Agregar ordenanza presupuestaria
+Año
+Número
+Fecha de aprobación
+Documento
+2025
+1175/2024
+12/12/2024
+PDF (1,1 kB)
+[Corregir Ordenanza presupuestaria 2025]
+Corregir
+[Eliminar Ordenanza presupuestaria 2025]
+Eliminar
+[Ordenanzas tarifarias]
+Ordenanzas tarifarias
+Agregar ordenanza tarifaria
+Año
+Número
+Fecha de aprobación
+Documento
+2025
+—
+Abrir el enlace
+[Corregir Ordenanza tarifaria 2025]
+Corregir
+[Eliminar Ordenanza tarifaria 2025]
+Eliminar"
+`;
+
+exports[`attaches the document of a year that has none > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`corrects what it says of an ordinance and leaves its document alone > screen at the end 1`] = `
+"Una por año, con el texto aprobado: el PDF o el enlace a donde está publicado. Las de los años anteriores se conservan. El contenido del PDF sale tal cual: revisalo antes de adjuntarlo.
+[Ordenanzas presupuestarias]
+Ordenanzas presupuestarias
+Agregar ordenanza presupuestaria
+Año
+Número
+Fecha de aprobación
+Documento
+2025
+1175/2024
+12/12/2024
+PDF (1,1 kB)
+[Corregir Ordenanza presupuestaria 2025]
+Corregir
+[Eliminar Ordenanza presupuestaria 2025]
+Eliminar
+[Ordenanzas tarifarias]
+Ordenanzas tarifarias
+Agregar ordenanza tarifaria
+Año
+Número
+Fecha de aprobación
+Documento
+2025
+—
+Abrir el enlace
+[Corregir Ordenanza tarifaria 2025]
+Corregir
+[Eliminar Ordenanza tarifaria 2025]
+Eliminar"
+`;
+
+exports[`corrects what it says of an ordinance and leaves its document alone > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`deletes an ordinance, once confirmed > screen at the end 1`] = `
+"Una por año, con el texto aprobado: el PDF o el enlace a donde está publicado. Las de los años anteriores se conservan. El contenido del PDF sale tal cual: revisalo antes de adjuntarlo.
+[Ordenanzas presupuestarias]
+Ordenanzas presupuestarias
+Agregar ordenanza presupuestaria
+Año
+Número
+Fecha de aprobación
+Documento
+2025
+1175/2024
+12/12/2024
+PDF (1,1 kB)
+[Corregir Ordenanza presupuestaria 2025]
+Corregir
+[Eliminar Ordenanza presupuestaria 2025]
+Eliminar
+[Ordenanzas tarifarias]
+Ordenanzas tarifarias
+Agregar ordenanza tarifaria
+Año
+Número
+Fecha de aprobación
+Documento
+2025
+—
+Abrir el enlace
+[Corregir Ordenanza tarifaria 2025]
+Corregir
+[Eliminar Ordenanza tarifaria 2025]
+Eliminar"
+`;
+
+exports[`deletes an ordinance, once confirmed > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`links to the one that is published somewhere else, of the year that is chosen > screen at the end 1`] = `
+"Una por año, con el texto aprobado: el PDF o el enlace a donde está publicado. Las de los años anteriores se conservan. El contenido del PDF sale tal cual: revisalo antes de adjuntarlo.
+[Ordenanzas presupuestarias]
+Ordenanzas presupuestarias
+Agregar ordenanza presupuestaria
+Año
+Número
+Fecha de aprobación
+Documento
+2026
+1175/2024
+12/12/2024
+PDF (1,1 kB)
+[Corregir Ordenanza presupuestaria 2026]
+Corregir
+[Eliminar Ordenanza presupuestaria 2026]
+Eliminar
+[Ordenanzas tarifarias]
+Ordenanzas tarifarias
+Agregar ordenanza tarifaria
+Todavía no hay ninguna."
+`;
+
+exports[`links to the one that is published somewhere else, of the year that is chosen > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`lists the ordinances of each kind by year, with their document or their link > screen at the end 1`] = `
+"Una por año, con el texto aprobado: el PDF o el enlace a donde está publicado. Las de los años anteriores se conservan. El contenido del PDF sale tal cual: revisalo antes de adjuntarlo.
+[Ordenanzas presupuestarias]
+Ordenanzas presupuestarias
+Agregar ordenanza presupuestaria
+Año
+Número
+Fecha de aprobación
+Documento
+2025
+1175/2024
+12/12/2024
+PDF (1,1 kB)
+[Corregir Ordenanza presupuestaria 2025]
+Corregir
+[Eliminar Ordenanza presupuestaria 2025]
+Eliminar
+[Ordenanzas tarifarias]
+Ordenanzas tarifarias
+Agregar ordenanza tarifaria
+Año
+Número
+Fecha de aprobación
+Documento
+2025
+—
+Abrir el enlace
+[Corregir Ordenanza tarifaria 2025]
+Corregir
+[Eliminar Ordenanza tarifaria 2025]
+Eliminar"
+`;
+
+exports[`lists the ordinances of each kind by year, with their document or their link > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says so while there are none > screen at the end 1`] = `
+"Una por año, con el texto aprobado: el PDF o el enlace a donde está publicado. Las de los años anteriores se conservan. El contenido del PDF sale tal cual: revisalo antes de adjuntarlo.
+[Ordenanzas presupuestarias]
+Ordenanzas presupuestarias
+Agregar ordenanza presupuestaria
+Todavía no hay ninguna.
+[Ordenanzas tarifarias]
+Ordenanzas tarifarias
+Agregar ordenanza tarifaria
+Todavía no hay ninguna."
+`;
+
+exports[`says so while there are none > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why it was not saved, and leaves the form open > screen at the end 1`] = `
+"Una por año, con el texto aprobado: el PDF o el enlace a donde está publicado. Las de los años anteriores se conservan. El contenido del PDF sale tal cual: revisalo antes de adjuntarlo.
+[Ordenanzas presupuestarias]
+Ordenanzas presupuestarias
+Agregar ordenanza presupuestaria
+Año
+Número
+Fecha de aprobación
+Documento
+2025
+1175/2024
+12/12/2024
+PDF (1,1 kB)
+[Corregir Ordenanza presupuestaria 2025]
+Corregir
+[Eliminar Ordenanza presupuestaria 2025]
+Eliminar
+[Ordenanzas tarifarias]
+Ordenanzas tarifarias
+Agregar ordenanza tarifaria
+Año
+Número
+Fecha de aprobación
+Documento
+2025
+—
+Abrir el enlace
+[Corregir Ordenanza tarifaria 2025]
+Corregir
+[Eliminar Ordenanza tarifaria 2025]
+Eliminar"
+`;
+
+exports[`says why it was not saved, and leaves the form open > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why they cannot be shown > screen at the end 1`] = `"No tenés permiso para realizar esta acción."`;
+
+exports[`says why they cannot be shown > screen at the start 1`] = `"[Cargando…]"`;

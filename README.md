@@ -24,6 +24,10 @@ Procedures, Complaints, Cabinet, Maps, Budget and Purchases dashboards, and a ge
   `docs/superpowers/specs/2026-11-23-indicator-history-and-targets-design.md`
 - Monthly report and public page: design
   `docs/superpowers/specs/2026-11-23-monthly-report-and-public-page-design.md`
+- Open-data catalogue: design `docs/superpowers/specs/2026-12-04-open-data-catalogue-design.md`,
+  task `docs/tasks/12-open-data-catalogue.md`
+- Transparencia activa: design `docs/superpowers/specs/2026-12-04-transparencia-activa-design.md`,
+  task `docs/tasks/30-assisted-transparencia-activa.md`
 - Procedures: design `docs/superpowers/specs/2026-11-20-procedures-dashboard-design.md`,
   plan `docs/superpowers/plans/2026-11-20-procedures-dashboard.md`
 - Accounts by email, notifications and single sign-on: design
@@ -110,7 +114,7 @@ database is reachable by others.
 |---|---|
 | `operador@gobernar360.test` | Platform operator (super-admin): creates and configures municipalities |
 | `admin@noetinger.test` | Administrator of Noetinger: manages its users and every dashboard |
-| `carga@noetinger.test` | Every dashboard of Noetinger, data entry (Mapas included) |
+| `carga@noetinger.test` | Every dashboard of Noetinger, data entry (Mapas included), and the open data |
 | `lectura@noetinger.test` | Every dashboard of Noetinger, read only (Mapas included) |
 | `sinacceso@noetinger.test` | Member of Noetinger with no dashboard access (not even Mapas) |
 | `admin@comuna-demo.test` | Administrator of a second municipality (Comuna Demo) |
@@ -571,6 +575,82 @@ of a typed record and shown with what would become of it: new, changed, the same
 the reason. Nothing is loaded until it is confirmed, then every accepted row or none is. The same
 file again changes nothing. A file given as the wrong kind is recognised and can be read as the
 right one. An import can be undone while nobody changed or used what it loaded.
+
+### Open-data catalogue
+
+`/p/<address>/datos` lists the datasets the municipality publishes, each with its definition,
+source, licence, the date its data is from, its version and who published it, its files (CSV, JSON
+and, for some, an OpenAPI description) and its **log of changes**: every version with its number,
+date, author, what changed and, when they are kept, its files. `GET
+/api/public/<address>/data.json` is the same catalogue in the national metadata profile (*Perfil
+de Aplicación Nacional de Metadatos para Datos Abiertos*), which the national portal can harvest.
+
+- It is managed in **Datos abiertos**, by the administrators and the members they give the
+  permission *Gestiona los datos abiertos* (Configuración, Usuarios). First comes presenting the
+  catalogue: title, who publishes, a contact email, which the profile requires, and a licence
+  (Creative Commons Attribution 4.0 unless another is chosen).
+- There are datasets of the platform, which update by themselves (the monthly history of the
+  published indicators, as a time series the national time-series API reads, and the health
+  centres and schools imported from IDECOR), and the municipality's own, created there and kept by
+  uploading CSV files. A dashboard may offer more (`DashboardModule.datasets`). Schools and health
+  centres can be corrected with a file, which stays until somebody goes back to IDECOR's data.
+- **Uploading:** CSV as a spreadsheet saves it (commas, semicolons or tabs; decimals with a comma
+  or a point), up to 10,000 rows and 50 columns. How each column was read and what the public would
+  see are shown first. Excel files have to be saved as CSV.
+- Public name, definition, source, themes, keywords, periodicity and date of the data are changed
+  in its *Ficha*. The date of what the platform works out is not: it knows it.
+- **Versions:** anything that changes what the public sees makes one, signed with the name of
+  whoever changed it, or as an automatic update. Hiding a dataset hides its log with it; what is
+  changed meanwhile is published together when it is shown again.
+- Small counts are left empty, with the same threshold as the page, and so is any text or document
+  number of someone of the people registry, also in the files of old versions. A column that looks
+  like data of people is published only if whoever uploads it says that it may be. The files of an
+  old version can be taken out for good; the log still says that it existed.
+- The addresses in `data.json` start with `GOBERNAR360_APP_URL`: set it to the public `https://`
+  address before giving the catalogue to a portal.
+
+#### Transparencia activa
+
+The Province of Córdoba invites municipalities to publish four datasets: staff list, salary scale,
+budget ordinance and tariff ordinance. **Datos abiertos, Transparencia activa** makes them from what
+is kept there, with the columns of the Province's template, and says what is missing. They are
+datasets of the catalogue like the others: nothing goes out until each one is shown.
+
+- **Salary scale:** a table per month (post, category, basic salary). A raise is a new scale, which
+  starts from the last one and is saved whole, as one version. A scale of a month to come is
+  published by itself on its day (`snapshot-indicators`, which runs daily). The earlier ones stay as
+  files of the same dataset.
+- **Staff list:** only who is in office. **By default it has posts, categories and basic salaries, and
+  no names.** Publishing the names, with the eight columns of the template, is a decision only the
+  administrators of the municipality take; who took it, when and by which rule stays recorded. Taking
+  it back removes them at once, from the old versions too. No other text may name somebody of the list
+  or of the people registry: it is refused, saying where.
+- **Ordinances:** one per year and kind, as a PDF (up to 25 MB) or a link to where it is. The content of
+  the PDF is published as it is.
+- CSV, XLSX and JSON. `salario_basico` is a number with a decimal point, as the national profile asks;
+  the Province's template has it as a text with a comma. The description of the dataset says it.
+- *Traer de un archivo* reads the files a municipality already has in that template, saved as CSV.
+- *Descargar el paquete* is a ZIP for the Province with what is published: the files with the names of
+  its templates, the PDFs, a `data.json` of the four and a `LEEME.txt` that says what to write about
+  each one.
+- The demo has three scales, seven made-up officials and three ordinances for Noetinger, none shown;
+  the tariff ordinance of this year is missing on purpose.
+
+To check a catalogue, links included, with the national tool (`pydatajson`, which passes `json` an
+argument that Python 3.9 removed, hence the first lines):
+
+```bash
+cat > /tmp/check_catalog.py <<'END'
+import json, sys
+loads = json.loads
+json.loads = lambda *args, encoding=None, **kwargs: loads(*args, **kwargs)
+from pydatajson import DataJson
+result = DataJson(sys.argv[1]).validate_catalog(only_errors=True, broken_links=True)
+print(json.dumps(result, default=str, ensure_ascii=False, indent=2))
+END
+uv run --no-project --with pydatajson --with "setuptools<80" python -W ignore \
+    /tmp/check_catalog.py http://localhost:5173/api/public/noetinger/data.json
+```
 
 ### Table header help
 

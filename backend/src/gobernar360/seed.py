@@ -103,9 +103,11 @@ from gobernar360.platform.resident_notice_models import (
 from gobernar360.platform.snapshots import snapshot_municipality
 from gobernar360.platform.subjects import Subject, month_ref
 from gobernar360.platform.tenant_crud import create_entity
+from gobernar360.platform.transparency.models import Official, SalaryScale
 from gobernar360.seed_budget import CHARGED_PROJECT, seed_budget
 from gobernar360.seed_complaints import seed_commune_complaints, seed_complaints
 from gobernar360.seed_procurement import seed_procurement
+from gobernar360.seed_transparency import seed_transparency
 
 DEMO_PASSWORD = "gobernar360-demo"
 PROJECTS = "projects"
@@ -1230,9 +1232,13 @@ def _member(
     full_name: str,
     admin: bool = False,
     level: str | None = None,
+    open_data: bool = False,
 ) -> None:
     membership = Membership(
-        user_id=_user(db, email, full_name).id, municipality_id=municipality.id, is_admin=admin
+        user_id=_user(db, email, full_name).id,
+        municipality_id=municipality.id,
+        is_admin=admin,
+        manages_open_data=open_data,
     )
     if level:
         membership.grants = [DashboardGrant(dashboard_key=PROJECTS, level=level)]
@@ -1815,6 +1821,17 @@ def _seed_noetinger_public_page(today: date) -> bool:
     return True
 
 
+def _seed_noetinger_transparency(today: date) -> bool:
+    """What transparencia activa is made of; returns False when Noetinger already has some."""
+    with platform_session() as db:
+        noetinger_id = db.scalar(select(Municipality.id).where(Municipality.slug == "noetinger"))
+    with tenant_session(noetinger_id) as db:
+        if db.scalar(select(SalaryScale.id).limit(1)) or db.scalar(select(Official.id).limit(1)):
+            return False
+        seed_transparency(db, noetinger_id, today)
+    return True
+
+
 def _seed_complaints(today: date) -> bool:
     """Load Noetinger's complaints and their lights, leaving the dashboard for the operator
     to enable there; enable it in the commune with a few complaints of its own.
@@ -2214,6 +2231,7 @@ def _seed_newer_dashboards(today: date) -> bool:
         # From that history.
         _seed_noetinger_reports(today),
         _seed_noetinger_public_page(today),
+        _seed_noetinger_transparency(today),
     ]
     return any(added)
 
@@ -2237,7 +2255,9 @@ def seed_demo(reset: bool = False) -> bool:
 
         noetinger = _municipality(db, "Noetinger", "noetinger", "municipality")
         _member(db, noetinger, "admin@noetinger.test", "Ana Administradora", admin=True)
-        _member(db, noetinger, "carga@noetinger.test", "Carla Carga", level="editor")
+        _member(
+            db, noetinger, "carga@noetinger.test", "Carla Carga", level="editor", open_data=True
+        )
         _member(db, noetinger, "lectura@noetinger.test", "Leo Lectura", level="viewer")
         _member(db, noetinger, "sinacceso@noetinger.test", "Sofía Sin Acceso")
 

@@ -94,6 +94,10 @@ imports. No licence text was found in the services' capabilities documents (`Fee
 `AccessConstraints` say `NONE`), so the source of the claim is the owner's statement, not a
 document in this repository; record the document here when it is found.
 
+On 2026-12-04 the product owner confirmed that a municipality may republish the facilities (health
+centres and schools) in its open-data catalogue (task 12) under the licence it chooses for it, with
+IDECOR cited as the source.
+
 ## How the app uses it
 
 `uv run gobernar360 import-idecor <slug> --radius --layers health,schools` (task 21) reads the

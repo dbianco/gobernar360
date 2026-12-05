@@ -13,12 +13,14 @@ const ADMIN = {
   membership_id: 'ms-1',
   user: { id: 'u-1', email: 'ana@noetinger.test', full_name: 'Ana Gómez' },
   is_admin: true,
+  manages_open_data: false,
   grants: {},
 }
 const CARLA = {
   membership_id: 'ms-2',
   user: { id: 'u-2', email: 'carla@noetinger.test', full_name: 'Carla Carga' },
   is_admin: false,
+  manages_open_data: false,
   grants: { projects: 'viewer' },
 }
 
@@ -211,6 +213,22 @@ it('makes a member administrator of the municipality', async () => {
 
   await waitFor(() => expect(requests).toHaveLength(1))
   expect(requests[0].body).toEqual({ is_admin: true })
+})
+
+it('lets a member manage the open data, which administrators may without it', async () => {
+  const requests = mockApi('patch', '/admin/users/ms-2', { ...CARLA, manages_open_data: true })
+  renderUsers()
+  const user = userEvent.setup()
+  const box = (name: string) =>
+    screen.findByRole('checkbox', { name: t('users.openDataNamed', { name }) })
+
+  await user.click(await box('Carla Carga'))
+
+  await waitFor(() => expect(requests).toHaveLength(1))
+  expect(requests[0].body).toEqual({ manages_open_data: true })
+  const admin = await box('Ana Gómez')
+  expect(admin).toBeChecked()
+  expect(admin).toBeDisabled()
 })
 
 it('lets the notice and the error be closed', async () => {

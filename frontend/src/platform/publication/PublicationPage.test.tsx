@@ -90,6 +90,10 @@ it('shows the page settings and what is published', async () => {
   // Not aggregate: never selectable.
   expect(indicator('projects.active')).toBeDisabled()
   expect(screen.getByText(t('publication.notAggregate'))).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: t('publication.openDataLink') })).toHaveAttribute(
+    'href',
+    '/open-data',
+  )
   // Its dashboard is not published.
   expect(indicator('social.people')).toBeDisabled()
 })

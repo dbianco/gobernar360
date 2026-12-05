@@ -190,6 +190,94 @@ def published_personal_data() -> ApiError:
     )
 
 
+def catalog_personal_data() -> ApiError:
+    return ApiError(
+        422,
+        "catalog_personal_data",
+        "A text of the catalogue names a person or a document number of the registry.",
+    )
+
+
+def catalog_not_ready() -> ApiError:
+    return ApiError(
+        422,
+        "catalog_not_ready",
+        "Save who publishes the catalogue and where to write to them before its datasets.",
+    )
+
+
+def dataset_file_invalid(details: list[dict]) -> ApiError:
+    return ApiError(422, "dataset_file_invalid", "The file was not read: it has errors.", details)
+
+
+def dataset_needs_review(columns: list[str]) -> ApiError:
+    return ApiError(
+        422,
+        "dataset_needs_review",
+        "Some columns look like data of people: say that they may be published.",
+        details=[{"field": name, "message": "personal"} for name in columns],
+    )
+
+
+def dataset_unchanged() -> ApiError:
+    return ApiError(409, "dataset_unchanged", "The dataset already has exactly this.")
+
+
+def dataset_not_uploadable() -> ApiError:
+    return ApiError(
+        409,
+        "dataset_not_uploadable",
+        "The platform works this dataset out: it is corrected in its dashboards.",
+    )
+
+
+def table_changed() -> ApiError:
+    return ApiError(
+        409, "table_changed", "Somebody else changed it in the meantime. Load it again."
+    )
+
+
+def table_names_someone(details: list[dict]) -> ApiError:
+    return ApiError(
+        422,
+        "table_names_someone",
+        "Some texts name a person: an official or somebody of the registry.",
+        details,
+    )
+
+
+def not_a_pdf() -> ApiError:
+    return ApiError(422, "not_a_pdf", "The document has to be a PDF.")
+
+
+def document_too_large(limit: int) -> ApiError:
+    return ApiError(
+        413, "document_too_large", f"The document is larger than {limit // (1024 * 1024)} MB."
+    )
+
+
+def ordinance_needs_document() -> ApiError:
+    return ApiError(
+        422, "ordinance_needs_document", "Attach the ordinance or say where it is published."
+    )
+
+
+def nothing_published() -> ApiError:
+    return ApiError(
+        409,
+        "nothing_published",
+        "None of the four datasets is published: there is nothing to give.",
+    )
+
+
+def version_is_current() -> ApiError:
+    return ApiError(
+        409,
+        "version_is_current",
+        "The files of the last version stay with it: publish another or hide the dataset.",
+    )
+
+
 def slug_taken() -> ApiError:
     return ApiError(409, "slug_taken", "Another municipality already uses this public address.")
 

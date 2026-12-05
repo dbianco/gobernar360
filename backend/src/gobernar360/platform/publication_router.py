@@ -155,6 +155,7 @@ def get_publication(ctx: Admin) -> PublicationOut:
 @router.put("/settings")
 def set_settings(ctx: Admin, today: Today, body: SettingsIn) -> PublicationOut:
     """Turn the page on or off, choose its address and the small-count threshold."""
+    publication.refresh_datasets(ctx, today)
     settings = publication.settings_of(ctx)
     fields = body.model_dump()
     try:
@@ -166,7 +167,7 @@ def set_settings(ctx: Admin, today: Today, body: SettingsIn) -> PublicationOut:
     except IntegrityError as error:
         # Only the address is unique across municipalities.
         raise slug_taken() from error
-    publication.refresh_site(ctx, today)
+    publication.refresh_site(ctx, today, ctx.user.full_name)
     return _state(ctx)
 
 
@@ -184,6 +185,7 @@ def publish_dashboard(
 ) -> PublicationOut:
     """Show a dashboard's lights; unpublishing it also unpublishes its indicators and the rest."""
     _enabled_module(ctx, dashboard_key)
+    publication.refresh_datasets(ctx, today)
     row = ctx.db.scalar(
         select(PublishedDashboard).where(PublishedDashboard.dashboard_key == dashboard_key)
     )
@@ -227,7 +229,7 @@ def publish_item(
         create_entity(ctx, PublishedItem(**fields), fields)
     elif not body.published and row is not None:
         delete_entity(ctx, row)
-    publication.refresh_site(ctx, today)
+    publication.refresh_site(ctx, today, ctx.user.full_name)
     return _state(ctx)
 
 
@@ -241,6 +243,7 @@ def publish_indicator(
         raise not_found("No dashboard has an indicator with that key.")
     module, definition = found
     _enabled_module(ctx, module.key)
+    publication.refresh_datasets(ctx, today)
     row = ctx.db.scalar(
         select(PublishedIndicator).where(PublishedIndicator.indicator_key == indicator_key)
     )
@@ -252,5 +255,5 @@ def publish_indicator(
         create_entity(ctx, PublishedIndicator(**fields), fields)
     elif not body.published and row is not None:
         delete_entity(ctx, row)
-    publication.refresh_site(ctx, today)
+    publication.refresh_site(ctx, today, ctx.user.full_name)
     return _state(ctx)

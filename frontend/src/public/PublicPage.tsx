@@ -12,7 +12,7 @@ import {
 import { IconLayoutDashboard } from '@tabler/icons-react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 
 import { api, ApiError, downloadUrl } from '../api/client'
 import { dashboards as installed } from '../dashboards/registry'
@@ -148,6 +148,16 @@ export function PublicPage() {
               </Group>
             ))}
           </Stack>
+
+          {data.catalog_datasets > 0 && (
+            <Stack gap="sm" component="section" aria-label={t('public.openData')}>
+              <Title order={2}>{t('public.openData')}</Title>
+              <Text>{t('public.openDataBody', { count: data.catalog_datasets })}</Text>
+              <Anchor component={Link} to={`/p/${data.slug}/datos`}>
+                {t('public.openDataLink')}
+              </Anchor>
+            </Stack>
+          )}
 
           <Stack gap={2} component="footer">
             {data.small_count_threshold > 1 && (

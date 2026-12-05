@@ -58,7 +58,7 @@ export async function api<T = unknown>(path: string, options: RequestOptions = {
     // The API rejects unsafe requests without this header (CSRF protection).
     'X-Requested-With': 'gobernar360',
   }
-  if (options.file) headers['Content-Type'] = 'application/octet-stream'
+  if (options.file) headers['Content-Type'] = options.file.type || 'application/octet-stream'
   else if (options.body !== undefined) headers['Content-Type'] = 'application/json'
 
   let response: Response

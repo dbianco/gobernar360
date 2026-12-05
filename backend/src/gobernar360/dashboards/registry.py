@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from gobernar360.platform.access import RequestContext
     from gobernar360.platform.geo.contract import LocatedRecord
     from gobernar360.platform.imports.contract import ImportableEntity
+    from gobernar360.platform.open_data.contract import DatasetDefinition
 
 
 @dataclass(frozen=True)
@@ -262,6 +263,8 @@ class DashboardModule:
     importable: tuple[ImportableEntity, ...] = ()
     # Records with a place: they get maps, zones and breakdowns by zone from the platform.
     located: tuple[LocatedRecord, ...] = ()
+    # What the municipality may publish of it in its open-data catalogue.
+    datasets: tuple[DatasetDefinition, ...] = ()
     # Whether its administrators set a status light each month. One that does not (maps) has
     # no light, no section in the monthly report and nothing to show on the public page.
     monthly: bool = True

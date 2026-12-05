@@ -106,6 +106,7 @@ Social
 Configuración
 Informes
 Página pública
+Datos abiertos
 Plataforma
 Ayuda
 Resumen general
@@ -198,6 +199,7 @@ Compromisos
 Configuración
 Informes
 Página pública
+Datos abiertos
 Ayuda
 Página pública
 Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
@@ -214,7 +216,11 @@ Protege a las personas detrás de números chicos. 0 o 1 no oculta nada.
 Guardar
 [Qué se publica]
 Qué se publica
-Activá la página para que se vea lo que elegís."
+Activá la página para que se vea lo que elegís.
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`opens /admin/publication for a municipality administrator > screen at the start 1`] = `"[Cargando…]"`;
@@ -232,6 +238,7 @@ Compromisos
 Configuración
 Informes
 Página pública
+Datos abiertos
 Ayuda
 Informes mensuales
 Cerrar un mes congela su informe: semáforos, indicadores con su variación y meta, hitos y un comentario por tablero. Lo que cambie después en los datos no lo modifica. Para corregirlo hay que reabrirlo, y eso genera una versión nueva.
@@ -305,6 +312,56 @@ exports[`opens /admin/reports for a municipality administrator > screen at the s
 
 exports[`opens the configuration at /admin, and the old addresses of users and zones in it > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`opens the open data for whoever was given them, and for nobody else > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`opens the open data for whoever was given them, and for nobody else > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`returns to the login page when the session has expired > screen at the end 1`] = `
 "Ingresar a la plataforma
 Email
@@ -354,6 +411,63 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 
 exports[`sends a member who is not an administrator from /admin/reports to the overview > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`sends a member without the permission from /open-data to the overview > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Proyectos
+Ayuda
+Resumen general
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`sends a member without the permission from /open-data to the overview > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`sends a member without the permission from /open-data/compras to the overview > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Proyectos
+Ayuda
+Resumen general
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`sends a member without the permission from /open-data/compras to the overview > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`sends a member without the permission from /open-data/transparency/staff to the overview > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Proyectos
+Ayuda
+Resumen general
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`sends a member without the permission from /open-data/transparency/staff to the overview > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`shows nothing of the frame to whoever is signed out > screen at the end 1`] = `"signed out"`;
 
 exports[`shows nothing of the frame to whoever is signed out > screen at the start 1`] = `"signed out"`;
@@ -371,6 +485,7 @@ Compromisos
 Configuración
 Informes
 Página pública
+Datos abiertos
 Ayuda
 Resumen general
 No tenés tableros habilitados

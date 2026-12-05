@@ -27,7 +27,11 @@ Publicar 2026
 [Áreas]
 Áreas
 Publicar Obras
-Publicar Salud"
+Publicar Salud
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`offers nothing else of a dashboard that is not published > screen at the start 1`] = `
@@ -60,7 +64,11 @@ Publicar Proyectos activos
 No es un indicador agregado: no se puede publicar.
 Publicar Social
 Sus semáforos de los últimos 12 meses.
-Publicar Personas asistidas"
+Publicar Personas asistidas
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`publishes and unpublishes dashboards and indicators at once > screen at the start 1`] = `
@@ -96,7 +104,11 @@ Publicar 2026
 [Áreas]
 Áreas
 Publicar Obras
-Publicar Salud"
+Publicar Salud
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`publishes each of the other things a dashboard offers > screen at the start 1`] = `
@@ -130,7 +142,11 @@ Publicar Proyectos activos
 No es un indicador agregado: no se puede publicar.
 Publicar Social
 Sus semáforos de los últimos 12 meses.
-Publicar Personas asistidas"
+Publicar Personas asistidas
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`saves the page settings > screen at the start 1`] = `
@@ -164,7 +180,11 @@ Publicar Proyectos activos
 No es un indicador agregado: no se puede publicar.
 Publicar Social
 Sus semáforos de los últimos 12 meses.
-Publicar Personas asistidas"
+Publicar Personas asistidas
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`says so when the address is taken > screen at the start 1`] = `
@@ -201,7 +221,11 @@ Publicar 2026
 [Áreas]
 Áreas
 Publicar Obras
-Publicar Salud"
+Publicar Salud
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`says why something cannot be published > screen at the start 1`] = `
@@ -234,7 +258,11 @@ Publicar Proyectos activos
 No es un indicador agregado: no se puede publicar.
 Publicar Social
 Sus semáforos de los últimos 12 meses.
-Publicar Personas asistidas"
+Publicar Personas asistidas
+[Datos abiertos]
+Datos abiertos
+Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.
+Administrar los datos abiertos"
 `;
 
 exports[`shows the page settings and what is published > screen at the start 1`] = `

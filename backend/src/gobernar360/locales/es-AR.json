@@ -111,6 +111,23 @@
       }
     }
   },
+  "openData": {
+    "title": "Datos abiertos de {{name}}",
+    "description": "Conjuntos de datos que la {{publisher}} publica para que cualquier persona los use y los comparta.",
+    "publisher": {
+      "municipality": "Municipalidad de {{name}}",
+      "commune": "Comuna de {{name}}"
+    }
+  },
+  "transparency": {
+    "package": {
+      "intro": "Transparencia activa: archivos que publica {{publisher}}, para el portal de datos abiertos de la Provincia de Córdoba. Son los mismos que están en su catálogo público.",
+      "withoutNames": "Sin nombres: el municipio publica los cargos con su categoría y su sueldo básico. La plantilla de la Provincia lleva además el nombre y el apellido, que solo se publican si el municipio lo decide.",
+      "file": "Archivo: {{name}}",
+      "address": "Dirección pública: {{address}}",
+      "catalogue": "El catálogo completo, en el perfil nacional de metadatos, está siempre en {{address}}"
+    }
+  },
   "email": {
     "templates": {
       "invitation": {
