@@ -8,10 +8,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -22,6 +24,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -49,10 +52,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -63,6 +68,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -90,10 +96,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -104,6 +112,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -131,10 +140,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -145,6 +156,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -172,10 +184,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -186,6 +200,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -218,6 +233,7 @@ Compromisos
 Configuración
 Informes
 Página pública
+Datos abiertos
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
@@ -233,10 +249,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -248,7 +266,7 @@ Quitar"
 
 exports[`is reachable for municipality admins > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`lets the notice and the error be closed > screen at the end 1`] = `
+exports[`lets a member manage the open data, which administrators may without it > screen at the end 1`] = `
 "Usuarios del municipio
 Importar CSV
 Agregar usuario
@@ -256,10 +274,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -270,6 +290,51 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
+[Proyectos: Carla Carga]
+Sin acceso
+Lectura
+Carga
+Administración
+[Reenviar invitación a Carla Carga]
+[Quitar a Carla Carga]
+Quitar"
+`;
+
+exports[`lets a member manage the open data, which administrators may without it > screen at the start 1`] = `
+"Usuarios del municipio
+Importar CSV
+Agregar usuario
+Buscar
+(Nombre o email)
+[Cargando…]"
+`;
+
+exports[`lets the notice and the error be closed > screen at the end 1`] = `
+"Usuarios del municipio
+Importar CSV
+Agregar usuario
+Buscar
+(Nombre o email)
+Nombre y apellido
+Administrador del municipio
+Datos abiertos
+Proyectos
+Ana Gómez
+ana@noetinger.test
+[Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
+[Proyectos: Ana Gómez]
+Sin acceso
+Lectura
+Carga
+Administración
+[Quitar a Ana Gómez]
+Quitar
+Carla Carga
+carla@noetinger.test
+[Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -297,10 +362,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -311,6 +378,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -338,10 +406,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -352,6 +422,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -397,10 +468,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -411,6 +484,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -439,10 +513,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -453,6 +529,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -494,10 +571,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -508,6 +587,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -555,10 +635,12 @@ Buscar
 [Borrar la búsqueda]
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -569,6 +651,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -597,10 +680,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -611,6 +696,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -639,10 +725,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -653,6 +741,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -693,10 +782,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -707,6 +798,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura
@@ -735,10 +827,12 @@ Buscar
 (Nombre o email)
 Nombre y apellido
 Administrador del municipio
+Datos abiertos
 Proyectos
 Ana Gómez
 ana@noetinger.test
 [Administrador: Ana Gómez]
+[Gestiona los datos abiertos: Ana Gómez]
 [Proyectos: Ana Gómez]
 Sin acceso
 Lectura
@@ -749,6 +843,7 @@ Quitar
 Carla Carga
 carla@noetinger.test
 [Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
 [Proyectos: Carla Carga]
 Sin acceso
 Lectura

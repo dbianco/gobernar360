@@ -13,6 +13,7 @@ import { useDisclosure } from '@mantine/hooks'
 import {
   IconBuildingCommunity,
   IconChecklist,
+  IconDatabaseShare,
   IconFileReport,
   IconLayoutDashboard,
   IconHelp,
@@ -33,7 +34,7 @@ import {
   NoMunicipality,
   SuspendedMunicipality,
 } from './MunicipalitySwitcher'
-import { activeMembership } from './access'
+import { activeMembership, managesOpenData } from './access'
 
 /** Page frame for signed-in users: header, navigation limited to what they may see, content. */
 export function AppShell() {
@@ -146,6 +147,7 @@ export function AppShell() {
         {membership?.is_admin && link('/admin/reports', t('nav.reports'), IconFileReport)}
         {membership?.is_admin &&
           link('/admin/publication', t('nav.publication'), IconWorld)}
+        {managesOpenData(me) && link('/open-data', t('nav.openData'), IconDatabaseShare)}
         {isOperator && link('/platform', t('nav.platform'), IconBuildingCommunity)}
         {link('/help', t('nav.help'), IconHelp)}
       </Shell.Navbar>

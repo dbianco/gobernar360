@@ -1,4 +1,5 @@
 import type { IndicatorUnit } from '../platform/indicators/types'
+import type { DatasetChanges, VersionRef } from '../platform/openData/types'
 import type { StatusColor } from '../platform/status/types'
 
 /** A value shown to the public: `value` is null and `below` set when it is a small count. */
@@ -104,4 +105,71 @@ export interface PublicSite {
   contents: { budget?: { budgets: PublicBudget[] }; procurement?: { tenders: PublicTender[] } }
   datasets: PublicDataset[]
   reports: { year: number; month: number; version: number; closed_at: string }[]
+  /** How many datasets its open-data catalogue has. */
+  catalog_datasets: number
+}
+
+export interface Download {
+  format: 'csv' | 'xlsx' | 'json' | 'api'
+  /** Under the address of the public routes. */
+  path: string
+  /** The description of the API has none. */
+  bytes: number | null
+}
+
+/** A file of a dataset besides its data (the scale of another month, an ordinance) or a link. */
+export interface PublicResource {
+  label: string
+  title: string
+  /** Null for a link, which leads to another site. */
+  format: 'csv' | 'xlsx' | 'json' | 'pdf' | null
+  path: string | null
+  link: string | null
+  bytes: number | null
+}
+
+/** An entry of the public log of a dataset. */
+export interface PublicVersion extends VersionRef {
+  note: string
+  /** What its data was of, when it is one of several: sept-26. */
+  label: string
+  changes: DatasetChanges
+  data_modified_at: string
+  rows: number
+  /** Its files were taken out after it was published. */
+  withdrawn: boolean
+  /** Empty when its files are not kept. */
+  downloads: Download[]
+}
+
+export interface PublicCatalogDataset {
+  key: string
+  title: string
+  description: string
+  themes: string[]
+  periodicity: string
+  source: string
+  /** First and last day the data is about, when it is about a period. */
+  temporal: [string, string] | null
+  /** When its data last changed. */
+  modified_at: string
+  version: VersionRef
+  rows: number
+  columns: { name: string; type: string; description: string; units: string }[]
+  /** What its data is of, when it is one of several; the others are in `resources`. */
+  label: string
+  downloads: Download[]
+  resources: PublicResource[]
+}
+
+export interface PublicCatalog {
+  slug: string
+  name: string
+  kind: 'municipality' | 'commune'
+  title: string
+  description: string
+  publisher_name: string
+  publisher_email: string
+  license: { name: string; url: string }
+  datasets: PublicCatalogDataset[]
 }

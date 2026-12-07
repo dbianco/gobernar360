@@ -60,7 +60,12 @@ from sqlalchemy import text  # noqa: E402
 
 from gobernar360.core import security  # noqa: E402
 from gobernar360.core.config import get_settings  # noqa: E402
-from gobernar360.core.db import Base, get_admin_engine, get_engine  # noqa: E402
+from gobernar360.core.db import (  # noqa: E402
+    Base,
+    get_admin_engine,
+    get_engine,
+    get_public_engine,
+)
 from gobernar360.main import create_app  # noqa: E402
 
 # Production-strength hashing is slow on purpose; tests only need it to be argon2.
@@ -78,7 +83,7 @@ def _own_database_after_fork() -> None:
     _chosen.update(pid=os.getpid(), database=_test_database())
     _point_settings_at(_chosen["database"])
     get_settings.cache_clear()
-    for engine_factory in (get_engine, get_admin_engine):
+    for engine_factory in (get_engine, get_admin_engine, get_public_engine):
         if engine_factory.cache_info().currsize:
             # The connections belong to the parent: forget them without closing them.
             engine_factory().dispose(close=False)

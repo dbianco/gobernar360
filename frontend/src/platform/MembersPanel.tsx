@@ -38,6 +38,7 @@ interface Member {
   membership_id: string
   user: { id: string; email: string; full_name: string }
   is_admin: boolean
+  manages_open_data: boolean
   grants: Record<string, AccessLevel>
 }
 
@@ -202,6 +203,7 @@ export function MembersPanel(props: {
               <Table.Tr>
                 <Table.Th>{t('users.name')}</Table.Th>
                 <Table.Th>{t('users.admin')}</Table.Th>
+                <Table.Th>{t('users.openDataColumn')}</Table.Th>
                 {dashboards.data?.map((key) => (
                   <Table.Th key={key}>{dashboardName(key)}</Table.Th>
                 ))}
@@ -227,6 +229,17 @@ export function MembersPanel(props: {
                         void patch(member, {
                           is_admin: event.currentTarget.checked,
                         })
+                      }
+                    />
+                  </Table.Td>
+                  <Table.Td>
+                    <Checkbox
+                      aria-label={t('users.openDataNamed', { name: member.user.full_name })}
+                      // Administrators manage them without being told.
+                      disabled={member.is_admin}
+                      checked={member.is_admin || member.manages_open_data}
+                      onChange={(event) =>
+                        void patch(member, { manages_open_data: event.currentTarget.checked })
                       }
                     />
                   </Table.Td>

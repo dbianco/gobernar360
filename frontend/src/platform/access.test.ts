@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 
 import { makeMe } from '../test/fixtures'
-import { activeMembership, hasLevel } from './access'
+import { activeMembership, hasLevel, managesOpenData } from './access'
 
 it('grants a level to those who have it or a higher one', () => {
   const me = makeMe({ dashboards: { projects: 'editor' } })
@@ -24,4 +24,12 @@ it('finds the membership of the active municipality', () => {
   expect(activeMembership(me)?.municipality.id).toBe(me.active_municipality_id)
   expect(activeMembership({ ...me, active_municipality_id: null })).toBeNull()
   expect(activeMembership(null)).toBeNull()
+})
+
+it('lets administrators and whoever was given the permission manage the open data', () => {
+  expect(managesOpenData(makeMe({ isAdmin: true }))).toBe(true)
+  expect(managesOpenData(makeMe({ managesOpenData: true }))).toBe(true)
+  expect(managesOpenData(makeMe({ dashboards: { projects: 'admin' } }))).toBe(false)
+  expect(managesOpenData(makeMe({ managesOpenData: true, active: null }))).toBe(false)
+  expect(managesOpenData(null)).toBe(false)
 })

@@ -70,6 +70,16 @@ it('adds what only the administrators of a municipality do', async () => {
   expect(text).not.toContain(topic('operator'))
 })
 
+it('explains the open data to whoever manages them, and nothing else of the administrators', async () => {
+  renderApp(<HelpPage />, { me: makeMe({ managesOpenData: true }) })
+
+  await screen.findByRole('button', { name: topic('openData') })
+  expect(screen.getByRole('button', { name: topic('transparency') })).toBeVisible()
+  const text = shown().join('|')
+  expect(text).not.toContain(topic('reports'))
+  expect(text).not.toContain(t('guide.adminOnly'))
+})
+
 it('adds the platform for the operator', async () => {
   renderApp(<HelpPage />, { me: makeMe({ isOperator: true }) })
 

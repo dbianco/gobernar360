@@ -128,6 +128,10 @@ class Membership(Base):
     is_admin: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=false()
     )
+    # May manage the open-data catalogue. Administrators may without it.
+    manages_open_data: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=false()
+    )
 
     user: Mapped[User] = relationship(lazy="joined")
     municipality: Mapped[Municipality] = relationship(lazy="joined")

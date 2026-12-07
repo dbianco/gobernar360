@@ -17,12 +17,16 @@ import { ForgotPasswordPage } from './platform/ForgotPasswordPage'
 import { LoginPage } from './platform/LoginPage'
 import { MunicipalityPage } from './platform/MunicipalityPage'
 import { OperatorPage } from './platform/OperatorPage'
+import { DatasetPage } from './platform/openData/DatasetPage'
+import { OpenDataPage } from './platform/openData/OpenDataPage'
 import { PublicationPage } from './platform/publication/PublicationPage'
 import { ReportsPage } from './platform/reports/ReportsPage'
 import { RequireDashboard } from './platform/RequireDashboard'
 import { SetPasswordPage } from './platform/SetPasswordPage'
-import { activeMembership } from './platform/access'
+import { TransparencyPage } from './platform/transparency/TransparencyPage'
+import { activeMembership, managesOpenData } from './platform/access'
 import { type Me } from './platform/types'
+import { PublicCatalogPage } from './public/PublicCatalogPage'
 import { PublicPage } from './public/PublicPage'
 
 // Loaded on demand: it brings the email editor, which is large.
@@ -67,6 +71,7 @@ export default function App() {
       <Route path="/set-password" element={<SetPasswordPage />} />
       {/* Open to anyone: reads only what the municipality published. */}
       <Route path="/p/:slug" element={<PublicPage />} />
+      <Route path="/p/:slug/datos" element={<PublicCatalogPage />} />
       <Route element={<SignedIn />}>
         <Route index element={<OverviewPage />} />
         <Route path="account" element={<AccountPage />} />
@@ -98,6 +103,30 @@ export default function App() {
           element={
             <Only when={(me) => activeMembership(me)?.is_admin === true}>
               <PublicationPage />
+            </Only>
+          }
+        />
+        <Route
+          path="open-data"
+          element={
+            <Only when={managesOpenData}>
+              <OpenDataPage />
+            </Only>
+          }
+        />
+        <Route
+          path="open-data/transparency/:tab?"
+          element={
+            <Only when={managesOpenData}>
+              <TransparencyPage />
+            </Only>
+          }
+        />
+        <Route
+          path="open-data/:key"
+          element={
+            <Only when={managesOpenData}>
+              <DatasetPage />
             </Only>
           }
         />

@@ -1,0 +1,338 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`adds somebody with a post of the scale, and saves the list whole > screen at the end 1`] = `
+"Las autoridades superiores y los funcionarios del municipio. Se publican solo quienes están en funciones.
+[Nombres de los funcionarios]
+Nombres de los funcionarios
+No se publican. Salen los cargos ocupados con su categoría y su sueldo básico, sin decir quién los ocupa. La plantilla de la Provincia lleva los nombres: para darla completa, el municipio tiene que decidirlo.
+Publicar los nombres
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Buscar
+(Nombre o cargo)
+Agregar a alguien
+Apellido y nombre
+Cargo
+Categoría
+Sueldo básico
+Estado
+Quiroga
+,
+Mirta
+Intendente
+A
+$ 3.000.000,00
+En funciones
+[Corregir a Mirta Quiroga]
+[Quitar a Mirta Quiroga]
+Villalba
+,
+Noelia
+Director
+—
+No está en la escala
+En funciones
+[Corregir a Noelia Villalba]
+[Quitar a Noelia Villalba]
+Ferrari
+,
+Lucrecia
+Secretario
+B
+$ 2.520.977,50
+En funciones, hasta el 01/03/2028
+[Corregir a Lucrecia Ferrari]
+[Quitar a Lucrecia Ferrari]
+Hay cambios sin guardar
+Qué cambió (opcional)
+Opcional. Se lee en el historial público.
+Guardar la nómina
+Descartar los cambios"
+`;
+
+exports[`adds somebody with a post of the scale, and saves the list whole > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`brings the list of a file into the table, to be looked at before saving it > screen at the end 1`] = `
+"Las autoridades superiores y los funcionarios del municipio. Se publican solo quienes están en funciones.
+[Nombres de los funcionarios]
+Nombres de los funcionarios
+No se publican. Salen los cargos ocupados con su categoría y su sueldo básico, sin decir quién los ocupa. La plantilla de la Provincia lleva los nombres: para darla completa, el municipio tiene que decidirlo.
+Publicar los nombres
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Buscar
+(Nombre o cargo)
+Agregar a alguien
+Apellido y nombre
+Cargo
+Categoría
+Sueldo básico
+Estado
+Bustamante
+,
+Mirta
+Intendente
+A
+$ 3.000.000,00
+En funciones
+[Corregir a Mirta Bustamante]
+[Quitar a Mirta Bustamante]
+Estos textos nombran a una persona (un funcionario o alguien del padrón). Los nombres van solo en sus columnas:
+Fila 1: Funciones
+Hay cambios sin guardar
+Qué cambió (opcional)
+Opcional. Se lee en el historial público.
+Guardar la nómina
+Descartar los cambios"
+`;
+
+exports[`brings the list of a file into the table, to be looked at before saving it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`corrects and removes somebody, and goes back to what was saved > screen at the end 1`] = `
+"Las autoridades superiores y los funcionarios del municipio. Se publican solo quienes están en funciones.
+[Nombres de los funcionarios]
+Nombres de los funcionarios
+No se publican. Salen los cargos ocupados con su categoría y su sueldo básico, sin decir quién los ocupa. La plantilla de la Provincia lleva los nombres: para darla completa, el municipio tiene que decidirlo.
+Publicar los nombres
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Buscar
+(Nombre o cargo)
+Agregar a alguien
+Apellido y nombre
+Cargo
+Categoría
+Sueldo básico
+Estado
+Quiroga
+,
+Mirta
+Intendente
+A
+$ 3.000.000,00
+En funciones
+[Corregir a Mirta Quiroga]
+[Quitar a Mirta Quiroga]
+Villalba
+,
+Noelia
+Director
+—
+No está en la escala
+En funciones
+[Corregir a Noelia Villalba]
+[Quitar a Noelia Villalba]"
+`;
+
+exports[`corrects and removes somebody, and goes back to what was saved > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`does not offer the decision to whoever only keeps the data > screen at the end 1`] = `
+"Las autoridades superiores y los funcionarios del municipio. Se publican solo quienes están en funciones.
+[Nombres de los funcionarios]
+Nombres de los funcionarios
+No se publican. Salen los cargos ocupados con su categoría y su sueldo básico, sin decir quién los ocupa. La plantilla de la Provincia lleva los nombres: para darla completa, el municipio tiene que decidirlo.
+Lo deciden quienes administran el municipio.
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Buscar
+(Nombre o cargo)
+Agregar a alguien
+Apellido y nombre
+Cargo
+Categoría
+Sueldo básico
+Estado
+Quiroga
+,
+Mirta
+Intendente
+A
+$ 3.000.000,00
+En funciones
+[Corregir a Mirta Quiroga]
+[Quitar a Mirta Quiroga]
+Villalba
+,
+Noelia
+Director
+—
+No está en la escala
+En funciones
+[Corregir a Noelia Villalba]
+[Quitar a Noelia Villalba]"
+`;
+
+exports[`does not offer the decision to whoever only keeps the data > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`finds somebody by name or post > screen at the end 1`] = `
+"Las autoridades superiores y los funcionarios del municipio. Se publican solo quienes están en funciones.
+[Nombres de los funcionarios]
+Nombres de los funcionarios
+No se publican. Salen los cargos ocupados con su categoría y su sueldo básico, sin decir quién los ocupa. La plantilla de la Provincia lleva los nombres: para darla completa, el municipio tiene que decidirlo.
+Publicar los nombres
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Buscar
+(Nombre o cargo)
+[Borrar la búsqueda]
+Agregar a alguien
+Nada coincide con la búsqueda."
+`;
+
+exports[`finds somebody by name or post > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`leaves the list as it was when the form is cancelled > screen at the end 1`] = `
+"Las autoridades superiores y los funcionarios del municipio. Se publican solo quienes están en funciones.
+[Nombres de los funcionarios]
+Nombres de los funcionarios
+No se publican. Salen los cargos ocupados con su categoría y su sueldo básico, sin decir quién los ocupa. La plantilla de la Provincia lleva los nombres: para darla completa, el municipio tiene que decidirlo.
+Publicar los nombres
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Buscar
+(Nombre o cargo)
+Agregar a alguien
+Todavía no hay nadie en la lista."
+`;
+
+exports[`leaves the list as it was when the form is cancelled > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`publishes the names only when an administrator says the municipality decided it > screen at the end 1`] = `
+"Las autoridades superiores y los funcionarios del municipio. Se publican solo quienes están en funciones.
+[Nombres de los funcionarios]
+Nombres de los funcionarios
+No se publican. Salen los cargos ocupados con su categoría y su sueldo básico, sin decir quién los ocupa. La plantilla de la Provincia lleva los nombres: para darla completa, el municipio tiene que decidirlo.
+Publicar los nombres
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Buscar
+(Nombre o cargo)
+Agregar a alguien
+Apellido y nombre
+Cargo
+Categoría
+Sueldo básico
+Estado
+Quiroga
+,
+Mirta
+Intendente
+A
+$ 3.000.000,00
+En funciones
+[Corregir a Mirta Quiroga]
+[Quitar a Mirta Quiroga]
+Villalba
+,
+Noelia
+Director
+—
+No está en la escala
+En funciones
+[Corregir a Noelia Villalba]
+[Quitar a Noelia Villalba]"
+`;
+
+exports[`publishes the names only when an administrator says the municipality decided it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says who decided it and when, and takes the names out > screen at the end 1`] = `
+"Las autoridades superiores y los funcionarios del municipio. Se publican solo quienes están en funciones.
+[Nombres de los funcionarios]
+Nombres de los funcionarios
+Se publican, con las columnas de la plantilla de la Provincia: apellido, nombre, nivel, cargo, funciones, dependencia y fechas.
+Dejar de publicar los nombres
+Decisiones
+10/11/2026 12:00: Ana Gómez decidió publicarlos.
+Decreto 45/2026
+10/10/2026 12:00: Ana Gómez decidió dejar de publicarlos.
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Buscar
+(Nombre o cargo)
+Agregar a alguien
+Apellido y nombre
+Cargo
+Categoría
+Sueldo básico
+Estado
+Quiroga
+,
+Mirta
+Intendente
+A
+$ 3.000.000,00
+En funciones
+[Corregir a Mirta Quiroga]
+[Quitar a Mirta Quiroga]
+Villalba
+,
+Noelia
+Director
+—
+No está en la escala
+En funciones
+[Corregir a Noelia Villalba]
+[Quitar a Noelia Villalba]"
+`;
+
+exports[`says who decided it and when, and takes the names out > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why the list cannot be shown > screen at the end 1`] = `"No tenés permiso para realizar esta acción."`;
+
+exports[`says why the list cannot be shown > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows who is in the list, what they are paid and since or until when > screen at the end 1`] = `
+"Las autoridades superiores y los funcionarios del municipio. Se publican solo quienes están en funciones.
+[Nombres de los funcionarios]
+Nombres de los funcionarios
+No se publican. Salen los cargos ocupados con su categoría y su sueldo básico, sin decir quién los ocupa. La plantilla de la Provincia lleva los nombres: para darla completa, el municipio tiene que decidirlo.
+Publicar los nombres
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Buscar
+(Nombre o cargo)
+Agregar a alguien
+Apellido y nombre
+Cargo
+Categoría
+Sueldo básico
+Estado
+Quiroga
+,
+Mirta
+Intendente
+A
+$ 3.000.000,00
+En funciones
+[Corregir a Mirta Quiroga]
+[Quitar a Mirta Quiroga]
+Villalba
+,
+Noelia
+Director
+—
+No está en la escala
+En funciones, hasta el 09/12/2027
+[Corregir a Noelia Villalba]
+[Quitar a Noelia Villalba]
+Luna
+,
+Noelia
+Director
+—
+No está en la escala
+Hasta el 31/10/2026
+[Corregir a Noelia Luna]
+[Quitar a Noelia Luna]
+Oviedo
+,
+Noelia
+Director
+—
+No está en la escala
+Desde el 01/12/2026
+[Corregir a Noelia Oviedo]
+[Quitar a Noelia Oviedo]"
+`;
+
+exports[`shows who is in the list, what they are paid and since or until when > screen at the start 1`] = `"[Cargando…]"`;

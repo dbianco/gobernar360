@@ -67,6 +67,7 @@ const SITE: PublicSite = {
   contents: {},
   datasets: [],
   reports: [{ year: 2026, month: 10, version: 2, closed_at: '2026-11-03T12:00:00Z' }],
+  catalog_datasets: 0,
 }
 
 function renderPublic(slug = 'noetinger') {
@@ -348,4 +349,25 @@ it('shows the purchases that were published and the files of open data', async (
     'href',
     '/api/public/noetinger/datasets/procurement-ocds',
   )
+})
+
+it('leads to the open-data catalogue when it has something', async () => {
+  mockApi('get', '/public/noetinger', { ...SITE, catalog_datasets: 2 })
+  renderPublic()
+
+  const section = await screen.findByRole('region', { name: t('public.openData') })
+
+  expect(section).toHaveTextContent(t('public.openDataBody', { count: 2 }))
+  expect(within(section).getByRole('link', { name: t('public.openDataLink') })).toHaveAttribute(
+    'href',
+    '/p/noetinger/datos',
+  )
+})
+
+it('does not mention a catalogue without datasets', async () => {
+  mockApi('get', '/public/noetinger', SITE)
+  renderPublic()
+
+  expect(await screen.findByRole('region', { name: t('public.reports') })).toBeInTheDocument()
+  expect(screen.queryByRole('region', { name: t('public.openData') })).not.toBeInTheDocument()
 })

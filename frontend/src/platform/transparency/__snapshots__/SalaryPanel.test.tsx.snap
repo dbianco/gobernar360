@@ -1,0 +1,263 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`brings the scale of a file into the table, to be looked at before saving it > screen at the end 1`] = `
+"Nueva escala
+Rige desde
+Enero
+Febrero
+Marzo
+Abril
+Mayo
+Junio
+Julio
+Agosto
+Septiembre
+Octubre
+Noviembre
+Diciembre
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+Empieza con los cargos y sueldos de sept-26.
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Aumentar todos
+Aplicar
+Cargo
+Categoría
+Sueldo básico
+[Cargo de la fila 1]
+[Categoría de la fila 1]
+[Sueldo básico de la fila 1]
+[Quitar la fila 1]
+Agregar un cargo
+Qué cambió (opcional)
+Opcional. Se lee en el historial público.
+Guardar la escala
+Cancelar"
+`;
+
+exports[`brings the scale of a file into the table, to be looked at before saving it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`corrects a scale, saying which one it was when it was opened > screen at the end 1`] = `
+"El sueldo básico de cada cargo y categoría. Cada aumento es una escala nueva, con el mes desde el que rige; las anteriores siguen disponibles. Una escala de un mes que todavía no llegó se publica sola cuando llegue.
+Escala
+sept-26 (vigente)
+jul-25 (anterior)
+Nueva escala
+Escala de sept-26
+Vigente
+Cargo
+Categoría
+Sueldo básico
+Intendente
+A
+$ 3.000.000,00
+Secretario
+B
+$ 2.520.977,50
+Corregir
+Eliminar la escala"
+`;
+
+exports[`corrects a scale, saying which one it was when it was opened > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`deletes a scale, once confirmed > screen at the end 1`] = `
+"El sueldo básico de cada cargo y categoría. Cada aumento es una escala nueva, con el mes desde el que rige; las anteriores siguen disponibles. Una escala de un mes que todavía no llegó se publica sola cuando llegue.
+Escala
+sept-26 (vigente)
+jul-25 (anterior)
+Nueva escala
+Escala de sept-26
+Vigente
+Cargo
+Categoría
+Sueldo básico
+Intendente
+A
+$ 3.000.000,00
+Secretario
+B
+$ 2.520.977,50
+Corregir
+Eliminar la escala"
+`;
+
+exports[`deletes a scale, once confirmed > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`does not let a new scale take the month of another > screen at the end 1`] = `
+"El sueldo básico de cada cargo y categoría. Cada aumento es una escala nueva, con el mes desde el que rige; las anteriores siguen disponibles. Una escala de un mes que todavía no llegó se publica sola cuando llegue.
+Escala
+sept-26 (vigente)
+jul-25 (anterior)
+Nueva escala
+Escala de sept-26
+Vigente
+Cargo
+Categoría
+Sueldo básico
+Intendente
+A
+$ 3.000.000,00
+Secretario
+B
+$ 2.520.977,50
+Corregir
+Eliminar la escala"
+`;
+
+exports[`does not let a new scale take the month of another > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`names nothing when the server does not say which > screen at the end 1`] = `
+"Corregir la escala de sept-26
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Aumentar todos
+Aplicar
+Cargo
+Categoría
+Sueldo básico
+[Cargo de la fila 1]
+[Categoría de la fila 1]
+[Sueldo básico de la fila 1]
+[Quitar la fila 1]
+[Cargo de la fila 2]
+[Categoría de la fila 2]
+[Sueldo básico de la fila 2]
+[Quitar la fila 2]
+Agregar un cargo
+Qué cambió (opcional)
+Opcional. Se lee en el historial público.
+Estos textos nombran a una persona (un funcionario o alguien del padrón). Los nombres van solo en sus columnas:
+Guardar la escala
+Cancelar"
+`;
+
+exports[`names nothing when the server does not say which > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says which texts name a person, and why else it was not saved > screen at the end 1`] = `
+"Corregir la escala de sept-26
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Aumentar todos
+Aplicar
+Cargo
+Categoría
+Sueldo básico
+[Cargo de la fila 1]
+[Categoría de la fila 1]
+[Sueldo básico de la fila 1]
+[Quitar la fila 1]
+[Cargo de la fila 2]
+[Categoría de la fila 2]
+[Sueldo básico de la fila 2]
+[Quitar la fila 2]
+Agregar un cargo
+Qué cambió (opcional)
+Opcional. Se lee en el historial público.
+Otra persona lo cambió mientras tanto. Volvé a abrirlo para no pisar sus cambios.
+Guardar la escala
+Cancelar"
+`;
+
+exports[`says which texts name a person, and why else it was not saved > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why the scales cannot be shown > screen at the end 1`] = `"No tenés permiso para realizar esta acción."`;
+
+exports[`says why the scales cannot be shown > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows the scale in force, and the others to whoever asks for them > screen at the end 1`] = `
+"El sueldo básico de cada cargo y categoría. Cada aumento es una escala nueva, con el mes desde el que rige; las anteriores siguen disponibles. Una escala de un mes que todavía no llegó se publica sola cuando llegue.
+Escala
+sept-26 (todavía no rige)
+sept-26 (vigente)
+jul-25 (anterior)
+Nueva escala
+Escala de jul-25
+Anterior
+Cargo
+Categoría
+Sueldo básico
+Intendente
+A
+$ 1.500.000,00
+Corregir
+Eliminar la escala"
+`;
+
+exports[`shows the scale in force, and the others to whoever asks for them > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`starts a new scale from the last one, and raises all of it > screen at the end 1`] = `
+"El sueldo básico de cada cargo y categoría. Cada aumento es una escala nueva, con el mes desde el que rige; las anteriores siguen disponibles. Una escala de un mes que todavía no llegó se publica sola cuando llegue.
+Escala
+sept-26 (vigente)
+jul-25 (anterior)
+Nueva escala
+Escala de sept-26
+Vigente
+Cargo
+Categoría
+Sueldo básico
+Intendente
+A
+$ 3.000.000,00
+Secretario
+B
+$ 2.520.977,50
+Corregir
+Eliminar la escala"
+`;
+
+exports[`starts a new scale from the last one, and raises all of it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`starts the first scale with an empty row > screen at the end 1`] = `
+"Nueva escala
+Rige desde
+Enero
+Febrero
+Marzo
+Abril
+Mayo
+Junio
+Julio
+Agosto
+Septiembre
+Octubre
+Noviembre
+Diciembre
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+Aumentar todos
+Aplicar
+Cargo
+Categoría
+Sueldo básico
+Agregar un cargo
+Qué cambió (opcional)
+Opcional. Se lee en el historial público.
+Guardar la escala
+Cancelar"
+`;
+
+exports[`starts the first scale with an empty row > screen at the start 1`] = `"[Cargando…]"`;

@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`brings the rows of the file, whichever way it was encoded > screen at the end 1`] = `
+"Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises."
+`;
+
+exports[`brings the rows of the file, whichever way it was encoded > screen at the start 1`] = `
+"Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises."
+`;
+
+exports[`does nothing when no file is chosen > screen at the end 1`] = `
+"Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises."
+`;
+
+exports[`does nothing when no file is chosen > screen at the start 1`] = `
+"Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises."
+`;
+
+exports[`says on which lines the file has something wrong, until the next one > screen at the end 1`] = `
+"Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises."
+`;
+
+exports[`says on which lines the file has something wrong, until the next one > screen at the start 1`] = `
+"Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises."
+`;
+
+exports[`says why else it could not be read > screen at the end 1`] = `
+"Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises.
+No se pudo leer el archivo."
+`;
+
+exports[`says why else it could not be read > screen at the start 1`] = `
+"Traer de un archivo
+Un CSV con las columnas de la plantilla de la Provincia. Reemplaza lo que está en la tabla; no se guarda hasta que lo revises."
+`;

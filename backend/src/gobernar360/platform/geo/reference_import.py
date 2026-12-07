@@ -15,9 +15,10 @@ from sqlalchemy import func, select, type_coerce
 from sqlalchemy.orm import Session, undefer
 
 from gobernar360.core.errors import ApiError
-from gobernar360.platform import municipality_settings
+from gobernar360.platform import municipality_settings, publication
 from gobernar360.platform.access import RequestContext
 from gobernar360.platform.audit import record_change
+from gobernar360.platform.clock import LOCAL_TIMEZONE
 from gobernar360.platform.geo import idecor, zones
 from gobernar360.platform.geo.geojson import boundary_geometry, location_geometry
 from gobernar360.platform.geo.idecor import IdecorError
@@ -331,4 +332,7 @@ def import_official(
                 }
             },
         )
+    if report.layers:
+        # The facilities may be in the municipality's open-data catalogue.
+        publication.refresh_datasets(ctx, now.astimezone(LOCAL_TIMEZONE).date())
     return report

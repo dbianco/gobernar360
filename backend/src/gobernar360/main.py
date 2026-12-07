@@ -43,6 +43,8 @@ from gobernar360.platform.geo import (
     zones_router,
 )
 from gobernar360.platform.imports import router as imports_router
+from gobernar360.platform.open_data import router as open_data_router
+from gobernar360.platform.transparency import router as transparency_router
 
 CSRF_HEADER = "x-requested-with"
 CSRF_HEADER_VALUE = "gobernar360"
@@ -134,6 +136,8 @@ def create_app() -> FastAPI:
     api.include_router(indicators_router.router)
     api.include_router(reports_router.router)
     api.include_router(publication_router.router)
+    api.include_router(open_data_router.router)
+    api.include_router(transparency_router.router)
     # Reads only the published copies, as a role that can read nothing else.
     api.include_router(public_router.router)
     api.include_router(subjects_router.router)

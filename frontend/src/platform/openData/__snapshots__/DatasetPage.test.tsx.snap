@@ -1,0 +1,1485 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`corrects the definition, the themes and how often it is updated > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área. Más.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Educación, cultura y deportes
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`corrects the definition, the themes and how often it is updated > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`corrects what the dataset says of itself > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Nombre más corto.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`corrects what the dataset says of itself > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`deletes a dataset of the municipality, once confirmed, and goes back to the others > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Datos abiertos
+Presentación del catálogo
+Nuevo conjunto de datos
+El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, y que el portal nacional de datos puede leer. Cada cambio que se publica queda en el historial público, con su número de versión, la fecha y el nombre de quien lo hizo.
+Ver el catálogo público
+Ver el archivo para portales (data.json)
+[Transparencia activa]
+Los cuatro conjuntos que la Provincia invita a publicar (nómina de funcionarios, escala salarial, ordenanza presupuestaria y tarifaria) se arman desde una pantalla propia.
+Transparencia activa
+Indicadores de gestión por mes
+Lo arma la plataforma
+Valor de cada indicador publicado.
+[Administrar Indicadores de gestión por mes]
+Administrar
+Todavía no hay nada para publicar. Incluye los indicadores que marcaste arriba, cuando tienen al menos dos meses cerrados con un valor que se pueda mostrar.
+[Mostrar Indicadores de gestión por mes en el portal público]
+Mostrar en el portal público
+Establecimientos educativos
+Lo arma la plataforma
+Escuelas, jardines e institutos.
+[Administrar Establecimientos educativos]
+Administrar
+Versión 3, publicada el 03/11/2026 por Actualización automática · 11 filas · Última actualización: 02/11/2026
+1 dato queda vacío porque coincide con el nombre o el documento de alguien del padrón de personas.
+[Mostrar Establecimientos educativos en el portal público]
+Mostrar en el portal público
+Compras por área
+Archivo subido
+Lo que compró cada área.
+[Administrar Compras por área]
+Administrar
+Versión 1, publicada el 01/11/2026 por Carla Carga · 1 fila · Última actualización: 31/10/2026
+[Mostrar Compras por área en el portal público]
+Mostrar en el portal público"
+`;
+
+exports[`deletes a dataset of the municipality, once confirmed, and goes back to the others > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`goes back to what the platform brings, once confirmed > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+Volver a los datos de la plataforma
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados"
+`;
+
+exports[`goes back to what the platform brings, once confirmed > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`has nothing to upload of what comes out of the dashboards > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Tablero Obras
+Todavía no se publicó
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los calcula la plataforma a partir de los tableros y se actualizan solos. No se suben: si algo está mal, se corrige en el tablero.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+2 datos quedan vacíos porque coinciden con el nombre o el documento de alguien del padrón de personas.
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Es la de los datos: una fila por mes.
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización: 31/10/2026
+.
+La sabe la plataforma, porque los datos son suyos.
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica cuando el conjunto se muestre en el portal, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Todavía no tiene versiones publicadas."
+`;
+
+exports[`has nothing to upload of what comes out of the dashboards > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`leads to the screen where the data of transparencia activa is kept > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Lo arma la plataforma
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los arma la plataforma con lo que se carga en Transparencia activa.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Ir a Transparencia activa
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización: 31/10/2026
+.
+La sabe la plataforma, porque los datos son suyos.
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados"
+`;
+
+exports[`leads to the screen where the data of transparencia activa is kept > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`leaves the day of the data alone when nobody changed it, and says why it did not save > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`leaves the day of the data alone when nobody changed it, and says why it did not save > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`opens the upload of a new version, which can be left or published > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`opens the upload of a new version, which can be left or published > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says that nobody sees it while the page is off > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+La página pública está apagada: nadie ve el catálogo. La activa el administrador del municipio en Página pública.
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica cuando el conjunto se muestre en el portal, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`says that nobody sees it while the page is off > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says when the dataset does not exist > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+No se encontró el registro."
+`;
+
+exports[`says when the dataset does not exist > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says where the data of the platform comes from > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Lo arma la plataforma
+Versión 1, publicada el 20/11/2026 por Actualización automática
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los trae la plataforma desde su fuente oficial y se actualizan solos. Si subís un archivo, ese archivo los reemplaza hasta que decidas volver.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados"
+`;
+
+exports[`says where the data of the platform comes from > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows the dataset and hides it > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Está oculto: lo que cambies se publica, como una versión nueva, cuando lo muestres.
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica cuando el conjunto se muestre en el portal, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`shows the dataset and hides it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows the log of changes as the public reads it > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`shows the log of changes as the public reads it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows what the dataset is, what it has and the version the public sees > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`shows what the dataset is, what it has and the version the public sees > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`stays on the dataset when it could not be deleted > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+No tenés permiso para realizar esta acción.
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`stays on the dataset when it could not be deleted > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`takes out the files of an old version, once confirmed > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Compras por área
+Archivo subido
+Versión 3, publicada el 20/11/2026 por Carla Carga
+·
+Identificador: compras-por-area
+Mostrar en el portal público
+Ver en el portal público
+[Datos]
+Datos
+Los datos son los del último archivo que se subió.
+Qué tiene: 1 fila y 2 columnas
+area
+(
+texto
+)
+Área.
+compras
+(
+número entero
+, cantidad
+)
+Compras.
+Sus cantidades chicas se ocultan.
+Subir una versión nueva
+Descargar para corregir
+[Ficha]
+Ficha
+Nombre público
+*
+Como lo van a ver y a buscar.
+Definición
+*
+Qué tiene, con palabras que entienda cualquiera.
+Lo que compró cada área.
+Fuente
+De dónde salen los datos: un área del municipio, un organismo.
+Temas
+*
+Hasta tres, de la lista nacional.
+Economía y finanzas
+Economía y finanzas
+Educación, cultura y deportes
+Frecuencia de actualización
+*
+Trimestralmente
+Eventual
+Palabras clave
+Escribí cada una y apretá Enter.
+compras
+Última actualización de los datos
+(dd/mm/aaaa)
+[Abrir calendario]
+Qué cambió (opcional)
+Se lee en el historial público.
+Se publica ahora, con tu nombre (Ana Gómez) en el historial público.
+Guardar la ficha
+[Historial de cambios]
+Historial de cambios
+Lo mismo que ve el público. Una versión se crea cuando cambia algo de lo que se muestra.
+Versión
+Publicada
+Quién
+Qué cambió
+Datos del
+3
+20/11/2026 12:00
+Carla Carga
+Nombre más claro.
+Se corrigió: el nombre, la fecha de los datos.
+31/10/2026
+2
+10/11/2026 12:00
+Actualización automática
+Datos nuevos: de 4 a 1 filas.
+Columnas nuevas: compras.
+Columnas que ya no están: monto.
+31/10/2026
+[Quitar los archivos de la versión 2]
+Quitar sus archivos
+1
+01/11/2026 12:00
+Ana Gómez
+Primera versión, con 4 filas.
+01/10/2026
+Archivos quitados
+Eliminar el conjunto de datos"
+`;
+
+exports[`takes out the files of an old version, once confirmed > screen at the start 1`] = `"[Cargando…]"`;

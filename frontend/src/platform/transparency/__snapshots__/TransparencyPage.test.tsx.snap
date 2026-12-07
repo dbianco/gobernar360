@@ -1,0 +1,416 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`asks to present the catalogue before anything is shown > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Transparencia activa
+Los cuatro conjuntos de datos que la Provincia de Córdoba invita a publicar a municipios y comunas. Se arman con lo que cargás acá, en la plantilla de la Provincia. Nada se publica hasta que mostrás cada uno en el portal.
+Resumen
+Escala salarial
+Nómina de funcionarios
+Ordenanzas
+Antes de mostrar conjuntos de datos hay que presentar el catálogo, en
+Datos abiertos
+Nómina de funcionarios
+Al día
+[Cargar Nómina de funcionarios]
+Cargar
+[Mostrar Nómina de funcionarios en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Escala salarial
+Al día
+[Cargar Escala salarial]
+Cargar
+[Mostrar Escala salarial en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza presupuestaria
+Al día
+[Cargar Ordenanza presupuestaria]
+Cargar
+[Mostrar Ordenanza presupuestaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza tarifaria
+Al día
+[Cargar Ordenanza tarifaria]
+Cargar
+[Mostrar Ordenanza tarifaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+[Para la Provincia]
+Para la Provincia
+Un archivo ZIP con lo que está publicado: los CSV y XLSX con los nombres de las plantillas, las ordenanzas, el catálogo de los cuatro (data.json) y un LEEME con el título y la dirección de cada uno, para cargarlos en su portal.
+Cuando muestres alguno de los cuatro en el portal público, vas a poder descargarlo."
+`;
+
+exports[`asks to present the catalogue before anything is shown > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`goes to the overview from an address that is not of any tab > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Transparencia activa
+Los cuatro conjuntos de datos que la Provincia de Córdoba invita a publicar a municipios y comunas. Se arman con lo que cargás acá, en la plantilla de la Provincia. Nada se publica hasta que mostrás cada uno en el portal.
+Resumen
+Escala salarial
+Nómina de funcionarios
+Ordenanzas
+Nómina de funcionarios
+Al día
+[Cargar Nómina de funcionarios]
+Cargar
+[Mostrar Nómina de funcionarios en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Escala salarial
+Al día
+[Cargar Escala salarial]
+Cargar
+[Mostrar Escala salarial en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza presupuestaria
+Al día
+[Cargar Ordenanza presupuestaria]
+Cargar
+[Mostrar Ordenanza presupuestaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza tarifaria
+Al día
+[Cargar Ordenanza tarifaria]
+Cargar
+[Mostrar Ordenanza tarifaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+[Para la Provincia]
+Para la Provincia
+Un archivo ZIP con lo que está publicado: los CSV y XLSX con los nombres de las plantillas, las ordenanzas, el catálogo de los cuatro (data.json) y un LEEME con el título y la dirección de cada uno, para cargarlos en su portal.
+Cuando muestres alguno de los cuatro en el portal público, vas a poder descargarlo."
+`;
+
+exports[`goes to the overview from an address that is not of any tab > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`has a tab for each thing that is kept, with an address of its own > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Transparencia activa
+Los cuatro conjuntos de datos que la Provincia de Córdoba invita a publicar a municipios y comunas. Se arman con lo que cargás acá, en la plantilla de la Provincia. Nada se publica hasta que mostrás cada uno en el portal.
+Resumen
+Escala salarial
+Nómina de funcionarios
+Ordenanzas
+Nómina de funcionarios
+Al día
+[Cargar Nómina de funcionarios]
+Cargar
+[Mostrar Nómina de funcionarios en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Escala salarial
+Al día
+[Cargar Escala salarial]
+Cargar
+[Mostrar Escala salarial en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza presupuestaria
+Al día
+[Cargar Ordenanza presupuestaria]
+Cargar
+[Mostrar Ordenanza presupuestaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza tarifaria
+Al día
+[Cargar Ordenanza tarifaria]
+Cargar
+[Mostrar Ordenanza tarifaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+[Para la Provincia]
+Para la Provincia
+Un archivo ZIP con lo que está publicado: los CSV y XLSX con los nombres de las plantillas, las ordenanzas, el catálogo de los cuatro (data.json) y un LEEME con el título y la dirección de cada uno, para cargarlos en su portal.
+Cuando muestres alguno de los cuatro en el portal público, vas a poder descargarlo."
+`;
+
+exports[`has a tab for each thing that is kept, with an address of its own > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`offers neither while the public page is off > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Transparencia activa
+Los cuatro conjuntos de datos que la Provincia de Córdoba invita a publicar a municipios y comunas. Se arman con lo que cargás acá, en la plantilla de la Provincia. Nada se publica hasta que mostrás cada uno en el portal.
+Resumen
+Escala salarial
+Nómina de funcionarios
+Ordenanzas
+La página pública está apagada: nadie ve el catálogo. La activa el administrador del municipio en Página pública.
+Nómina de funcionarios
+Al día
+[Cargar Nómina de funcionarios]
+Cargar
+[Mostrar Nómina de funcionarios en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Escala salarial
+Al día
+[Cargar Escala salarial]
+Cargar
+[Mostrar Escala salarial en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza presupuestaria
+Al día
+[Cargar Ordenanza presupuestaria]
+Cargar
+[Mostrar Ordenanza presupuestaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza tarifaria
+Al día
+[Cargar Ordenanza tarifaria]
+Cargar
+[Mostrar Ordenanza tarifaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+[Para la Provincia]
+Para la Provincia
+Un archivo ZIP con lo que está publicado: los CSV y XLSX con los nombres de las plantillas, las ordenanzas, el catálogo de los cuatro (data.json) y un LEEME con el título y la dirección de cada uno, para cargarlos en su portal.
+Cuando muestres alguno de los cuatro en el portal público, vas a poder descargarlo."
+`;
+
+exports[`offers neither while the public page is off > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`offers the package for the Province and the public page once something is shown > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Transparencia activa
+Los cuatro conjuntos de datos que la Provincia de Córdoba invita a publicar a municipios y comunas. Se arman con lo que cargás acá, en la plantilla de la Provincia. Nada se publica hasta que mostrás cada uno en el portal.
+Resumen
+Escala salarial
+Nómina de funcionarios
+Ordenanzas
+Nómina de funcionarios
+Al día
+[Cargar Nómina de funcionarios]
+Cargar
+[Mostrar Nómina de funcionarios en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ver en el portal público
+Escala salarial
+Al día
+[Cargar Escala salarial]
+Cargar
+[Mostrar Escala salarial en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza presupuestaria
+Al día
+[Cargar Ordenanza presupuestaria]
+Cargar
+[Mostrar Ordenanza presupuestaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza tarifaria
+Al día
+[Cargar Ordenanza tarifaria]
+Cargar
+[Mostrar Ordenanza tarifaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+[Para la Provincia]
+Para la Provincia
+Un archivo ZIP con lo que está publicado: los CSV y XLSX con los nombres de las plantillas, las ordenanzas, el catálogo de los cuatro (data.json) y un LEEME con el título y la dirección de cada uno, para cargarlos en su portal.
+Descargar el paquete"
+`;
+
+exports[`offers the package for the Province and the public page once something is shown > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says of each of the four what is missing and where to keep it > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Transparencia activa
+Los cuatro conjuntos de datos que la Provincia de Córdoba invita a publicar a municipios y comunas. Se arman con lo que cargás acá, en la plantilla de la Provincia. Nada se publica hasta que mostrás cada uno en el portal.
+Resumen
+Escala salarial
+Nómina de funcionarios
+Ordenanzas
+Nómina de funcionarios
+Falta algo
+[Cargar Nómina de funcionarios]
+Cargar
+2 funcionarios tienen un cargo y una categoría que no están en la escala vigente: salen sin sueldo.
+1 funcionario ya terminó su cargo y no se publica. Podés quitarlo de la lista.
+[Mostrar Nómina de funcionarios en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Escala salarial
+Al día
+[Cargar Escala salarial]
+Cargar
+[Mostrar Escala salarial en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza presupuestaria
+Al día
+[Cargar Ordenanza presupuestaria]
+Cargar
+[Mostrar Ordenanza presupuestaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza tarifaria
+Al día
+[Cargar Ordenanza tarifaria]
+Cargar
+[Mostrar Ordenanza tarifaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+[Para la Provincia]
+Para la Provincia
+Un archivo ZIP con lo que está publicado: los CSV y XLSX con los nombres de las plantillas, las ordenanzas, el catálogo de los cuatro (data.json) y un LEEME con el título y la dirección de cada uno, para cargarlos en su portal.
+Cuando muestres alguno de los cuatro en el portal público, vas a poder descargarlo."
+`;
+
+exports[`says of each of the four what is missing and where to keep it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why the overview cannot be shown > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Transparencia activa
+Los cuatro conjuntos de datos que la Provincia de Córdoba invita a publicar a municipios y comunas. Se arman con lo que cargás acá, en la plantilla de la Provincia. Nada se publica hasta que mostrás cada uno en el portal.
+Resumen
+Escala salarial
+Nómina de funcionarios
+Ordenanzas
+No tenés permiso para realizar esta acción."
+`;
+
+exports[`says why the overview cannot be shown > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows a dataset to the public, and says why it could not > screen at the end 1`] = `
+"[Abrir menú]
+gobernar360
+Noetinger
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+Ana Gómez
+[Cerrar sesión]
+Resumen general
+Compromisos
+Datos abiertos
+Ayuda
+Volver a Datos abiertos
+Transparencia activa
+Los cuatro conjuntos de datos que la Provincia de Córdoba invita a publicar a municipios y comunas. Se arman con lo que cargás acá, en la plantilla de la Provincia. Nada se publica hasta que mostrás cada uno en el portal.
+Resumen
+Escala salarial
+Nómina de funcionarios
+Ordenanzas
+Nómina de funcionarios
+Al día
+[Cargar Nómina de funcionarios]
+Cargar
+[Mostrar Nómina de funcionarios en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Escala salarial
+Al día
+[Cargar Escala salarial]
+Cargar
+[Mostrar Escala salarial en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza presupuestaria
+Al día
+[Cargar Ordenanza presupuestaria]
+Cargar
+[Mostrar Ordenanza presupuestaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+Ordenanza tarifaria
+Al día
+[Cargar Ordenanza tarifaria]
+Cargar
+[Mostrar Ordenanza tarifaria en el portal público]
+Mostrar en el portal público
+Ficha e historial
+[Para la Provincia]
+Para la Provincia
+Un archivo ZIP con lo que está publicado: los CSV y XLSX con los nombres de las plantillas, las ordenanzas, el catálogo de los cuatro (data.json) y un LEEME con el título y la dirección de cada uno, para cargarlos en su portal.
+Cuando muestres alguno de los cuatro en el portal público, vas a poder descargarlo."
+`;
+
+exports[`shows a dataset to the public, and says why it could not > screen at the start 1`] = `"[Cargando…]"`;

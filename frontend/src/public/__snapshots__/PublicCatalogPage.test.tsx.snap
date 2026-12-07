@@ -1,0 +1,443 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`goes to the dataset a portal links to > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Indicadores de gestión por mes
+Valor de cada indicador publicado.
+Gobierno y sector público
+Última actualización: 01/11/2026
+Versión 2, publicada el 02/11/2026 (actualización automática)
+Frecuencia de actualización: mensualmente
+Período: del 01/12/2025 al 31/10/2026
+[Descargar Indicadores de gestión por mes en CSV]
+Descargar CSV (440 B)
+[Descargar Indicadores de gestión por mes en JSON]
+Descargar JSON (2,1 kB)
+[Descripción de la API de Indicadores de gestión por mes]
+Descripción de la API
+Qué tiene: 11 filas y 2 columnas
+indice_tiempo
+Primer día del mes.
+presupuesto_ejecutado
+(proporción de 0 a 1)
+Presupuesto ejecutado.
+Historial de cambios
+Establecimientos educativos
+Escuelas, jardines e institutos.
+Educación, cultura y deportes
+Última actualización: 15/10/2026
+Versión 3, publicada el 20/11/2026 por Carla Carga
+Frecuencia de actualización: eventual
+Fuente: IDECOR
+[Descargar Establecimientos educativos en CSV]
+Descargar CSV (1,2 kB)
+[Descargar Establecimientos educativos en JSON]
+Descargar JSON (3 kB)
+Qué tiene: 1 fila y 1 columna
+nombre
+Nombre del establecimiento.
+Historial de cambios
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`goes to the dataset a portal links to > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`offers the other files of a dataset, and says which its data is of > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Escala salarial
+Escuelas, jardines e institutos.
+Educación, cultura y deportes
+Última actualización: 15/10/2026
+Versión 3, publicada el 20/11/2026 por Carla Carga
+Frecuencia de actualización: eventual
+Vigente: sept-26
+Fuente: IDECOR
+[Descargar Escala salarial en CSV]
+Descargar CSV (299 B)
+[Descargar Escala salarial en XLSX]
+Descargar XLSX (5,7 kB)
+También disponible
+Escala salarial (jul-25)
+[Escala salarial (jul-25) en CSV]
+CSV
+(
+290 B
+)
+[Escala salarial (jul-25) en XLSX]
+XLSX
+(
+5,7 kB
+)
+Ordenanza tarifaria 2026
+[Abrir Ordenanza tarifaria 2026 en otro sitio]
+Abrir en otro sitio
+Qué tiene: 1 fila y 1 columna
+nombre
+Nombre del establecimiento.
+Historial de cambios
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`offers the other files of a dataset, and says which its data is of > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`presents the catalogue, its licence and who to ask, to anyone > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Indicadores de gestión por mes
+Valor de cada indicador publicado.
+Gobierno y sector público
+Última actualización: 01/11/2026
+Versión 2, publicada el 02/11/2026 (actualización automática)
+Frecuencia de actualización: mensualmente
+Período: del 01/12/2025 al 31/10/2026
+[Descargar Indicadores de gestión por mes en CSV]
+Descargar CSV (440 B)
+[Descargar Indicadores de gestión por mes en JSON]
+Descargar JSON (2,1 kB)
+[Descripción de la API de Indicadores de gestión por mes]
+Descripción de la API
+Qué tiene: 11 filas y 2 columnas
+indice_tiempo
+Primer día del mes.
+presupuesto_ejecutado
+(proporción de 0 a 1)
+Presupuesto ejecutado.
+Historial de cambios
+Establecimientos educativos
+Escuelas, jardines e institutos.
+Educación, cultura y deportes
+Última actualización: 15/10/2026
+Versión 3, publicada el 20/11/2026 por Carla Carga
+Frecuencia de actualización: eventual
+Fuente: IDECOR
+[Descargar Establecimientos educativos en CSV]
+Descargar CSV (1,2 kB)
+[Descargar Establecimientos educativos en JSON]
+Descargar JSON (3 kB)
+Qué tiene: 1 fila y 1 columna
+nombre
+Nombre del establecimiento.
+Historial de cambios
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`presents the catalogue, its licence and who to ask, to anyone > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says so while the catalogue has no datasets > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Todavía no hay conjuntos de datos publicados.
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`says so while the catalogue has no datasets > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says the page does not exist for a municipality without a catalogue > screen at the end 1`] = `
+"Esta página no existe
+Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta."
+`;
+
+exports[`says the page does not exist for a municipality without a catalogue > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why the catalogue cannot be shown when it fails > screen at the end 1`] = `"Demasiados pedidos seguidos. Esperá un momento y volvé a intentar."`;
+
+exports[`says why the catalogue cannot be shown when it fails > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says why the history cannot be shown > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Indicadores de gestión por mes
+Valor de cada indicador publicado.
+Gobierno y sector público
+Última actualización: 01/11/2026
+Versión 2, publicada el 02/11/2026 (actualización automática)
+Frecuencia de actualización: mensualmente
+Período: del 01/12/2025 al 31/10/2026
+[Descargar Indicadores de gestión por mes en CSV]
+Descargar CSV (440 B)
+[Descargar Indicadores de gestión por mes en JSON]
+Descargar JSON (2,1 kB)
+[Descripción de la API de Indicadores de gestión por mes]
+Descripción de la API
+Qué tiene: 11 filas y 2 columnas
+indice_tiempo
+Primer día del mes.
+presupuesto_ejecutado
+(proporción de 0 a 1)
+Presupuesto ejecutado.
+Historial de cambios
+Establecimientos educativos
+Escuelas, jardines e institutos.
+Educación, cultura y deportes
+Última actualización: 15/10/2026
+Versión 3, publicada el 20/11/2026 por Carla Carga
+Frecuencia de actualización: eventual
+Fuente: IDECOR
+[Descargar Establecimientos educativos en CSV]
+Descargar CSV (1,2 kB)
+[Descargar Establecimientos educativos en JSON]
+Descargar JSON (3 kB)
+Qué tiene: 1 fila y 1 columna
+nombre
+Nombre del establecimiento.
+Historial de cambios
+Demasiados pedidos seguidos. Esperá un momento y volvé a intentar.
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`says why the history cannot be shown > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows of each dataset when it changed, what it has and its files > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Indicadores de gestión por mes
+Valor de cada indicador publicado.
+Gobierno y sector público
+Última actualización: 01/11/2026
+Versión 2, publicada el 02/11/2026 (actualización automática)
+Frecuencia de actualización: mensualmente
+Período: del 01/12/2025 al 31/10/2026
+[Descargar Indicadores de gestión por mes en CSV]
+Descargar CSV (440 B)
+[Descargar Indicadores de gestión por mes en JSON]
+Descargar JSON (2,1 kB)
+[Descripción de la API de Indicadores de gestión por mes]
+Descripción de la API
+Qué tiene: 11 filas y 2 columnas
+indice_tiempo
+Primer día del mes.
+presupuesto_ejecutado
+(proporción de 0 a 1)
+Presupuesto ejecutado.
+Historial de cambios
+Establecimientos educativos
+Escuelas, jardines e institutos.
+Educación, cultura y deportes
+Última actualización: 15/10/2026
+Versión 3, publicada el 20/11/2026 por Carla Carga
+Frecuencia de actualización: eventual
+Fuente: IDECOR
+[Descargar Establecimientos educativos en CSV]
+Descargar CSV (1,2 kB)
+[Descargar Establecimientos educativos en JSON]
+Descargar JSON (3 kB)
+Qué tiene: 1 fila y 1 columna
+nombre
+Nombre del establecimiento.
+Historial de cambios
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`shows of each dataset when it changed, what it has and its files > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`stays at the top for a dataset that is no longer there > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Indicadores de gestión por mes
+Valor de cada indicador publicado.
+Gobierno y sector público
+Última actualización: 01/11/2026
+Versión 2, publicada el 02/11/2026 (actualización automática)
+Frecuencia de actualización: mensualmente
+Período: del 01/12/2025 al 31/10/2026
+[Descargar Indicadores de gestión por mes en CSV]
+Descargar CSV (440 B)
+[Descargar Indicadores de gestión por mes en JSON]
+Descargar JSON (2,1 kB)
+[Descripción de la API de Indicadores de gestión por mes]
+Descripción de la API
+Qué tiene: 11 filas y 2 columnas
+indice_tiempo
+Primer día del mes.
+presupuesto_ejecutado
+(proporción de 0 a 1)
+Presupuesto ejecutado.
+Historial de cambios
+Establecimientos educativos
+Escuelas, jardines e institutos.
+Educación, cultura y deportes
+Última actualización: 15/10/2026
+Versión 3, publicada el 20/11/2026 por Carla Carga
+Frecuencia de actualización: eventual
+Fuente: IDECOR
+[Descargar Establecimientos educativos en CSV]
+Descargar CSV (1,2 kB)
+[Descargar Establecimientos educativos en JSON]
+Descargar JSON (3 kB)
+Qué tiene: 1 fila y 1 columna
+nombre
+Nombre del establecimiento.
+Historial de cambios
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`stays at the top for a dataset that is no longer there > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`tells which of its parts came, were corrected or are gone in each version > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Escala salarial
+Escuelas, jardines e institutos.
+Educación, cultura y deportes
+Última actualización: 15/10/2026
+Versión 3, publicada el 20/11/2026 por Carla Carga
+Frecuencia de actualización: eventual
+Vigente: sept-26
+Fuente: IDECOR
+[Descargar Escala salarial en CSV]
+Descargar CSV (299 B)
+[Descargar Escala salarial en XLSX]
+Descargar XLSX (5,7 kB)
+También disponible
+Escala salarial (jul-25)
+[Escala salarial (jul-25) en CSV]
+CSV
+(
+290 B
+)
+[Escala salarial (jul-25) en XLSX]
+XLSX
+(
+5,7 kB
+)
+Ordenanza tarifaria 2026
+[Abrir Ordenanza tarifaria 2026 en otro sitio]
+Abrir en otro sitio
+Qué tiene: 1 fila y 1 columna
+nombre
+Nombre del establecimiento.
+Historial de cambios
+Versión 3 (sept-26)
+20/11/2026 12:00, por Carla Carga
+Se agregó: sept-26. Se corrigió: jul-25.
+Datos del 15/10/2026.
+Versión 2 (sept-26)
+20/11/2026 12:00, por Carla Carga
+Se quitó: ene-25, feb-25. Datos nuevos: de 4 a 1 filas.
+Datos del 15/10/2026.
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`tells which of its parts came, were corrected or are gone in each version > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`tells who changed a dataset, when and what, to whoever opens its history > screen at the end 1`] = `
+"Volver a la página de Noetinger
+Datos abiertos de Noetinger
+Lo que publica el municipio.
+Licencia:
+Creative Commons Attribution 4.0
+Publica Municipalidad de Noetinger. Consultas:
+transparencia@noetinger.gob.ar
+Indicadores de gestión por mes
+Valor de cada indicador publicado.
+Gobierno y sector público
+Última actualización: 01/11/2026
+Versión 2, publicada el 02/11/2026 (actualización automática)
+Frecuencia de actualización: mensualmente
+Período: del 01/12/2025 al 31/10/2026
+[Descargar Indicadores de gestión por mes en CSV]
+Descargar CSV (440 B)
+[Descargar Indicadores de gestión por mes en JSON]
+Descargar JSON (2,1 kB)
+[Descripción de la API de Indicadores de gestión por mes]
+Descripción de la API
+Qué tiene: 11 filas y 2 columnas
+indice_tiempo
+Primer día del mes.
+presupuesto_ejecutado
+(proporción de 0 a 1)
+Presupuesto ejecutado.
+Historial de cambios
+Establecimientos educativos
+Escuelas, jardines e institutos.
+Educación, cultura y deportes
+Última actualización: 15/10/2026
+Versión 3, publicada el 20/11/2026 por Carla Carga
+Frecuencia de actualización: eventual
+Fuente: IDECOR
+[Descargar Establecimientos educativos en CSV]
+Descargar CSV (1,2 kB)
+[Descargar Establecimientos educativos en JSON]
+Descargar JSON (3 kB)
+Qué tiene: 1 fila y 1 columna
+nombre
+Nombre del establecimiento.
+Historial de cambios
+Versión 3
+20/11/2026 12:00, por Carla Carga
+Se corrigió un domicilio.
+Datos nuevos en 1 fila.
+Datos del 15/10/2026.
+[Descargar la versión 3 de Establecimientos educativos en CSV]
+CSV
+[Descargar la versión 3 de Establecimientos educativos en JSON]
+JSON
+Versión 2
+10/11/2026 12:00, actualización automática
+Se corrigió: la fuente.
+Datos del 15/10/2026.
+Los archivos de esta versión se quitaron.
+Para portales de datos, el catálogo en el perfil nacional de metadatos:
+data.json
+Publicado con gobernar360."
+`;
+
+exports[`tells who changed a dataset, when and what, to whoever opens its history > screen at the start 1`] = `"[Cargando…]"`;
