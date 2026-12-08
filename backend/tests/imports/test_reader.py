@@ -136,7 +136,7 @@ def test_a_small_file_that_unpacks_into_a_huge_one_is_not_opened(monkeypatch):
     assert refused(xlsx([["a"]]), "a.xlsx") == (
         413,
         "import_file_too_large",
-        "It is larger than 5 MB.",
+        "It is larger than 15 MB.",
     )
 
 

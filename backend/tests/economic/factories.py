@@ -92,9 +92,10 @@ def make_economic_person(
     last_name="Pérez",
     employment_status="unknown",
     occupation="",
+    person=None,
     **fields,
 ) -> EconomicPerson:
-    person = make_person(municipality, first_name, last_name, **fields)
+    person = person or make_person(municipality, first_name, last_name, **fields)
     return _add(
         EconomicPerson(
             municipality_id=municipality.id,

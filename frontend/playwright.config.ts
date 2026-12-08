@@ -47,7 +47,11 @@ export default defineConfig({
     },
     {
       command: `npm run dev -- --port ${WEB_PORT}`,
-      env: { GOBERNAR360_API_URL: `http://localhost:${API_PORT}` },
+      env: {
+        GOBERNAR360_API_URL: `http://localhost:${API_PORT}`,
+        // `npm run dev` can be running meanwhile.
+        GOBERNAR360_VITE_CACHE: 'node_modules/.vite-e2e',
+      },
       url: `http://localhost:${WEB_PORT}`,
       reuseExistingServer: false,
     },

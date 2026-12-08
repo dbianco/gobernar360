@@ -1,0 +1,1608 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a copy opens to be changed, and a failed one says why > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+La copia
+Borrador
+[Acciones]
+Abrir la encuesta
+Editar
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Hasta
+Hasta que se cierre
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Preguntas]
+Preguntas
+¿Y la limpieza?
+Puntaje de muy mal a muy bien · mide: Limpieza y recolección
+¿Qué falta?
+Árboles · Luces
+¿Y el club?
+Puntaje de muy mal a muy bien"
+`;
+
+exports[`a copy opens to be changed, and a failed one says why > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`adds up each question and compares the zones, hiding those with few answers > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+¿Cómo está tu barrio?
+Abierta
+[Acciones]
+Cambiar el plazo
+Cerrar la encuesta
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Abierta desde
+02/11/2026
+Hasta
+15/12/2026
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/encuestas/barrio24
+Copiar la dirección
+Descargar el QR
+[Resultados]
+Resultados
+Descargar
+La contestaron 12 personas.
+Son quienes quisieron contestar: no es una muestra de toda la población.
+¿Y la limpieza?
+Ver como gráfico
+Muy bien
+5
+Bien
+4
+Regular
+3
+Mal
+2
+Muy mal
+1
+Conformes
+60 %
+Bien o muy bien, de 10 respuestas
+Promedio
+3,67
+De 1 (muy mal) a 5 (muy bien)
+¿Qué falta?
+Ver como tabla
+¿Y el club?
+Sin datos para mostrar.
+[Conformes por zona]
+Conformes por zona
+[Conformes por zona]
+Zona
+[Qué significa Zona]
+Zona del mapa en la que dijeron que viven.
+Respuestas
+[Qué significa Respuestas]
+Cuántos de la zona contestaron la encuesta.
+Limpieza y recolección
+[Qué significa Limpieza y recolección]
+Parte de la zona que contestó bien o muy bien a: ¿Y la limpieza?
+Pregunta 3
+[Qué significa Pregunta 3]
+Parte de la zona que contestó bien o muy bien a: ¿Y el club?
+Centro
+7
+50 %
+Reservado
+No lo dijeron
+Reservado
+Reservado
+Reservado
+Las zonas con menos de 5 respuestas no se muestran, ni las que permitirían deducirlas."
+`;
+
+exports[`adds up each question and compares the zones, hiding those with few answers > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`asks ten questions and offers ten options at most > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+Nueva encuesta
+Título
+Presentación (opcional)
+Para qué es y cuánto lleva. Se lee arriba de las preguntas.
+Último día para contestar (opcional)
+(dd/mm/aaaa)
+[Abrir calendario]
+Mostrarla en la página pública
+Si no, la contesta solo quien tenga la dirección o el QR.
+Preguntar en qué zona viven
+Con las zonas del mapa. Contestar es opcional, y los resultados de las zonas con pocas respuestas no se muestran.
+Preguntas
+Hasta 10. Con pocas, más vecinos la terminan.
+[Pregunta 1]
+Pregunta 1
+[Subir la pregunta 1]
+[Bajar la pregunta 1]
+[Eliminar la pregunta 1]
+Eliminar
+Qué se pregunta
+(Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?)
+[Cómo se contesta]
+Puntaje (de muy mal a muy bien)
+Elegir una opción
+[Opciones]
+Opciones
+[Opción 1]
+(Opción 1)
+[Quitar la opción 1]
+[Opción 2]
+(Opción 2)
+[Quitar la opción 2]
+[Opción 3]
+(Opción 3)
+[Quitar la opción 3]
+[Opción 4]
+(Opción 4)
+[Quitar la opción 4]
+[Opción 5]
+(Opción 5)
+[Quitar la opción 5]
+[Opción 6]
+(Opción 6)
+[Quitar la opción 6]
+[Opción 7]
+(Opción 7)
+[Quitar la opción 7]
+[Opción 8]
+(Opción 8)
+[Quitar la opción 8]
+[Opción 9]
+(Opción 9)
+[Quitar la opción 9]
+[Opción 10]
+(Opción 10)
+[Quitar la opción 10]
+[Pregunta 2]
+Pregunta 2
+[Subir la pregunta 2]
+[Bajar la pregunta 2]
+[Eliminar la pregunta 2]
+Eliminar
+Qué se pregunta
+(Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?)
+[Cómo se contesta]
+Puntaje (de muy mal a muy bien)
+Elegir una opción
+Qué servicio mide
+Se junta con las otras encuestas que preguntan por el mismo servicio y se sigue como indicador.
+Ninguno: solo para esta encuesta
+Gestión en general
+Limpieza y recolección
+Alumbrado
+Calles
+Plazas y espacios verdes
+Seguridad
+Salud municipal
+Atención al vecino
+[Pregunta 3]
+Pregunta 3
+[Subir la pregunta 3]
+[Bajar la pregunta 3]
+[Eliminar la pregunta 3]
+Eliminar
+Qué se pregunta
+(Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?)
+[Cómo se contesta]
+Puntaje (de muy mal a muy bien)
+Elegir una opción
+Qué servicio mide
+Se junta con las otras encuestas que preguntan por el mismo servicio y se sigue como indicador.
+Ninguno: solo para esta encuesta
+Gestión en general
+Limpieza y recolección
+Alumbrado
+Calles
+Plazas y espacios verdes
+Seguridad
+Salud municipal
+Atención al vecino
+[Pregunta 4]
+Pregunta 4
+[Subir la pregunta 4]
+[Bajar la pregunta 4]
+[Eliminar la pregunta 4]
+Eliminar
+Qué se pregunta
+(Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?)
+[Cómo se contesta]
+Puntaje (de muy mal a muy bien)
+Elegir una opción
+Qué servicio mide
+Se junta con las otras encuestas que preguntan por el mismo servicio y se sigue como indicador.
+Ninguno: solo para esta encuesta
+Gestión en general
+Limpieza y recolección
+Alumbrado
+Calles
+Plazas y espacios verdes
+Seguridad
+Salud municipal
+Atención al vecino
+[Pregunta 5]
+Pregunta 5
+[Subir la pregunta 5]
+[Bajar la pregunta 5]
+[Eliminar la pregunta 5]
+Eliminar
+Qué se pregunta
+(Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?)
+[Cómo se contesta]
+Puntaje (de muy mal a muy bien)
+Elegir una opción
+Qué servicio mide
+Se junta con las otras encuestas que preguntan por el mismo servicio y se sigue como indicador.
+Ninguno: solo para esta encuesta
+Gestión en general
+Limpieza y recolección
+Alumbrado
+Calles
+Plazas y espacios verdes
+Seguridad
+Salud municipal
+Atención al vecino
+[Pregunta 6]
+Pregunta 6
+[Subir la pregunta 6]
+[Bajar la pregunta 6]
+[Eliminar la pregunta 6]
+Eliminar
+Qué se pregunta
+(Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?)
+[Cómo se contesta]
+Puntaje (de muy mal a muy bien)
+Elegir una opción
+Qué servicio mide
+Se junta con las otras encuestas que preguntan por el mismo servicio y se sigue como indicador.
+Ninguno: solo para esta encuesta
+Gestión en general
+Limpieza y recolección
+Alumbrado
+Calles
+Plazas y espacios verdes
+Seguridad
+Salud municipal
+Atención al vecino
+[Pregunta 7]
+Pregunta 7
+[Subir la pregunta 7]
+[Bajar la pregunta 7]
+[Eliminar la pregunta 7]
+Eliminar
+Qué se pregunta
+(Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?)
+[Cómo se contesta]
+Puntaje (de muy mal a muy bien)
+Elegir una opción
+Qué servicio mide
+Se junta con las otras encuestas que preguntan por el mismo servicio y se sigue como indicador.
+Ninguno: solo para esta encuesta
+Gestión en general
+Limpieza y recolección
+Alumbrado
+Calles
+Plazas y espacios verdes
+Seguridad
+Salud municipal
+Atención al vecino
+[Pregunta 8]
+Pregunta 8
+[Subir la pregunta 8]
+[Bajar la pregunta 8]
+[Eliminar la pregunta 8]
+Eliminar
+Qué se pregunta
+(Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?)
+[Cómo se contesta]
+Puntaje (de muy mal a muy bien)
+Elegir una opción
+Qué servicio mide
+Se junta con las otras encuestas que preguntan por el mismo servicio y se sigue como indicador.
+Ninguno: solo para esta encuesta
+Gestión en general
+Limpieza y recolección
+Alumbrado
+Calles
+Plazas y espacios verdes
+Seguridad
+Salud municipal
+Atención al vecino
+[Pregunta 9]
+Pregunta 9
+[Subir la pregunta 9]
+[Bajar la pregunta 9]
+[Eliminar la pregunta 9]
+Eliminar
+Qué se pregunta
+(Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?)
+[Cómo se contesta]
+Puntaje (de muy mal a muy bien)
+Elegir una opción
+Qué servicio mide
+Se junta con las otras encuestas que preguntan por el mismo servicio y se sigue como indicador.
+Ninguno: solo para esta encuesta
+Gestión en general
+Limpieza y recolección
+Alumbrado
+Calles
+Plazas y espacios verdes
+Seguridad
+Salud municipal
+Atención al vecino
+[Pregunta 10]
+Pregunta 10
+[Subir la pregunta 10]
+[Bajar la pregunta 10]
+[Eliminar la pregunta 10]
+Eliminar
+Qué se pregunta
+(Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?)
+[Cómo se contesta]
+Puntaje (de muy mal a muy bien)
+Elegir una opción
+Qué servicio mide
+Se junta con las otras encuestas que preguntan por el mismo servicio y se sigue como indicador.
+Ninguno: solo para esta encuesta
+Gestión en general
+Limpieza y recolección
+Alumbrado
+Calles
+Plazas y espacios verdes
+Seguridad
+Salud municipal
+Atención al vecino
+Guardar borrador"
+`;
+
+exports[`asks ten questions and offers ten options at most > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`goes on writing a draft, and keeps it when it cannot be saved > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+¿Cómo está tu barrio?
+Borrador
+[Acciones]
+Abrir la encuesta
+Editar
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Hasta
+Hasta que se cierre
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Preguntas]
+Preguntas
+¿Y la limpieza?
+Puntaje de muy mal a muy bien · mide: Limpieza y recolección
+¿Qué falta?
+Árboles · Luces
+¿Y el club?
+Puntaje de muy mal a muy bien"
+`;
+
+exports[`goes on writing a draft, and keeps it when it cannot be saved > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`is deleted with its answers, after saying how many > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Buscar
+(Título)
+Estado
+Todas
+Borrador
+Abierta
+Cerrada
+Nueva encuesta
+Todavía no hay encuestas."
+`;
+
+exports[`is deleted with its answers, after saying how many > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`is opened after saying that what it asks will not change > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+¿Cómo está tu barrio?
+Abierta
+[Acciones]
+Cambiar el plazo
+Cerrar la encuesta
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Abierta desde
+02/11/2026
+Hasta
+15/12/2026
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/encuestas/barrio24
+Copiar la dirección
+Descargar el QR
+[Resultados]
+Resultados
+Descargar
+La contestaron 12 personas.
+Son quienes quisieron contestar: no es una muestra de toda la población.
+¿Y la limpieza?
+Ver como tabla
+Conformes
+60 %
+Bien o muy bien, de 10 respuestas
+Promedio
+3,67
+De 1 (muy mal) a 5 (muy bien)
+¿Qué falta?
+Ver como tabla
+¿Y el club?
+Sin datos para mostrar.
+[Conformes por zona]
+Conformes por zona
+[Conformes por zona]
+Zona
+[Qué significa Zona]
+Zona del mapa en la que dijeron que viven.
+Respuestas
+[Qué significa Respuestas]
+Cuántos de la zona contestaron la encuesta.
+Limpieza y recolección
+[Qué significa Limpieza y recolección]
+Parte de la zona que contestó bien o muy bien a: ¿Y la limpieza?
+Pregunta 3
+[Qué significa Pregunta 3]
+Parte de la zona que contestó bien o muy bien a: ¿Y el club?
+Centro
+7
+50 %
+Reservado
+No lo dijeron
+Reservado
+Reservado
+Reservado
+Las zonas con menos de 5 respuestas no se muestran, ni las que permitirían deducirlas."
+`;
+
+exports[`is opened after saying that what it asks will not change > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`leaves the draft as it was > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+¿Cómo está tu barrio?
+Borrador
+[Acciones]
+Abrir la encuesta
+Editar
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Hasta
+Hasta que se cierre
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Preguntas]
+Preguntas
+¿Y la limpieza?
+Puntaje de muy mal a muy bien · mide: Limpieza y recolección
+¿Qué falta?
+Árboles · Luces
+¿Y el club?
+Puntaje de muy mal a muy bien"
+`;
+
+exports[`leaves the draft as it was > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`lists the surveys, searched by title and state > screen at the end 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Parámetros
+Buscar
+(Título)
+[Borrar la búsqueda]
+Estado
+Todas
+Borrador
+Abierta
+Cerrada
+Nueva encuesta
+[Encuestas]
+Encuesta
+[Qué significa Encuesta]
+Nombre con el que la ven los vecinos.
+Estado
+[Qué significa Estado]
+Borrador: todavía no la ve nadie de afuera. Abierta: se puede contestar. Cerrada: ya no.
+Abierta desde
+[Qué significa Abierta desde]
+Día desde el que se puede contestar.
+Hasta
+[Qué significa Hasta]
+Último día para contestar, o el día en que se cerró.
+Respuestas
+[Qué significa Respuestas]
+Cuántas veces se contestó.
+¿Cómo está tu barrio?
+Abierta
+02/11/2026
+15/12/2026
+12
+Plazas
+Cerrada
+02/11/2026
+30/10/2026
+12"
+`;
+
+exports[`lists the surveys, searched by title and state > screen at the start 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Buscar
+(Título)
+Estado
+Todas
+Borrador
+Abierta
+Cerrada
+[Cargando…]"
+`;
+
+exports[`moves a thing in a list > screen at the end 1`] = `"[autosize measurement]"`;
+
+exports[`moves between sections, and keeps the parameters for who administers > screen at the end 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Qué piensan los vecinos]
+Qué piensan los vecinos
+De las respuestas entre el 24/11/2025 y el 23/11/2026, en todas las encuestas. Son de quienes quisieron contestar: no es una muestra de toda la población.
+[Qué piensan los vecinos]
+Servicio
+[Qué significa Servicio]
+Servicio por el que se preguntó en alguna encuesta.
+Conformes
+[Qué significa Conformes]
+Parte de las respuestas que dijeron bien o muy bien.
+Promedio
+[Qué significa Promedio]
+De 1 (muy mal) a 5 (muy bien).
+Respuestas
+[Qué significa Respuestas]
+Respuestas a las preguntas sobre ese servicio.
+Limpieza y recolección
+62,5 %
+3,71
+36
+Salud municipal
+Pocas respuestas
+—
+3
+[Encuestas abiertas]
+Encuestas abiertas
+[Encuestas abiertas]
+Encuesta
+[Qué significa Encuesta]
+Nombre con el que la ven los vecinos.
+Estado
+[Qué significa Estado]
+Borrador: todavía no la ve nadie de afuera. Abierta: se puede contestar. Cerrada: ya no.
+Abierta desde
+[Qué significa Abierta desde]
+Día desde el que se puede contestar.
+Hasta
+[Qué significa Hasta]
+Último día para contestar, o el día en que se cerró.
+Respuestas
+[Qué significa Respuestas]
+Cuántas veces se contestó.
+¿Cómo está tu barrio?
+Abierta
+02/11/2026
+15/12/2026
+12"
+`;
+
+exports[`moves between sections, and keeps the parameters for who administers > screen at the start 1`] = `
+"Encuestas
+Resumen
+Encuestas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`one without a last day is open until it is closed > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+¿Cómo está tu barrio?
+Cerrada
+[Acciones]
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Abierta desde
+02/11/2026
+Hasta
+20/11/2026
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Resultados]
+Resultados
+Descargar
+La contestaron 12 personas.
+Son quienes quisieron contestar: no es una muestra de toda la población.
+¿Y la limpieza?
+Ver como tabla
+Conformes
+60 %
+Bien o muy bien, de 10 respuestas
+Promedio
+3,67
+De 1 (muy mal) a 5 (muy bien)
+¿Qué falta?
+Ver como tabla
+¿Y el club?
+Sin datos para mostrar.
+[Conformes por zona]
+Conformes por zona
+[Conformes por zona]
+Zona
+[Qué significa Zona]
+Zona del mapa en la que dijeron que viven.
+Respuestas
+[Qué significa Respuestas]
+Cuántos de la zona contestaron la encuesta.
+Limpieza y recolección
+[Qué significa Limpieza y recolección]
+Parte de la zona que contestó bien o muy bien a: ¿Y la limpieza?
+Pregunta 3
+[Qué significa Pregunta 3]
+Parte de la zona que contestó bien o muy bien a: ¿Y el club?
+Centro
+7
+50 %
+Reservado
+No lo dijeron
+Reservado
+Reservado
+Reservado
+Las zonas con menos de 5 respuestas no se muestran, ni las que permitirían deducirlas."
+`;
+
+exports[`one without a last day is open until it is closed > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`one without questions is not opened > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+¿Cómo está tu barrio?
+Borrador
+[Acciones]
+Abrir la encuesta
+Editar
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Hasta
+Hasta que se cierre
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Preguntas]
+Preguntas
+Todavía no tiene preguntas: agregalas para poder abrirla."
+`;
+
+exports[`one without questions is not opened > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`reports a list that cannot be loaded > screen at the end 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Parámetros
+Buscar
+(Título)
+Estado
+Todas
+Borrador
+Abierta
+Cerrada
+Nueva encuesta
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`reports a list that cannot be loaded > screen at the start 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Buscar
+(Título)
+Estado
+Todas
+Borrador
+Abierta
+Cerrada
+[Cargando…]"
+`;
+
+exports[`reports a summary that cannot be loaded > screen at the end 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`reports a summary that cannot be loaded > screen at the start 1`] = `
+"Encuestas
+Resumen
+Encuestas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`reports results that cannot be loaded > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+¿Cómo está tu barrio?
+Abierta
+[Acciones]
+Cambiar el plazo
+Cerrar la encuesta
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Abierta desde
+02/11/2026
+Hasta
+15/12/2026
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/encuestas/barrio24
+Copiar la dirección
+Descargar el QR
+[Resultados]
+Resultados
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`reports results that cannot be loaded > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`says so when there is none, or none like that > screen at the end 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Buscar
+(Título)
+Estado
+Todas
+Borrador
+Abierta
+Cerrada
+No hay encuestas que coincidan."
+`;
+
+exports[`says so when there is none, or none like that > screen at the start 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Buscar
+(Título)
+Estado
+Todas
+Borrador
+Abierta
+Cerrada
+[Cargando…]"
+`;
+
+exports[`says that a survey is not there > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+No se encontró el registro."
+`;
+
+exports[`says that a survey is not there > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`says that nobody can answer without a public page > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+¿Cómo está tu barrio?
+Abierta
+[Acciones]
+Cambiar el plazo
+Cerrar la encuesta
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Abierta desde
+02/11/2026
+Hasta
+15/12/2026
+En la página pública
+Sí
+Pregunta la zona
+Sí
+El municipio todavía no tiene su página pública activada, así que nadie puede contestar. Quien administra la activa en «Página pública».
+[Resultados]
+Resultados
+Descargar
+La contestaron 12 personas.
+Son quienes quisieron contestar: no es una muestra de toda la población.
+¿Y la limpieza?
+Ver como tabla
+Conformes
+60 %
+Bien o muy bien, de 10 respuestas
+Promedio
+3,67
+De 1 (muy mal) a 5 (muy bien)
+¿Qué falta?
+Ver como tabla
+¿Y el club?
+Sin datos para mostrar.
+[Conformes por zona]
+Conformes por zona
+[Conformes por zona]
+Zona
+[Qué significa Zona]
+Zona del mapa en la que dijeron que viven.
+Respuestas
+[Qué significa Respuestas]
+Cuántos de la zona contestaron la encuesta.
+Limpieza y recolección
+[Qué significa Limpieza y recolección]
+Parte de la zona que contestó bien o muy bien a: ¿Y la limpieza?
+Pregunta 3
+[Qué significa Pregunta 3]
+Parte de la zona que contestó bien o muy bien a: ¿Y el club?
+Centro
+7
+50 %
+Reservado
+No lo dijeron
+Reservado
+Reservado
+Reservado
+Las zonas con menos de 5 respuestas no se muestran, ni las que permitirían deducirlas."
+`;
+
+exports[`says that nobody can answer without a public page > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`shows nothing until enough residents answered > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+¿Cómo está tu barrio?
+Abierta
+[Acciones]
+Cambiar el plazo
+Cerrar la encuesta
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Abierta desde
+02/11/2026
+Hasta
+15/12/2026
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/encuestas/barrio24
+Copiar la dirección
+Descargar el QR
+[Resultados]
+Resultados
+La contestaron 3 personas.
+Son quienes quisieron contestar: no es una muestra de toda la población.
+Los resultados se muestran cuando haya por lo menos 5 respuestas, para que no se sepa quién contestó qué."
+`;
+
+exports[`shows nothing until enough residents answered > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`the summary invites to make the first one, and reports a failure > screen at the end 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Todavía no hay respuestas. Creá una encuesta en «Encuestas» y compartila."
+`;
+
+exports[`the summary invites to make the first one, and reports a failure > screen at the start 1`] = `
+"Encuestas
+Resumen
+Encuestas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`the summary says what residents think of each service, and what is open > screen at the end 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Qué piensan los vecinos]
+Qué piensan los vecinos
+De las respuestas entre el 24/11/2025 y el 23/11/2026, en todas las encuestas. Son de quienes quisieron contestar: no es una muestra de toda la población.
+[Qué piensan los vecinos]
+Servicio
+[Qué significa Servicio]
+Servicio por el que se preguntó en alguna encuesta.
+Conformes
+[Qué significa Conformes]
+Parte de las respuestas que dijeron bien o muy bien.
+Promedio
+[Qué significa Promedio]
+De 1 (muy mal) a 5 (muy bien).
+Respuestas
+[Qué significa Respuestas]
+Respuestas a las preguntas sobre ese servicio.
+Limpieza y recolección
+62,5 %
+3,71
+36
+Salud municipal
+Pocas respuestas
+—
+3
+[Encuestas abiertas]
+Encuestas abiertas
+[Encuestas abiertas]
+Encuesta
+[Qué significa Encuesta]
+Nombre con el que la ven los vecinos.
+Estado
+[Qué significa Estado]
+Borrador: todavía no la ve nadie de afuera. Abierta: se puede contestar. Cerrada: ya no.
+Abierta desde
+[Qué significa Abierta desde]
+Día desde el que se puede contestar.
+Hasta
+[Qué significa Hasta]
+Último día para contestar, o el día en que se cerró.
+Respuestas
+[Qué significa Respuestas]
+Cuántas veces se contestó.
+¿Cómo está tu barrio?
+Abierta
+02/11/2026
+15/12/2026
+12"
+`;
+
+exports[`the summary says what residents think of each service, and what is open > screen at the start 1`] = `
+"Encuestas
+Resumen
+Encuestas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;
+
+exports[`while open its last day changes, or whether it is listed > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Parámetros
+Volver a encuestas
+¿Cómo está tu barrio?
+Abierta
+[Acciones]
+Cambiar el plazo
+Cerrar la encuesta
+Hacer una copia
+Eliminar
+Presentación
+Son dos minutos.
+Abierta desde
+02/11/2026
+Hasta
+15/12/2026
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/encuestas/barrio24
+Copiar la dirección
+Descargar el QR
+[Resultados]
+Resultados
+Descargar
+La contestaron 12 personas.
+Son quienes quisieron contestar: no es una muestra de toda la población.
+¿Y la limpieza?
+Ver como tabla
+Conformes
+60 %
+Bien o muy bien, de 10 respuestas
+Promedio
+3,67
+De 1 (muy mal) a 5 (muy bien)
+¿Qué falta?
+Ver como tabla
+¿Y el club?
+Sin datos para mostrar.
+[Conformes por zona]
+Conformes por zona
+[Conformes por zona]
+Zona
+[Qué significa Zona]
+Zona del mapa en la que dijeron que viven.
+Respuestas
+[Qué significa Respuestas]
+Cuántos de la zona contestaron la encuesta.
+Limpieza y recolección
+[Qué significa Limpieza y recolección]
+Parte de la zona que contestó bien o muy bien a: ¿Y la limpieza?
+Pregunta 3
+[Qué significa Pregunta 3]
+Parte de la zona que contestó bien o muy bien a: ¿Y el club?
+Centro
+7
+50 %
+Reservado
+No lo dijeron
+Reservado
+Reservado
+Reservado
+Las zonas con menos de 5 respuestas no se muestran, ni las que permitirían deducirlas."
+`;
+
+exports[`while open its last day changes, or whether it is listed > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`whoever loads data writes it, and waits for who administers > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Volver a encuestas
+¿Cómo está tu barrio?
+Borrador
+[Acciones]
+Editar
+Hacer una copia
+Eliminar
+Cuando esté lista, la abre quien administra el tablero.
+Presentación
+Son dos minutos.
+Hasta
+Hasta que se cierre
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Preguntas]
+Preguntas
+¿Y la limpieza?
+Puntaje de muy mal a muy bien · mide: Limpieza y recolección
+¿Qué falta?
+Árboles · Luces
+¿Y el club?
+Puntaje de muy mal a muy bien"
+`;
+
+exports[`whoever loads data writes it, and waits for who administers > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`whoever only reads has no parameters and writes no surveys > screen at the end 1`] = `
+"Encuestas
+Resumen
+Encuestas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`whoever only reads has no parameters and writes no surveys > screen at the start 1`] = `
+"Encuestas
+Resumen
+Encuestas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`whoever only reads sees it without touching it > screen at the end 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+Volver a encuestas
+¿Cómo está tu barrio?
+Abierta
+Presentación
+Son dos minutos.
+Abierta desde
+02/11/2026
+Hasta
+15/12/2026
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/encuestas/barrio24
+Copiar la dirección
+Descargar el QR
+[Resultados]
+Resultados
+Descargar
+La contestaron 12 personas.
+Son quienes quisieron contestar: no es una muestra de toda la población.
+¿Y la limpieza?
+Ver como tabla
+Conformes
+60 %
+Bien o muy bien, de 10 respuestas
+Promedio
+3,67
+De 1 (muy mal) a 5 (muy bien)
+¿Qué falta?
+Ver como tabla
+¿Y el club?
+Sin datos para mostrar.
+[Conformes por zona]
+Conformes por zona
+[Conformes por zona]
+Zona
+[Qué significa Zona]
+Zona del mapa en la que dijeron que viven.
+Respuestas
+[Qué significa Respuestas]
+Cuántos de la zona contestaron la encuesta.
+Limpieza y recolección
+[Qué significa Limpieza y recolección]
+Parte de la zona que contestó bien o muy bien a: ¿Y la limpieza?
+Pregunta 3
+[Qué significa Pregunta 3]
+Parte de la zona que contestó bien o muy bien a: ¿Y el club?
+Centro
+7
+50 %
+Reservado
+No lo dijeron
+Reservado
+Reservado
+Reservado
+Las zonas con menos de 5 respuestas no se muestran, ni las que permitirían deducirlas."
+`;
+
+exports[`whoever only reads sees it without touching it > screen at the start 1`] = `
+"[autosize measurement]
+Encuestas
+Resumen
+Encuestas
+[Cargando…]"
+`;
+
+exports[`writes a survey with its questions in order > screen at the end 1`] = `
+"Encuestas
+Resumen
+Encuestas
+Volver a encuestas
+¿Cómo está tu barrio?
+Borrador
+[Acciones]
+Editar
+Hacer una copia
+Eliminar
+Cuando esté lista, la abre quien administra el tablero.
+Presentación
+Son dos minutos.
+Hasta
+Hasta que se cierre
+En la página pública
+Sí
+Pregunta la zona
+Sí
+[Preguntas]
+Preguntas
+¿Y la limpieza?
+Puntaje de muy mal a muy bien · mide: Limpieza y recolección
+¿Qué falta?
+Árboles · Luces
+¿Y el club?
+Puntaje de muy mal a muy bien
+[autosize measurement]"
+`;
+
+exports[`writes a survey with its questions in order > screen at the start 1`] = `
+"Encuestas
+Resumen
+Encuestas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;

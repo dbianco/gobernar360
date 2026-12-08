@@ -33,6 +33,7 @@ from gobernar360.platform.tenant_crud import get_or_404
 
 router = APIRouter()
 
+PLAN_PROGRESS = "projects.plan_progress"
 # None can be rebuilt for a past month: a project's status, milestones and amounts are
 # stored as they are today, with no record of when they changed.
 INDICATORS = (
@@ -52,6 +53,9 @@ INDICATORS = (
     ),
     IndicatorDefinition(
         "projects.budget_executed_ratio", "ratio", name="Presupuesto ejecutado", aggregate=True
+    ),
+    IndicatorDefinition(
+        PLAN_PROGRESS, "percent", name="Avance del plan de gobierno", aggregate=True
     ),
 )
 
@@ -178,9 +182,15 @@ def get_term_summary(
     return compute_summary(projects, _total_budget(ctx, term_id, year), today)
 
 
-def get_summary(ctx: RequestContext, today: date) -> list[SummaryIndicator]:
-    """Indicators for the general overview, taken from the most recent term."""
-    term = ctx.db.scalars(select(Term).order_by(Term.start_year.desc(), Term.name).limit(1)).first()
+def latest_term(ctx: RequestContext) -> Term | None:
+    return ctx.db.scalars(
+        select(Term).order_by(Term.start_year.desc(), Term.name, Term.id).limit(1)
+    ).first()
+
+
+def of_projects(ctx: RequestContext, today: date) -> list[SummaryIndicator]:
+    """The indicators of the projects of the most recent term: all but the plan's (`headline`)."""
+    term = latest_term(ctx)
     if term is None:
         return []
     projects = query_projects(ctx, today, term_id=term.id)

@@ -22,7 +22,7 @@ from sqlalchemy.orm import Session
 
 from gobernar360.core.errors import ApiError, not_found
 from gobernar360.platform.models import EmailTemplate
-from gobernar360.platform.notification_kinds import all_kinds, notice_kinds
+from gobernar360.platform.notification_kinds import WEEKLY_DIGEST, all_kinds, notice_kinds
 from gobernar360.platform.outbox import enqueue
 from gobernar360.platform.texts import PLACEHOLDER, raw
 
@@ -73,6 +73,7 @@ _ACCOUNT_SPECS = (
 _NOTICE_VARIABLES = ("name", "municipality", "code", "type", "message")
 _NOTICE_REQUIRED = ("name", "municipality", "code")
 _NOTIFICATION_VARIABLES = ("municipality", "month", "items", "account_link")
+_DIGEST_VARIABLES = ("municipality", "from", "to", "items", "link", "account_link")
 
 
 def notice_key(kind: str) -> str:
@@ -82,7 +83,13 @@ def notice_key(kind: str) -> str:
 def specs() -> list[Spec]:
     """Every kind of email a municipality can customise."""
     notifications = [
-        Spec(kind, _NOTIFICATION_VARIABLES, ("items",), notification=True) for kind in all_kinds()
+        Spec(
+            kind,
+            _DIGEST_VARIABLES if kind == WEEKLY_DIGEST else _NOTIFICATION_VARIABLES,
+            ("items",),
+            notification=True,
+        )
+        for kind in all_kinds()
     ]
     notices = [
         Spec(notice_key(kind), _NOTICE_VARIABLES, _NOTICE_REQUIRED) for kind in notice_kinds()
@@ -258,7 +265,7 @@ def render(template: Template, params: dict[str, object]) -> Rendered:
 
 
 def send(
-    db: Session, to: str, municipality_id: uuid.UUID | None, key: str, **params: object
+    db: Session, to: str, municipality_id: uuid.UUID | None, key: str, /, **params: object
 ) -> None:
     """Queue the email `key` in the municipality's version, in the caller's transaction."""
     send_rendered(db, to, render(load(db, municipality_id, key), params))

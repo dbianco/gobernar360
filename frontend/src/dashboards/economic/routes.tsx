@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../../platform/authContext'
+import { ImportsPage } from '../../platform/imports/ImportsPage'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { hasLevel } from '../../platform/access'
 import { ActorDetailPage } from './ActorDetailPage'
@@ -38,6 +39,9 @@ export default function EconomicRoutes() {
               {key === 'map' ? t('geo.tab') : t(`economic.tabs.${key}`)}
             </Tabs.Tab>
           ))}
+          {hasLevel(me, 'economic', 'editor') && (
+            <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
+          )}
           {hasLevel(me, 'economic', 'admin') && (
             <Tabs.Tab value="parameters">{t('economic.tabs.parameters')}</Tabs.Tab>
           )}
@@ -52,6 +56,14 @@ export default function EconomicRoutes() {
         <Route path="people/:id" element={<PersonDetailPage />} />
         <Route path="assignments" element={<AssignmentsPage />} />
         <Route path="reports" element={<ReportsPage />} />
+        <Route
+          path="load"
+          element={
+            <RequireDashboard dashboardKey="economic" min="editor">
+              <ImportsPage dashboardKey="economic" refresh={['economic', 'overview', 'imports']} />
+            </RequireDashboard>
+          }
+        />
         <Route
           path="parameters"
           element={

@@ -65,6 +65,7 @@ def test_an_indicator_answers_with_every_measure(client, plan):
         "baseline": 1.5,
         "target": 20,
         "current_value": 7.25,
+        "progress": 31,
         "objective": {"id": str(objective.id), "name": "O"},
         "axis": {"id": str(plan["axis"].id), "name": "B"},
     }

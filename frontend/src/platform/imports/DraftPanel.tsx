@@ -17,18 +17,31 @@ import {
   Title,
 } from '@mantine/core'
 import { IconDownload } from '@tabler/icons-react'
+import { useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ApiError, downloadUrl } from '../../api/client'
 import { useConfirm } from '../confirmContext'
+import { codeMessage } from '../errorMessage'
 import { formatMoney, formatNumber } from '../format'
 import { HelpTh } from '../HelpTh'
 import { StatCard } from '../StatCard'
 import { useAction } from '../useAction'
-import { applyImport, changeKind, discardImport, KEY, rejectedPath, rememberColumns, saveSettings } from './api'
+import {
+  applyImport,
+  changeKind,
+  decideRow,
+  discardImport,
+  KEY,
+  rejectedPath,
+  rememberColumns,
+  saveSettings,
+} from './api'
+import { ConflictsPanel } from './ConflictsPanel'
+import { JobProgress } from './JobProgress'
 import { RowsTable } from './RowsTable'
-import type { ImportDraft, ImportOption, ImportSettings, OptionValue } from './types'
+import type { ImportDraft, ImportJob, ImportOption, ImportSettings, OptionValue } from './types'
 import { ROW_ACTIONS } from './types'
 
 /** Something said once for the whole file. */
@@ -126,6 +139,10 @@ export function DraftPanel(props: {
   const [version, setVersion] = useState(0)
   const checking = useAction([])
   const applying = useAction([KEY, ...props.refresh])
+  // A large file is left working: its progress takes the place of the button.
+  const [working, setWorking] = useState(false)
+  const [failure, setFailure] = useState<string | null>(null)
+  const queryClient = useQueryClient()
   const confirm = useConfirm()
   const label = (key: string, options = {}) => t(`imports.${key}`, options)
   const { settings, preview } = draft
@@ -155,6 +172,7 @@ export function DraftPanel(props: {
   }
 
   async function apply() {
+    setFailure(null)
     const done = await applying.run(async () => {
       try {
         return await applyImport(draft.id)
@@ -164,7 +182,19 @@ export function DraftPanel(props: {
         throw error
       }
     })
-    if (done) props.onApplied()
+    if (done?.job) setWorking(true)
+    else if (done) props.onApplied()
+  }
+
+  async function ended(job: ImportJob) {
+    setWorking(false)
+    await Promise.all(
+      [KEY, ...props.refresh].map((key) => queryClient.invalidateQueries({ queryKey: [key] })),
+    )
+    if (job.state === 'done') return props.onApplied()
+    setFailure(codeMessage(job.error ?? 'generic'))
+    // As above: what was shown is no longer what it would do.
+    if (job.error === 'import_outdated') await check({})
   }
 
   async function discard() {
@@ -189,7 +219,7 @@ export function DraftPanel(props: {
             {draft.kind_name}
           </Text>
         </div>
-        <Button variant="default" onClick={() => void discard()}>
+        <Button variant="default" disabled={working} onClick={() => void discard()}>
           {label('discard')}
         </Button>
       </Group>
@@ -334,6 +364,16 @@ export function DraftPanel(props: {
               </Group>
             </Stack>
           )}
+          {preview.conflicts > 0 && (
+            <ConflictsPanel
+              id={draft.id}
+              version={version}
+              pending={checking.pending}
+              onDecide={(row, decision) =>
+                void checking.run(() => decideRow(draft.id, row.line, decision)).then(show)
+              }
+            />
+          )}
           <RowsTable key={version} id={draft.id} version={version} hasRejected={rejected > 0} />
           {rejected > 0 && (
             <Alert color="orange">
@@ -348,8 +388,11 @@ export function DraftPanel(props: {
               </Stack>
             </Alert>
           )}
-          {applying.error && <Alert color="red">{applying.error}</Alert>}
-          <Group>
+          {(applying.error ?? failure) && (
+            <Alert color="red">{applying.error ?? failure}</Alert>
+          )}
+          {working && <JobProgress id={draft.id} fileName={draft.file_name} onEnd={ended} />}
+          <Group display={working ? 'none' : undefined}>
             {toLoad > 0 ? (
               <Button
                 loading={applying.pending}

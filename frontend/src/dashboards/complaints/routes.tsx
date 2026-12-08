@@ -8,11 +8,12 @@ import { hasLevel } from '../../platform/access'
 import { BASE_PATH, KEY } from './api'
 import { ComplaintDetailPage } from './ComplaintDetailPage'
 import { ComplaintsPage } from './ComplaintsPage'
+import { MapPage } from './MapPage'
 import { ParametersPage } from './ParametersPage'
 import { QueuesPage } from './QueuesPage'
 import { SummaryPage } from './SummaryPage'
 
-const SECTIONS = ['summary', 'complaints', 'queues'] as const
+const SECTIONS = ['summary', 'complaints', 'queues', 'map'] as const
 
 export default function ComplaintsRoutes() {
   const { t } = useTranslation()
@@ -31,7 +32,7 @@ export default function ComplaintsRoutes() {
         <Tabs.List>
           {SECTIONS.map((key) => (
             <Tabs.Tab key={key} value={key}>
-              {t(`complaints.tabs.${key}`)}
+              {key === 'map' ? t('geo.tab') : t(`complaints.tabs.${key}`)}
             </Tabs.Tab>
           ))}
           {hasLevel(me, KEY, 'admin') && (
@@ -44,6 +45,7 @@ export default function ComplaintsRoutes() {
         <Route path="complaints" element={<ComplaintsPage />} />
         <Route path="complaints/:id" element={<ComplaintDetailPage />} />
         <Route path="queues" element={<QueuesPage />} />
+        <Route path="map" element={<MapPage />} />
         <Route
           path="parameters"
           element={

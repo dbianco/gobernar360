@@ -1,4 +1,25 @@
-# Task 06: Bulk data import
+# Task 06: Bulk data import - DONE
+
+## State on 2026-12-07: built
+
+Built on top of the pipeline of task 11: the importers of people (Economic and Social), projects
+with milestones and their place, environmental values and procedures with requirements; conflicts
+decided per row or for the whole file; files of more than 2,000 rows in the background with their
+progress; and `gobernar360 purge-import-drafts`. 20,000 people were checked in 5 s and loaded in
+15 s on a development machine (`tests/imports/make_people.py` writes the file).
+
+What was decided along the way:
+
+- Whoever is in the registry counts as *new* in the dashboard that incorporates them; how many were
+  already there is a note of the preview.
+- A difference of case or accents is not a conflict. What the registry lacked is always completed.
+- Without DNI or CUIL, somebody is the same person only with the same name and birth date, among
+  those of the same dashboard.
+- `created_at` is never backdated (see F10 of `todo.md`): records imported today are missing from the
+  breakdowns by zone of past periods.
+- Households are not imported: their members are, one by one. Neither are economic actors.
+
+Left for a person: the five checks by hand below, with a real file of a municipality.
 
 ## State on 2026-12-04: the pipeline is built, the importers are not
 

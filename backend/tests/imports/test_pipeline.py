@@ -191,9 +191,11 @@ def test_an_uploaded_file_is_shown_checked_and_loads_nothing(client, things):
         "counts": {"created": 1, "updated": 0, "skipped": 0, "rejected": 1},
         "totals": [{"label": "Filas", "amount": "2.00", "currency": "ARS"}],
         "notes": ["Son de 2026."],
+        "conflicts": 0,
     }
+    undecided = {"conflicts": [], "decision": None}
     assert rows(client, draft) == [
-        {"line": 4, "action": "created", "label": "1", "problems": []},
+        {"line": 4, "action": "created", "label": "1", "problems": []} | undecided,
         {
             "line": 5,
             "action": "rejected",
@@ -202,7 +204,8 @@ def test_an_uploaded_file_is_shown_checked_and_loads_nothing(client, things):
                 {"field": "Nombre", "message": "«x» no es válido."},
                 {"field": None, "message": "Falta el dato."},
             ],
-        },
+        }
+        | undecided,
     ]
     assert _lines() == {}
 

@@ -39,7 +39,7 @@ def _parent(plan, catalog: str) -> dict:
     """What a new entry belongs to."""
     return {
         "axes": {"term_id": str(plan["term"].id)},
-        "objectives": {"axis_id": str(plan["axis"].id)},
+        "objectives": {"axis_id": str(plan["axis"].id), "description": ""},
     }.get(catalog, {})
 
 

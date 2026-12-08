@@ -28,6 +28,18 @@ def background_in_use(row: MunicipalitySettings | None) -> Background:
     return backgrounds.in_use(row.map_background, row.conae_layer)
 
 
+def cidi_staff_municipality_ids(db: Session) -> set[uuid.UUID]:
+    """Municipalities whose administrators let members sign in with CiDi. None do by default,
+    nor while they do not use CiDi."""
+    return set(
+        db.scalars(
+            select(MunicipalitySettings.municipality_id).where(
+                MunicipalitySettings.cidi_enabled, MunicipalitySettings.cidi_staff_enabled
+            )
+        )
+    )
+
+
 def sso_municipality_ids(db: Session) -> set[uuid.UUID]:
     """Municipalities whose administrators allow single sign-on. None do by default."""
     return set(

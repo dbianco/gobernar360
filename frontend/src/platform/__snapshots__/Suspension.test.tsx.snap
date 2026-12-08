@@ -1,10 +1,14 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`a member working when the municipality is suspended sees it at the next action > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Ayuda
 Noetinger está suspendido
 El operador de la plataforma lo suspendió. Sus datos se conservan, pero nadie puede trabajar en él hasta que lo reanude.
@@ -14,10 +18,14 @@ Volver a intentar"
 exports[`a member working when the municipality is suspended sees it at the next action > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`cancels a suspension or leaves it without a reason > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -42,24 +50,37 @@ Usuarios
 Importar CSV
 Agregar usuario
 Buscar
-(Nombre o email)"
+(Nombre o email)
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`cancels a suspension or leaves it without a reason > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`checking again after the operator resumes it brings the member back > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -67,10 +88,14 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`checking again after the operator resumes it brings the member back > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`marks suspended municipalities in the operator list > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 Municipios de la plataforma
@@ -106,10 +131,14 @@ Crear municipio"
 exports[`marks suspended municipalities in the operator list > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`offers only the municipalities that are not suspended > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Ayuda
 Elegí el municipio con el que querés trabajar
 Noetinger está suspendido: no se puede trabajar en él hasta que el operador de la plataforma lo reanude.
@@ -119,13 +148,17 @@ Saira"
 exports[`offers only the municipalities that are not suspended > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`opens the procedures and complaints dashboards from the app > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Reclamos
@@ -134,12 +167,12 @@ Reclamos
 Resumen
 Reclamos
 Bandejas
+Mapa
 [Estado mensual]
 Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -182,10 +215,14 @@ Ocurrió un error. Intentá de nuevo."
 exports[`opens the procedures and complaints dashboards from the app > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows why suspending or resuming failed > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -214,16 +251,28 @@ Usuarios
 Importar CSV
 Agregar usuario
 Buscar
-(Nombre o email)"
+(Nombre o email)
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+El municipio ya está suspendido.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`shows why suspending or resuming failed > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`the operator sees who suspended it, when and why, and resumes it > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -251,16 +300,28 @@ Usuarios
 Importar CSV
 Agregar usuario
 Buscar
-(Nombre o email)"
+(Nombre o email)
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+El municipio ya está suspendido.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`the operator sees who suspended it, when and why, and resumes it > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`the operator suspends a municipality giving a reason > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -285,7 +346,15 @@ Usuarios
 Importar CSV
 Agregar usuario
 Buscar
-(Nombre o email)"
+(Nombre o email)
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`the operator suspends a municipality giving a reason > screen at the start 1`] = `"[Cargando…]"`;

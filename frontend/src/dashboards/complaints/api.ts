@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
-import { api, type Query } from '../../api/client'
+import { api, downloadUrl, type Query } from '../../api/client'
 import type { DocumentQuery, Lookup } from '../../platform/people/types'
 import { useAction as usePlatformAction } from '../../platform/useAction'
 import type {
@@ -8,6 +8,7 @@ import type {
   Complaint,
   ComplaintDetail,
   ComplaintType,
+  Intake,
   Named,
   Page,
   Queue,
@@ -38,6 +39,7 @@ export const useAreas = () => useGet<Named[]>('areas', '/areas')
 export const useZones = () => useGet<Named[]>('zones', '/zones')
 export const useTypes = () => useGet<ComplaintType[]>('types', '/types')
 export const useCalendar = () => useGet<Calendar>('calendar', '/calendar')
+export const useIntake = () => useGet<Intake>('intake', '/intake')
 export const useComplaints = (query: Query) =>
   useGet<Page<Complaint>>('complaints', '/complaints', query)
 export const useComplaint = (id: string) =>
@@ -53,6 +55,9 @@ export const useSummary = (query: Query) => useGet<Summary>('summary', '/summary
 
 export const lookupPerson = (document: DocumentQuery) =>
   api<Lookup>(`${BASE}/people/lookup`, { query: document })
+
+export const photoUrl = (complaintId: string, photoId: string) =>
+  downloadUrl(`${BASE}/complaints/${complaintId}/photos/${photoId}`)
 
 /** Changes refresh every complaints query and the general overview. */
 export const useAction = () => usePlatformAction([KEY, 'overview'])

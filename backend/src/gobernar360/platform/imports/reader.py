@@ -17,10 +17,10 @@ from openpyxl import load_workbook
 
 from gobernar360.core.errors import import_file_invalid
 
-MAX_BYTES = 5 * 1024 * 1024
+MAX_BYTES = 15 * 1024 * 1024
 # What an XLSX may grow to once unpacked: a small file can hide a huge one.
-MAX_UNPACKED_BYTES = 100 * 1024 * 1024
-MAX_ROWS = 10_000
+MAX_UNPACKED_BYTES = 200 * 1024 * 1024
+MAX_ROWS = 50_000
 MAX_COLUMNS = 200
 # How far down a title or a logo can push the header.
 HEADER_ROWS = 20

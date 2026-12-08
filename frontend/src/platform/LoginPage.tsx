@@ -33,6 +33,8 @@ const SSO_ERRORS = [
   'disabled',
 ]
 
+const CIDI_ERRORS = ['failed', 'no_account', 'not_allowed', 'level', 'cancelled', 'disabled']
+
 export function LoginPage() {
   const { t } = useTranslation()
   const { me, login } = useAuth()
@@ -48,14 +50,22 @@ export function LoginPage() {
     queryFn: () => api<{ enabled: boolean }>('/auth/sso'),
     staleTime: Infinity,
   })
+  const cidi = useQuery({
+    queryKey: ['cidi'],
+    queryFn: () => api<{ enabled: boolean }>('/auth/cidi'),
+    staleTime: Infinity,
+  })
 
   if (me) return <Navigate to="/" replace />
 
-  // The single sign-on callback sends the browser back here with what went wrong.
-  const ssoError = searchParams.get('sso_error')
-  const ssoMessage = ssoError
-    ? t(`login.ssoErrors.${SSO_ERRORS.includes(ssoError) ? ssoError : 'failed'}`)
-    : null
+  // Whoever signed in elsewhere is sent back here with what went wrong.
+  const wentWrong = (param: string, texts: string, known: string[]) => {
+    const code = searchParams.get(param)
+    return code && t(`login.${texts}.${known.includes(code) ? code : 'failed'}`)
+  }
+  const elsewhere =
+    wentWrong('sso_error', 'ssoErrors', SSO_ERRORS) ??
+    wentWrong('cidi_error', 'cidiErrors', CIDI_ERRORS)
 
   async function submit(event: FormEvent) {
     event.preventDefault()
@@ -83,7 +93,7 @@ export function LoginPage() {
           {state.notice === 'passwordSet' && !error && (
             <Alert color="green">{t('login.passwordSet')}</Alert>
           )}
-          {ssoMessage && !error && <Alert color="red">{ssoMessage}</Alert>}
+          {elsewhere && !error && <Alert color="red">{elsewhere}</Alert>}
           {error && <Alert color="red">{error}</Alert>}
           <TextInput
             label={t('login.email')}
@@ -108,14 +118,19 @@ export function LoginPage() {
           <Anchor component={Link} to="/forgot-password" state={{ email }} size="sm" ta="center">
             {t('login.forgot')}
           </Anchor>
+          {/* Full page loads: the browser leaves for the identity provider. */}
+          {(sso.data?.enabled || cidi.data?.enabled) && (
+            <Divider label={t('login.or')} labelPosition="center" />
+          )}
+          {cidi.data?.enabled && (
+            <Button component="a" href="/api/cidi/staff" variant="default">
+              {t('login.cidi')}
+            </Button>
+          )}
           {sso.data?.enabled && (
-            <>
-              <Divider label={t('login.or')} labelPosition="center" />
-              {/* A full page load: the browser leaves for the identity provider. */}
-              <Button component="a" href="/api/auth/sso/start" variant="default">
-                {t('login.sso')}
-              </Button>
-            </>
+            <Button component="a" href="/api/auth/sso/start" variant="default">
+              {t('login.sso')}
+            </Button>
           )}
         </Stack>
       </form>

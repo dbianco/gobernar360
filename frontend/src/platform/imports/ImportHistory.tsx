@@ -2,14 +2,17 @@ import { Alert, Badge, Button, Group, Stack, Table, Text, Title } from '@mantine
 import { useTranslation } from 'react-i18next'
 
 import { useConfirm } from '../confirmContext'
-import { errorMessage } from '../errorMessage'
+import { codeMessage, errorMessage } from '../errorMessage'
 import { formatDateTime } from '../format'
 import { HelpTh } from '../HelpTh'
 import { Pager } from '../Pager'
 import { fitPage, usePaging } from '../paging'
 import { useAction } from '../useAction'
 import { KEY, undoImport, useHistory } from './api'
+import { JobProgress } from './JobProgress'
 import type { ImportRecord } from './types'
+
+const isRunning = (record: ImportRecord) => record.job?.state === 'running'
 
 const COLOR = { draft: 'gray', applied: 'teal', undone: 'orange' }
 
@@ -75,13 +78,31 @@ export function ImportHistory(props: {
                     {record.preview ? label('summary', record.preview.counts) : t('app.none')}
                   </Table.Td>
                   <Table.Td>
-                    <Badge variant="light" color={COLOR[record.status]}>
-                      {label(`statuses.${record.status}`)}
-                    </Badge>
+                    {isRunning(record) ? (
+                      <JobProgress
+                        id={record.id}
+                        fileName={record.file_name}
+                        // What it loaded is to be seen in the rest of the dashboard.
+                        onEnd={() => void action.run(() => Promise.resolve(true))}
+                      />
+                    ) : (
+                      <>
+                        <Badge variant="light" color={COLOR[record.status]}>
+                          {label(`statuses.${record.status}`)}
+                        </Badge>
+                        {record.job?.error && (
+                          <Text size="sm">
+                            {label(`job.${record.job.step}Failed`, {
+                              reason: codeMessage(record.job.error),
+                            })}
+                          </Text>
+                        )}
+                      </>
+                    )}
                   </Table.Td>
                   <Table.Td>
                     <Group justify="flex-end">
-                      {record.status === 'draft' && (
+                      {record.status === 'draft' && !isRunning(record) && (
                         <Button
                           size="compact-xs"
                           variant="default"
@@ -91,7 +112,7 @@ export function ImportHistory(props: {
                           {label('resume')}
                         </Button>
                       )}
-                      {record.status === 'applied' && (
+                      {record.status === 'applied' && !isRunning(record) && (
                         <Button
                           size="compact-xs"
                           variant="subtle"

@@ -6,8 +6,8 @@ import { StatusLight } from './StatusLight'
 import type { DatedStatus } from './types'
 
 /**
- * A dashboard's light on the general overview: its icon on the color of the latest
- * month that has one, and the months set shortly before it.
+ * A dashboard's light on the public page: the latest month that has one, and
+ * those set shortly before it.
  * `status` comes newest first.
  */
 export function StatusCard(props: { name: string; icon: Icon; status: DatedStatus[] }) {
@@ -18,11 +18,14 @@ export function StatusCard(props: { name: string; icon: Icon; status: DatedStatu
   return (
     <Paper withBorder p="md" role="group" aria-label={props.name}>
       <Group wrap="nowrap" align="center">
-        <StatusLight color={latest?.color ?? null} size={72} icon={props.icon} />
+        <StatusLight color={latest?.color ?? null} size={56} />
         <Stack gap={4} miw={0}>
-          <Text fw={600} lh={1.2}>
-            {props.name}
-          </Text>
+          <Group gap={6} wrap="nowrap">
+            <props.icon size={20} stroke={1.5} aria-hidden />
+            <Text fw={600} fz="lg" lh={1.25}>
+              {props.name}
+            </Text>
+          </Group>
           <Text size="sm">{t(`status.states.${latest?.color ?? 'none'}`)}</Text>
           {latest && (
             <Text size="xs" c="dimmed">
@@ -49,7 +52,7 @@ export function StatusCard(props: { name: string; icon: Icon; status: DatedStatu
                     title={label}
                   >
                     <StatusLight color={light.color} size={20} />
-                    <Text fz={10} c="dimmed" aria-hidden>
+                    <Text fz="xs" c="dimmed" aria-hidden>
                       {t(`status.monthsShort.${light.month}`)}
                     </Text>
                   </Stack>

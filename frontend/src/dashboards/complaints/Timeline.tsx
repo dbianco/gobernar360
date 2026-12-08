@@ -38,8 +38,12 @@ function title(event: TimelineEvent, t: TFunction): string {
 }
 
 /** Everything that happened to a complaint, oldest first: what, who, when and why. */
-export function Timeline({ events }: { events: TimelineEvent[] }) {
+export function Timeline({ events, fromWeb }: { events: TimelineEvent[]; fromWeb: boolean }) {
   const { t } = useTranslation()
+  /** Nobody signed in sends one from the web, and an account may have been deleted since. */
+  const author = (event: TimelineEvent) =>
+    event.user?.full_name ??
+    t(`complaints.timeline.${fromWeb && event.kind === 'created' ? 'resident' : 'unknownUser'}`)
   return (
     <MantineTimeline active={events.length - 1} bulletSize={24} lineWidth={2}>
       {events.map((event) => {
@@ -51,9 +55,14 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
             title={title(event, t)}
           >
             {event.note && <Text size="sm">{event.note}</Text>}
+            {event.message && (
+              <Text size="sm" fs="italic" style={{ whiteSpace: 'pre-wrap' }}>
+                {t('complaints.timeline.message', { message: event.message })}
+              </Text>
+            )}
             <Text size="xs" c="dimmed" mt={4}>
               {t('complaints.timeline.byAt', {
-                user: event.user?.full_name ?? t('complaints.timeline.unknownUser'),
+                user: author(event),
                 at: formatDateTime(event.at),
               })}
             </Text>

@@ -2,7 +2,7 @@ import path from 'node:path'
 
 import { expect, type Page, test } from '@playwright/test'
 
-import { backendCommand, login, logout, openZones, sidebar } from './helpers.ts'
+import { backendCommand, goTo, login, logout, openZones } from './helpers.ts'
 
 const SAMPLES = path.resolve(import.meta.dirname, '../../docs/idecor/samples')
 const HOSPITAL = 'Salud: HOSPITAL MUNICIPAL DE NOETINGER'
@@ -18,13 +18,13 @@ const importOfficial = (...args: string[]) =>
 const facilities = (page: Page) => page.getByRole('switch', { name: /^Equipamiento/ })
 
 async function openMap(page: Page, dashboard: string) {
-  await sidebar(page).getByRole('link', { name: dashboard, exact: true }).click()
+  await goTo(page, dashboard)
   await expect(page.getByRole('heading', { name: dashboard, level: 2 })).toBeVisible()
   await page.getByRole('tab', { name: 'Mapa', exact: true }).click()
 }
 
 async function openMapSettings(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Configuración' }).click()
+  await goTo(page, 'Configuración')
   await page.getByRole('tab', { name: 'Mapas y zonas' }).click()
 }
 

@@ -20,3 +20,5 @@ reports/mutation/
 .import_linter_cache/
 # What the fake CiDi is sent
 cidi-fake-inbox.jsonl
+# Backups made while developing
+backups/

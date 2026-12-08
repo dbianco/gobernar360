@@ -7,7 +7,7 @@ communes). Each dashboard is an independent module, enabled per municipality
 and granted per user. Today it ships the platform base (municipalities, users,
 per-dashboard access, people registry, monthly status lights, accounts by email with
 notifications and single sign-on, zones and maps), the Projects, Environment, Economic, Social,
-Procedures, Complaints, Cabinet, Maps, Budget and Purchases dashboards, and a general overview.
+Procedures, Complaints, Cabinet, Maps, Budget, Purchases, Surveys, Traffic and Jobs dashboards, and a general overview.
 
 - Platform and Projects: design `docs/superpowers/specs/2026-11-18-gobernar360-platform-design.md`,
   plan `docs/superpowers/plans/2026-11-18-platform-base-and-projects-dashboard.md`
@@ -57,7 +57,16 @@ Procedures, Complaints, Cabinet, Maps, Budget and Purchases dashboards, and a ge
 - Purchases and open contracting data: design
   `docs/superpowers/specs/2026-12-05-procurement-dashboard-design.md`, task
   `docs/tasks/29-tenders-and-procurement.md`
+- Complete copy, restore and deletion of a municipality: task `docs/tasks/08-municipality-lifecycle.md`,
+  format `docs/municipality-archive.md`
+- Loading from spreadsheets: task `docs/tasks/06-bulk-import.md`
+- Interface: the four proposals and the one chosen (4, *Inicio por áreas*),
+  `docs/design/propuestas-2026-12/index.html`
+- Production deployment, backups and restore: task `docs/tasks/09-production-deployment.md`, guide
+  `docs/instalacion.md`
 - Functional reference: `tableros-de-gestion-portal-ril.md`
+
+To install it on a server, with HTTPS and backups: `docs/instalacion.md` (in Spanish).
 
 ## Quick start
 
@@ -72,6 +81,9 @@ uv run alembic upgrade head             # create the schema
 uv run gobernar360 seed-demo            # demo municipalities, users and dashboard data
 uv run gobernar360 snapshot-indicators  # record this month's indicators (schedule it daily)
 uv run gobernar360 purge-map-layers     # delete map layers expired 30+ days ago (schedule it daily)
+uv run gobernar360 purge-import-drafts  # delete files nobody finished loading in 30 days (schedule it daily)
+uv run gobernar360 purge-resident-sessions  # forget residents whose CiDi session is over (every few minutes)
+uv run gobernar360 purge-contacts       # forget who complained from the web when its time is over (daily)
 uv run uvicorn gobernar360.main:create_app --factory --reload --port 8000
 
 # in another terminal, from backend/: delivers emails as they are queued
@@ -129,7 +141,8 @@ The demo loads several hundred made-up complaints for Noetinger but leaves the C
 ("Reclamos") dashboard disabled there: the operator enables it from the municipality's page, and
 its administrator grants it to other users. A resident already in the registry, for trying the
 document lookup: DNI 33.123.456 (Lucía Fernández). Comuna Demo has the dashboard enabled with a
-few complaints of its own.
+few complaints of its own. Once Noetinger has it enabled, residents complain at
+`/p/noetinger/reclamos`, and the code `VECNA-23456` follows one that is already there.
 
 Mapas (maps) is enabled only in Noetinger; it has no demo records, its layers are fetched from
 IDECOR the first time someone turns them on (`GOBERNAR360_IDECOR_MODE=fake` reads the saved
@@ -142,8 +155,11 @@ For a real installation create the first operator with
 
 Municipalities are independent: no municipality can see another one's data.
 
-Every user can change their own name, contact phone and password from "Mi cuenta" (their
-name in the header). Any change there asks for the current password; leaving the new
+In the header everybody can change the size of the letters (*AaBbCc*) and go from the light theme
+to the dark one (the lamp); each browser remembers its own.
+
+Every user can change their own name, contact phone and password from "Mi cuenta" (in the menu
+of their name). Any change there asks for the current password; leaving the new
 password empty keeps the current one, and setting one signs out their other sessions.
 An account without a password (one that only signs in through single sign-on) changes its
 name and phone without being asked for one, and gets a password only through the
@@ -155,8 +171,10 @@ name and phone without being asked for one, and gets a password only through the
   can also **suspend** a municipality, giving a reason: its data, users and permissions
   stay, but nobody can work in it. Members already signed in are refused from their next
   request (`403 municipality_suspended`) and see a notice; it leaves their municipality
-  switcher. Resuming it restores everything as it was, in the same sessions. Both are
-  recorded in the municipality's audit log. The operator sees configuration only, never
+  switcher. Its public page goes dark. Resuming it restores everything as it was, in the same
+  sessions. Both are recorded in the municipality's audit log. The operator can also download a
+  **complete copy** of a municipality and, once it is suspended and copied, **delete** it; the
+  copy is restored with `gobernar360 import-municipality` (`docs/municipality-archive.md`). The operator sees configuration only, never
   dashboard data, unless added as a user of that municipality.
 - A **municipality administrator** manages a subset of that for their own municipality:
   its users and their permissions, its zones and its configuration, all in
@@ -277,7 +295,7 @@ dashboard can give its records a location.
   is (its IDECOR key and its CONAE satellite layer) in its *Configuración*, tab *Mapas y zonas*;
   with a layer, *Satélite (CONAE)* is one more background.
 - **Located records**: projects (a point, or a line for works along a street), social
-  households and economic actors. The location is set by clicking on the map or typing
+  households, economic actors and complaints. The location is set by clicking on the map or typing
   coordinates; nothing is sent to a geocoding service and the address stays as text.
 - **Zone assignment** is done by database triggers, for every version of every zone, when a
   location or a boundary changes. A line belongs to every zone it crosses; a record where
@@ -306,6 +324,15 @@ dashboard can give its records a location.
 
 The database needs PostGIS; migration 0019 enables it, which takes a superuser (the local
 container's owner role is one).
+
+### Government plan
+
+*Proyectos > Plan de gobierno* shows the axes and objectives of a term with how much has been done. Nobody
+types it: an objective is the average of its projects, its strategic indicators and the indicators of other
+dashboards an administrator adds to it; an axis and the plan are the average of their objectives. What has
+no figure does not count. Commitments can be about an objective. The municipality chooses in *Página pública*
+whether residents see the plan, and whether it names the projects; at first they do not. Details in
+`docs/tasks/15-government-plan.md`.
 
 ### Maps dashboard
 
@@ -372,12 +399,66 @@ it took measured in business days.
 - **Residents.** A complaint points at a person of the shared registry, found by exact document
   number or CUIL (or added to it), or is anonymous. Resolving or rejecting one tells its resident
   (see *Notices to residents*).
+- **From the public page.** The dashboard's administrator can open a form at
+  `/p/<address>/reclamos` (Parameters; it needs the public page on). A resident without an account
+  says what and where, with up to three photos and a point on the map, and gets a code to follow it.
+  It enters as received, in the queue of its type, with the mark "Web". With the code one sees the
+  states and the messages written for the resident, never the notes, the employees, the contact or
+  the photos. At most 10 an hour from an address and 300 a day for a municipality
+  (`GOBERNAR360_COMPLAINTS_PER_ADDRESS`, `..._PER_MUNICIPALITY`). Details in
+  `docs/tasks/14-public-complaints.md`. The contact they leave is deleted 365 days after the
+  complaint ends, or what the municipality says under Parameters.
+- **On the map.** Complaints have a location: map, review list and figures by zone of the map. The
+  zones under Parameters are another list, the dashboard's own.
 - **Analysis.** Period figures are about the complaints *received* in the period, so the median
   of `resolution_business_days` per type in the cases CSV equals the summary's median for that
   type (percentiles interpolate like a spreadsheet's PERCENTILE.INC). Backlog figures are as of
   today, whatever the period.
 - Levels: viewers read and download; editors register complaints and act on them; dashboard
-  admins manage areas, zones, types and the calendar.
+  admins manage areas, zones, types, the calendar and the residents' form.
+
+### Surveys dashboard
+
+Short anonymous surveys that residents answer without an account, and the indicators that come out of them.
+
+- Editors write them, with ratings (from "muy mal" to "muy bien") and choices; dashboard administrators
+  open and close them. Once open, the questions do not change. They are shared with an address or a QR
+  code and, if wanted, listed on the public page. The demo has one open at
+  `/p/noetinger/encuestas/barrio24`.
+- Of an answer only the day is kept, and the zone if the person said it. Nobody sees a single one; nothing
+  is shown until enough answered, and zones with few answers are hidden from everybody.
+- A rating about a service (cleaning, lighting, streets...) feeds its indicator: the share that is
+  satisfied in the last year, in every survey that asked, with targets and history.
+- They are of whoever wanted to answer, once per browser as far as a browser can tell: not a sample.
+  At most 30 answers a day from an address and 5000 for a municipality. See
+  `docs/tasks/13-resident-surveys.md`.
+
+### Traffic dashboard
+
+Road incidents, where they happen, and how many fines are made a month.
+
+- Counts and kinds only. There is no place for a name, a document or a plate, of who drove or of who was hurt.
+- Editors record incidents and mark them on the map. Where one was and what was written about it are theirs:
+  viewers get the list without them and counts by zone, and a count hidden for being small says "Reservado",
+  which is not zero.
+- Fines are counts by kind of infraction and month, typed in *Multas* or loaded from the spreadsheet of the
+  fines office; administrators name the kinds.
+- The summary compares the year with the same days of the one before. Two open datasets, of counts. See
+  `docs/tasks/25-road-incidents-and-fines.md`.
+
+### Jobs dashboard
+
+A small job board: what local employers offer, who applies and how it goes.
+
+- The employer is an actor of the Economic dashboard, chosen by name or CUIT. A company is named to whoever
+  sees the offer; a person who employs, only to whoever may open Economic.
+- Applicants are people of the shared registry, loaded by staff and found by document so nobody is loaded
+  twice. Only editors and above see them; viewers get counts. They are marked as called, hired or discarded.
+- An offer past its last day is no longer open, though nobody closed it. One with applicants is closed, not
+  deleted.
+- An administrator chooses in *Página pública* which open offers residents read, with how to apply. Nothing of
+  the applicants is published, not even how many. Applying from the web is not possible yet. See
+  `docs/tasks/26-job-board-and-applicants.md`.
 
 ### Cabinet dashboard
 
@@ -441,10 +522,10 @@ indicators. A month may be left without one, and months that have not started ca
   table `dashboard_statuses`), so a new dashboard gets it without code of its own.
 - `<StatusStrip dashboardKey year />` at the top of a dashboard's summary shows the twelve
   months, lets administrators change them and lists the open commitments about each one.
-- The general overview shows, per dashboard, its icon on the color of the latest month that
-  has a light and the lights set in the five months before it.
+- The general overview shows each dashboard in the groups of the menu, with its latest light, its
+  main number and how many of its indicators miss their target.
 - A light is never shown by color alone: every state has its own mark and its name.
-- Under each month's light the strip shows that month's headline indicators.
+- The strip also shows each month's headline indicators, when asked for.
 
 ### Indicator history and targets
 
@@ -568,13 +649,21 @@ and codes of the Open Contracting Data Standard (OCDS 1.1.5).
 
 ### Loading from a spreadsheet
 
-`platform/imports`, today used by the budget. Give it an `.xlsx` or a `.csv` (any separator,
-UTF-8 or Windows), up to 5 MB and 10,000 rows, and say which column is each thing; usual names are
+`platform/imports`, in *Cargar archivos* of the Budget (lines and execution), Projects (with their
+milestones), Environment (the values of a year), Economic and Social (people) and Procedures
+(with what they ask for). Give it an `.xlsx` or a `.csv` (any separator, UTF-8 or Windows), up to
+15 MB and 50,000 rows, and say which column is each thing; usual names are
 recognised and the columns can be remembered for the next file. Every row is checked by the rules
 of a typed record and shown with what would become of it: new, changed, the same, or rejected with
 the reason. Nothing is loaded until it is confirmed, then every accepted row or none is. The same
 file again changes nothing. A file given as the wrong kind is recognised and can be read as the
 right one. An import can be undone while nobody changed or used what it loaded.
+
+People are matched with the municipality's registry by document or CUIL, so whoever is in another
+dashboard is not loaded twice. When the file says something else of somebody, the row waits until
+somebody decides, or follows one rule for the whole file. A file of more than 2,000 rows is loaded
+in the background, with its progress to be seen. To try it:
+`uv run python -m tests.imports.make_people 20000 > people_20000.csv`, from `backend/`.
 
 ### Open-data catalogue
 
@@ -700,6 +789,13 @@ their complaint was resolved or rejected.
   running) hands the rest over to CiDi, retrying up to 20 times; somebody CiDi does not know is
   emailed the same text when the municipality wants that. Each event is told once.
 - **No legal claims.** The only wording is "Entregado a CiDi".
+- **Each municipality uses CiDi or not**: a switch in *Configuración > CiDi*, off at first, where everything
+  about it is. Off, notices go by email and nobody signs in with it.
+- **Signing in with CiDi.** There a municipality that adhered can let its team and its residents sign in with their
+  CiDi account, each apart. Members link theirs from *Mi cuenta* and administrators need level 2; residents sign
+  in at `/p/<municipality>/cidi` and, with level 2, their complaints take the name CiDi gives if they want. No
+  CUIL is kept, only a fingerprint that takes `GOBERNAR360_SECRETS_KEY`, without which it is not offered. With `GOBERNAR360_CIDI_MODE=fake`, "CiDi simulado" lets one be anybody. See
+  `docs/tasks/22-cidi-resident-identity.md` and `24-cidi-staff-sign-in.md`.
 - `GOBERNAR360_CIDI_MODE`: `off` (the default), `fake` (messages go to a file that
   `uv run gobernar360 cidi-fake-inbox` shows) or `live`, which sends nothing until the Province
   gives its technical specification (`docs/cidi/questions-for-province.md`).
@@ -718,12 +814,16 @@ their complaint was resolved or rejected.
 - **Forgot my password** answers the same whether or not the email has an account, and
   accepts 3 requests per address per hour (known or not, so the limit reveals nothing).
 - **Notifications.** `uv run gobernar360 notify`, run on a schedule (e.g. daily), emails
-  about overdue project milestones and about a dashboard without a status light for the
-  month that just ended. They go to the municipality's list of recipients
+  about overdue project milestones, a dashboard without a status light for the month that
+  just ended or whose light turned red, an indicator that misses its target and got worse two
+  months in a row, and overdue commitments (also to whoever owes them). They go to the municipality's list of recipients
   (Configuración), or, while that list is empty, to the administrators of each dashboard.
   Each event is emailed once per address, however often the command runs. Anyone with an
   account can turn each kind off in *Mi cuenta*. A dashboard raises its own alerts through
   `DashboardModule.get_alerts`.
+- **Weekly digest.** The same command sends, once a week, what changed from Monday to Sunday to
+  the addresses chosen in Configuración > Correos, and nothing while there are none
+  (`docs/tasks/17-alerts-and-weekly-digest.md`).
 - **Single sign-on** through any OpenID Connect provider (authorization code with PKCE,
   state and nonce checked). The platform configures the provider with
   `GOBERNAR360_OIDC_ISSUER`, `_CLIENT_ID` and `_CLIENT_SECRET` (the callback is

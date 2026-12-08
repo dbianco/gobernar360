@@ -37,7 +37,7 @@ export default function BudgetRoutes() {
         <Tabs.List>
           {SECTIONS.filter(({ min }) => hasLevel(me, KEY, min)).map(({ key }) => (
             <Tabs.Tab key={key} value={key}>
-              {t(`budget.tabs.${key}`)}
+              {t(key === 'load' ? 'imports.tab' : `budget.tabs.${key}`)}
             </Tabs.Tab>
           ))}
         </Tabs.List>

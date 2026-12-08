@@ -1,12 +1,12 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { backendCommand, login, sidebar, theEmailTo } from './helpers.ts'
+import { backendCommand, goTo, login, theEmailTo } from './helpers.ts'
 
 const NOTE = 'NOTA INTERNA: llamar a la cuadrilla de Pedro'
 const MESSAGE = 'Cambiamos la lámpara esta mañana.'
 
 async function open(page: Page, dashboard: string, tab?: string) {
-  await sidebar(page).getByRole('link', { name: dashboard, exact: true }).click()
+  await goTo(page, dashboard)
   await expect(page.getByRole('heading', { name: dashboard, level: 2 })).toBeVisible()
   if (tab) await page.getByRole('tab', { name: tab, exact: true }).click()
 }
@@ -103,14 +103,15 @@ test('the municipality sets how residents are told, and its secrets do not come 
 }) => {
   const secret = 'una-clave-inventada-9f3'
   await login(page, 'admin@comuna-demo.test')
-  await sidebar(page).getByRole('link', { name: 'Configuración' }).click()
+  await goTo(page, 'Configuración')
+  await page.getByRole('tab', { name: 'CiDi' }).click()
   await expect(page.getByRole('heading', { name: 'Avisos a vecinos' })).toBeVisible()
   const channel = page.getByRole('combobox', { name: 'Medio para avisar a los vecinos' })
   await expect(channel).toHaveValue('cidi_then_email')
   await page.getByLabel('Ordenanza que respalda el uso de CiDi').fill('Ordenanza 99/2026')
   await page.getByLabel('Nombre de la clave nueva').fill('api_key')
   await page.getByLabel('Valor de la clave nueva').fill(secret)
-  await page.getByRole('button', { name: 'Guardar avisos a vecinos' }).click()
+  await page.getByRole('button', { name: 'Guardar conexión y avisos' }).click()
   await expect(page.getByText('Cambios guardados.')).toBeVisible()
 
   await page.reload()
@@ -130,7 +131,10 @@ test('a municipality that has not adhered cannot choose CiDi, nor see what the o
   page,
 }) => {
   await login(page, 'admin@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Configuración' }).click()
+  await goTo(page, 'Configuración')
+  await page.getByRole('tab', { name: 'CiDi' }).click()
+  const uses = page.getByRole('switch', { name: /Usar CiDi en este municipio/ })
+  if (!(await uses.isChecked())) await uses.click()
   const channel = page.getByRole('combobox', { name: 'Medio para avisar a los vecinos' })
   await expect(channel).toHaveValue('email')
   await expect(channel.getByRole('option', { name: 'Solo CiDi' })).toBeDisabled()

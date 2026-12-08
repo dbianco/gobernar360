@@ -101,8 +101,25 @@ class Objective(TenantMixin, AuditMixin, Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     axis_id: Mapped[uuid.UUID] = _fk("projects_axes.id")
     name: Mapped[str] = _name()
+    # What the municipality commits to, in words a resident understands.
+    description: Mapped[str] = mapped_column(Text, nullable=False, default="", server_default="")
 
     axis: Mapped[Axis] = relationship(lazy="joined")
+
+
+class ObjectiveMeasure(TenantMixin, AuditMixin, Base):
+    """An indicator of any dashboard that says how an objective is going, against its target.
+
+    By its key in the catalogue (`registry.IndicatorDefinition`), like the targets: there is no
+    record of an indicator to point at.
+    """
+
+    __tablename__ = "projects_objective_measures"
+    __table_args__ = (UniqueConstraint("objective_id", "indicator_key"),)
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    objective_id: Mapped[uuid.UUID] = _fk("projects_objectives.id", ondelete="CASCADE")
+    indicator_key: Mapped[str] = mapped_column(String(100), nullable=False)
 
 
 class Department(TenantMixin, AuditMixin, Base):

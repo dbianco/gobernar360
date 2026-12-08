@@ -1,9 +1,11 @@
 import {
   Alert,
   Anchor,
+  Button,
   Container,
   Group,
   Loader,
+  Paper,
   SimpleGrid,
   Stack,
   Text,
@@ -16,13 +18,83 @@ import { Link, useParams } from 'react-router-dom'
 
 import { api, ApiError, downloadUrl } from '../api/client'
 import { dashboards as installed } from '../dashboards/registry'
+import { DisplayTools } from '../platform/display/DisplayTools'
 import { errorMessage } from '../platform/errorMessage'
-import { formatTimestampDate } from '../platform/format'
+import { formatDate, formatTimestampDate } from '../platform/format'
 import { StatusCard } from '../platform/status/StatusCard'
+import { formPath, trackingPath, useComplaintForm } from './complaints/api'
 import { PublicBudgetSection } from './PublicBudgetSection'
 import { PublicIndicatorCard } from './PublicIndicatorCard'
+import { PublicJobsSection } from './PublicJobsSection'
+import { PublicPlanSection } from './PublicPlanSection'
 import { PublicProcurementSection } from './PublicProcurementSection'
+import { useResidentDoor } from './residentDoor'
+import { surveyPath, useListedSurveys } from './surveys/api'
 import type { PublicSite } from './types'
+
+/** The way in for residents, while the municipality takes complaints from here. */
+function ComplaintsSection({ slug }: { slug: string }) {
+  const { t } = useTranslation()
+  const form = useComplaintForm(slug)
+  if (!form.data?.is_open) return null
+  return (
+    <Paper withBorder p="lg" component="section" aria-label={t('public.complaints.sectionTitle')}>
+      <Group justify="space-between" gap="md">
+        <div>
+          <Title order={2}>{t('public.complaints.sectionTitle')}</Title>
+          <Text>{t('public.complaints.sectionBody')}</Text>
+        </div>
+        <Group gap="sm">
+          <Button component={Link} to={formPath(slug)}>
+            {t('public.complaints.report')}
+          </Button>
+          <Button component={Link} to={trackingPath(slug)} variant="default">
+            {t('public.complaints.followOne')}
+          </Button>
+        </Group>
+      </Group>
+    </Paper>
+  )
+}
+
+/** What the municipality is asking its residents now. */
+function SurveysSection({ slug }: { slug: string }) {
+  const { t } = useTranslation()
+  const surveys = useListedSurveys(slug)
+  if (!surveys.data?.length) return null
+  return (
+    <Paper withBorder p="lg" component="section" aria-label={t('public.surveys.sectionTitle')}>
+      <Title order={2}>{t('public.surveys.sectionTitle')}</Title>
+      <Text mb="sm">{t('public.surveys.sectionBody')}</Text>
+      <Stack gap="sm">
+        {surveys.data.map((survey) => (
+          <Group key={survey.code} gap="sm">
+            <Button component={Link} to={surveyPath(slug, survey.code)} variant="default">
+              {survey.title}
+            </Button>
+            {survey.closes_on && (
+              <Text size="sm" c="dimmed">
+                {t('public.surveys.until', { date: formatDate(survey.closes_on) })}
+              </Text>
+            )}
+          </Group>
+        ))}
+      </Stack>
+    </Paper>
+  )
+}
+
+/** Where residents sign in with CiDi, while the municipality lets them. */
+function ResidentLink({ slug }: { slug: string }) {
+  const { t } = useTranslation()
+  const door = useResidentDoor(slug)
+  if (!door.data) return null
+  return (
+    <Anchor component={Link} to={`/p/${slug}/cidi`}>
+      {t('public.cidi.link')}
+    </Anchor>
+  )
+}
 
 /**
  * A municipality's public transparency page, for anyone and without signing in: the lights
@@ -42,7 +114,11 @@ export function PublicPage() {
     t('status.monthYear', { month: t(`status.months.${month}`), year }).toLowerCase()
 
   return (
-    <Container size="lg" py="xl">
+    <Container size="lg" py="md">
+      <Group justify="flex-end">
+        <ResidentLink slug={slug} />
+        <DisplayTools />
+      </Group>
       {site.isLoading && <Loader aria-label={t('app.loading')} />}
       {notFound && (
         <Stack gap="xs">
@@ -60,6 +136,9 @@ export function PublicPage() {
             <Title order={1}>{data.name}</Title>
             <Text size="lg">{t('public.subtitle')}</Text>
           </Stack>
+
+          <ComplaintsSection slug={data.slug} />
+          <SurveysSection slug={data.slug} />
 
           {data.dashboards.length > 0 && (
             <Stack gap="sm" component="section" aria-label={t('public.lights')}>
@@ -90,6 +169,10 @@ export function PublicPage() {
               </SimpleGrid>
             </Stack>
           )}
+
+          {data.contents.projects && <PublicPlanSection plans={data.contents.projects.plans} />}
+
+          {data.contents.jobs && <PublicJobsSection jobs={data.contents.jobs} />}
 
           {data.contents.budget && <PublicBudgetSection budgets={data.contents.budget.budgets} />}
 

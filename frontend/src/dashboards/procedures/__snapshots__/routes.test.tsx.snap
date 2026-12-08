@@ -1,13 +1,17 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`is reached from the app at its own address > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Trámites
@@ -22,7 +26,6 @@ Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -120,6 +123,7 @@ Resumen
 Trámites
 Requisitos
 Oportunidades
+Cargar archivos
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -140,13 +144,13 @@ Resumen
 Trámites
 Requisitos
 Oportunidades
+Cargar archivos
 Parámetros
 [Estado mensual]
 Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -247,7 +251,6 @@ Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -283,13 +286,13 @@ Resumen
 Trámites
 Requisitos
 Oportunidades
+Cargar archivos
 Parámetros
 [Estado mensual]
 Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -390,7 +393,6 @@ Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]

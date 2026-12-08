@@ -48,6 +48,11 @@ def _template(client, key: str) -> dict:
 def test_settings_start_empty_with_single_sign_on_off(admin_client):
     assert admin_client.get("/api/admin/settings").json() == {
         "notification_emails": [],
+        "digest_emails": [],
+        "cidi_enabled": False,
+        "cidi_staff_enabled": False,
+        "cidi_residents_enabled": False,
+        "cidi_sign_in_available": False,
         "sso_enabled": False,
         "sso_available": False,
         "small_zone_threshold": 5,
@@ -132,6 +137,10 @@ def test_every_kind_of_email_is_listed_with_its_variables(admin_client):
         "membership_added",
         "password_reset",
         "status_light_missing",
+        "status_light_red",
+        "indicator_off_target",
+        "commitment_overdue",
+        "weekly_digest",
         "milestone_overdue",
         "tender_closing",
         "notice.complaint_resolved",
@@ -379,6 +388,11 @@ def test_the_operator_reads_and_changes_the_configuration_of_a_municipality(
     assert (saved.status_code, template.status_code) == (200, 200)
     assert operator_client.get(f"{url}/settings").json() == {
         "notification_emails": ["jefa@noetinger.test"],
+        "digest_emails": [],
+        "cidi_enabled": False,
+        "cidi_staff_enabled": False,
+        "cidi_residents_enabled": False,
+        "cidi_sign_in_available": False,
         "sso_enabled": True,
         "sso_available": False,
         "small_zone_threshold": 5,

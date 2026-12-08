@@ -7,6 +7,7 @@ from gobernar360.dashboards.economic import (
     assignments_router,
     export,
     geography,
+    imports,
     parameters_router,
     parties,
     people_router,
@@ -29,6 +30,7 @@ module = DashboardModule(
     router=router,
     get_summary=summary.get_summary,
     indicators=summary.INDICATORS,
+    importable=(imports.PEOPLE,),
     located=(geography.actors,),
     parties=(parties.REGISTRY,),
 )

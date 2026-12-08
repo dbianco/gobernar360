@@ -1,6 +1,26 @@
-# Task 26: Job board and applicants
+# Task 26: Job board and applicants - DONE
 
-Priority: **low**, by demand.
+Built on 2026-12-08 as the dashboard **Empleo** (`dashboards/jobs`, key `jobs`, migration 0042).
+
+## What was built
+
+- **Offers:** employer (an actor of Economic, through `platform/parties.py`), title, what is asked for, more
+  information, how many people, from when and until when. An offer is open, filled or closed; past its
+  last day it shows as *vencida* and does not count as open.
+- **Applicants** (`jobs_people`): people of the registry with a short profile. Staff load them, from their own
+  tab or from the offer, where somebody new applies as soon as they are loaded. An application is applied, called,
+  hired or discarded, with the day of its state.
+- **Viewers get counts**, with each offer and in the summary. Every route with a person asks for editor.
+- **Public page:** the open offers an administrator chooses, with how to apply (a text of *Parámetros*). Employers
+  are named when they are organisations. Nothing of the applicants, not even counts.
+- **Summary:** what is open today; offers, applications and people hired by month; who offered jobs in the year.
+  Three indicators, a table in the monthly report, a line in the weekly digest and two CSV files.
+
+Still out: applying from the web (it needs residents to sign in, task 22, and limits against abuse), CVs,
+matching, and sorting applicants by how far they are from a job, which the IPPL also ask about.
+
+The rest of this document is the brief as it was written.
+
 Read first: `docs/tasks/06-bulk-import.md` (people registry rules), the "People registry", "Notices to
 residents" and "Dashboard module contract" parts of `CLAUDE.md`, and the Economic dashboard's
 registry of actors.

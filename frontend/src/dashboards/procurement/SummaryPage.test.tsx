@@ -36,7 +36,7 @@ it('says how much was bought, how, what and from whom', async () => {
     '/d/economic/actors/p-1',
   )
   expect(suppliers.getByText('CUIT 30-70000001-6')).toBeInTheDocument()
-  expect(suppliers.getByText(t('procurement.party.restricted'))).toBeInTheDocument()
+  expect(suppliers.getByText(t('parties.restricted'))).toBeInTheDocument()
 })
 
 it('shows the calls that are open and leads to the purchases of each state', async () => {

@@ -1,0 +1,2201 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a admin has its sections and no others > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+Ofertas abiertas hoy
+2
+3 puestos. 1 vencida sin cerrar
+Ofertas del año
+9
+Personas que se postularon
+12
+31 postulaciones
+Personas contratadas
+8
+[Ofertas por mes]
+Ofertas por mes
+Ver como tabla
+[Postulaciones por mes]
+Postulaciones por mes
+Ver como tabla
+[Contrataciones por mes]
+Contrataciones por mes
+Ver como tabla
+[Quiénes ofrecieron empleo]
+Quiénes ofrecieron empleo
+[Quiénes ofrecieron empleo]
+Empleador
+[Qué significa Empleador]
+Quién ofreció empleo en el año.
+Ofertas
+[Qué significa Ofertas]
+Ofertas que abrió en el año.
+Puestos
+[Qué significa Puestos]
+Puestos que ofreció en esas ofertas.
+Contratadas
+[Qué significa Contratadas]
+Personas contratadas hasta hoy en esas ofertas.
+Panadería La Espiga
+2
+3
+1
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+1
+0"
+`;
+
+exports[`a admin has its sections and no others > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+[Cargando…]"
+`;
+
+exports[`a editor has its sections and no others > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+Ofertas abiertas hoy
+2
+3 puestos. 1 vencida sin cerrar
+Ofertas del año
+9
+Personas que se postularon
+12
+31 postulaciones
+Personas contratadas
+8
+[Ofertas por mes]
+Ofertas por mes
+Ver como tabla
+[Postulaciones por mes]
+Postulaciones por mes
+Ver como tabla
+[Contrataciones por mes]
+Contrataciones por mes
+Ver como tabla
+[Quiénes ofrecieron empleo]
+Quiénes ofrecieron empleo
+[Quiénes ofrecieron empleo]
+Empleador
+[Qué significa Empleador]
+Quién ofreció empleo en el año.
+Ofertas
+[Qué significa Ofertas]
+Ofertas que abrió en el año.
+Puestos
+[Qué significa Puestos]
+Puestos que ofreció en esas ofertas.
+Contratadas
+[Qué significa Contratadas]
+Personas contratadas hasta hoy en esas ofertas.
+Panadería La Espiga
+2
+3
+1
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+1
+0"
+`;
+
+exports[`a editor has its sections and no others > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+[Cargando…]"
+`;
+
+exports[`a viewer has its sections and no others > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+Ofertas abiertas hoy
+2
+3 puestos. 1 vencida sin cerrar
+Ofertas del año
+9
+Personas que se postularon
+12
+31 postulaciones
+Personas contratadas
+8
+[Ofertas por mes]
+Ofertas por mes
+Ver como tabla
+[Postulaciones por mes]
+Postulaciones por mes
+Ver como tabla
+[Contrataciones por mes]
+Contrataciones por mes
+Ver como tabla
+[Quiénes ofrecieron empleo]
+Quiénes ofrecieron empleo
+[Quiénes ofrecieron empleo]
+Empleador
+[Qué significa Empleador]
+Quién ofreció empleo en el año.
+Ofertas
+[Qué significa Ofertas]
+Ofertas que abrió en el año.
+Puestos
+[Qué significa Puestos]
+Puestos que ofreció en esas ofertas.
+Contratadas
+[Qué significa Contratadas]
+Personas contratadas hasta hoy en esas ofertas.
+Panadería La Espiga
+2
+3
+1
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+1
+0"
+`;
+
+exports[`a viewer has its sections and no others > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+[Cargando…]"
+`;
+
+exports[`a viewer reads how many applied and asks for nobody > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+Se postularon 3 personas. Convocadas: 1. Contratadas: 1."
+`;
+
+exports[`a viewer reads how many applied and asks for nobody > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`a year is chosen, and one with nothing says where to start > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+[Estado mensual]
+Estado mensual 2025
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+Todavía no hay ofertas de empleo.
+Cargar una oferta"
+`;
+
+exports[`a year is chosen, and one with nothing says where to start > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+[Cargando…]"
+`;
+
+exports[`administrators write how to apply > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Parámetros
+Página pública
+Ocurrió un error. Intentá de nuevo.
+Cómo postularse
+Lo lee cualquiera arriba de las ofertas publicadas: dónde ir, en qué horario, qué llevar. Todavía no es posible postularse por la web. Las ofertas que se muestran se eligen en «Página pública».
+En persona. De 8 a 12.!
+Guardar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`administrators write how to apply > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`an offer is made with its employer and opened > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Eliminar
+Empleador
+Panadería La Espiga
+Puestos
+0 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+Sumar una persona
+Todavía no se postuló nadie."
+`;
+
+exports[`an offer is made with its employer and opened > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Buscar
+(Puesto o requisito)
+Estado
+Todas
+Abierta
+Vencida
+Cubierta
+Cerrada
+[Cargando…]"
+`;
+
+exports[`goes from one section to another > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+Ofertas abiertas hoy
+2
+3 puestos. 1 vencida sin cerrar
+Ofertas del año
+9
+Personas que se postularon
+12
+31 postulaciones
+Personas contratadas
+8
+[Ofertas por mes]
+Ofertas por mes
+Ver como tabla
+[Postulaciones por mes]
+Postulaciones por mes
+Ver como tabla
+[Contrataciones por mes]
+Contrataciones por mes
+Ver como tabla
+[Quiénes ofrecieron empleo]
+Quiénes ofrecieron empleo
+[Quiénes ofrecieron empleo]
+Empleador
+[Qué significa Empleador]
+Quién ofreció empleo en el año.
+Ofertas
+[Qué significa Ofertas]
+Ofertas que abrió en el año.
+Puestos
+[Qué significa Puestos]
+Puestos que ofreció en esas ofertas.
+Contratadas
+[Qué significa Contratadas]
+Personas contratadas hasta hoy en esas ofertas.
+Panadería La Espiga
+2
+3
+1
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+1
+0"
+`;
+
+exports[`goes from one section to another > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+[Cargando…]"
+`;
+
+exports[`how each application went is said where it is read > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+Sumar una persona
+[Quiénes se postularon]
+Persona
+[Qué significa Persona]
+Quién se postuló. Abrila para ver sus datos.
+Perfil
+[Qué significa Perfil]
+Qué sabe hacer y qué busca.
+Se postuló el
+[Qué significa Se postuló el]
+Día en que se postuló.
+Estado
+[Qué significa Estado]
+Cómo le fue: convocada, contratada o descartada. Cambialo acá mismo.
+Pérez, Juana
+3537 400100
+Panadera.
+12/11/2026
+[Estado de Pérez, Juana]
+Se postuló
+Convocada
+Contratada
+Descartada
+[Eliminar la postulación: Pérez, Juana]
+Eliminar
+Arias, Hugo
+—
+12/11/2026
+[Estado de Arias, Hugo]
+Se postuló
+Convocada
+Contratada
+Descartada
+Desde el 18/11/2026
+[Eliminar la postulación: Arias, Hugo]
+Eliminar"
+`;
+
+exports[`how each application went is said where it is read > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`is filled, closed and opened again > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Cubierta
+Volver a abrir
+Editar
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Terminó
+20/11/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+[Quiénes se postularon]
+Persona
+[Qué significa Persona]
+Quién se postuló. Abrila para ver sus datos.
+Perfil
+[Qué significa Perfil]
+Qué sabe hacer y qué busca.
+Se postuló el
+[Qué significa Se postuló el]
+Día en que se postuló.
+Estado
+[Qué significa Estado]
+Cómo le fue: convocada, contratada o descartada. Cambialo acá mismo.
+Pérez, Juana
+3537 400100
+Panadera.
+12/11/2026
+[Estado de Pérez, Juana]
+Se postuló
+Convocada
+Contratada
+Descartada
+[Eliminar la postulación: Pérez, Juana]
+Eliminar"
+`;
+
+exports[`is filled, closed and opened again > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`lists those that can be applied to, and searches the rest > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Buscar
+(Puesto o requisito)
+[Borrar la búsqueda]
+Estado
+Todas
+Abierta
+Vencida
+Cubierta
+Cerrada
+[Ofertas de empleo]
+Puesto
+[Qué significa Puesto]
+Puesto de trabajo que se ofrece.
+Empleador
+[Qué significa Empleador]
+Quién lo ofrece. Es un actor del tablero Económico.
+Estado
+[Qué significa Estado]
+Abierta, vencida (pasó su último día y nadie la cerró), cubierta o cerrada sin cubrir.
+Hasta
+[Qué significa Hasta]
+Último día para postularse. Un guion: no tiene fecha.
+Puestos
+[Qué significa Puestos]
+Cuántas personas se buscan.
+Postulaciones
+[Qué significa Postulaciones]
+Cuántas personas se postularon.
+Contratadas
+[Qué significa Contratadas]
+Cuántas de ellas fueron contratadas.
+Ayudante de panadería
+Panadería La Espiga
+Abierta
+20/12/2026
+2
+3
+1
+Costurera
+Una persona: su nombre lo ve quien tiene acceso a Económico
+Abierta
+—
+2
+3
+1"
+`;
+
+exports[`lists those that can be applied to, and searches the rest > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Buscar
+(Puesto o requisito)
+Estado
+Todas
+Abierta
+Vencida
+Cubierta
+Cerrada
+[Cargando…]"
+`;
+
+exports[`lists who is looking for a job, and searches them > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Buscar
+(Nombre, DNI u oficio)
+[Borrar la búsqueda]
+Descargar postulaciones de 2026
+Nueva persona
+[Personas que buscan empleo]
+Apellido y nombre
+[Qué significa Apellido y nombre]
+Apellido y nombre.
+DNI
+[Qué significa DNI]
+Documento.
+Teléfono
+[Qué significa Teléfono]
+Teléfono para convocarla.
+Perfil
+[Qué significa Perfil]
+Qué sabe hacer y qué busca.
+Postulaciones
+[Qué significa Postulaciones]
+A cuántas ofertas se postuló.
+Contrataciones
+[Qué significa Contrataciones]
+En cuántas fue contratada.
+Arias, Hugo
+—
+—
+—
+0
+0
+Pérez, Juana
+30.222.111
+3537 400100
+Panadera.
+2
+1"
+`;
+
+exports[`lists who is looking for a job, and searches them > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`nobody has to be loaded: each window can be closed > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+[Sumar una persona a la oferta]
+Buscar
+(Nombre, DNI u oficio)
+Cargar persona nueva
+Listo
+Todavía no hay personas cargadas.
+Todavía no se postuló nadie."
+`;
+
+exports[`nobody has to be loaded: each window can be closed > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`offers of other years still open are told without employers of this one > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+Ofertas abiertas hoy
+2
+3 puestos
+Ofertas del año
+9
+Personas que se postularon
+12
+31 postulaciones
+Personas contratadas
+8
+[Ofertas por mes]
+Ofertas por mes
+Ver como tabla
+[Postulaciones por mes]
+Postulaciones por mes
+Ver como tabla
+[Contrataciones por mes]
+Contrataciones por mes
+Ver como tabla"
+`;
+
+exports[`offers of other years still open are told without employers of this one > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+[Cargando…]"
+`;
+
+exports[`one loaded by mistake is deleted after confirming, and a failure is told > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+Sumar una persona
+Ocurrió un error. Intentá de nuevo.
+[Quiénes se postularon]
+Persona
+[Qué significa Persona]
+Quién se postuló. Abrila para ver sus datos.
+Perfil
+[Qué significa Perfil]
+Qué sabe hacer y qué busca.
+Se postuló el
+[Qué significa Se postuló el]
+Día en que se postuló.
+Estado
+[Qué significa Estado]
+Cómo le fue: convocada, contratada o descartada. Cambialo acá mismo.
+Pérez, Juana
+3537 400100
+Panadera.
+12/11/2026
+[Estado de Pérez, Juana]
+Se postuló
+Convocada
+Contratada
+Descartada
+[Eliminar la postulación: Pérez, Juana]
+Eliminar"
+`;
+
+exports[`one loaded by mistake is deleted after confirming, and a failure is told > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`reports a summary that cannot be loaded > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`reports a summary that cannot be loaded > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+[Cargando…]"
+`;
+
+exports[`reports an offer or its applicants that cannot be loaded > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+Sumar una persona
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`reports an offer or its applicants that cannot be loaded > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`reports an offer that does not exist > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+No se encontró el registro."
+`;
+
+exports[`reports an offer that does not exist > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`reports parameters that cannot be loaded > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Parámetros
+Ocurrió un error. Intentá de nuevo.
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`reports parameters that cannot be loaded > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`reports somebody that cannot be loaded > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a personas
+No se encontró el registro."
+`;
+
+exports[`reports somebody that cannot be loaded > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`says when somebody already applied > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+[Sumar una persona a la oferta]
+Esta persona ya se postuló a la oferta.
+Buscar
+(Nombre, DNI u oficio)
+Cargar persona nueva
+Listo
+Arias, Hugo
+[Postular a Arias, Hugo]
+Postular
+Pérez, Juana
+Panadera.
+[Postular a Pérez, Juana]
+Postular
+Todavía no se postuló nadie."
+`;
+
+exports[`says when somebody already applied > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`says why an offer was refused, and can be given up > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+Sumar una persona
+[Quiénes se postularon]
+Persona
+[Qué significa Persona]
+Quién se postuló. Abrila para ver sus datos.
+Perfil
+[Qué significa Perfil]
+Qué sabe hacer y qué busca.
+Se postuló el
+[Qué significa Se postuló el]
+Día en que se postuló.
+Estado
+[Qué significa Estado]
+Cómo le fue: convocada, contratada o descartada. Cambialo acá mismo.
+Pérez, Juana
+3537 400100
+Panadera.
+12/11/2026
+[Estado de Pérez, Juana]
+Se postuló
+Convocada
+Contratada
+Descartada
+[Eliminar la postulación: Pérez, Juana]
+Eliminar"
+`;
+
+exports[`says why an offer was refused, and can be given up > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`says why nobody could be found or added > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+[Sumar una persona a la oferta]
+Ocurrió un error. Intentá de nuevo.
+Buscar
+(Nombre, DNI u oficio)
+Cargar persona nueva
+Listo
+[Quiénes se postularon]
+Persona
+[Qué significa Persona]
+Quién se postuló. Abrila para ver sus datos.
+Perfil
+[Qué significa Perfil]
+Qué sabe hacer y qué busca.
+Se postuló el
+[Qué significa Se postuló el]
+Día en que se postuló.
+Estado
+[Qué significa Estado]
+Cómo le fue: convocada, contratada o descartada. Cambialo acá mismo.
+Pérez, Juana
+3537 400100
+Panadera.
+12/11/2026
+[Estado de Pérez, Juana]
+Se postuló
+Convocada
+Contratada
+Descartada
+[Eliminar la postulación: Pérez, Juana]
+Eliminar"
+`;
+
+exports[`says why nobody could be found or added > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`shows somebody with what they applied to, and corrects them > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a personas
+Pérez, Juana
+Editar
+Eliminar
+DNI
+30.222.111
+Fecha de nacimiento
+02/03/1990
+Teléfono
+3537 400100
+Email
+—
+Domicilio
+—
+Barrio
+Norte
+Perfil
+Panadera.
+[A qué se postuló]
+A qué se postuló
+[A qué se postuló]
+Oferta
+[Qué significa Oferta]
+Oferta a la que se postuló.
+Se postuló el
+[Qué significa Se postuló el]
+Día en que se postuló.
+Estado
+[Qué significa Estado]
+Cómo le fue: convocada, contratada o descartada. Cambialo acá mismo.
+Ayudante de panadería
+12/11/2026
+[Estado de Ayudante de panadería]
+Se postuló
+Convocada
+Contratada
+Descartada
+Desde el 12/11/2026
+[Eliminar la postulación: Ayudante de panadería]
+Eliminar"
+`;
+
+exports[`shows somebody with what they applied to, and corrects them > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`somebody already loaded applies with one button > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+Sumar una persona
+[Quiénes se postularon]
+Persona
+[Qué significa Persona]
+Quién se postuló. Abrila para ver sus datos.
+Perfil
+[Qué significa Perfil]
+Qué sabe hacer y qué busca.
+Se postuló el
+[Qué significa Se postuló el]
+Día en que se postuló.
+Estado
+[Qué significa Estado]
+Cómo le fue: convocada, contratada o descartada. Cambialo acá mismo.
+Pérez, Juana
+3537 400100
+Panadera.
+12/11/2026
+[Estado de Pérez, Juana]
+Se postuló
+Convocada
+Contratada
+Descartada
+[Eliminar la postulación: Pérez, Juana]
+Eliminar"
+`;
+
+exports[`somebody already loaded applies with one button > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`somebody is taken out only after confirming what is lost > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Buscar
+(Nombre, DNI u oficio)
+Descargar postulaciones de 2026
+Nueva persona
+Todavía no hay personas cargadas."
+`;
+
+exports[`somebody is taken out only after confirming what is lost > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`somebody known by their document is shown where they are > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Buscar
+(Nombre, DNI u oficio)
+Descargar postulaciones de 2026
+Nueva persona
+Todavía no hay personas cargadas.
+Nueva persona
+Pérez, Juana ya está registrada en este tablero.
+Abrir su ficha
+DNI
+Opcional. Si la persona ya está en el padrón del municipio, se usan sus datos.
+CUIL
+Opcional, con o sin guiones. Es el usuario de la cuenta de CiDi.
+Fecha de nacimiento
+(dd/mm/aaaa)
+[Abrir calendario]
+Nombre
+Apellido
+Teléfono
+Email
+Domicilio
+Barrio
+Perfil
+Qué sabe hacer, su experiencia y qué busca, en pocas palabras.
+Cancelar
+Guardar"
+`;
+
+exports[`somebody known by their document is shown where they are > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`somebody new is loaded and applies at once > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Empleador
+Panadería La Espiga
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+[Sumar una persona a la oferta]
+Buscar
+(Nombre, DNI u oficio)
+Cargar persona nueva
+Listo
+Todavía no hay personas cargadas.
+Todavía no se postuló nadie."
+`;
+
+exports[`somebody new is loaded and applies at once > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`somebody who may not be known stays the employer unless another is chosen > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a ofertas
+Ayudante de panadería
+Abierta
+Marcar como cubierta
+Cerrar sin cubrir
+Editar
+Empleador
+Una persona: su nombre lo ve quien tiene acceso a Económico
+Puestos
+1 de 2 cubiertos
+Desde
+10/11/2026
+Hasta
+20/12/2026
+Qué se pide
+Madrugar.
+Más información
+—
+[Quiénes se postularon]
+Quiénes se postularon
+Sumar una persona
+[Quiénes se postularon]
+Persona
+[Qué significa Persona]
+Quién se postuló. Abrila para ver sus datos.
+Perfil
+[Qué significa Perfil]
+Qué sabe hacer y qué busca.
+Se postuló el
+[Qué significa Se postuló el]
+Día en que se postuló.
+Estado
+[Qué significa Estado]
+Cómo le fue: convocada, contratada o descartada. Cambialo acá mismo.
+Pérez, Juana
+3537 400100
+Panadera.
+12/11/2026
+[Estado de Pérez, Juana]
+Se postuló
+Convocada
+Contratada
+Descartada
+[Eliminar la postulación: Pérez, Juana]
+Eliminar"
+`;
+
+exports[`somebody who may not be known stays the employer unless another is chosen > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;
+
+exports[`tells no people from nobody found, reports a failure and opens the form > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Buscar
+(Nombre, DNI u oficio)
+[Borrar la búsqueda]
+Descargar postulaciones de 2026
+Nueva persona
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`tells no people from nobody found, reports a failure and opens the form > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`tells nothing open from a search that finds nothing, and reports a failure > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Buscar
+(Puesto o requisito)
+[Borrar la búsqueda]
+Estado
+Todas
+Abierta
+Vencida
+Cubierta
+Cerrada
+Nueva oferta
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`tells nothing open from a search that finds nothing, and reports a failure > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Buscar
+(Puesto o requisito)
+Estado
+Todas
+Abierta
+Vencida
+Cubierta
+Cerrada
+[Cargando…]"
+`;
+
+exports[`the form of /applicants closes without saving > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Buscar
+(Nombre, DNI u oficio)
+Descargar postulaciones de 2026
+Nueva persona
+Todavía no hay personas cargadas."
+`;
+
+exports[`the form of /applicants closes without saving > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`the form of /applicants/ap-1 closes without saving > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Volver a personas
+Pérez, Juana
+Editar
+Eliminar
+DNI
+30.222.111
+Fecha de nacimiento
+02/03/1990
+Teléfono
+3537 400100
+Email
+—
+Domicilio
+—
+Barrio
+Norte
+Perfil
+Panadera.
+[A qué se postuló]
+A qué se postuló
+Todavía no se postuló a ninguna oferta."
+`;
+
+exports[`the form of /applicants/ap-1 closes without saving > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`the summary says how many, and who offers without naming who must not be > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+Ofertas abiertas hoy
+2
+3 puestos. 1 vencida sin cerrar
+Ofertas del año
+9
+Personas que se postularon
+12
+31 postulaciones
+Personas contratadas
+8
+[Ofertas por mes]
+Ofertas por mes
+Ver como tabla
+[Postulaciones por mes]
+Postulaciones por mes
+Ver como tabla
+[Contrataciones por mes]
+Contrataciones por mes
+Ver como gráfico
+[Contrataciones por mes]
+Mes
+[Qué significa Mes]
+Mes del año elegido.
+Contrataciones
+[Qué significa Contrataciones]
+Personas contratadas en el mes.
+Enero
+0
+Febrero
+8
+Marzo
+0
+Abril
+0
+Mayo
+0
+Junio
+0
+Julio
+0
+Agosto
+0
+Septiembre
+0
+Octubre
+0
+Noviembre
+0
+Diciembre
+0
+[Quiénes ofrecieron empleo]
+Quiénes ofrecieron empleo
+[Quiénes ofrecieron empleo]
+Empleador
+[Qué significa Empleador]
+Quién ofreció empleo en el año.
+Ofertas
+[Qué significa Ofertas]
+Ofertas que abrió en el año.
+Puestos
+[Qué significa Puestos]
+Puestos que ofreció en esas ofertas.
+Contratadas
+[Qué significa Contratadas]
+Personas contratadas hasta hoy en esas ofertas.
+Panadería La Espiga
+2
+3
+1
+Una persona: su nombre lo ve quien tiene acceso a Económico
+1
+1
+0"
+`;
+
+exports[`the summary says how many, and who offers without naming who must not be > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+[Cargando…]"
+`;
+
+exports[`what nobody closed in time says what to do, and one with no applicants can be deleted > screen at the end 1`] = `
+"Empleo
+Resumen
+Ofertas
+Personas
+Buscar
+(Puesto o requisito)
+Estado
+Todas
+Abierta
+Vencida
+Cubierta
+Cerrada
+Nueva oferta
+No hay ofertas abiertas."
+`;
+
+exports[`what nobody closed in time says what to do, and one with no applicants can be deleted > screen at the start 1`] = `
+"Empleo
+Resumen
+Ofertas
+Volver a ofertas
+[Cargando…]"
+`;

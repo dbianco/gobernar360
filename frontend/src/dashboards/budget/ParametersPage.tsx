@@ -226,7 +226,7 @@ function Entries({ classification }: { classification: Classification }) {
                     </Table.Td>
                   )}
                   <Table.Td>
-                    <Group gap="xs" justify="flex-end" wrap="nowrap">
+                    <Group gap="xs" justify="flex-end">
                       <Button
                         size="compact-xs"
                         variant="default"

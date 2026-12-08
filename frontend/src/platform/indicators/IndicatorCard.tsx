@@ -25,9 +25,8 @@ import {
   formatIndicator,
   indicatorLabelKey,
   trendOf,
-  type Trend,
 } from './format'
-import { ICON_BUTTON, ICON_SIZE, ICON_STROKE, TOOLTIP } from './iconStyle'
+import { ICON_BUTTON, ICON_SIZE, ICON_STROKE, TOOLTIP, TREND_COLOR } from './iconStyle'
 import { IndicatorInfo } from './IndicatorInfo'
 import { Sparkline } from './Sparkline'
 import type { IndicatorEvolution } from './types'
@@ -38,18 +37,12 @@ const IndicatorDetail = lazy(() =>
   import('./IndicatorDetail').then((module) => ({ default: module.IndicatorDetail })),
 )
 
-const TREND_COLOR: Record<Trend, string> = {
-  better: 'teal.8',
-  worse: 'red.8',
-  same: 'dimmed',
-  neutral: 'dimmed',
-}
-
 /** "+2 against last month", colored by whether that is good news; words carry the meaning. */
 function Change(props: {
   change: number | null
   indicator: IndicatorEvolution
   textKey: string
+  sameKey: string
   missingKey: string
 }) {
   const { t } = useTranslation()
@@ -68,10 +61,12 @@ function Change(props: {
       <Arrow
         size={14}
         aria-hidden
-        color={`var(--mantine-color-${TREND_COLOR[trend].replace('.', '-')})`}
+        color={TREND_COLOR[trend]}
       />
       <Text size="xs" c={TREND_COLOR[trend]} data-trend={trend}>
-        {t(props.textKey, { change: formatChange(props.change, props.indicator.unit) })}
+        {props.change === 0
+          ? t(props.sameKey)
+          : t(props.textKey, { change: formatChange(props.change, props.indicator.unit) })}
       </Text>
     </Group>
   )
@@ -166,7 +161,7 @@ export function IndicatorCard({
                 </Tooltip>
               </Group>
             </Group>
-            <Text fz={28} fw={700} lh={1.2}>
+            <Text fz="2.25rem" fw={600} lh={1.15}>
               {formatIndicator(indicator.value, indicator.unit)}
             </Text>
           </Stack>
@@ -175,12 +170,14 @@ export function IndicatorCard({
               change={indicator.change_previous_month}
               indicator={indicator}
               textKey="indicators.vsPreviousMonth"
+              sameKey="indicators.samePreviousMonth"
               missingKey="indicators.noPreviousMonth"
             />
             <Change
               change={indicator.change_last_year}
               indicator={indicator}
               textKey="indicators.vsLastYear"
+              sameKey="indicators.sameLastYear"
               missingKey="indicators.noLastYear"
             />
           </Stack>

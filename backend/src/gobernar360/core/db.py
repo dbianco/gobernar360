@@ -20,10 +20,18 @@ APP_ROLE = "gobernar360_app"
 # Reads the published copies and nothing else.
 PUBLIC_ROLE = "gobernar360_public"
 TENANT_SETTING = "app.municipality_id"
+# The migration this code needs; tests/test_health.py checks that it is the last one.
+SCHEMA_REVISION = "0044"
 
 
 class Base(DeclarativeBase):
     pass
+
+
+def not_exported(reason: str) -> dict:  # pragma: no mutate block
+    """For a model's `__table_args__`: the table stays out of the archives of a municipality
+    (platform/lifecycle), because it can be made again or is of this installation alone."""
+    return {"info": {"not_exported": reason}}
 
 
 # The column helpers below run once, while the models are imported, where mutation testing
@@ -67,22 +75,27 @@ class AuditMixin:
         return mapped_column(Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
 
 
+def _engine(url: str) -> Engine:
+    # The values of a statement are people's data: they must not end up in a log.
+    return create_engine(url, pool_pre_ping=True, hide_parameters=get_settings().is_production)
+
+
 @lru_cache
 def get_engine() -> Engine:
     """Engine for the API role, which is subject to row-level security."""
-    return create_engine(get_settings().database_url, pool_pre_ping=True)
+    return _engine(get_settings().database_url)
 
 
 @lru_cache
 def get_admin_engine() -> Engine:
     """Engine for the owner role. Used by migrations and test setup only."""
-    return create_engine(get_settings().admin_database_url, pool_pre_ping=True)
+    return _engine(get_settings().admin_database_url)
 
 
 @lru_cache
 def get_public_engine() -> Engine:
     """Engine for the public role, which can only read the published copies."""
-    return create_engine(get_settings().public_database_url, pool_pre_ping=True)
+    return _engine(get_settings().public_database_url)
 
 
 @contextmanager

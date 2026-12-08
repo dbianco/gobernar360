@@ -10,12 +10,12 @@ import { useAuth } from '../authContext'
 import { errorMessage } from '../errorMessage'
 import { MapLoader } from '../geo/MapLoader'
 import { UsersAdminPage } from '../UsersAdminPage'
+import { CidiPanel } from './CidiPanel'
 import { EmailTemplatesPanel } from './EmailTemplatesPanel'
 import { GeographyForm } from './GeographyForm'
 import { LayersCacheForm } from './LayersCacheForm'
 import { MapSettingsForm } from './MapSettingsForm'
-import { NoticesForm } from './NoticesForm'
-import { RecipientsForm } from './RecipientsForm'
+import { DigestForm, RecipientsForm } from './RecipientsForm'
 import { useSettingsScope } from './scope'
 import { SsoForm } from './SsoForm'
 import type { MunicipalitySettings } from './types'
@@ -25,7 +25,7 @@ import type { MunicipalitySettings } from './types'
  * first, which is the address of the screen. Something that fits none goes in a "general"
  * tab, to be added before the rest when there is such a thing.
  */
-const ALL_TABS = ['emails', 'access', 'users', 'maps', 'layers'] as const
+const ALL_TABS = ['emails', 'access', 'cidi', 'users', 'maps', 'layers'] as const
 type Tab = (typeof ALL_TABS)[number]
 
 /**
@@ -67,9 +67,11 @@ function TabContent({
             <RecipientsForm settings={settings} />
           </Section>
         )}
-        <Section>
-          <NoticesForm />
-        </Section>
+        {settings && (
+          <Section>
+            <DigestForm settings={settings} />
+          </Section>
+        )}
         <Section>
           <EmailTemplatesPanel />
         </Section>
@@ -84,6 +86,7 @@ function TabContent({
       </Section>
     )
   }
+  if (tab === 'cidi') return <CidiPanel settings={settings} />
   return (
     <>
       <Section>
@@ -136,7 +139,6 @@ export function SettingsPage() {
       {settings.isLoading && <Loader aria-label={t('app.loading')} />}
       {settings.isError && <Alert color="red">{errorMessage(settings.error)}</Alert>}
       <Tabs
-        variant="outline"
         value={tab}
         onChange={(value) => navigate(address((value ?? tabs[0]) as Tab))}
         // Only hidden: the default also stops the effects of what is inside, and the email

@@ -4,6 +4,9 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
+  // Two servers must not share it: when one writes it again, the other's browsers get two copies
+  // of React ("Invalid hook call"). The end-to-end tests set their own (playwright.config.ts).
+  cacheDir: process.env.GOBERNAR360_VITE_CACHE ?? 'node_modules/.vite',
   server: {
     port: 5173,
     strictPort: true,

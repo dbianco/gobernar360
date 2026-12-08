@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../../platform/authContext'
+import { ImportsPage } from '../../platform/imports/ImportsPage'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { hasLevel } from '../../platform/access'
 import { BASE_PATH } from './api'
@@ -31,6 +32,9 @@ export default function EnvironmentRoutes() {
           {hasLevel(me, 'environment', 'editor') && (
             <Tabs.Tab value="entry">{t('environment.tabs.entry')}</Tabs.Tab>
           )}
+          {hasLevel(me, 'environment', 'editor') && (
+            <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
+          )}
           {hasLevel(me, 'environment', 'admin') && (
             <Tabs.Tab value="parameters">{t('environment.tabs.parameters')}</Tabs.Tab>
           )}
@@ -44,6 +48,14 @@ export default function EnvironmentRoutes() {
           element={
             <RequireDashboard dashboardKey="environment" min="editor">
               <EntryPage />
+            </RequireDashboard>
+          }
+        />
+        <Route
+          path="load"
+          element={
+            <RequireDashboard dashboardKey="environment" min="editor">
+              <ImportsPage dashboardKey="environment" refresh={['environment', 'overview', 'imports']} />
             </RequireDashboard>
           }
         />

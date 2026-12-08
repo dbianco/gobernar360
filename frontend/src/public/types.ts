@@ -1,3 +1,4 @@
+import type { EffectiveStatus } from '../dashboards/projects/types'
 import type { IndicatorUnit } from '../platform/indicators/types'
 import type { DatasetChanges, VersionRef } from '../platform/openData/types'
 import type { StatusColor } from '../platform/status/types'
@@ -9,6 +10,20 @@ export interface PublicPoint {
   value: number | null
   below: number | null
   target: number | null
+}
+
+/** The open offers the municipality chose to show. Nothing of whoever applied. */
+export interface PublicJobs {
+  how_to_apply: string
+  offers: {
+    title: string
+    /** null: a person, who is not named. */
+    employer: string | null
+    description: string
+    requirements: string
+    openings: number
+    closes_on: string | null
+  }[]
 }
 
 export interface PublicIndicator {
@@ -81,6 +96,36 @@ export interface PublicTender {
   awards: { date: string; value: string; supplier: string | null }[]
 }
 
+/** What an objective of the government plan commits to and how it is going. */
+export interface PublicObjective {
+  name: string
+  description: string
+  /** From 0 to 100; null with nothing to measure it. */
+  progress: number | null
+  projects_total: number
+  projects_finished: number
+  /** Empty unless the municipality chose to name them. */
+  projects: { name: string; status: EffectiveStatus; progress: number }[]
+  indicators: {
+    name: string
+    unit: string
+    baseline: number | null
+    current: number | null
+    target: number | null
+    progress: number | null
+  }[]
+  /** Indicators other dashboards work out: how near their target, never the figure. */
+  measures: { name: string; progress: number | null }[]
+}
+
+export interface PublicPlan {
+  name: string
+  start_year: number
+  end_year: number
+  progress: number | null
+  axes: { name: string; progress: number | null; objectives: PublicObjective[] }[]
+}
+
 /** A file of open data, at `/datasets/{key}`. */
 export interface PublicDataset {
   key: string
@@ -102,7 +147,12 @@ export interface PublicSite {
   }[]
   indicators: PublicIndicator[]
   /** What each dashboard shows besides lights and indicators. */
-  contents: { budget?: { budgets: PublicBudget[] }; procurement?: { tenders: PublicTender[] } }
+  contents: {
+    budget?: { budgets: PublicBudget[] }
+    procurement?: { tenders: PublicTender[] }
+    projects?: { plans: PublicPlan[] }
+    jobs?: PublicJobs
+  }
   datasets: PublicDataset[]
   reports: { year: number; month: number; version: number; closed_at: string }[]
   /** How many datasets its open-data catalogue has. */

@@ -33,7 +33,9 @@ def use_channel(municipality, channel: str) -> None:
     """How the municipality tells its residents things, whatever its adhesion."""
     with admin_session() as session, session.begin():
         session.add(
-            MunicipalitySettings(municipality_id=municipality.id, resident_notice_channel=channel)
+            MunicipalitySettings(
+                municipality_id=municipality.id, cidi_enabled=True, resident_notice_channel=channel
+            )
         )
 
 

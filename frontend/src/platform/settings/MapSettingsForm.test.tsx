@@ -17,6 +17,11 @@ const label = (key: string, options = {}) => t(`settings.map.${key}`, options)
 const name = (key: string) => label(`backgrounds.${key}.name`)
 const SETTINGS: MunicipalitySettings = {
   notification_emails: [],
+  digest_emails: [],
+  cidi_enabled: true,
+  cidi_staff_enabled: false,
+  cidi_residents_enabled: false,
+  cidi_sign_in_available: true,
   sso_enabled: false,
   sso_available: false,
   ...MAP_SETTINGS,

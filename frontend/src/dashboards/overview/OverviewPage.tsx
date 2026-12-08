@@ -1,21 +1,7 @@
-import {
-  ActionIcon,
-  Alert,
-  Anchor,
-  Group,
-  Loader,
-  SimpleGrid,
-  Stack,
-  Text,
-  Title,
-  Tooltip,
-  UnstyledButton,
-} from '@mantine/core'
-import { IconChevronDown, IconChevronRight } from '@tabler/icons-react'
+import { Alert, Group, Loader, SimpleGrid, Stack, Text, Title } from '@mantine/core'
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 
 import { api } from '../../api/client'
 import { errorMessage } from '../../platform/errorMessage'
@@ -23,9 +9,12 @@ import { ZoneProfile } from '../../platform/geo/ZoneProfile'
 import { useCombinedIndicators } from '../../platform/indicators/api'
 import { IndicatorGrid } from '../../platform/indicators/IndicatorCard'
 import type { IndicatorEvolution } from '../../platform/indicators/types'
-import { StatusCard } from '../../platform/status/StatusCard'
+import { GROUP_ICONS, GROUPS } from '../../platform/navigation'
 import type { DatedStatus } from '../../platform/status/types'
-import { type DashboardEntry, dashboards } from '../registry'
+import { currentMonth, currentYear } from '../../platform/years'
+import { dashboards } from '../registry'
+import { AreaTile } from './AreaTile'
+import { OverdueStrip } from './OverdueStrip'
 
 interface DashboardOverview {
   dashboard_key: string
@@ -35,78 +24,11 @@ interface DashboardOverview {
   status: DatedStatus[]
 }
 
-const COLLAPSED_STORAGE_KEY = 'overview.collapsed'
-
-/** Keys of the sections this browser left collapsed. Storage may be blocked, hence the guards. */
-function readCollapsed(): string[] {
-  try {
-    const stored: unknown = JSON.parse(window.localStorage.getItem(COLLAPSED_STORAGE_KEY) ?? '[]')
-    return Array.isArray(stored) ? stored.filter((key) => typeof key === 'string') : []
-  } catch {
-    return []
-  }
-}
-
-function storeCollapsed(keys: string[]) {
-  try {
-    window.localStorage.setItem(COLLAPSED_STORAGE_KEY, JSON.stringify(keys))
-  } catch {
-    // The choice simply lasts until the page is left.
-  }
-}
-
 /** Indicators that relate two dashboards; only those the member can see both sides of. */
-/**
- * One icon per dashboard, next to the page title, that shows or hides everything of that
- * dashboard on the page. The choice lasts while the page is open.
- */
-function DashboardToggles(props: {
-  entries: DashboardEntry[]
-  hidden: string[]
-  onToggle: (key: string) => void
-}) {
-  const { t } = useTranslation()
-  return (
-    <Group gap={6} role="group" aria-label={t('overview.toggles')}>
-      {/* One tooltip at a time: the clicked icon keeps focus, and with it its tooltip. */}
-      <Tooltip.Group>
-        {props.entries.map((entry) => {
-          const shown = !props.hidden.includes(entry.key)
-          const label = t(shown ? 'overview.hide' : 'overview.show', { name: t(entry.labelKey) })
-          return (
-            <Tooltip
-              key={entry.key}
-              label={label}
-              withArrow
-              events={{ hover: true, focus: true, touch: true }}
-            >
-              <ActionIcon
-                size={34}
-                // Light while it is shown, dark once hidden.
-                variant={shown ? 'light' : 'filled'}
-                color={shown ? undefined : 'dark'}
-                aria-label={label}
-                aria-pressed={shown}
-                onClick={() => props.onToggle(entry.key)}
-              >
-                <entry.icon size={22} stroke={1.5} aria-hidden />
-              </ActionIcon>
-            </Tooltip>
-          )
-        })}
-      </Tooltip.Group>
-    </Group>
-  )
-}
-
-/** Indicators relating two dashboards; only those whose dashboards are all shown. */
-function CombinedSection({ hidden }: { hidden: string[] }) {
+function CombinedSection() {
   const { t } = useTranslation()
   const combined = useCombinedIndicators()
-  const shown = (combined.data ?? []).filter((item) =>
-    item.dashboard_keys.every((key) => !hidden.includes(key)),
-  )
-  if (!shown.length) return null
+  if (!combined.data?.length) return null
   return (
     <Stack gap="sm" component="section" aria-label={t('overview.combined.title')}>
       <Group gap="sm" align="baseline">
@@ -116,14 +38,14 @@ function CombinedSection({ hidden }: { hidden: string[] }) {
         </Text>
       </Group>
       {/* They have no targets of their own. */}
-      <IndicatorGrid indicators={shown} withTargets={false} />
+      <IndicatorGrid indicators={combined.data} withTargets={false} />
     </Stack>
   )
 }
 
 /**
- * Home page: the status light and headline indicators of every dashboard the user can see,
- * with their evolution, and the indicators that combine dashboards.
+ * Home page: what the member owes and is late, and every dashboard they can see, in the same
+ * groups as the menu. The indicators of each one are in its own summary.
  */
 export function OverviewPage() {
   const { t } = useTranslation()
@@ -131,39 +53,39 @@ export function OverviewPage() {
     queryKey: ['overview'],
     queryFn: () => api<DashboardOverview[]>('/overview'),
   })
-
-  const [collapsed, setCollapsed] = useState(readCollapsed)
-  const toggle = (key: string) => {
-    const next = collapsed.includes(key)
-      ? collapsed.filter((other) => other !== key)
-      : [...collapsed, key]
-    setCollapsed(next)
-    storeCollapsed(next)
-  }
-  // Dashboards hidden from this page; not remembered, so every visit starts with all of them.
-  const [hidden, setHidden] = useState<string[]>([])
-  const toggleShown = (key: string) =>
-    setHidden((current) =>
-      current.includes(key) ? current.filter((other) => other !== key) : [...current, key],
-    )
-  const sections = (overview.data ?? []).flatMap((section) => {
-    const entry = dashboards.find((dashboard) => dashboard.key === section.dashboard_key)
-    return entry ? [{ ...section, entry }] : []
-  })
-  const shownSections = sections.filter(({ entry }) => !hidden.includes(entry.key))
+  const received = new Map(overview.data?.map((section) => [section.dashboard_key, section]))
+  // In the order of the menu, not in that of the answer.
+  const areas = GROUPS.map((group) => ({
+    group,
+    tiles: dashboards.flatMap((entry) => {
+      const section = received.get(entry.key)
+      return entry.group === group && section ? [{ entry, ...section }] : []
+    }),
+  })).filter(({ tiles }) => tiles.length > 0)
 
   return (
-    <Stack>
-      <Group gap="lg" align="center">
+    <Stack gap="lg">
+      <div>
         <Title order={2}>{t('overview.title')}</Title>
-        {sections.length > 0 && (
-          <DashboardToggles
-            entries={sections.map(({ entry }) => entry)}
-            hidden={hidden}
-            onToggle={toggleShown}
-          />
-        )}
-      </Group>
+        <Text c="dimmed">
+          {t('status.monthYear', {
+            month: t(`status.months.${currentMonth()}`),
+            year: currentYear(),
+          })}
+        </Text>
+      </div>
+      <OverdueStrip />
+      {dashboards.map(({ key, overview: Block }) => {
+        const section = received.get(key)
+        return (
+          Block &&
+          section && (
+            <Suspense key={key} fallback={null}>
+              <Block indicators={section.indicators} />
+            </Suspense>
+          )
+        )
+      })}
       {overview.isLoading && <Loader aria-label={t('app.loading')} />}
       {overview.isError && <Alert color="red">{errorMessage(overview.error)}</Alert>}
       {overview.data?.length === 0 && (
@@ -172,59 +94,41 @@ export function OverviewPage() {
           <Text c="dimmed">{t('overview.emptyBody')}</Text>
         </Stack>
       )}
-      {sections.length > 0 && shownSections.length === 0 && (
-        <Text c="dimmed">{t('overview.noneShown')}</Text>
+      {areas.length > 0 && (
+        <>
+          <SimpleGrid
+            cols={{ base: 1, sm: 2, xl: 4 }}
+            spacing="lg"
+            verticalSpacing="xl"
+            component="section"
+            aria-label={t('overview.lights')}
+          >
+            {areas.map(({ group, tiles }) => {
+              const GroupIcon = GROUP_ICONS[group]
+              return (
+                <Stack key={group} gap="md" component="section" aria-label={t(`nav.groups.${group}`)}>
+                  <Title order={3}>
+                    <Group component="span" gap="xs" wrap="nowrap">
+                      <GroupIcon size={22} stroke={1.5} aria-hidden />
+                      {t(`nav.groups.${group}`)}
+                    </Group>
+                  </Title>
+                  {tiles.map((tile) => (
+                    <AreaTile
+                      key={tile.entry.key}
+                      entry={tile.entry}
+                      indicators={tile.indicators}
+                      status={tile.status}
+                    />
+                  ))}
+                </Stack>
+              )
+            })}
+          </SimpleGrid>
+          <CombinedSection />
+          <ZoneProfile />
+        </>
       )}
-      {shownSections.length > 0 && (
-        <SimpleGrid
-          cols={{ base: 1, sm: 2, lg: 4 }}
-          component="section"
-          aria-label={t('overview.lights')}
-        >
-          {shownSections.map(({ entry, status }) => (
-            <StatusCard
-              key={entry.key}
-              name={t(entry.labelKey)}
-              icon={entry.icon}
-              status={status}
-            />
-          ))}
-        </SimpleGrid>
-      )}
-      {shownSections.length > 0 && <CombinedSection hidden={hidden} />}
-      {shownSections.map(({ entry, indicators }) => {
-        const open = !collapsed.includes(entry.key)
-        const Chevron = open ? IconChevronDown : IconChevronRight
-        return (
-          <Stack key={entry.key} gap="sm" component="section">
-            <Group justify="space-between" align="baseline">
-              <Title order={3}>
-                <UnstyledButton
-                  fz="inherit"
-                  fw="inherit"
-                  aria-expanded={open}
-                  onClick={() => toggle(entry.key)}
-                >
-                  <Group gap={6} wrap="nowrap">
-                    <Chevron size={20} aria-hidden />
-                    {t(entry.labelKey)}
-                  </Group>
-                </UnstyledButton>
-              </Title>
-              <Anchor component={Link} to={entry.basePath}>
-                {t('overview.open')}
-              </Anchor>
-            </Group>
-            {open &&
-              (indicators.length === 0 ? (
-                <Text c="dimmed">{t('overview.noData')}</Text>
-              ) : (
-                <IndicatorGrid indicators={indicators} />
-              ))}
-          </Stack>
-        )
-      })}
-      {sections.length > 0 && <ZoneProfile />}
     </Stack>
   )
 }

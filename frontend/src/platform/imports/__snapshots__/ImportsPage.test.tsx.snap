@@ -1,5 +1,304 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`a large file > is left as it was when its progress cannot be read > screen at the end 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+partidas.csv
+Partidas
+Descartar
+[Cómo leer el archivo]
+Cómo leer el archivo
+Hoja
+Hoja 1
+Anexo
+Fila de los títulos
+Año
+Si no hay, se crea.
+Las filas son
+Gastos
+Recursos
+Agregar las que falten
+Qué columna es cada dato
+Dato
+[Qué significa Dato]
+Dato que se puede cargar.
+Columna
+[Qué significa Columna]
+Columna del archivo donde está.
+Ejemplos
+[Qué significa Ejemplos]
+Lo que dicen las primeras filas.
+Código
+(obligatorio)
+[Columna de Código]
+No está en el archivo
+Cta.
+Detalle
+Columna C
+1.01 · 1.02
+Nombre
+[Columna de Nombre]
+No está en el archivo
+Cta.
+Detalle
+Columna C
+Nombre para recordarlas
+La próxima planilla con los mismos títulos las trae elegidas.
+Recordar estas columnas
+[Qué pasaría al cargarlo]
+Qué pasaría al cargarlo
+Nuevas
+5
+Cambian
+2
+Sin cambios
+1
+Rechazadas
+3
+Se crea el presupuesto 2026.
+Compará estos totales con los de tu papel:
+Gastos aprobados: $ 1.234,50
+Ver
+Todas las filas
+Nuevas
+Cambian
+Sin cambios
+Rechazadas
+Fila
+[Qué significa Fila]
+Número de fila en la planilla.
+Qué es
+[Qué significa Qué es]
+Código y nombre, para reconocerla.
+Resultado
+[Qué significa Resultado]
+Qué pasa con la fila.
+Motivo
+[Qué significa Motivo]
+Por qué no se puede cargar.
+7
+1.02 · Luces
+Rechazada
+Aprobado: «x» no es un importe.
+Falta el dato.
+3 filas rechazadas no se van a cargar. Podés corregirlas y cargar el archivo de nuevo.
+Descargar las rechazadas para corregirlas
+Ocurrió un error. Intentá de nuevo.
+Cargar 7 filas"
+`;
+
+exports[`a large file > is left as it was when its progress cannot be read > screen at the start 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+[Cargando…]
+[Archivos cargados]
+Archivos cargados"
+`;
+
+exports[`a large file > says why it could not be loaded and shows what it would do now > screen at the end 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+partidas.csv
+Partidas
+Descartar
+[Cómo leer el archivo]
+Cómo leer el archivo
+Hoja
+Hoja 1
+Anexo
+Fila de los títulos
+Año
+Si no hay, se crea.
+Las filas son
+Gastos
+Recursos
+Agregar las que falten
+Qué columna es cada dato
+Dato
+[Qué significa Dato]
+Dato que se puede cargar.
+Columna
+[Qué significa Columna]
+Columna del archivo donde está.
+Ejemplos
+[Qué significa Ejemplos]
+Lo que dicen las primeras filas.
+Código
+(obligatorio)
+[Columna de Código]
+No está en el archivo
+Cta.
+Detalle
+Columna C
+1.01 · 1.02
+Nombre
+[Columna de Nombre]
+No está en el archivo
+Cta.
+Detalle
+Columna C
+Nombre para recordarlas
+La próxima planilla con los mismos títulos las trae elegidas.
+Recordar estas columnas
+[Qué pasaría al cargarlo]
+Qué pasaría al cargarlo
+Nuevas
+5
+Cambian
+2
+Sin cambios
+1
+Rechazadas
+3
+Se crea el presupuesto 2026.
+Compará estos totales con los de tu papel:
+Gastos aprobados: $ 1.234,50
+Ver
+Todas las filas
+Nuevas
+Cambian
+Sin cambios
+Rechazadas
+Fila
+[Qué significa Fila]
+Número de fila en la planilla.
+Qué es
+[Qué significa Qué es]
+Código y nombre, para reconocerla.
+Resultado
+[Qué significa Resultado]
+Qué pasa con la fila.
+Motivo
+[Qué significa Motivo]
+Por qué no se puede cargar.
+7
+1.02 · Luces
+Rechazada
+Aprobado: «x» no es un importe.
+Falta el dato.
+3 filas rechazadas no se van a cargar. Podés corregirlas y cargar el archivo de nuevo.
+Descargar las rechazadas para corregirlas
+Los datos cambiaron desde que se revisó el archivo. Se revisó de nuevo: mirá el resultado antes de cargarlo.
+Cargar 7 filas"
+`;
+
+exports[`a large file > says why it could not be loaded and shows what it would do now > screen at the start 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+[Cargando…]
+[Archivos cargados]
+Archivos cargados"
+`;
+
+exports[`a large file > shows in the history while it goes on, and why it failed > screen at the end 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+[Partidas]
+Partidas
+Una fila por partida.
+[Descargar planilla modelo: Partidas]
+Descargar planilla modelo
+[Archivo de Partidas]
+Elegir archivo…
+[Revisar archivo de Partidas]
+Revisar
+Columnas recordadas:
+[Olvidar las columnas de De contaduría]
+De contaduría
+×
+[Ejecución]
+Ejecución
+Una fila por partida.
+[Descargar planilla modelo: Ejecución]
+Descargar planilla modelo
+[Archivo de Ejecución]
+Elegir archivo…
+[Revisar archivo de Ejecución]
+Revisar
+[Archivos cargados]
+Archivos cargados
+Contenido
+[Qué significa Contenido]
+Nombre del archivo y qué contenía.
+Quién
+[Qué significa Quién]
+Quién lo subió.
+Cuándo
+[Qué significa Cuándo]
+Cuándo se cargó o, si no se cargó, cuándo se subió.
+Filas
+[Qué significa Filas]
+Qué pasó con sus filas.
+Estado
+[Qué significa Estado]
+Deshecho: se quitó todo lo que había cargado.
+partidas.csv
+Partidas
+Carla Carga
+20/11/2026 10:05
+5 nuevas, 2 cambiadas, 0 rechazadas
+Deshaciendo partidas.csv…
+[Deshaciendo partidas.csv…]
+10 de 20.000 registros.
+Podés seguir con otra cosa: continúa aunque cierres esta pantalla.
+otra.csv
+Partidas
+Carla Carga
+20/11/2026 10:05
+5 nuevas, 2 cambiadas, 0 rechazadas
+Sin terminar
+No se cargó nada. Se interrumpió antes de terminar. Podés intentarlo de nuevo.
+[Seguir con otra.csv]
+Seguir"
+`;
+
+exports[`a large file > shows in the history while it goes on, and why it failed > screen at the start 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+[Cargando…]
+[Archivos cargados]
+Archivos cargados"
+`;
+
+exports[`a large file > tells how far it got until it is loaded > screen at the end 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+Listo: se cargó partidas.csv.
+[Partidas]
+Partidas
+Una fila por partida.
+[Descargar planilla modelo: Partidas]
+Descargar planilla modelo
+[Archivo de Partidas]
+Elegir archivo…
+[Revisar archivo de Partidas]
+Revisar
+Columnas recordadas:
+[Olvidar las columnas de De contaduría]
+De contaduría
+×
+[Ejecución]
+Ejecución
+Una fila por partida.
+[Descargar planilla modelo: Ejecución]
+Descargar planilla modelo
+[Archivo de Ejecución]
+Elegir archivo…
+[Revisar archivo de Ejecución]
+Revisar
+[Archivos cargados]
+Archivos cargados
+Todavía no se cargó ningún archivo."
+`;
+
+exports[`a large file > tells how far it got until it is loaded > screen at the start 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+[Cargando…]
+[Archivos cargados]
+Archivos cargados"
+`;
+
 exports[`checks the file again with every choice > screen at the end 1`] = `
 "Cargar desde una planilla
 Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
@@ -1405,6 +1704,297 @@ Deshecho"
 `;
 
 exports[`undoes a file after asking, and says why it could not > screen at the start 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+[Cargando…]
+[Archivos cargados]
+Archivos cargados"
+`;
+
+exports[`what the file says otherwise > is decided row by row, and can be left to the rule again > screen at the end 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+partidas.csv
+Partidas
+Descartar
+[Cómo leer el archivo]
+Cómo leer el archivo
+Hoja
+Hoja 1
+Anexo
+Fila de los títulos
+Año
+Si no hay, se crea.
+Las filas son
+Gastos
+Recursos
+Agregar las que falten
+Qué columna es cada dato
+Dato
+[Qué significa Dato]
+Dato que se puede cargar.
+Columna
+[Qué significa Columna]
+Columna del archivo donde está.
+Ejemplos
+[Qué significa Ejemplos]
+Lo que dicen las primeras filas.
+Código
+(obligatorio)
+[Columna de Código]
+No está en el archivo
+Cta.
+Detalle
+Columna C
+1.01 · 1.02
+Nombre
+[Columna de Nombre]
+No está en el archivo
+Cta.
+Detalle
+Columna C
+Nombre para recordarlas
+La próxima planilla con los mismos títulos las trae elegidas.
+Recordar estas columnas
+[Qué pasaría al cargarlo]
+Qué pasaría al cargarlo
+Nuevas
+5
+Cambian
+2
+Sin cambios
+1
+Rechazadas
+3
+Se crea el presupuesto 2026.
+Compará estos totales con los de tu papel:
+Gastos aprobados: $ 1.234,50
+[Lo que el archivo dice distinto]
+Lo que el archivo dice distinto
+Estas personas ya están cargadas y el archivo trae otros datos. Elegí cuál vale en cada una, o una regla para todas más arriba, en «Cómo leer el archivo».
+Fila
+[Qué significa Fila]
+Número de fila en la planilla.
+Persona
+[Qué significa Persona]
+Como la nombra el archivo.
+Diferencia
+[Qué significa Diferencia]
+Solo los datos que no coinciden. Los que faltaban se completan siempre.
+Qué vale
+[Qué significa Qué vale]
+Tocá de nuevo lo elegido para volver a la regla de todo el archivo.
+4
+Pérez, Juan
+Nombre: está cargado «Juana» y el archivo dice «Juan»
+[Qué vale en la fila 4]
+Lo cargado
+El archivo
+Ver
+Todas las filas
+Nuevas
+Cambian
+Sin cambios
+Rechazadas
+Fila
+[Qué significa Fila]
+Número de fila en la planilla.
+Qué es
+[Qué significa Qué es]
+Código y nombre, para reconocerla.
+Resultado
+[Qué significa Resultado]
+Qué pasa con la fila.
+Motivo
+[Qué significa Motivo]
+Por qué no se puede cargar.
+7
+1.02 · Luces
+Rechazada
+Aprobado: «x» no es un importe.
+Falta el dato.
+3 filas rechazadas no se van a cargar. Podés corregirlas y cargar el archivo de nuevo.
+Descargar las rechazadas para corregirlas
+Cargar 7 filas"
+`;
+
+exports[`what the file says otherwise > is decided row by row, and can be left to the rule again > screen at the start 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+[Cargando…]
+[Archivos cargados]
+Archivos cargados"
+`;
+
+exports[`what the file says otherwise > is not asked when there is none > screen at the end 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+partidas.csv
+Partidas
+Descartar
+[Cómo leer el archivo]
+Cómo leer el archivo
+Hoja
+Hoja 1
+Anexo
+Fila de los títulos
+Año
+Si no hay, se crea.
+Las filas son
+Gastos
+Recursos
+Agregar las que falten
+Qué columna es cada dato
+Dato
+[Qué significa Dato]
+Dato que se puede cargar.
+Columna
+[Qué significa Columna]
+Columna del archivo donde está.
+Ejemplos
+[Qué significa Ejemplos]
+Lo que dicen las primeras filas.
+Código
+(obligatorio)
+[Columna de Código]
+No está en el archivo
+Cta.
+Detalle
+Columna C
+1.01 · 1.02
+Nombre
+[Columna de Nombre]
+No está en el archivo
+Cta.
+Detalle
+Columna C
+Nombre para recordarlas
+La próxima planilla con los mismos títulos las trae elegidas.
+Recordar estas columnas
+[Qué pasaría al cargarlo]
+Qué pasaría al cargarlo
+Nuevas
+5
+Cambian
+2
+Sin cambios
+1
+Rechazadas
+3
+Se crea el presupuesto 2026.
+Compará estos totales con los de tu papel:
+Gastos aprobados: $ 1.234,50
+Ver
+Todas las filas
+Nuevas
+Cambian
+Sin cambios
+Rechazadas
+Fila
+[Qué significa Fila]
+Número de fila en la planilla.
+Qué es
+[Qué significa Qué es]
+Código y nombre, para reconocerla.
+Resultado
+[Qué significa Resultado]
+Qué pasa con la fila.
+Motivo
+[Qué significa Motivo]
+Por qué no se puede cargar.
+7
+1.02 · Luces
+Rechazada
+Aprobado: «x» no es un importe.
+Falta el dato.
+3 filas rechazadas no se van a cargar. Podés corregirlas y cargar el archivo de nuevo.
+Descargar las rechazadas para corregirlas
+Cargar 7 filas"
+`;
+
+exports[`what the file says otherwise > is not asked when there is none > screen at the start 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+[Cargando…]
+[Archivos cargados]
+Archivos cargados"
+`;
+
+exports[`what the file says otherwise > says why the rows cannot be read > screen at the end 1`] = `
+"Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+partidas.csv
+Partidas
+Descartar
+[Cómo leer el archivo]
+Cómo leer el archivo
+Hoja
+Hoja 1
+Anexo
+Fila de los títulos
+Año
+Si no hay, se crea.
+Las filas son
+Gastos
+Recursos
+Agregar las que falten
+Qué columna es cada dato
+Dato
+[Qué significa Dato]
+Dato que se puede cargar.
+Columna
+[Qué significa Columna]
+Columna del archivo donde está.
+Ejemplos
+[Qué significa Ejemplos]
+Lo que dicen las primeras filas.
+Código
+(obligatorio)
+[Columna de Código]
+No está en el archivo
+Cta.
+Detalle
+Columna C
+1.01 · 1.02
+Nombre
+[Columna de Nombre]
+No está en el archivo
+Cta.
+Detalle
+Columna C
+Nombre para recordarlas
+La próxima planilla con los mismos títulos las trae elegidas.
+Recordar estas columnas
+[Qué pasaría al cargarlo]
+Qué pasaría al cargarlo
+Nuevas
+5
+Cambian
+2
+Sin cambios
+1
+Rechazadas
+3
+Se crea el presupuesto 2026.
+Compará estos totales con los de tu papel:
+Gastos aprobados: $ 1.234,50
+[Lo que el archivo dice distinto]
+Lo que el archivo dice distinto
+Estas personas ya están cargadas y el archivo trae otros datos. Elegí cuál vale en cada una, o una regla para todas más arriba, en «Cómo leer el archivo».
+Ocurrió un error. Intentá de nuevo.
+Ver
+Todas las filas
+Nuevas
+Cambian
+Sin cambios
+Rechazadas
+Ocurrió un error. Intentá de nuevo.
+3 filas rechazadas no se van a cargar. Podés corregirlas y cargar el archivo de nuevo.
+Descargar las rechazadas para corregirlas
+Cargar 7 filas"
+`;
+
+exports[`what the file says otherwise > says why the rows cannot be read > screen at the start 1`] = `
 "Cargar desde una planilla
 Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
 [Cargando…]

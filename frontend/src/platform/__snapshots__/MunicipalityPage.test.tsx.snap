@@ -1,10 +1,14 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`adds an administrator, who is invited by email > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -63,16 +67,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`adds an administrator, who is invited by email > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`changes the kind and ignores a blank name > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -131,16 +147,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`changes the kind and ignores a blank name > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`changes the kind, and says the details were saved > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -199,16 +227,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`changes the kind, and says the details were saved > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`closes the dialogs and the notice > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -266,16 +306,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`closes the dialogs and the notice > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`disables a dashboard > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -333,16 +385,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`disables a dashboard > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`does not save a blank name, and shows why a save failed > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -401,16 +465,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`does not save a blank name, and shows why a save failed > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`enables a dashboard > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -468,27 +544,41 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`enables a dashboard > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`keeps the page away from non-operators > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -496,10 +586,14 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`keeps the page away from non-operators > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`keeps the password form open when the server refuses, and closes it with Escape > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -557,16 +651,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`keeps the password form open when the server refuses, and closes it with Escape > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`links to the configuration of the municipality > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -624,16 +730,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`links to the configuration of the municipality > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`lists the users of the municipality and changes a level > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -691,16 +809,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`lists the users of the municipality and changes a level > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`makes a user an administrator > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -758,16 +888,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`makes a user an administrator > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`names a dashboard this version does not know by its key > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -793,16 +935,28 @@ Usuarios
 Importar CSV
 Agregar usuario
 Buscar
-(Nombre o email)"
+(Nombre o email)
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`names a dashboard this version does not know by its key > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`names the access column of a dashboard this version does not know by its key > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -851,16 +1005,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`names the access column of a dashboard this version does not know by its key > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`rejects a short new password without calling the server > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -924,16 +1090,28 @@ Contraseña nueva
 Mínimo 10 caracteres. Se cierran todas las sesiones abiertas de la cuenta.
 [Toggle password visibility]
 La contraseña debe tener al menos 10 caracteres.
-Guardar"
+Guardar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`rejects a short new password without calling the server > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`renames the municipality > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -992,16 +1170,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`renames the municipality > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`reports users, municipalities or a municipality that cannot be loaded > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -1011,10 +1201,14 @@ Ocurrió un error. Intentá de nuevo."
 exports[`reports users, municipalities or a municipality that cannot be loaded > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says so when the municipality does not exist > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -1024,10 +1218,14 @@ El municipio no existe."
 exports[`says so when the municipality does not exist > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`sets a new password for a user > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -1086,16 +1284,28 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`sets a new password for a user > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows an error when the municipalities cannot be loaded > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -1105,10 +1315,14 @@ Ocurrió un error. Intentá de nuevo."
 exports[`shows an error when the municipalities cannot be loaded > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows why a password could not be set > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -1172,16 +1386,28 @@ Revisá los datos ingresados.
 Contraseña nueva
 Mínimo 10 caracteres. Se cierran todas las sesiones abiertas de la cuenta.
 [Toggle password visibility]
-Guardar"
+Guardar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`shows why a password could not be set > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows why the details or the dashboards could not be saved > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -1241,16 +1467,384 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`shows why the details or the dashboards could not be saved > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`turns a dashboard off, and shows why a change failed > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+exports[`the complete copy and the deletion > can be left without deleting anything > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Plataforma
+Ayuda
+← Municipios
+Noetinger
+Suspendido
+Configuración
+Estado
+Suspendido
+Desde el 01/12/2026 12:00, por Olga.
+Motivo: Se muda
+Reanudar municipio
+Datos del municipio
+Nombre
+Tipo
+Municipio
+Comuna
+Guardar datos
+Identificador
+:
+noetinger
+Tableros habilitados
+Ambiental
+Proyectos
+Los usuarios conservan sus permisos sobre un tablero deshabilitado y los recuperan si se vuelve a habilitar.
+Usuarios
+Importar CSV
+Agregar usuario
+Buscar
+(Nombre o email)
+Nombre y apellido
+Administrador del municipio
+Datos abiertos
+Proyectos
+Ana Admin
+admin@noetinger.test
+[Administrador: Ana Admin]
+[Gestiona los datos abiertos: Ana Admin]
+[Proyectos: Ana Admin]
+Sin acceso
+Lectura
+Carga
+Administración
+[Reenviar invitación a Ana Admin]
+[Cambiar contraseña de Ana Admin]
+Cambiar contraseña
+[Quitar a Ana Admin]
+Quitar
+Carla Carga
+carla@noetinger.test
+[Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
+[Proyectos: Carla Carga]
+Sin acceso
+Lectura
+Carga
+Administración
+[Reenviar invitación a Carla Carga]
+[Cambiar contraseña de Carla Carga]
+Cambiar contraseña
+[Quitar a Carla Carga]
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+La última se hizo el 01/12/2026 12:05.
+Descargar copia completa
+Eliminar municipio"
+`;
+
+exports[`the complete copy and the deletion > can be left without deleting anything > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the complete copy and the deletion > deletes it once its name is typed, and goes back to the list > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Plataforma
+Ayuda
+Municipios de la plataforma
+Buscar
+(Nombre o identificador)
+Nombre
+Tipo
+Tableros habilitados
+Noetinger
+Suspendido
+noetinger
+Municipio
+Proyectos
+[Configurar Noetinger]
+Configurar
+Nombre
+*
+Identificador
+*
+Minúsculas, números y guiones. Ejemplo: villa-maria
+Tipo
+Municipio
+Comuna
+Crear municipio"
+`;
+
+exports[`the complete copy and the deletion > deletes it once its name is typed, and goes back to the list > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the complete copy and the deletion > does not take a copy made before the suspension > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Plataforma
+Ayuda
+← Municipios
+Noetinger
+Suspendido
+Configuración
+Estado
+Suspendido
+Desde el 01/12/2026 12:00, por Olga.
+Motivo: Se muda
+Reanudar municipio
+Datos del municipio
+Nombre
+Tipo
+Municipio
+Comuna
+Guardar datos
+Identificador
+:
+noetinger
+Tableros habilitados
+Ambiental
+Proyectos
+Los usuarios conservan sus permisos sobre un tablero deshabilitado y los recuperan si se vuelve a habilitar.
+Usuarios
+Importar CSV
+Agregar usuario
+Buscar
+(Nombre o email)
+Nombre y apellido
+Administrador del municipio
+Datos abiertos
+Proyectos
+Ana Admin
+admin@noetinger.test
+[Administrador: Ana Admin]
+[Gestiona los datos abiertos: Ana Admin]
+[Proyectos: Ana Admin]
+Sin acceso
+Lectura
+Carga
+Administración
+[Reenviar invitación a Ana Admin]
+[Cambiar contraseña de Ana Admin]
+Cambiar contraseña
+[Quitar a Ana Admin]
+Quitar
+Carla Carga
+carla@noetinger.test
+[Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
+[Proyectos: Carla Carga]
+Sin acceso
+Lectura
+Carga
+Administración
+[Reenviar invitación a Carla Carga]
+[Cambiar contraseña de Carla Carga]
+Cambiar contraseña
+[Quitar a Carla Carga]
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+La última se hizo el 30/11/2026 12:00.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+El municipio ya está suspendido.
+Descargá una copia completa después de suspenderlo."
+`;
+
+exports[`the complete copy and the deletion > does not take a copy made before the suspension > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the complete copy and the deletion > downloads one, and says why when it cannot > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Plataforma
+Ayuda
+← Municipios
+Noetinger
+Configuración
+Estado
+Activo: sus usuarios pueden trabajar.
+Suspender municipio
+Datos del municipio
+Nombre
+Tipo
+Municipio
+Comuna
+Guardar datos
+Identificador
+:
+noetinger
+Tableros habilitados
+Ambiental
+Proyectos
+Los usuarios conservan sus permisos sobre un tablero deshabilitado y los recuperan si se vuelve a habilitar.
+Usuarios
+Importar CSV
+Agregar usuario
+Buscar
+(Nombre o email)
+Nombre y apellido
+Administrador del municipio
+Datos abiertos
+Proyectos
+Ana Admin
+admin@noetinger.test
+[Administrador: Ana Admin]
+[Gestiona los datos abiertos: Ana Admin]
+[Proyectos: Ana Admin]
+Sin acceso
+Lectura
+Carga
+Administración
+[Reenviar invitación a Ana Admin]
+[Cambiar contraseña de Ana Admin]
+Cambiar contraseña
+[Quitar a Ana Admin]
+Quitar
+Carla Carga
+carla@noetinger.test
+[Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
+[Proyectos: Carla Carga]
+Sin acceso
+Lectura
+Carga
+Administración
+[Reenviar invitación a Carla Carga]
+[Cambiar contraseña de Carla Carga]
+Cambiar contraseña
+[Quitar a Carla Carga]
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
+`;
+
+exports[`the complete copy and the deletion > downloads one, and says why when it cannot > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the complete copy and the deletion > says that there is none yet and what it takes to delete > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Plataforma
+Ayuda
+← Municipios
+Noetinger
+Configuración
+Estado
+Activo: sus usuarios pueden trabajar.
+Suspender municipio
+Datos del municipio
+Nombre
+Tipo
+Municipio
+Comuna
+Guardar datos
+Identificador
+:
+noetinger
+Tableros habilitados
+Ambiental
+Proyectos
+Los usuarios conservan sus permisos sobre un tablero deshabilitado y los recuperan si se vuelve a habilitar.
+Usuarios
+Importar CSV
+Agregar usuario
+Buscar
+(Nombre o email)
+Nombre y apellido
+Administrador del municipio
+Datos abiertos
+Proyectos
+Ana Admin
+admin@noetinger.test
+[Administrador: Ana Admin]
+[Gestiona los datos abiertos: Ana Admin]
+[Proyectos: Ana Admin]
+Sin acceso
+Lectura
+Carga
+Administración
+[Reenviar invitación a Ana Admin]
+[Cambiar contraseña de Ana Admin]
+Cambiar contraseña
+[Quitar a Ana Admin]
+Quitar
+Carla Carga
+carla@noetinger.test
+[Administrador: Carla Carga]
+[Gestiona los datos abiertos: Carla Carga]
+[Proyectos: Carla Carga]
+Sin acceso
+Lectura
+Carga
+Administración
+[Reenviar invitación a Carla Carga]
+[Cambiar contraseña de Carla Carga]
+Cambiar contraseña
+[Quitar a Carla Carga]
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
+`;
+
+exports[`the complete copy and the deletion > says that there is none yet and what it takes to delete > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`turns a dashboard off, and shows why a change failed > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
 Plataforma
 Ayuda
 ← Municipios
@@ -1309,7 +1903,15 @@ Administración
 [Cambiar contraseña de Carla Carga]
 Cambiar contraseña
 [Quitar a Carla Carga]
-Quitar"
+Quitar
+Copia completa y eliminación
+La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.
+Todavía no se hizo ninguna.
+Descargar copia completa
+Eliminar municipio
+Para poder eliminarlo:
+Suspendé el municipio, en Estado.
+Descargá una copia completa después de suspenderlo."
 `;
 
 exports[`turns a dashboard off, and shows why a change failed > screen at the start 1`] = `"[Cargando…]"`;

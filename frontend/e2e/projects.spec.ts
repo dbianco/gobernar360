@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test'
 
-import { login, sidebar, statValue } from './helpers.ts'
+import { goTo, login, statValue, tile } from './helpers.ts'
 
 const SEEDED_PROJECT = 'Pavimentación de la calle San Martín'
 const API = '/api/dashboards/projects'
 
 test('editor creates a project with a milestone and the summary updates', async ({ page }) => {
   await login(page, 'carga@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Proyectos' }).click()
+  await goTo(page, 'Proyectos')
   const activeBefore = await statValue(page, 'Proyectos activos')
 
   await page.getByRole('tab', { name: 'Proyectos' }).click()
@@ -33,7 +33,7 @@ test('editor creates a project with a milestone and the summary updates', async 
 
 test('viewer cannot see the create button and a direct POST is forbidden', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Proyectos' }).click()
+  await goTo(page, 'Proyectos')
   await page.getByRole('tab', { name: 'Proyectos' }).click()
 
   await expect(page.getByRole('link', { name: SEEDED_PROJECT })).toBeVisible()
@@ -47,20 +47,21 @@ test('viewer cannot see the create button and a direct POST is forbidden', async
   expect(response.status()).toBe(403)
 })
 
-test('overview shows the projects indicators', async ({ page }) => {
+test('overview shows the main projects indicator and opens the dashboard', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
 
   await expect(page.getByRole('heading', { name: 'Resumen general' })).toBeVisible()
-  expect(await statValue(page, 'Proyectos activos')).toBeGreaterThan(0)
-  expect(await statValue(page, 'Hitos en alerta')).toBeGreaterThan(0)
-  await expect(page.getByText('Presupuesto ejecutado')).toBeVisible()
+  await expect(tile(page, 'Proyectos')).toContainText(/\d/)
+  await expect(tile(page, 'Proyectos')).toContainText('Avance promedio')
+  await tile(page, 'Proyectos').click()
+  await expect(page.getByRole('heading', { name: 'Proyectos', level: 2 })).toBeVisible()
 })
 
 test("admin of the second municipality sees none of the first municipality's projects", async ({
   page,
 }) => {
   await login(page, 'admin@comuna-demo.test')
-  await sidebar(page).getByRole('link', { name: 'Proyectos' }).click()
+  await goTo(page, 'Proyectos')
   await page.getByRole('tab', { name: 'Proyectos' }).click()
 
   await expect(page.getByRole('link', { name: 'Mejorado de caminos rurales' })).toBeVisible()
@@ -75,7 +76,7 @@ test("admin of the second municipality sees none of the first municipality's pro
 
 test('projects csv download contains the seeded projects', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Proyectos' }).click()
+  await goTo(page, 'Proyectos')
 
   const downloadPromise = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Descargar proyectos' }).click()

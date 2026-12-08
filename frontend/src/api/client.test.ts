@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { mockApi, mockApiError, server } from '../test/server'
-import { api, ApiError, downloadUrl, setSessionLostHandler } from './client'
+import { api, ApiError, downloadUrl, saveFile, setSessionLostHandler } from './client'
 
 afterEach(() => {
   setSessionLostHandler(null)
@@ -158,5 +158,57 @@ describe('api client failures', () => {
       code: 'generic',
       message: 'Bad Gateway',
     })
+  })
+})
+
+describe('saving a file the API makes', () => {
+  const saved: { name: string; href: string }[] = []
+
+  function browser() {
+    saved.length = 0
+    const create = vi.fn((blob: Blob) => `blob:${blob.size}`)
+    const revoke = vi.fn()
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke }))
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      saved.push({ name: this.download, href: this.href })
+    })
+    return revoke
+  }
+  afterEach(() => vi.unstubAllGlobals())
+
+  const answer = (headers: Record<string, string>) =>
+    server.use(
+      http.post('*/api/export', () => new HttpResponse('12345', { headers })),
+    )
+
+  it('saves it under the name it comes with', async () => {
+    const revoke = browser()
+    answer({ 'Content-Disposition': 'attachment; filename="saira-2026-12-07.zip"' })
+
+    await saveFile('/export', { method: 'POST' })
+
+    expect(saved).toEqual([{ name: 'saira-2026-12-07.zip', href: 'blob:5' }])
+    expect(revoke).toHaveBeenCalledWith('blob:5')
+  })
+
+  it('leaves the name to the browser when it comes without one', async () => {
+    browser()
+    answer({})
+
+    await saveFile('/export', { method: 'POST' })
+
+    expect(saved).toEqual([{ name: '', href: 'blob:5' }])
+  })
+
+  it('saves nothing when the API refuses', async () => {
+    browser()
+    mockApiError('post', '/export', 403, 'forbidden')
+
+    await expect(saveFile('/export', { method: 'POST' })).rejects.toMatchObject({
+      code: 'forbidden',
+    })
+    expect(saved).toEqual([])
   })
 })

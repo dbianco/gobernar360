@@ -31,6 +31,11 @@ import { PublicPage } from './public/PublicPage'
 
 // Loaded on demand: it brings the email editor, which is large.
 const MunicipalitySettingsPage = lazy(() => import('./platform/MunicipalitySettingsPage'))
+// For residents, who only need these.
+const PublicComplaintPage = lazy(() => import('./public/complaints/PublicComplaintPage'))
+const PublicSurveyPage = lazy(() => import('./public/surveys/PublicSurveyPage'))
+const ResidentPage = lazy(() => import('./public/ResidentPage'))
+const TrackingPage = lazy(() => import('./public/complaints/TrackingPage'))
 
 function PageLoader() {
   const { t } = useTranslation()
@@ -72,6 +77,39 @@ export default function App() {
       {/* Open to anyone: reads only what the municipality published. */}
       <Route path="/p/:slug" element={<PublicPage />} />
       <Route path="/p/:slug/datos" element={<PublicCatalogPage />} />
+      {/* Also open to anyone, who writes there. */}
+      <Route
+        path="/p/:slug/reclamos"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <PublicComplaintPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/p/:slug/reclamos/seguimiento"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <TrackingPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/p/:slug/encuestas/:code"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <PublicSurveyPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/p/:slug/cidi"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <ResidentPage />
+          </Suspense>
+        }
+      />
       <Route element={<SignedIn />}>
         <Route index element={<OverviewPage />} />
         <Route path="account" element={<AccountPage />} />

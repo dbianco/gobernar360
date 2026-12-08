@@ -15,12 +15,15 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from gobernar360.dashboards.complaints.clock import Calendar
+from gobernar360.dashboards.complaints.intake import hash_code, new_code
 from gobernar360.dashboards.complaints.models import (
+    WEB,
     Area,
     Complaint,
     ComplaintEvent,
     ComplaintType,
     Holiday,
+    Intake,
     Zone,
 )
 from gobernar360.platform.clock import LOCAL_TIMEZONE
@@ -320,10 +323,20 @@ def plan_complaints(
         zone = rng.choice(ZONES[:5])
         plans.append(sim.plan(name, target, 0.7, area, zone, _address(rng, zone), received))
     plans.sort(key=lambda plan: plan.received)
-    # The newest one has just come in, whatever the moment the demo is loaded: nobody has
-    # looked at it yet, so the demo always shows a complaint in every state.
+    # The demo shows a complaint in every state, whatever the moment it is loaded: the newest
+    # one has just come in, and the last to reach the states that pass quickly stay in them.
     plans[-1].steps.clear()
+    for state in ("waiting", "reopened"):
+        _leave_one_in(state, plans[:-1], now)
     return plans
+
+
+def _leave_one_in(state: str, plans: list[Plan], now: datetime) -> None:
+    for plan in reversed(plans):
+        for index, (at, _, value, _) in enumerate(plan.steps):
+            if value == state and at <= now:
+                del plan.steps[index + 1 :]
+                return
 
 
 def seed_complaints(
@@ -433,6 +446,62 @@ def seed_complaints(
             event.complaint_id = complaint_id
             event.position = position
             add(event)
+    db.flush()
+
+
+# The code of one that came from the web, to try following it.
+TRACKING_CODE = "VECNA23456"
+INTAKE_NOTICE = (
+    "Atendemos los reclamos de lunes a viernes de 7 a 13. Los cortes de luz y de agua se "
+    "informan a la cooperativa."
+)
+WEB_MESSAGES = {
+    "waiting": "¿Nos decís de qué lado de la calle está? Llamanos al 3472 47-0000.",
+    "resolved": "Ya quedó arreglado. Gracias por avisar.",
+    "rejected": "Le corresponde a la cooperativa: le pasamos tu reclamo.",
+}
+
+
+def seed_intake(
+    db: Session,
+    municipality_id: uuid.UUID,
+    boxes: dict[str, tuple[float, float, float, float]],
+) -> None:
+    """The residents' form open, part of what was anonymous sent from it, and every complaint
+    somewhere in its zone (west, south, east, north). Those of the other zones have no place.
+
+    The newest one that waits for its resident can be followed with TRACKING_CODE.
+    """
+    rng = random.Random(SEED)
+    db.add(Intake(municipality_id=municipality_id, is_open=True, notice=INTAKE_NOTICE))
+    codes = [TRACKING_CODE]
+    newest_first = select(Complaint).order_by(Complaint.number.desc())
+    for complaint in db.scalars(newest_first).unique().all():
+        box = boxes.get(complaint.zone.name) if complaint.zone else None
+        if box is not None:
+            west, south, east, north = box
+            complaint.location = {
+                "type": "Point",
+                "coordinates": [
+                    round(rng.uniform(west, east), 6),
+                    round(rng.uniform(south, north), 6),
+                ],
+            }
+        example = complaint.state == "waiting" and bool(codes)
+        if example:
+            complaint.person_id = None
+        elif complaint.person_id is not None or rng.random() > 0.4:
+            continue
+        complaint.origin = WEB
+        complaint.tracking_hash = hash_code(codes.pop() if example else new_code())
+        complaint.created_by = None
+        events = db.scalars(
+            select(ComplaintEvent).where(ComplaintEvent.complaint_id == complaint.id)
+        )
+        for event in events:
+            if event.kind == "created":
+                event.user_id = None
+            event.message = WEB_MESSAGES.get(event.to_state, "")
     db.flush()
 
 

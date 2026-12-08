@@ -67,14 +67,19 @@ function NoteField(props: { required: boolean; value: string; onChange: (value: 
 }
 
 /** The only free text that reaches the resident. */
-function MessageField(props: { value: string; onChange: (value: string) => void }) {
+function MessageField(props: {
+  /** They read it with their code, and by email if they left one. */
+  fromWeb: boolean
+  value: string
+  onChange: (value: string) => void
+}) {
   const { t } = useTranslation()
   const left = MAX_MESSAGE - props.value.length
   return (
     <div>
       <Textarea
         label={t('complaints.actions.messageToResident')}
-        description={t('complaints.actions.messageHint')}
+        description={t(`complaints.actions.${props.fromWeb ? 'messageWebHint' : 'messageHint'}`)}
         rows={3}
         maxLength={MAX_MESSAGE}
         value={props.value}
@@ -93,7 +98,8 @@ export function MoveForm(props: { complaint: ComplaintDetail; to: State; onDone:
   const [note, setNote] = useState('')
   const [message, setMessage] = useState('')
   const { complaint, to } = props
-  const told = complaint.person !== null && TOLD_TO_RESIDENT.includes(to)
+  const fromWeb = complaint.origin === 'web'
+  const told = fromWeb || (complaint.person !== null && TOLD_TO_RESIDENT.includes(to))
   return (
     <ActionForm
       path={`/complaints/${complaint.id}/transitions`}
@@ -109,7 +115,7 @@ export function MoveForm(props: { complaint: ComplaintDetail; to: State; onDone:
       </Text>
       {to === 'waiting' && <Text size="sm">{t('complaints.actions.waitingHint')}</Text>}
       <NoteField required={NOTE_REQUIRED.includes(to)} value={note} onChange={setNote} />
-      {told && <MessageField value={message} onChange={setMessage} />}
+      {told && <MessageField fromWeb={fromWeb} value={message} onChange={setMessage} />}
     </ActionForm>
   )
 }
@@ -170,14 +176,20 @@ export function EditForm(props: {
   const { complaint } = props
   const offered = props.types.filter((type) => type.is_active || type.id === complaint.type.id)
   const [typeId, setTypeId] = useState(complaint.type.id)
-  const [zoneId, setZoneId] = useState(complaint.zone.id)
+  const [zoneId, setZoneId] = useState(complaint.zone?.id ?? '')
   const [address, setAddress] = useState(complaint.address)
   const [description, setDescription] = useState(complaint.description)
   const label = (key: string) => t(`complaints.form.${key}`)
 
   async function submit(event: FormEvent) {
     event.preventDefault()
-    const body = { type_id: typeId, zone_id: zoneId, address, description }
+    const body = {
+      type_id: typeId,
+      // One that came from the web may still have none.
+      ...(zoneId ? { zone_id: zoneId } : {}),
+      address,
+      description,
+    }
     const saved = await action.run(() => send('PATCH', `/complaints/${complaint.id}`, body))
     if (saved) props.onDone()
   }
@@ -197,7 +209,10 @@ export function EditForm(props: {
           label={label('zone')}
           value={zoneId}
           onChange={(event) => setZoneId(event.currentTarget.value)}
-          data={props.zones.map((zone) => ({ value: zone.id, label: zone.name }))}
+          data={[
+            ...(complaint.zone ? [] : [{ value: '', label: t('complaints.form.noZone') }]),
+            ...props.zones.map((zone) => ({ value: zone.id, label: zone.name })),
+          ]}
         />
         <TextInput
           label={label('address')}

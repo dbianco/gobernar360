@@ -1,674 +1,212 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`choosing which dashboards to show > hides a dashboard light, section and combined indicators, and shows them again > screen at the end 1`] = `
+exports[`counts the indicators that miss their target: [false,false] > screen at the end 1`] = `
 "Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Ocultar Ambiental]
-Ocultar Económico
-[Ocultar Económico]
+Noviembre 2026
 [Estado de los tableros]
-[Proyectos]
+[Gestión]
+Gestión
 Proyectos
 Sin estado
-[Ambiental]
-Ambiental
-Sin estado
-[Económico]
-Económico
-Sin estado
-[Indicadores combinados]
-Indicadores combinados
-Relacionan datos de dos tableros. Los ves porque tenés acceso a los dos.
-Trámites en línea por actor económico
-[Qué significa Trámites en línea por actor económico]
-[Ver la evolución de Trámites en línea por actor económico]
-1
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Trámites en línea por actor económico en los últimos 12 meses]
-Prestaciones sociales del año por proyecto activo
-[Qué significa Prestaciones sociales del año por proyecto activo]
-[Ver la evolución de Prestaciones sociales del año por proyecto activo]
-1
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Prestaciones sociales del año por proyecto activo en los últimos 12 meses]
-Proyectos
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año
-Ambiental
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año
-Económico
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año"
+3
+Proyectos finalizados
+[Proyectos finalizados en los últimos 12 meses]
+2 indicadores fuera de meta"
 `;
 
-exports[`choosing which dashboards to show > hides a dashboard light, section and combined indicators, and shows them again > screen at the start 1`] = `
+exports[`counts the indicators that miss their target: [false,false] > screen at the start 1`] = `
 "Resumen general
+Noviembre 2026
 [Cargando…]"
 `;
 
-exports[`choosing which dashboards to show > names the dashboard and what a click does on hover > screen at the end 1`] = `
+exports[`counts the indicators that miss their target: [true,false] > screen at the end 1`] = `
 "Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Ocultar Ambiental]
-Ocultar Económico
-[Ocultar Económico]
+Noviembre 2026
 [Estado de los tableros]
-[Proyectos]
+[Gestión]
+Gestión
 Proyectos
 Sin estado
-[Ambiental]
-Ambiental
-Sin estado
-[Económico]
-Económico
-Sin estado
-[Indicadores combinados]
-Indicadores combinados
-Relacionan datos de dos tableros. Los ves porque tenés acceso a los dos.
-Trámites en línea por actor económico
-[Qué significa Trámites en línea por actor económico]
-[Ver la evolución de Trámites en línea por actor económico]
-1
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Trámites en línea por actor económico en los últimos 12 meses]
-Prestaciones sociales del año por proyecto activo
-[Qué significa Prestaciones sociales del año por proyecto activo]
-[Ver la evolución de Prestaciones sociales del año por proyecto activo]
-1
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Prestaciones sociales del año por proyecto activo en los últimos 12 meses]
-Proyectos
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año
-Ambiental
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año
-Económico
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año"
+3
+Proyectos finalizados
+[Proyectos finalizados en los últimos 12 meses]
+1 indicador fuera de meta"
 `;
 
-exports[`choosing which dashboards to show > names the dashboard and what a click does on hover > screen at the start 1`] = `
+exports[`counts the indicators that miss their target: [true,false] > screen at the start 1`] = `
 "Resumen general
+Noviembre 2026
 [Cargando…]"
 `;
 
-exports[`choosing which dashboards to show > offers one icon per dashboard next to the title, all shown at first > screen at the end 1`] = `
+exports[`counts the indicators that miss their target: [true,true] > screen at the end 1`] = `
 "Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Ocultar Ambiental]
-[Ocultar Económico]
+Noviembre 2026
 [Estado de los tableros]
-[Proyectos]
+[Gestión]
+Gestión
 Proyectos
 Sin estado
-[Ambiental]
-Ambiental
-Sin estado
-[Económico]
-Económico
-Sin estado
-[Indicadores combinados]
-Indicadores combinados
-Relacionan datos de dos tableros. Los ves porque tenés acceso a los dos.
-Trámites en línea por actor económico
-[Qué significa Trámites en línea por actor económico]
-[Ver la evolución de Trámites en línea por actor económico]
-1
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Trámites en línea por actor económico en los últimos 12 meses]
-Prestaciones sociales del año por proyecto activo
-[Qué significa Prestaciones sociales del año por proyecto activo]
-[Ver la evolución de Prestaciones sociales del año por proyecto activo]
-1
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Prestaciones sociales del año por proyecto activo en los últimos 12 meses]
-Proyectos
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año
-Ambiental
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año
-Económico
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año"
+3
+Proyectos finalizados
+[Proyectos finalizados en los últimos 12 meses]
+Todas las metas al día"
 `;
 
-exports[`choosing which dashboards to show > offers one icon per dashboard next to the title, all shown at first > screen at the start 1`] = `
+exports[`counts the indicators that miss their target: [true,true] > screen at the start 1`] = `
 "Resumen general
-[Cargando…]"
-`;
-
-exports[`choosing which dashboards to show > says so when every dashboard is hidden > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Mostrar Proyectos]
-[Mostrar Ambiental]
-Mostrar Económico
-[Mostrar Económico]
-Elegí al menos un tablero para ver su resumen."
-`;
-
-exports[`choosing which dashboards to show > says so when every dashboard is hidden > screen at the start 1`] = `
-"Resumen general
-[Cargando…]"
-`;
-
-exports[`choosing which dashboards to show > shows every dashboard again the next time the page is opened > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Ocultar Ambiental]
-[Ocultar Económico]
-[Estado de los tableros]
-[Proyectos]
-Proyectos
-Sin estado
-[Ambiental]
-Ambiental
-Sin estado
-[Económico]
-Económico
-Sin estado
-[Indicadores combinados]
-Indicadores combinados
-Relacionan datos de dos tableros. Los ves porque tenés acceso a los dos.
-Trámites en línea por actor económico
-[Qué significa Trámites en línea por actor económico]
-[Ver la evolución de Trámites en línea por actor económico]
-1
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Trámites en línea por actor económico en los últimos 12 meses]
-Prestaciones sociales del año por proyecto activo
-[Qué significa Prestaciones sociales del año por proyecto activo]
-[Ver la evolución de Prestaciones sociales del año por proyecto activo]
-1
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Prestaciones sociales del año por proyecto activo en los últimos 12 meses]
-Proyectos
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año
-Ambiental
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año
-Económico
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año"
-`;
-
-exports[`choosing which dashboards to show > shows every dashboard again the next time the page is opened > screen at the start 1`] = `
-"Resumen general
-[Cargando…]"
-`;
-
-exports[`collapses and expands a section from its heading > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Estado de los tableros]
-[Proyectos]
-Proyectos
-Sin estado
-Proyectos
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año"
-`;
-
-exports[`collapses and expands a section from its heading > screen at the start 1`] = `
-"Resumen general
-[Cargando…]"
-`;
-
-exports[`ignores a stored list of collapsed sections that makes no sense > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Estado de los tableros]
-[Proyectos]
-Proyectos
-Sin estado
-Proyectos
-Abrir tablero
-Este tablero todavía no tiene datos cargados."
-`;
-
-exports[`ignores a stored list of collapsed sections that makes no sense > screen at the start 1`] = `
-"Resumen general
-[Cargando…]"
-`;
-
-exports[`keeps only the names in a stored list of collapsed sections > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Estado de los tableros]
-[Proyectos]
-Proyectos
-Sin estado
-Proyectos
-Abrir tablero"
-`;
-
-exports[`keeps only the names in a stored list of collapsed sections > screen at the start 1`] = `
-"Resumen general
+Noviembre 2026
 [Cargando…]"
 `;
 
 exports[`leaves out a dashboard this version does not know > screen at the end 1`] = `
 "Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
+Noviembre 2026
 [Estado de los tableros]
-[Proyectos]
+[Gestión]
+Gestión
 Proyectos
 Sin estado
-Proyectos
-Abrir tablero
 Este tablero todavía no tiene datos cargados."
 `;
 
 exports[`leaves out a dashboard this version does not know > screen at the start 1`] = `
 "Resumen general
+Noviembre 2026
 [Cargando…]"
 `;
 
-exports[`leaves the combined indicators out when the member sees none > screen at the end 1`] = `
+exports[`says nothing of targets when a dashboard has none > screen at the end 1`] = `
 "Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
+Noviembre 2026
 [Estado de los tableros]
-[Proyectos]
+[Gestión]
+Gestión
 Proyectos
 Sin estado
-Proyectos
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
 7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año"
-`;
-
-exports[`leaves the combined indicators out when the member sees none > screen at the start 1`] = `
-"Resumen general
-[Cargando…]"
-`;
-
-exports[`puts the lights before the indicator sections > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Estado de los tableros]
-[Proyectos]
-Proyectos
-Sin estado
-Proyectos
-Abrir tablero
 Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año"
+[Proyectos activos en los últimos 12 meses]"
 `;
 
-exports[`puts the lights before the indicator sections > screen at the start 1`] = `
+exports[`says nothing of targets when a dashboard has none > screen at the start 1`] = `
 "Resumen general
-[Cargando…]"
-`;
-
-exports[`remembers which sections were collapsed > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Ocultar Ambiental]
-[Estado de los tableros]
-[Proyectos]
-Proyectos
-Sin estado
-[Ambiental]
-Ambiental
-Sin estado
-Proyectos
-Abrir tablero
-Este tablero todavía no tiene datos cargados.
-Ambiental
-Abrir tablero"
-`;
-
-exports[`remembers which sections were collapsed > screen at the start 1`] = `
-"Resumen general
-[Cargando…]"
-`;
-
-exports[`renders indicators returned by the overview endpoint > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Estado de los tableros]
-[Proyectos]
-Proyectos
-Sin estado
-Proyectos
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año
-Avance promedio
-[Qué significa Avance promedio]
-[Ver la evolución de Avance promedio]
-42 %
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Avance promedio en los últimos 12 meses]
-Sin meta para este año
-Presupuesto ejecutado
-[Qué significa Presupuesto ejecutado]
-[Ver la evolución de Presupuesto ejecutado]
-25,6 %
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Presupuesto ejecutado en los últimos 12 meses]
-Sin meta para este año
-Hitos en alerta
-[Qué significa Hitos en alerta]
-[Ver la evolución de Hitos en alerta]
-—
-Sin dato del mes anterior
-Sin dato de un año atrás
-Sin meta para este año"
-`;
-
-exports[`renders indicators returned by the overview endpoint > screen at the start 1`] = `
-"Resumen general
-[Cargando…]"
-`;
-
-exports[`renders the environment indicators with their own labels > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Ambiental]
-[Estado de los tableros]
-[Ambiental]
-Ambiental
-Sin estado
-Ambiental
-Abrir tablero
-Variables ambientales
-[Qué significa Variables ambientales]
-[Ver la evolución de Variables ambientales]
-12
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Variables ambientales en los últimos 12 meses]
-Sin meta para este año
-Cargas del año realizadas
-[Qué significa Cargas del año realizadas]
-[Ver la evolución de Cargas del año realizadas]
-24 %
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Cargas del año realizadas en los últimos 12 meses]
-Sin meta para este año
-Metas ambientales cumplidas
-[Qué significa Metas ambientales cumplidas]
-[Ver la evolución de Metas ambientales cumplidas]
-3
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Metas ambientales cumplidas en los últimos 12 meses]
-Sin meta para este año
-Metas ambientales no cumplidas
-[Qué significa Metas ambientales no cumplidas]
-[Ver la evolución de Metas ambientales no cumplidas]
-1
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Metas ambientales no cumplidas en los últimos 12 meses]
-Sin meta para este año"
-`;
-
-exports[`renders the environment indicators with their own labels > screen at the start 1`] = `
-"Resumen general
-[Cargando…]"
-`;
-
-exports[`says so when a dashboard has no data yet > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Estado de los tableros]
-[Proyectos]
-Proyectos
-Sin estado
-Proyectos
-Abrir tablero
-Este tablero todavía no tiene datos cargados."
-`;
-
-exports[`says so when a dashboard has no data yet > screen at the start 1`] = `
-"Resumen general
-[Cargando…]"
-`;
-
-exports[`says so when a dashboard has no light yet > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Estado de los tableros]
-[Proyectos]
-Proyectos
-Sin estado
-Proyectos
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año"
-`;
-
-exports[`says so when a dashboard has no light yet > screen at the start 1`] = `
-"Resumen general
+Noviembre 2026
 [Cargando…]"
 `;
 
 exports[`says why the overview cannot be loaded > screen at the end 1`] = `
 "Resumen general
+Noviembre 2026
 Ocurrió un error. Intentá de nuevo."
 `;
 
 exports[`says why the overview cannot be loaded > screen at the start 1`] = `
 "Resumen general
+Noviembre 2026
 [Cargando…]"
 `;
 
 exports[`shows an empty state when the user has no dashboards > screen at the end 1`] = `
 "Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
 
 exports[`shows an empty state when the user has no dashboards > screen at the start 1`] = `
 "Resumen general
+Noviembre 2026
 [Cargando…]"
 `;
 
-exports[`shows each dashboard's latest light with its month and state, and the earlier ones > screen at the end 1`] = `
+exports[`shows each dashboard in the group of the menu it is in, in the order of the menu > screen at the end 1`] = `
 "Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
+Noviembre 2026
 [Estado de los tableros]
-[Proyectos]
+[Gestión]
+Gestión
 Proyectos
-Crítico
-Enero 2025
-[Octubre: En orden]
-Oct
-[Diciembre: Con atención]
-Dic
-Proyectos
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año"
-`;
-
-exports[`shows each dashboard's latest light with its month and state, and the earlier ones > screen at the start 1`] = `
-"Resumen general
-[Cargando…]"
-`;
-
-exports[`shows earlier lights in browsers without Array.prototype.toReversed > screen at the end 1`] = `
-"Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
-[Estado de los tableros]
-[Proyectos]
-Proyectos
-Crítico
-Febrero 2025
-[Enero: En orden]
-Ene
-Proyectos
-Abrir tablero
+Sin estado
+Este tablero todavía no tiene datos cargados.
+[Hacienda]
+Hacienda
+Presupuesto
+Sin estado
+Este tablero todavía no tiene datos cargados.
+[Territorio]
+Territorio
+Ambiental
+Sin estado
+Este tablero todavía no tiene datos cargados.
+Económico
+Sin estado
 Este tablero todavía no tiene datos cargados."
 `;
 
-exports[`shows earlier lights in browsers without Array.prototype.toReversed > screen at the start 1`] = `
+exports[`shows each dashboard in the group of the menu it is in, in the order of the menu > screen at the start 1`] = `
 "Resumen general
+Noviembre 2026
 [Cargando…]"
 `;
 
-exports[`shows the indicators that combine dashboards after the lights > screen at the end 1`] = `
+exports[`shows the latest light, and its month when it is not this month's > screen at the end 1`] = `
 "Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
+Noviembre 2026
 [Estado de los tableros]
-[Proyectos]
+[Gestión]
+Gestión
+Proyectos
+Crítico
+Este tablero todavía no tiene datos cargados.
+[Hacienda]
+Hacienda
+Presupuesto
+Sin estado
+Este tablero todavía no tiene datos cargados.
+[Territorio]
+Territorio
+Ambiental
+Con atención en septiembre de 2026
+Este tablero todavía no tiene datos cargados.
+Económico
+En orden en noviembre de 2025
+Este tablero todavía no tiene datos cargados."
+`;
+
+exports[`shows the latest light, and its month when it is not this month's > screen at the start 1`] = `
+"Resumen general
+Noviembre 2026
+[Cargando…]"
+`;
+
+exports[`the indicators that combine dashboards > are left out when the member sees none > screen at the end 1`] = `
+"Resumen general
+Noviembre 2026
+[Estado de los tableros]
+[Gestión]
+Gestión
 Proyectos
 Sin estado
+Este tablero todavía no tiene datos cargados."
+`;
+
+exports[`the indicators that combine dashboards > are left out when the member sees none > screen at the start 1`] = `
+"Resumen general
+Noviembre 2026
+[Cargando…]"
+`;
+
+exports[`the indicators that combine dashboards > come after the dashboards, without targets and saying what they measure > screen at the end 1`] = `
+"Resumen general
+Noviembre 2026
+[Estado de los tableros]
+[Gestión]
+Gestión
+Proyectos
+Sin estado
+Este tablero todavía no tiene datos cargados.
 [Indicadores combinados]
 Indicadores combinados
 Relacionan datos de dos tableros. Los ves porque tenés acceso a los dos.
@@ -678,37 +216,121 @@ Trámites en línea por actor económico
 0,5
 Sin dato del mes anterior
 Sin dato de un año atrás
-[Trámites en línea por actor económico en los últimos 12 meses]
-Proyectos
-Abrir tablero
-Proyectos activos
-[Qué significa Proyectos activos]
-[Ver la evolución de Proyectos activos]
-7
-Sin dato del mes anterior
-Sin dato de un año atrás
-[Proyectos activos en los últimos 12 meses]
-Sin meta para este año"
+[Trámites en línea por actor económico en los últimos 12 meses]"
 `;
 
-exports[`shows the indicators that combine dashboards after the lights > screen at the start 1`] = `
+exports[`the indicators that combine dashboards > come after the dashboards, without targets and saying what they measure > screen at the start 1`] = `
 "Resumen general
+Noviembre 2026
 [Cargando…]"
 `;
 
-exports[`still works when the browser refuses to store which sections were collapsed > screen at the end 1`] = `
+exports[`the main number of a dashboard > is missing while there is no data, and it says so > screen at the end 1`] = `
 "Resumen general
-[Tableros que se muestran]
-[Ocultar Proyectos]
+Noviembre 2026
 [Estado de los tableros]
-[Proyectos]
+[Gestión]
+Gestión
 Proyectos
 Sin estado
-Proyectos
-Abrir tablero"
+Este tablero todavía no tiene datos cargados."
 `;
 
-exports[`still works when the browser refuses to store which sections were collapsed > screen at the start 1`] = `
+exports[`the main number of a dashboard > is missing while there is no data, and it says so > screen at the start 1`] = `
 "Resumen general
+Noviembre 2026
+[Cargando…]"
+`;
+
+exports[`the main number of a dashboard > is the first one with a value when the chosen one has none > screen at the end 1`] = `
+"Resumen general
+Noviembre 2026
+[Estado de los tableros]
+[Gestión]
+Gestión
+Proyectos
+Sin estado
+7
+Proyectos activos
+[Proyectos activos en los últimos 12 meses]"
+`;
+
+exports[`the main number of a dashboard > is the first one with a value when the chosen one has none > screen at the start 1`] = `
+"Resumen general
+Noviembre 2026
+[Cargando…]"
+`;
+
+exports[`the main number of a dashboard > is the one chosen for it, in its unit > screen at the end 1`] = `
+"Resumen general
+Noviembre 2026
+[Estado de los tableros]
+[Gestión]
+Gestión
+Proyectos
+Sin estado
+42 %
+Avance promedio
+[Avance promedio en los últimos 12 meses]
+[Hacienda]
+Hacienda
+Compras
+Sin estado
+$ 134,2 M
+Adjudicado en el año
+[Adjudicado en el año en los últimos 12 meses]"
+`;
+
+exports[`the main number of a dashboard > is the one chosen for it, in its unit > screen at the start 1`] = `
+"Resumen general
+Noviembre 2026
+[Cargando…]"
+`;
+
+exports[`what the member owes and is late > goes first, and opens it > screen at the end 1`] = `
+"Resumen general
+Noviembre 2026
+[Tus compromisos vencidos]
+Compromiso c-1
+Es un compromiso tuyo y venció el 07/11/2026.
+Ver compromiso
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`what the member owes and is late > goes first, and opens it > screen at the start 1`] = `
+"Resumen general
+Noviembre 2026
+[Cargando…]"
+`;
+
+exports[`what the member owes and is late > is not there when nothing is late > screen at the end 1`] = `
+"Resumen general
+Noviembre 2026
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`what the member owes and is late > is not there when nothing is late > screen at the start 1`] = `
+"Resumen general
+Noviembre 2026
+[Cargando…]"
+`;
+
+exports[`what the member owes and is late > shows the oldest and says how many more there are, and opens the list > screen at the end 1`] = `
+"Resumen general
+Noviembre 2026
+[Tus compromisos vencidos]
+Compromiso c-2
+Es un compromiso tuyo y venció el 07/10/2026.
+Tenés 2 más vencidos.
+Ver compromisos
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`what the member owes and is late > shows the oldest and says how many more there are, and opens the list > screen at the start 1`] = `
+"Resumen general
+Noviembre 2026
 [Cargando…]"
 `;

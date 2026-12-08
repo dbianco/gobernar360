@@ -16,6 +16,7 @@ from gobernar360.dashboards.complaints.summary import (
     load_cases,
     received_in,
     resolution_of,
+    zone_name,
 )
 from gobernar360.platform.clock import Today
 from gobernar360.platform.csv_export import csv_response, safe_text
@@ -30,6 +31,7 @@ CASE_COLUMNS = (
     "zone",
     "address",
     "state",
+    "origin",
     "complainant",
     "target_business_days",
     "business_days_used",
@@ -80,9 +82,10 @@ def export_complaints(ctx: Viewer, today: Today, window: PeriodParams) -> Respon
                 case.received_on.isoformat(),
                 safe_text(complaint.type.name),
                 safe_text(complaint.area.name),
-                safe_text(complaint.zone.name),
+                safe_text(zone_name(complaint)),
                 safe_text(complaint.address),
                 complaint.state,
+                complaint.origin,
                 safe_text(person.full_name if person else ""),
                 reading.target_days,
                 reading.used_days,

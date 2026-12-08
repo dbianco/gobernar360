@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../../platform/authContext'
+import { ImportsPage } from '../../platform/imports/ImportsPage'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { hasLevel } from '../../platform/access'
 import { BASE_PATH, KEY } from './api'
@@ -35,6 +36,9 @@ export default function ProceduresRoutes() {
               {t(`procedures.tabs.${key}`)}
             </Tabs.Tab>
           ))}
+          {hasLevel(me, 'procedures', 'editor') && (
+            <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
+          )}
           {hasLevel(me, KEY, 'admin') && (
             <Tabs.Tab value="parameters">{t('procedures.tabs.parameters')}</Tabs.Tab>
           )}
@@ -46,6 +50,14 @@ export default function ProceduresRoutes() {
         <Route path="procedures/:id" element={<ProcedureDetailPage />} />
         <Route path="requirements" element={<RequirementsPage />} />
         <Route path="opportunities" element={<OpportunitiesPage />} />
+        <Route
+          path="load"
+          element={
+            <RequireDashboard dashboardKey="procedures" min="editor">
+              <ImportsPage dashboardKey="procedures" refresh={['procedures', 'overview', 'imports']} />
+            </RequireDashboard>
+          }
+        />
         <Route
           path="parameters"
           element={

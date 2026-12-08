@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { configureNoetinger, emailsTo, login, logout, openUsers, passwordLink, sidebar, theEmailTo } from './helpers.ts'
+import { accountMenu, configureNoetinger, emailsTo, login, logout, openUsers, passwordLink, sidebar, theEmailTo } from './helpers.ts'
 
 // Email goes through the real outbox, `gobernar360 send-email` and the mail catcher.
 
@@ -95,8 +95,8 @@ test('single sign-on signs in a demo user through the local identity provider', 
   await page.getByLabel('Contraseña').fill('gobernar360-demo')
   await page.getByRole('button', { name: 'Ingresar' }).click()
 
-  await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible()
-  await expect(page.getByRole('banner').getByText('Noetinger')).toBeVisible()
+  await expect(accountMenu(page)).toBeVisible()
+  await expect(sidebar(page).getByText('Noetinger')).toBeVisible()
   await logout(page)
 })
 

@@ -99,6 +99,8 @@ export function GeoMap(props: {
   background?: ChosenBackground
   /** Shown over a corner of the map. */
   card?: ReactNode
+  /** What to say when the background does not load, for whoever sees nothing else on the map. */
+  failure?: string
   children?: ReactNode
 }) {
   const { t } = useTranslation()
@@ -166,7 +168,8 @@ export function GeoMap(props: {
       </div>
       {!loaded && (
         <Text size="xs" c="dimmed" role="status">
-          {t(background?.key === SATELLITE ? 'geo.map.noSatellite' : 'geo.map.noBackground')}
+          {props.failure ??
+            t(background?.key === SATELLITE ? 'geo.map.noSatellite' : 'geo.map.noBackground')}
         </Text>
       )}
       {layers.length > 0 && (

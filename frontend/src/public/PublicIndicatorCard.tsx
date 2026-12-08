@@ -7,11 +7,10 @@ import {
   indicatorLabelKey,
   trendOf,
 } from '../platform/indicators/format'
+import { TREND_COLOR } from '../platform/indicators/iconStyle'
 import { IndicatorInfo } from '../platform/indicators/IndicatorInfo'
 import { Sparkline } from '../platform/indicators/Sparkline'
 import type { PublicIndicator } from './types'
-
-const TREND_COLOR = { better: 'teal.8', worse: 'red.8', same: 'dimmed', neutral: 'dimmed' }
 
 /** A published indicator: small counts read "fewer than N", never the number. */
 export function PublicIndicatorCard({ indicator }: { indicator: PublicIndicator }) {
@@ -31,12 +30,14 @@ export function PublicIndicatorCard({ indicator }: { indicator: PublicIndicator 
           </Text>
           <IndicatorInfo indicatorKey={indicator.key} label={label} />
         </Group>
-        <Text fz={28} fw={700} lh={1.2}>
+        <Text fz="2.25rem" fw={600} lh={1.15}>
           {shown(indicator.value, indicator.value_below)}
         </Text>
         {change !== null && (
           <Text size="xs" c={TREND_COLOR[trend]}>
-            {t('indicators.vsPreviousMonth', { change: formatChange(change, indicator.unit) })}
+            {change === 0
+              ? t('indicators.samePreviousMonth')
+              : t('indicators.vsPreviousMonth', { change: formatChange(change, indicator.unit) })}
           </Text>
         )}
         <Sparkline

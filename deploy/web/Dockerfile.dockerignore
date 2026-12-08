@@ -1,0 +1,10 @@
+*
+!deploy/web/Caddyfile
+!frontend
+frontend/node_modules
+frontend/dist
+frontend/coverage
+frontend/test-results
+frontend/reports
+frontend/e2e
+frontend/e2e-stack

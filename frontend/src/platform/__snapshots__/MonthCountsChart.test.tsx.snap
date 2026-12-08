@@ -1,0 +1,112 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`draws a year after the one it is compared with, and says which is which > screen at the end 1`] = `
+"[Siniestros por mes]
+Siniestros por mes
+Ver como tabla
+Febrero
+2025
+:
+900
+2026
+:
+1.200
+[2025 legend icon]
+2025
+[2026 legend icon]
+2026
+Ene
+Feb
+Mar
+Abr
+May
+Jun
+Jul
+Ago
+Sep
+Oct
+Nov
+Dic
+0
+300
+600
+900
+1.200
+0"
+`;
+
+exports[`draws a year after the one it is compared with, and says which is which > screen at the start 1`] = `
+"[Siniestros por mes]
+Siniestros por mes
+Ver como tabla
+[2025 legend icon]
+2025
+[2026 legend icon]
+2026
+Ene
+Feb
+Mar
+Abr
+May
+Jun
+Jul
+Ago
+Sep
+Oct
+Nov
+Dic
+0
+300
+600
+900
+1.200
+0"
+`;
+
+exports[`one alone is named by the title > screen at the end 1`] = `
+"2
+[Multas por mes]
+Multas por mes
+Ver como tabla
+Ene
+Feb
+Mar
+Abr
+May
+Jun
+Jul
+Ago
+Sep
+Oct
+Nov
+Dic
+0
+2
+4
+6
+8"
+`;
+
+exports[`one alone is named by the title > screen at the start 1`] = `
+"2
+[Multas por mes]
+Multas por mes
+Ver como tabla
+Ene
+Feb
+Mar
+Abr
+May
+Jun
+Jul
+Ago
+Sep
+Oct
+Nov
+Dic
+0
+2
+4
+6
+8"
+`;

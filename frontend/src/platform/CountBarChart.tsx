@@ -80,7 +80,7 @@ export function CountBarChart({
             <Bar
               dataKey="count"
               name={valueLabel}
-              fill="var(--mantine-primary-color-filled)"
+              fill="var(--g360-series)"
               radius={[0, 4, 4, 0]}
               barSize={18}
               isAnimationActive={false}

@@ -17,6 +17,7 @@ from sqlalchemy import (
     Integer,
     LargeBinary,
     Numeric,
+    SmallInteger,
     String,
     Text,
     UniqueConstraint,
@@ -29,13 +30,22 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from gobernar360.core.db import AuditMixin, Base, TenantMixin, created_at_column, uuid_pk
+from gobernar360.core.db import (
+    AuditMixin,
+    Base,
+    TenantMixin,
+    created_at_column,
+    not_exported,
+    uuid_pk,
+)
 
 MUNICIPALITY_KINDS = ("municipality", "commune")
 GRANT_LEVELS = ("viewer", "editor", "admin")
 AUDIT_ACTIONS = ("create", "update", "delete")
 TOKEN_PURPOSES = ("invitation", "password_reset")
-AUTH_METHODS = ("password", "sso")
+# Why somebody goes to CiDi: to work here, to link it to their account, or as a resident.
+STAFF, LINK, RESIDENT = CIDI_PURPOSES = ("staff", "link", "resident")
+AUTH_METHODS = ("password", "sso", "cidi")
 OUTBOX_STATUSES = ("pending", "sent", "failed")
 STATUS_COLORS = ("green", "yellow", "red")
 # A report version is a draft until closed; reopening a closed one supersedes it.
@@ -84,6 +94,10 @@ class User(Base):
     phone: Mapped[str] = mapped_column(String(50), nullable=False, default="", server_default="")
     # None until the person chooses one through their invitation link.
     password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # The CiDi account they linked to this one, as a fingerprint of its CUIL
+    # (`core.secrets.fingerprint`): enough to know it again, and not to know whose it is.
+    cidi_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True, unique=True)
+    cidi_linked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     is_platform_operator: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=false()
     )
@@ -95,7 +109,10 @@ class User(Base):
 
 class Session(Base):
     __tablename__ = "sessions"
-    __table_args__ = (CheckConstraint(_in("auth_method", AUTH_METHODS), name="auth_method_valid"),)
+    __table_args__ = (
+        CheckConstraint(_in("auth_method", AUTH_METHODS), name="auth_method_valid"),
+        CheckConstraint("(auth_method = 'cidi') = (cidi_level IS NOT NULL)", name="cidi_has_level"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     # Only the SHA-256 of the cookie token is stored.
@@ -111,6 +128,8 @@ class Session(Base):
     auth_method: Mapped[str] = mapped_column(
         String(20), nullable=False, default="password", server_default="password"
     )
+    # What CiDi said of whoever signed in with it (`cidi.ports.LEVELS`).
+    cidi_level: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
     created_at: Mapped[datetime] = created_at_column()
 
 
@@ -263,6 +282,25 @@ class PasswordResetRequest(Base):
     created_at: Mapped[datetime] = created_at_column()
 
 
+class LoginFailure(Base):
+    """A sign-in that was refused, kept for a while to limit how many can be tried.
+
+    Recorded for unknown addresses too, so the limit does not reveal which exist. The email and
+    the network address are only kept as hashes.
+    """
+
+    __tablename__ = "login_failures"
+    __table_args__ = (
+        Index("ix_login_failures_email", "email_hash", "created_at"),
+        Index("ix_login_failures_address", "address_hash", "created_at"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    email_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    address_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = created_at_column()
+
+
 class EmailOutbox(Base):
     """An email waiting to be delivered, written in the transaction that caused it."""
 
@@ -329,6 +367,37 @@ class SsoLogin(Base):
     created_at: Mapped[datetime] = created_at_column()
 
 
+class CidiAttempt(Base):
+    """Somebody who left for CiDi, until they come back. Once, and in the same browser."""
+
+    __tablename__ = "cidi_attempts"
+    __table_args__ = (
+        CheckConstraint(_in("purpose", CIDI_PURPOSES), name="purpose_valid"),
+        CheckConstraint("(purpose = 'link') = (user_id IS NOT NULL)", name="link_has_user"),
+        CheckConstraint(
+            "(purpose = 'resident') = (municipality_id IS NOT NULL)",
+            name="resident_has_municipality",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    # SHA-256 of the `state` sent with them; the browser holds the value in a cookie.
+    state_hash: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    purpose: Mapped[str] = mapped_column(String(10), nullable=False)
+    # The account to link.
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True
+    )
+    # Where a resident signs in. It comes from the page's address, never from CiDi.
+    municipality_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("municipalities.id", ondelete="CASCADE"), nullable=True, index=True
+    )
+    # The part of the public page a resident goes back to, from a list of ours.
+    back_to: Mapped[str] = mapped_column(String(20), nullable=False, default="", server_default="")
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    created_at: Mapped[datetime] = created_at_column()
+
+
 # Counts per zone of sensitive records (Social households) are shown to those who may not see
 # the records one by one only from this many up. It cannot be turned off: a count of one
 # points at a family.
@@ -371,7 +440,23 @@ class MunicipalitySettings(Base):
     notification_emails: Mapped[list[str]] = mapped_column(
         ARRAY(String(320)), nullable=False, default=list, server_default="{}"
     )
+    # Who receives the weekly digest. Empty: nobody.
+    digest_emails: Mapped[list[str]] = mapped_column(
+        ARRAY(String(320)), nullable=False, default=list, server_default="{}"
+    )
     sso_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=false()
+    )
+    # Whether the municipality uses CiDi at all. Off, what it chose below and how residents are told
+    # things are kept and mean nothing.
+    cidi_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=false()
+    )
+    # Whether members, and residents from the public page, may sign in with their CiDi account.
+    cidi_staff_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=false()
+    )
+    cidi_residents_enabled: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=false()
     )
     small_zone_threshold: Mapped[int] = mapped_column(
@@ -579,6 +664,7 @@ def _site_fk() -> Mapped[uuid.UUID]:
 
 class PublicSite(Base):
     __tablename__ = "public_sites"
+    __table_args__ = not_exported("publication.refresh_site writes it again")
 
     municipality_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("municipalities.id", ondelete="CASCADE"), primary_key=True
@@ -592,7 +678,10 @@ class PublicSite(Base):
 
 class PublicDashboard(Base):
     __tablename__ = "public_dashboards"
-    __table_args__ = (UniqueConstraint("municipality_id", "dashboard_key"),)
+    __table_args__ = (
+        UniqueConstraint("municipality_id", "dashboard_key"),
+        not_exported("publication.refresh_site writes it again"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     municipality_id: Mapped[uuid.UUID] = _site_fk()
@@ -605,7 +694,10 @@ class PublicDashboard(Base):
 
 class PublicIndicator(Base):
     __tablename__ = "public_indicators"
-    __table_args__ = (UniqueConstraint("municipality_id", "indicator_key"),)
+    __table_args__ = (
+        UniqueConstraint("municipality_id", "indicator_key"),
+        not_exported("publication.refresh_site writes it again"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     municipality_id: Mapped[uuid.UUID] = _site_fk()
@@ -620,7 +712,10 @@ class PublicContentCopy(Base):
     """What a dashboard shows besides lights and indicators, e.g. the budget."""
 
     __tablename__ = "public_contents"
-    __table_args__ = (UniqueConstraint("municipality_id", "dashboard_key"),)
+    __table_args__ = (
+        UniqueConstraint("municipality_id", "dashboard_key"),
+        not_exported("publication.refresh_site writes it again"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     municipality_id: Mapped[uuid.UUID] = _site_fk()
@@ -633,7 +728,10 @@ class PublicDatasetCopy(Base):
     """A file of open data a dashboard offers, for anyone to download."""
 
     __tablename__ = "public_datasets"
-    __table_args__ = (UniqueConstraint("municipality_id", "key"),)
+    __table_args__ = (
+        UniqueConstraint("municipality_id", "key"),
+        not_exported("publication.refresh_site writes it again"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     municipality_id: Mapped[uuid.UUID] = _site_fk()
@@ -647,7 +745,10 @@ class PublicDatasetCopy(Base):
 
 class PublicReport(Base):
     __tablename__ = "public_reports"
-    __table_args__ = (UniqueConstraint("municipality_id", "year", "month"),)
+    __table_args__ = (
+        UniqueConstraint("municipality_id", "year", "month"),
+        not_exported("publication.refresh_site writes it again"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     municipality_id: Mapped[uuid.UUID] = _site_fk()

@@ -121,51 +121,10 @@ function Form({ settings }: { settings: NoticeSettings }) {
   return (
     <form onSubmit={(event) => void submit(event)}>
       <Stack>
-        <Title order={3}>{label('title')}</Title>
-        <Text size="sm">{label('intro')}</Text>
+        <Title order={3}>{label('connection')}</Title>
         {saved && <Alert color="green">{t('settings.saved')}</Alert>}
         {error && <Alert color="red">{error}</Alert>}
         {!settings.cidi_available && <Alert color="yellow">{label('unavailable')}</Alert>}
-        <NativeSelect
-          label={label('channel')}
-          description={label('channelHint')}
-          value={fields.resident_notice_channel}
-          onChange={(event) =>
-            set(
-              'resident_notice_channel',
-              event.currentTarget.value as Fields['resident_notice_channel'],
-            )
-          }
-          error={
-            usesCidi &&
-            missing.length > 0 &&
-            label('missing', {
-              fields: missing.map((name) => label(`missingFields.${name}`)).join(', '),
-            })
-          }
-          data={NOTICE_CHANNELS.map((value) => ({
-            value,
-            label: label(`channels.${value}`),
-            // The one in use stays, so that the form says what it lacks.
-            disabled:
-              value !== 'email' && missing.length > 0 && value !== fields.resident_notice_channel,
-          }))}
-        />
-        {missing.length > 0 && !usesCidi && (
-          <Text size="sm" c="dimmed">
-            {label('missing', {
-              fields: missing.map((name) => label(`missingFields.${name}`)).join(', '),
-            })}
-          </Text>
-        )}
-        <TextInput
-          label={label('ordinance')}
-          description={label('ordinanceHint')}
-          maxLength={200}
-          {...text('cidi_ordinance')}
-        />
-
-        <Title order={4}>{label('connection')}</Title>
         <Text size="sm">
           {label('adhesionIntro')}{' '}
           <Anchor
@@ -285,6 +244,47 @@ function Form({ settings }: { settings: NoticeSettings }) {
             }}
           />
         </SimpleGrid>
+
+        <Title order={3}>{label('title')}</Title>
+        <Text size="sm">{label('intro')}</Text>
+        <NativeSelect
+          label={label('channel')}
+          description={label('channelHint')}
+          value={fields.resident_notice_channel}
+          onChange={(event) =>
+            set(
+              'resident_notice_channel',
+              event.currentTarget.value as Fields['resident_notice_channel'],
+            )
+          }
+          error={
+            usesCidi &&
+            missing.length > 0 &&
+            label('missing', {
+              fields: missing.map((name) => label(`missingFields.${name}`)).join(', '),
+            })
+          }
+          data={NOTICE_CHANNELS.map((value) => ({
+            value,
+            label: label(`channels.${value}`),
+            // The one in use stays, so that the form says what it lacks.
+            disabled:
+              value !== 'email' && missing.length > 0 && value !== fields.resident_notice_channel,
+          }))}
+        />
+        {missing.length > 0 && !usesCidi && (
+          <Text size="sm" c="dimmed">
+            {label('missing', {
+              fields: missing.map((name) => label(`missingFields.${name}`)).join(', '),
+            })}
+          </Text>
+        )}
+        <TextInput
+          label={label('ordinance')}
+          description={label('ordinanceHint')}
+          maxLength={200}
+          {...text('cidi_ordinance')}
+        />
         <Group justify="flex-end">
           <Button type="submit" loading={pending} disabled={invalid}>
             {label('save')}

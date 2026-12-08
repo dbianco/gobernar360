@@ -4,7 +4,7 @@ const sources = import.meta.glob('./**/*.tsx', { query: '?raw', import: 'default
 
 /** Headers that need no explanation: a month, a year, or the label of a row. */
 const ALLOWED = [
-  /<Table\.Th key=\{month\}>/,
+  /<Table\.Th key=\{month\}[ >]/,
   /<Table\.Th>\{year\}<\/Table\.Th>/,
   /<Table\.Th scope="row"/,
 ]

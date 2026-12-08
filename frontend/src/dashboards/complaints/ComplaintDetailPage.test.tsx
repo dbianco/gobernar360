@@ -448,3 +448,141 @@ it('opens its forms even when what they offer cannot be loaded', async () => {
   await user.click(screen.getByRole('button', { name: t('complaints.actions.edit') }))
   expect(await screen.findByRole('dialog')).toBeInTheDocument()
 })
+
+// Sent by a resident from the public page
+
+const FROM_WEB = makeDetail({
+  origin: 'web',
+  zone: null,
+  person: null,
+  contact: { name: 'Lucía', name_verified: false, email: 'lucia@example.test', phone: '' },
+  photos: ['ph-1', 'ph-2'],
+  timeline: [
+    { ...TIMELINE[0], user: null },
+    { ...TIMELINE[1], message: 'Pasamos mañana.' },
+  ],
+})
+
+it('says that a resident sent it from the web, and what they said of themselves', async () => {
+  renderDetail(FROM_WEB)
+
+  expect(await screen.findByText(t('complaints.web'))).toBeInTheDocument()
+  expect(screen.getByText(/Lucía · lucia@example\.test/)).toBeInTheDocument()
+  expect(screen.getByText(detail('contactHint'))).toBeInTheDocument()
+  expect(screen.getByText(detail('noZone'))).toBeInTheDocument()
+  const history = within(screen.getByRole('region', { name: detail('timeline') }))
+  expect(history.getByText(new RegExp(t('complaints.timeline.resident')))).toBeInTheDocument()
+  expect(
+    history.getByText(t('complaints.timeline.message', { message: 'Pasamos mañana.' })),
+  ).toBeInTheDocument()
+})
+
+it('says when the name is the one CiDi verified', async () => {
+  renderDetail({
+    ...FROM_WEB,
+    contact: { name: 'Ana Peralta', name_verified: true, email: '', phone: '' },
+  })
+
+  expect(await screen.findByText(detail('contactVerified'))).toBeInTheDocument()
+  expect(screen.queryByText(detail('contactHint'))).toBeNull()
+})
+
+it('says that nothing is known of who sent it', async () => {
+  renderDetail({ ...FROM_WEB, contact: null, photos: [] })
+  expect(await screen.findByText(detail('noContact'))).toBeInTheDocument()
+  expect(
+    screen.queryByRole('region', { name: t('complaints.photos.title') }),
+  ).not.toBeInTheDocument()
+})
+
+it('writes to them in any move, because they follow it with a code', async () => {
+  const moves = mockApi('post', `${URL}/transitions`, FROM_WEB, 201)
+  renderDetail(FROM_WEB)
+  const user = userEvent.setup()
+  await user.click(await screen.findByRole('button', { name: move('waiting') }))
+  const dialog = within(await screen.findByRole('dialog'))
+  expect(dialog.getByText(t('complaints.actions.messageWebHint'))).toBeInTheDocument()
+  await user.type(
+    dialog.getByRole('textbox', { name: t('complaints.actions.messageToResident') }),
+    '¿De qué lado?',
+  )
+  await user.click(dialog.getByRole('button', { name: move('waiting') }))
+
+  await waitFor(() => expect(moves).toHaveLength(1))
+  expect(moves[0].body).toEqual({
+    to_state: 'waiting',
+    note: '',
+    message_to_resident: '¿De qué lado?',
+  })
+})
+
+it('an employee says its zone, or corrects the rest without it', async () => {
+  const changes = mockApi('patch', URL, FROM_WEB)
+  renderDetail(FROM_WEB)
+  const user = userEvent.setup()
+  const save = async (zone?: string) => {
+    await user.click(await screen.findByRole('button', { name: t('complaints.actions.edit') }))
+    const dialog = within(await screen.findByRole('dialog'))
+    const field = dialog.getByLabelText(t('complaints.form.zone'))
+    expect(field).toHaveValue('')
+    if (zone) await user.selectOptions(field, zone)
+    await user.click(dialog.getByRole('button', { name: t('app.save') }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  }
+
+  await save()
+  await save(NORTH.id)
+
+  expect(changes[0].body).not.toHaveProperty('zone_id')
+  expect(changes[1].body).toMatchObject({ zone_id: NORTH.id })
+})
+
+const photos = () => screen.findByRole('region', { name: t('complaints.photos.title') })
+const openPhoto = (number: number) =>
+  t('complaints.photos.open', { name: t('complaints.photos.photo', { number }) })
+
+it('shows the photos, large when asked, and deletes one that should not be there', async () => {
+  const deleted = mockApi('delete', `${URL}/photos/ph-2`, null, 204)
+  renderDetail(FROM_WEB)
+  const user = userEvent.setup()
+  const panel = within(await photos())
+  expect(panel.getByRole('button', { name: openPhoto(1) })).toBeInTheDocument()
+
+  await user.click(panel.getByRole('button', { name: openPhoto(2) }))
+  const large = await screen.findByRole('img', { name: t('complaints.photos.photo', { number: 2 }) })
+  expect(large).toHaveAttribute('src', `/api${URL}/photos/ph-2`)
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(large).not.toBeInTheDocument())
+  await user.click(panel.getByRole('button', { name: openPhoto(2) }))
+  const again = await screen.findByRole('img', {
+    name: t('complaints.photos.photo', { number: 2 }),
+  })
+  const remove = () => screen.getByRole('button', { name: t('complaints.photos.remove') })
+  await user.click(remove())
+  await screen.findByText(t('complaints.photos.removeConfirm'))
+  await user.click(screen.getByRole('button', { name: t('app.cancel') }))
+  expect(deleted).toHaveLength(0)
+  await user.click(remove())
+  await screen.findByText(t('complaints.photos.removeConfirm'))
+  await user.click(screen.getByRole('button', { name: t('app.delete') }))
+
+  await waitFor(() => expect(deleted).toHaveLength(1))
+  await waitFor(() => expect(again).not.toBeInTheDocument())
+})
+
+it('a photo that could not be deleted stays open and says why', async () => {
+  mockApiError('delete', `${URL}/photos/ph-1`, 500, 'boom')
+  renderDetail(FROM_WEB)
+  const user = userEvent.setup()
+  await user.click(within(await photos()).getByRole('button', { name: openPhoto(1) }))
+  await user.click(await screen.findByRole('button', { name: t('complaints.photos.remove') }))
+  await user.click(await screen.findByRole('button', { name: t('app.delete') }))
+  expect(await screen.findByText(t('errors.generic'))).toBeInTheDocument()
+})
+
+it('whoever only reads sees the photos and deletes none', async () => {
+  renderDetail({ ...FROM_WEB, notices: null }, 'viewer')
+  await userEvent.click(within(await photos()).getByRole('button', { name: openPhoto(1) }))
+  await screen.findByRole('img', { name: t('complaints.photos.photo', { number: 1 }) })
+  expect(screen.queryByRole('button', { name: t('complaints.photos.remove') })).toBeNull()
+})

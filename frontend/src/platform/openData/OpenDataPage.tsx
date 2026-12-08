@@ -100,7 +100,7 @@ function Dataset(props: {
   return (
     <Paper withBorder p="md" data-dataset={dataset.key}>
       <Stack gap="xs">
-        <Group justify="space-between" align="flex-start" wrap="nowrap">
+        <Group justify="space-between" align="flex-start">
           <Stack gap={2}>
             <Group gap="xs">
               <Title order={4}>{dataset.title}</Title>

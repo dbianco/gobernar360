@@ -1,19 +1,24 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`clears the filters when the term changes > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
 Ayuda
 Proyectos
 Resumen
+Plan de gobierno
 Proyectos
 Mapa
 Indicadores
@@ -25,7 +30,6 @@ Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -114,22 +118,28 @@ Ver como tabla"
 exports[`clears the filters when the term changes > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`moves between the sections with the tabs > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
 Ayuda
 Proyectos
 Resumen
+Plan de gobierno
 Proyectos
 Mapa
 Indicadores
+Cargar archivos
 Parámetros
 [Cambiar gestión]
 Gestión 2019-2023
@@ -139,7 +149,6 @@ Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]

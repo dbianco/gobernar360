@@ -12,13 +12,13 @@ Opcional. Números, espacios y los signos + - ( ).
 Tu cuenta no tiene contraseña porque ingresás con el inicio de sesión único. Si querés tener una, salí y usá «¿Olvidaste tu contraseña?» en la pantalla de ingreso.
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
 `;
 
 exports[`asks an account without a password for none, and offers no way to set one here > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -41,13 +41,13 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
 `;
 
 exports[`asks for the current password before saving anything > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -71,13 +71,13 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
 `;
 
 exports[`changes the password along with the rest of the account > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -100,14 +100,14 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
-weekly_digest"
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+not_known_yet"
 `;
 
 exports[`names a kind of notification it has no words for by its key > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -131,13 +131,13 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
 `;
 
 exports[`rejects a new password shorter than ten characters without calling the server > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -161,13 +161,13 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
 `;
 
 exports[`rejects a phone with letters without calling the server > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -191,13 +191,13 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
 `;
 
 exports[`saves the name and phone with the current password, keeping the password > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -221,13 +221,13 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
 `;
 
 exports[`says so when the current password is wrong > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -250,7 +250,7 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 Falta el estado mensual
 Cuando termina un mes y un tablero que administrás no tiene su estado mensual.
 Hitos vencidos
@@ -260,7 +260,7 @@ Cuando un hito de un proyecto pasa su fecha sin completarse."
 exports[`says why a notification could not be changed, and lets the message be closed > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -284,13 +284,13 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
 `;
 
 exports[`says why the account could not be saved, and clears the passwords once it is > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -313,14 +313,14 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 Ocurrió un error. Intentá de nuevo."
 `;
 
 exports[`says why the notifications cannot be loaded > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -343,7 +343,7 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 Falta el estado mensual
 Cuando termina un mes y un tablero que administrás no tiene su estado mensual.
 Hitos vencidos
@@ -353,18 +353,22 @@ Cuando un hito de un proyecto pasa su fecha sin completarse."
 exports[`shows each kind of email notification and whether it is on > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
 exports[`shows the new name in the header once saved > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana María Gómez: cuenta y cierre de sesión]
 Ana María Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Ayuda
@@ -387,7 +391,7 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
 `;
 
 exports[`shows the new name in the header once saved > screen at the start 1`] = `"[Cargando…]"`;
@@ -411,13 +415,13 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo."
 `;
 
 exports[`starts from the user's own name and phone > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;
 
@@ -440,7 +444,7 @@ Para guardar cualquier cambio de tu cuenta.
 [Toggle password visibility]
 Guardar cambios
 Avisos por email
-Los avisos te llegan a ana@noetinger.test si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a ana@noetinger.test si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 Falta el estado mensual
 Cuando termina un mes y un tablero que administrás no tiene su estado mensual.
 Hitos vencidos
@@ -450,6 +454,6 @@ Cuando un hito de un proyecto pasa su fecha sin completarse."
 exports[`turns a kind of notification off > screen at the start 1`] = `
 "Mi cuenta
 Avisos por email
-Los avisos te llegan a si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
+Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.
 [Cargando…]"
 `;

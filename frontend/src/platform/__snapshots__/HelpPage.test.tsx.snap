@@ -5,26 +5,33 @@ exports[`adds the platform for the operator > screen at the end 1`] = `
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -37,11 +44,15 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email.
 Plataforma
 Para el operador de la plataforma
-El operador crea municipios, habilita los tableros de cada uno, suspende o reanuda un municipio y configura sus fuentes oficiales de geografía. No ve los datos de los tableros."
+El operador crea municipios, habilita los tableros de cada uno, suspende o reanuda un municipio y configura sus fuentes oficiales de geografía. No ve los datos de los tableros en la pantalla, pero la copia completa de un municipio los tiene todos: queda registrado quién la descargó.
+"Copia completa y eliminación", en la pantalla de cada municipio, descarga un archivo con todo lo que cargó. Para eliminar un municipio hay que suspenderlo, descargar la copia después de eso y escribir su nombre."
 `;
 
 exports[`adds the platform for the operator > screen at the start 1`] = `
@@ -49,26 +60,33 @@ exports[`adds the platform for the operator > screen at the start 1`] = `
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -81,7 +99,10 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -90,26 +111,33 @@ exports[`adds what only the administrators of a municipality do > screen at the 
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -122,16 +150,20 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email.
 Configuración
 Para administradores del municipio
 Está en el menú y se ordena en pestañas:
-Correos: a quién llegan los avisos, los textos de los correos que manda la plataforma y los avisos a vecinos. Los textos se pueden editar; las palabras entre llaves dobles las completa la plataforma.
-Acceso: si el municipio permite ingresar con el ingreso único con un proveedor de identidad. Solo entran cuentas que ya existen.
+Correos: a quién llegan los avisos y el resumen semanal, y los textos de los correos que manda la plataforma. Los textos se pueden editar; las palabras entre llaves dobles las completa la plataforma.
 Usuarios: agregar personas, darles un nivel por tablero, hacer administrador a alguien, reenviar una invitación o quitar a alguien. También se puede cargar una lista desde un archivo CSV: se revisan todas las filas antes de aplicar ninguna, y tiene que quedar al menos un administrador. Al quitar a una persona se te muestran los compromisos que deja, para reasignarlos.
 Mapas y zonas: arriba, el tipo de mapa de fondo y el umbral de cantidades chicas que se ocultan; abajo, las zonas: dibujarlas, importarlas desde un archivo GeoJSON, editarlas (queda una versión nueva) y ver su historia.
 Capas, si el municipio tiene el tablero Mapas: las capas de IDECOR guardadas, con el espacio que ocupa cada una, cuándo se bajó, cuándo vence y cuándo se usó por última vez. Se puede borrar una o todas; se vuelven a bajar cuando alguien las pide. También se fija un límite de espacio en MB: si una capa nueva no entra, se borran primero las que hace más tiempo que no se usan, y una capa más grande que el límite no se guarda. Con 0 no se guarda ninguna capa; con el campo vacío no hay límite.
+Acceso: si el municipio permite ingresar con el inicio de sesión único. Solo entran cuentas que ya existen.
+CiDi: si el municipio usa la cuenta de la Provincia. Al prenderlo se cargan ahí la adhesión y la conexión, cómo se avisa a los vecinos y quiénes pueden ingresar con CiDi. Cada persona del equipo vincula su cuenta desde "Mi cuenta"; quienes administran necesitan nivel 2. Los vecinos ingresan desde la página pública: con la identidad verificada, sus reclamos toman su nombre, y quien los atiende ve que lo verificó CiDi. Reclamar sin decir quién se es sigue siendo posible. Al apagarlo, nada de eso funciona y los avisos salen por correo.
 Informes y página pública
 Para administradores del municipio
 Informes: al terminar un mes se cierra su informe, que queda congelado. Si hay que corregirlo, se reabre y se crea una versión nueva como borrador.
@@ -155,7 +187,8 @@ Para la Provincia: el paquete trae lo que está publicado, con los nombres de la
 Avisos a vecinos
 Para administradores del municipio
 Cuando un reclamo se resuelve o se rechaza, el vecino recibe un aviso. Por defecto es un correo, si tiene email en el registro de personas.
-Si el municipio adhirió a CiDi y su conexión está completa, el aviso se entrega a CiDi. La plataforma solo dice "Entregado a CiDi" y cuándo; no afirma que tenga efecto legal.
+A quien reclamó desde la página web y dejó un correo se le escribe a ese correo, salvo que el municipio avise solo por CiDi.
+Si el municipio usa CiDi, su adhesión está aprobada y la conexión completa, el aviso puede entregarse a CiDi. Se elige en Configuración > CiDi. La plataforma solo dice "Entregado a CiDi" y cuándo; no afirma que tenga efecto legal.
 Cada aviso tiene un texto editable en Configuración > Correos."
 `;
 
@@ -164,26 +197,33 @@ exports[`adds what only the administrators of a municipality do > screen at the 
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -196,7 +236,10 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -205,26 +248,33 @@ exports[`explains the basics to any member, and only that > screen at the end 1`
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -237,7 +287,10 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -246,26 +299,33 @@ exports[`explains the basics to any member, and only that > screen at the start 
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -278,7 +338,10 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -287,26 +350,33 @@ exports[`explains the budget dashboard to whoever can open it > screen at the en
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -330,7 +400,10 @@ Las modificaciones del año (aumentos y recortes) se cargan en la ficha de cada 
 Un proyecto puede decir de qué partida sale su plata: se elige al editar el proyecto, si tenés acceso a los dos tableros.
 En "Página pública" quien administra el municipio elige qué se publica del presupuesto: los años, las áreas y qué se muestra de ellas (el presupuesto ciudadano, lo aprobado por área y la ejecución por trimestre). Lo que no se elige no aparece, ni se puede deducir de un total.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -339,26 +412,33 @@ exports[`explains the budget dashboard to whoever can open it > screen at the st
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -371,7 +451,10 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -380,26 +463,33 @@ exports[`explains the maps dashboard to whoever can open it > screen at the end 
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -420,7 +510,10 @@ Tocá un elemento del mapa para ver sus datos. De cada capa se guardan solo los 
 Vistas guardadas: guardan con un nombre el mapa de fondo, las zonas, las capas y el lugar del mapa, y cada una tiene su enlace. Son privadas: solo las ve quien las guardó, salvo que active "Compartir con el municipio"; entonces las ven y las abren todos los que tienen acceso a Mapas. Quien no tiene acceso a Mapas no puede abrir el enlace, aunque la vista esté compartida.
 "Descargar imagen" baja una imagen PNG del mapa tal como se ve, con el nombre del municipio, el de la vista y la fecha. Si el mapa de fondo no permite guardarlo como imagen, se ofrece bajarla sin el fondo.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -429,26 +522,33 @@ exports[`explains the maps dashboard to whoever can open it > screen at the star
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -461,7 +561,10 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -470,26 +573,33 @@ exports[`explains the open data to whoever manages them, and nothing else of the
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -502,7 +612,10 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email.
 Datos abiertos
 El catálogo público de conjuntos de datos. Lo administran quienes administran el municipio y las personas a las que ellos les den el permiso «Gestiona los datos abiertos», en Configuración, Usuarios. Antes de publicar hay que completar su presentación: título, quién publica, un email de contacto y la licencia.
@@ -526,26 +639,33 @@ exports[`explains the open data to whoever manages them, and nothing else of the
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -558,7 +678,10 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -567,26 +690,33 @@ exports[`explains the purchases to whoever can open them > screen at the end 1`]
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -609,7 +739,10 @@ La ficha de cada compra tiene su historial: quién hizo qué, cuándo y por qué
 En "Página pública" quien administra el municipio elige qué compras se publican. De cada una se muestra qué se compró, cómo, las fechas, cuánto se adjudicó y a qué organización. Aparte se puede ofrecer el archivo de datos abiertos con esas mismas compras.
 Cuando un llamado está por cerrar, la plataforma avisa por correo. Cuántos días antes se elige en "Parámetros".
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -618,26 +751,33 @@ exports[`explains the purchases to whoever can open them > screen at the start 1
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -650,7 +790,10 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -659,26 +802,33 @@ exports[`opens a topic when it is clicked > screen at the end 1`] = `
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -691,7 +841,10 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;
 
@@ -700,26 +853,33 @@ exports[`opens a topic when it is clicked > screen at the start 1`] = `
 Cómo usar gobernar360. Elegí un tema para leerlo; lo que ves acá depende de lo que puedas hacer en tu municipio.
 Primeros pasos
 Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá "Olvidé mi contraseña" en la pantalla de ingreso.
-Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.
-El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
-Tu nombre, arriba a la derecha, abre "Mi cuenta": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir.
+Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.
+El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.
+Tu nombre, arriba a la derecha, abre un menú con "Mi cuenta", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con "Cerrar sesión".
+También arriba, "AaBbCc" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador.
 Qué puedo hacer en cada tablero
 Cada persona tiene un nivel por tablero: "Lectura" para ver, "Carga" para agregar y editar datos, y "Administración" para además configurar los parámetros del tablero (catálogos, metas).
 Quien administra el municipio puede hacer todo en todos los tableros habilitados y además maneja los usuarios y la configuración.
 Algunos datos son reservados. Por ejemplo, en Social el texto de una intervención lo ven solo quienes cargan o administran, y las ubicaciones de los hogares solo las ven quienes cargan o administran; el resto ve cantidades por zona, y las cantidades muy chicas se ocultan para no identificar a nadie.
 Resumen general
-Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.
-El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo.
+Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.
+El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.
+Si tenés un compromiso vencido, aparece arriba de todo.
+Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir.
 Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
+Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
 Económico: actores económicos, personas y las asignaciones que reciben.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
+Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.
+Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.
 Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.
 Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.
 Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.
+Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en "Cargar archivos": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.
 En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.
 Compromisos
 Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
@@ -732,6 +892,9 @@ Las zonas (barrios, sectores) permiten ver cifras por zona. Si una zona cambia d
 En el mapa, el interruptor "Equipamiento" muestra hospitales, centros de salud y escuelas oficiales, si el municipio los importó.
 El tipo de mapa de fondo lo elige quien administra, en Configuración > Mapas y zonas.
 Avisos y correos
-Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.
+Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.
+Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
+Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
+El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email."
 `;

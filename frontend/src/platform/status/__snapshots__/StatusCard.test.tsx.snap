@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`says so when there is no light yet > screen at the end 1`] = `
+"[Ambiental]
+Ambiental
+Sin estado"
+`;
+
+exports[`says so when there is no light yet > screen at the start 1`] = `
+"[Ambiental]
+Ambiental
+Sin estado"
+`;
+
+exports[`shows the latest light with its month, and the earlier ones from the oldest > screen at the end 1`] = `
+"[Ambiental]
+Ambiental
+Crítico
+Febrero 2025
+[Diciembre: En orden]
+Dic
+[Enero: Con atención]
+Ene"
+`;
+
+exports[`shows the latest light with its month, and the earlier ones from the oldest > screen at the start 1`] = `
+"[Ambiental]
+Ambiental
+Crítico
+Febrero 2025
+[Diciembre: En orden]
+Dic
+[Enero: Con atención]
+Ene"
+`;

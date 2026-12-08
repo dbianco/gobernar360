@@ -1,0 +1,74 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`says nothing of a plan that nothing measures yet > screen at the end 1`] = `
+"Resumen general
+Noviembre 2026
+[Estado de los tableros]
+[Gestión]
+Gestión
+Proyectos
+Sin estado
+9
+Proyectos activos
+[Proyectos activos en los últimos 12 meses]"
+`;
+
+exports[`says nothing of a plan that nothing measures yet > screen at the start 1`] = `
+"Resumen general
+Noviembre 2026
+[Cargando…]"
+`;
+
+exports[`the home page says how the plan is going, in all and by axis > screen at the end 1`] = `
+"Resumen general
+Noviembre 2026
+[Plan de gobierno]
+Plan de gobierno
+Gestión 2023-2027
+Ver el plan
+Avance del plan
+[Qué significa Avance del plan]
+[Ver la evolución de Avance del plan]
+52 %
+Sin dato del mes anterior
+Sin dato de un año atrás
+[Avance del plan en los últimos 12 meses]
+Sin meta para este año
+Ciudad inclusiva
+52 %
+Ciudad segura
+Sin medir todavía
+[Estado de los tableros]
+[Gestión]
+Gestión
+Proyectos
+Sin estado
+9
+Proyectos activos
+[Proyectos activos en los últimos 12 meses]"
+`;
+
+exports[`the home page says how the plan is going, in all and by axis > screen at the start 1`] = `
+"Resumen general
+Noviembre 2026
+[Cargando…]"
+`;
+
+exports[`the rest of the home page is there without it > screen at the end 1`] = `
+"Resumen general
+Noviembre 2026
+[Estado de los tableros]
+[Gestión]
+Gestión
+Proyectos
+Sin estado
+52 %
+Avance del plan de gobierno
+[Avance del plan de gobierno en los últimos 12 meses]"
+`;
+
+exports[`the rest of the home page is there without it > screen at the start 1`] = `
+"Resumen general
+Noviembre 2026
+[Cargando…]"
+`;

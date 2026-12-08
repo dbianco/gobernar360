@@ -1,0 +1,505 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`adds an indicator of another dashboard that is not there yet > screen at the end 1`] = `
+"[autosize measurement]
+Volver al plan
+Ciudad inclusiva
+Reducir el déficit habitacional
+Editar
+120 casas.
+52 %
+Es el promedio de la columna «Avance» de las dos tablas. Lo que no tiene avance no cuenta.
+[Proyectos]
+Proyectos
+[Proyectos]
+Proyecto
+[Qué significa Proyecto]
+Proyecto que apunta a este objetivo.
+Estado
+[Qué significa Estado]
+En qué está el proyecto. «Avance cargado a mano»: no tiene hitos, así que su avance es el que alguien escribió.
+Avance
+[Qué significa Avance]
+Hitos cumplidos sobre el total; 100 % si está finalizado.
+Lotes
+Retrasado
+50 %
+Mejoras
+En implementación
+avance cargado a mano
+30 %
+[Indicadores]
+Indicadores
+Agregar indicador de un tablero
+[Indicadores]
+Indicador
+[Qué significa Indicador]
+Indicador estratégico de Proyectos, o uno que calcula otro tablero.
+Línea de base
+[Qué significa Línea de base]
+Valor del que se partió. Los indicadores de otros tableros no tienen.
+Valor actual
+[Qué significa Valor actual]
+Último valor cargado, o el de hoy si lo calcula otro tablero.
+Meta
+[Qué significa Meta]
+Valor al que se quiere llegar. En los indicadores de otros tableros, la meta de este año.
+Avance
+[Qué significa Avance]
+Cuánto se avanzó desde la línea de base hasta la meta. Sin línea de base, cuánto de la meta se alcanzó.
+Familias
+0 familias
+40 familias
+120 familias
+33 %
+Escrituras
+—
+—
+10
+—
+Trámites con canal en línea
+Trámites
+—
+24 %
+30 %
+80 %
+[Quitar: Trámites con canal en línea]
+Quitar
+Un indicador de un tablero al que no tenés acceso
+—
+—
+—
+—
+[Quitar: Un indicador de un tablero al que no tenés acceso]
+Quitar"
+`;
+
+exports[`adds an indicator of another dashboard that is not there yet > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`goes to the axis the home page leads to > screen at the end 1`] = `
+"[Avance del plan]
+Avance del plan
+52 %
+Se calcula solo: es el promedio de los objetivos, y cada objetivo es el promedio de sus proyectos y sus indicadores.
+Hay 1 objetivo sin nada que lo mida, que no cuenta.
+[Ciudad inclusiva]
+Ciudad inclusiva
+52 %
+[Reducir el déficit habitacional]
+Reducir el déficit habitacional
+120 casas.
+3 proyectos · 1 finalizado · 1 retrasado · 2 indicadores
+52 %
+[Zanjas]
+Zanjas
+Sin proyectos · sin indicadores
+Sin medir todavía
+[Ciudad segura]
+Ciudad segura
+Sin medir todavía
+Este eje todavía no tiene objetivos."
+`;
+
+exports[`goes to the axis the home page leads to > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`leaves both forms without changing anything > screen at the end 1`] = `
+"[autosize measurement]
+Volver al plan
+Ciudad inclusiva
+Reducir el déficit habitacional
+Editar
+120 casas.
+52 %
+Es el promedio de la columna «Avance» de las dos tablas. Lo que no tiene avance no cuenta.
+[Proyectos]
+Proyectos
+[Proyectos]
+Proyecto
+[Qué significa Proyecto]
+Proyecto que apunta a este objetivo.
+Estado
+[Qué significa Estado]
+En qué está el proyecto. «Avance cargado a mano»: no tiene hitos, así que su avance es el que alguien escribió.
+Avance
+[Qué significa Avance]
+Hitos cumplidos sobre el total; 100 % si está finalizado.
+Lotes
+Retrasado
+50 %
+Mejoras
+En implementación
+avance cargado a mano
+30 %
+[Indicadores]
+Indicadores
+Agregar indicador de un tablero
+[Indicadores]
+Indicador
+[Qué significa Indicador]
+Indicador estratégico de Proyectos, o uno que calcula otro tablero.
+Línea de base
+[Qué significa Línea de base]
+Valor del que se partió. Los indicadores de otros tableros no tienen.
+Valor actual
+[Qué significa Valor actual]
+Último valor cargado, o el de hoy si lo calcula otro tablero.
+Meta
+[Qué significa Meta]
+Valor al que se quiere llegar. En los indicadores de otros tableros, la meta de este año.
+Avance
+[Qué significa Avance]
+Cuánto se avanzó desde la línea de base hasta la meta. Sin línea de base, cuánto de la meta se alcanzó.
+Familias
+0 familias
+40 familias
+120 familias
+33 %
+Escrituras
+—
+—
+10
+—
+Trámites con canal en línea
+Trámites
+—
+24 %
+30 %
+80 %
+[Quitar: Trámites con canal en línea]
+Quitar
+Un indicador de un tablero al que no tenés acceso
+—
+—
+—
+—
+[Quitar: Un indicador de un tablero al que no tenés acceso]
+Quitar"
+`;
+
+exports[`leaves both forms without changing anything > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`reports a plan that cannot be loaded > screen at the end 1`] = `"Ocurrió un error. Intentá de nuevo."`;
+
+exports[`reports a plan that cannot be loaded > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`reports an objective that is not there > screen at the end 1`] = `
+"[autosize measurement]
+No se encontró el registro."
+`;
+
+exports[`reports an objective that is not there > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`says what is missing in one that was just written > screen at the end 1`] = `
+"Volver al plan
+Ciudad inclusiva
+Reducir el déficit habitacional
+Todavía no dice a qué se compromete el municipio.
+Sin medir todavía
+Es el promedio de la columna «Avance» de las dos tablas. Lo que no tiene avance no cuenta.
+[Proyectos]
+Proyectos
+Ningún proyecto apunta a este objetivo. Se elige en cada proyecto, al editarlo.
+[Indicadores]
+Indicadores
+Ningún indicador mide este objetivo."
+`;
+
+exports[`says what is missing in one that was just written > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows each axis and objective with how much of it has been done > screen at the end 1`] = `
+"[Avance del plan]
+Avance del plan
+52 %
+Se calcula solo: es el promedio de los objetivos, y cada objetivo es el promedio de sus proyectos y sus indicadores.
+Hay 1 objetivo sin nada que lo mida, que no cuenta.
+[Ciudad inclusiva]
+Ciudad inclusiva
+52 %
+[Reducir el déficit habitacional]
+Reducir el déficit habitacional
+120 casas.
+3 proyectos · 1 finalizado · 1 retrasado · 2 indicadores
+52 %
+[Zanjas]
+Zanjas
+Sin proyectos · sin indicadores
+Sin medir todavía
+[Ciudad segura]
+Ciudad segura
+Sin medir todavía
+Este eje todavía no tiene objetivos."
+`;
+
+exports[`shows each axis and objective with how much of it has been done > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows what each thing adds to the objective > screen at the end 1`] = `
+"Volver al plan
+Ciudad inclusiva
+Reducir el déficit habitacional
+120 casas.
+52 %
+Es el promedio de la columna «Avance» de las dos tablas. Lo que no tiene avance no cuenta.
+[Proyectos]
+Proyectos
+[Proyectos]
+Proyecto
+[Qué significa Proyecto]
+Proyecto que apunta a este objetivo.
+Estado
+[Qué significa Estado]
+En qué está el proyecto. «Avance cargado a mano»: no tiene hitos, así que su avance es el que alguien escribió.
+Avance
+[Qué significa Avance]
+Hitos cumplidos sobre el total; 100 % si está finalizado.
+Lotes
+Retrasado
+50 %
+Mejoras
+En implementación
+avance cargado a mano
+30 %
+[Indicadores]
+Indicadores
+[Indicadores]
+Indicador
+[Qué significa Indicador]
+Indicador estratégico de Proyectos, o uno que calcula otro tablero.
+Línea de base
+[Qué significa Línea de base]
+Valor del que se partió. Los indicadores de otros tableros no tienen.
+Valor actual
+[Qué significa Valor actual]
+Último valor cargado, o el de hoy si lo calcula otro tablero.
+Meta
+[Qué significa Meta]
+Valor al que se quiere llegar. En los indicadores de otros tableros, la meta de este año.
+Avance
+[Qué significa Avance]
+Cuánto se avanzó desde la línea de base hasta la meta. Sin línea de base, cuánto de la meta se alcanzó.
+Familias
+0 familias
+40 familias
+120 familias
+33 %
+Escrituras
+—
+—
+10
+—
+Trámites con canal en línea
+Trámites
+—
+24 %
+30 %
+80 %
+Un indicador de un tablero al que no tenés acceso
+—
+—
+—
+—"
+`;
+
+exports[`shows what each thing adds to the objective > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`takes an indicator away, and says why when it cannot > screen at the end 1`] = `
+"[autosize measurement]
+Volver al plan
+Ciudad inclusiva
+Reducir el déficit habitacional
+Editar
+120 casas.
+52 %
+Es el promedio de la columna «Avance» de las dos tablas. Lo que no tiene avance no cuenta.
+[Proyectos]
+Proyectos
+[Proyectos]
+Proyecto
+[Qué significa Proyecto]
+Proyecto que apunta a este objetivo.
+Estado
+[Qué significa Estado]
+En qué está el proyecto. «Avance cargado a mano»: no tiene hitos, así que su avance es el que alguien escribió.
+Avance
+[Qué significa Avance]
+Hitos cumplidos sobre el total; 100 % si está finalizado.
+Lotes
+Retrasado
+50 %
+Mejoras
+En implementación
+avance cargado a mano
+30 %
+[Indicadores]
+Indicadores
+Agregar indicador de un tablero
+[Indicadores]
+Indicador
+[Qué significa Indicador]
+Indicador estratégico de Proyectos, o uno que calcula otro tablero.
+Línea de base
+[Qué significa Línea de base]
+Valor del que se partió. Los indicadores de otros tableros no tienen.
+Valor actual
+[Qué significa Valor actual]
+Último valor cargado, o el de hoy si lo calcula otro tablero.
+Meta
+[Qué significa Meta]
+Valor al que se quiere llegar. En los indicadores de otros tableros, la meta de este año.
+Avance
+[Qué significa Avance]
+Cuánto se avanzó desde la línea de base hasta la meta. Sin línea de base, cuánto de la meta se alcanzó.
+Familias
+0 familias
+40 familias
+120 familias
+33 %
+Escrituras
+—
+—
+10
+—
+Trámites con canal en línea
+Trámites
+—
+24 %
+30 %
+80 %
+[Quitar: Trámites con canal en línea]
+Quitar
+Un indicador de un tablero al que no tenés acceso
+—
+—
+—
+—
+[Quitar: Un indicador de un tablero al que no tenés acceso]
+Quitar"
+`;
+
+exports[`takes an indicator away, and says why when it cannot > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`whoever administers only the dashboard changes the plan and does not publish > screen at the end 1`] = `
+"[Avance del plan]
+Avance del plan
+52 %
+Se calcula solo: es el promedio de los objetivos, y cada objetivo es el promedio de sus proyectos y sus indicadores.
+Hay 1 objetivo sin nada que lo mida, que no cuenta.
+[Ciudad inclusiva]
+Ciudad inclusiva
+52 %
+[Reducir el déficit habitacional]
+Reducir el déficit habitacional
+120 casas.
+3 proyectos · 1 finalizado · 1 retrasado · 2 indicadores
+52 %
+[Zanjas]
+Zanjas
+Sin proyectos · sin indicadores
+Sin medir todavía
+[Ciudad segura]
+Ciudad segura
+Sin medir todavía
+Este eje todavía no tiene objetivos.
+Cambiar los ejes y objetivos"
+`;
+
+exports[`whoever administers only the dashboard changes the plan and does not publish > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`whoever administers the municipality is led to publish it > screen at the end 1`] = `
+"[Avance del plan]
+Avance del plan
+52 %
+Se calcula solo: es el promedio de los objetivos, y cada objetivo es el promedio de sus proyectos y sus indicadores.
+El plan todavía no tiene ejes. Se cargan en Parámetros.
+Cambiar los ejes y objetivos
+Mostrar el plan en la página pública"
+`;
+
+exports[`whoever administers the municipality is led to publish it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`writes what the municipality commits to > screen at the end 1`] = `
+"Volver al plan
+Ciudad inclusiva
+Reducir el déficit habitacional
+Editar
+120 casas.
+52 %
+Es el promedio de la columna «Avance» de las dos tablas. Lo que no tiene avance no cuenta.
+[Proyectos]
+Proyectos
+[Proyectos]
+Proyecto
+[Qué significa Proyecto]
+Proyecto que apunta a este objetivo.
+Estado
+[Qué significa Estado]
+En qué está el proyecto. «Avance cargado a mano»: no tiene hitos, así que su avance es el que alguien escribió.
+Avance
+[Qué significa Avance]
+Hitos cumplidos sobre el total; 100 % si está finalizado.
+Lotes
+Retrasado
+50 %
+Mejoras
+En implementación
+avance cargado a mano
+30 %
+[Indicadores]
+Indicadores
+Agregar indicador de un tablero
+[Indicadores]
+Indicador
+[Qué significa Indicador]
+Indicador estratégico de Proyectos, o uno que calcula otro tablero.
+Línea de base
+[Qué significa Línea de base]
+Valor del que se partió. Los indicadores de otros tableros no tienen.
+Valor actual
+[Qué significa Valor actual]
+Último valor cargado, o el de hoy si lo calcula otro tablero.
+Meta
+[Qué significa Meta]
+Valor al que se quiere llegar. En los indicadores de otros tableros, la meta de este año.
+Avance
+[Qué significa Avance]
+Cuánto se avanzó desde la línea de base hasta la meta. Sin línea de base, cuánto de la meta se alcanzó.
+Familias
+0 familias
+40 familias
+120 familias
+33 %
+Escrituras
+—
+—
+10
+—
+Trámites con canal en línea
+Trámites
+—
+24 %
+30 %
+80 %
+[Quitar: Trámites con canal en línea]
+Quitar
+Un indicador de un tablero al que no tenés acceso
+—
+—
+—
+—
+[Quitar: Un indicador de un tablero al que no tenés acceso]
+Quitar
+[autosize measurement]"
+`;
+
+exports[`writes what the municipality commits to > screen at the start 1`] = `"[Cargando…]"`;

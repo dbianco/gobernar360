@@ -82,6 +82,32 @@ class DataImportChange(TenantMixin, Base):
     after: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
 
 
+class DataImportJob(TenantMixin, Base):
+    """A large file being applied or undone while people do something else: how far it got.
+
+    Written in transactions of its own, because the work itself is a single one.
+    """
+
+    __tablename__ = "data_import_jobs"
+    __table_args__ = (
+        CheckConstraint("step IN ('apply', 'undo')", name="step_valid"),
+        CheckConstraint("state IN ('running', 'done', 'failed')", name="state_valid"),
+        CheckConstraint("(state = 'failed') = (error IS NOT NULL)", name="failed_has_error"),
+    )
+
+    import_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("data_imports.id", ondelete="CASCADE"), primary_key=True
+    )
+    step: Mapped[str] = mapped_column(String(10), nullable=False)
+    state: Mapped[str] = mapped_column(String(10), nullable=False)
+    done: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    total: Mapped[int] = mapped_column(Integer, nullable=False)
+    # The code of the error, as the API gives it.
+    error: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    # The last sign of life: a process that stops leaves the job running.
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
 class ImportTemplate(TenantMixin, AuditMixin, Base):
     """The columns of a file the municipality loads every month, to choose them once."""
 

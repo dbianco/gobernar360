@@ -124,11 +124,13 @@ it('rejects a phone with letters without calling the server', async () => {
 it('shows the new name in the header once saved', async () => {
   mockApi('put', '/auth/account', updated({ full_name: 'Ana María Gómez' }))
   renderApp(<App />, { me: ME, route: '/account' })
-  expect(await screen.findByRole('link', { name: 'Ana Gómez' })).toBeInTheDocument()
+  const inHeader = (name: string) =>
+    screen.findByRole('button', { name: t('account.menu', { name }) })
+  expect(await inHeader('Ana Gómez')).toBeInTheDocument()
 
   await fill({ fullName: 'Ana María Gómez', current: 'secret-pass-1' })
 
-  expect(await screen.findByRole('link', { name: 'Ana María Gómez' })).toBeInTheDocument()
+  expect(await inHeader('Ana María Gómez')).toBeInTheDocument()
 })
 
 it('says why the account could not be saved, and clears the passwords once it is', async () => {
@@ -235,8 +237,8 @@ it('says why the notifications cannot be loaded', async () => {
 })
 
 it('names a kind of notification it has no words for by its key', async () => {
-  mockApi('get', '/auth/notifications', [{ kind: 'weekly_digest', enabled: true }])
+  mockApi('get', '/auth/notifications', [{ kind: 'not_known_yet', enabled: true }])
   renderApp(<AccountPage />, { me: makeMe() })
 
-  expect(await screen.findByRole('switch', { name: 'weekly_digest' })).toBeChecked()
+  expect(await screen.findByRole('switch', { name: 'not_known_yet' })).toBeChecked()
 })

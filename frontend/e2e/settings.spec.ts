@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test'
 
-import { backendCommand, configureNoetinger, emailsTo, login, logout, sidebar, theEmailTo } from './helpers.ts'
+import { accountMenu, backendCommand, configureNoetinger, emailsTo, goTo, login, logout, theEmailTo } from './helpers.ts'
 
 // Configuración: each municipality's recipients, single sign-on and email texts.
 
 async function openSettings(page: import('@playwright/test').Page) {
   await login(page, 'admin@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Configuración' }).click()
+  await goTo(page, 'Configuración')
   await expect(page.getByRole('heading', { name: 'Configuración', level: 2 })).toBeVisible()
 }
 
@@ -74,6 +74,30 @@ test('notifications go to the list of recipients the administrator saved', async
   await configureNoetinger(page, { notification_emails: [] })
 })
 
+test('the weekly digest goes once to whoever the administrator chose', async ({ page, request }) => {
+  test.slow()
+  const since = new Date()
+  const mayor = `resumen-${Date.now()}@example.test`
+  await openSettings(page)
+
+  await page.getByLabel('Destinatarios del resumen semanal').fill(mayor)
+  await page.getByRole('button', { name: 'Guardar resumen semanal' }).click()
+  await expect(page.getByText('Cambios guardados.')).toBeVisible()
+
+  backendCommand('notify')
+  const digest = await theEmailTo(request, mayor, since)
+  expect(digest.subject).toMatch(
+    /^La semana en Noetinger: del \d{2}\/\d{2}\/\d{4} al \d{2}\/\d{2}\/\d{4}$/,
+  )
+  expect(digest.text).toContain('Indicadores fuera de meta')
+  backendCommand('notify')
+  expect(await emailsTo(request, mayor, since)).toHaveLength(1)
+
+  await page.getByLabel('Destinatarios del resumen semanal').fill('')
+  await page.getByRole('button', { name: 'Guardar resumen semanal' }).click()
+  await expect(page.getByText('Cambios guardados.')).toBeVisible()
+})
+
 test('single sign-on is offered only once the administrator allows it', async ({ page }) => {
   await configureNoetinger(page, { sso_enabled: false })
   await page.goto('/login')
@@ -93,7 +117,7 @@ test('single sign-on is offered only once the administrator allows it', async ({
   await page.getByLabel('Email').fill('lectura@noetinger.test')
   await page.getByLabel('Contraseña').fill('gobernar360-demo')
   await page.getByRole('button', { name: 'Ingresar' }).click()
-  await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible()
+  await expect(accountMenu(page)).toBeVisible()
   await expect(page.getByRole('banner').getByText('Leo Lectura')).toBeVisible()
 })
 
@@ -108,7 +132,7 @@ test('the configuration is in tabs that keep what is being typed', async ({ page
 
   await tab('Acceso').click()
   await expect(page).toHaveURL(/\/admin\/settings\/access$/)
-  await expect(page.getByRole('switch')).toBeVisible()
+  await expect(page.getByRole('switch').first()).toBeVisible()
   await expect(body).toBeHidden()
   await tab('Mapas y zonas').click()
   await expect(page).toHaveURL(/\/admin\/settings\/maps$/)
@@ -116,7 +140,7 @@ test('the configuration is in tabs that keep what is being typed', async ({ page
   await expect(page.getByRole('region', { name: 'Vista previa del mapa' }).getByText('Centro')).toBeInViewport()
 
   await page.goBack()
-  await expect(page.getByRole('switch')).toBeVisible()
+  await expect(page.getByRole('switch').first()).toBeVisible()
   await tab('Correos').click()
   await expect(page).toHaveURL(/\/admin\/settings$/)
   await expect(body).toContainText('Sin guardar.')

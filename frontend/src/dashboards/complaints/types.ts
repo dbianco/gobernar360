@@ -17,6 +17,10 @@ export const TOLD_TO_RESIDENT: State[] = ['resolved', 'rejected']
 /** Moves that must say why. */
 export const NOTE_REQUIRED: State[] = ['rejected', 'reopened']
 
+/** Registered by an employee, or sent by a resident from the public page. */
+export const ORIGINS = ['staff', 'web'] as const
+export type Origin = (typeof ORIGINS)[number]
+
 export const CLOCK_STATUSES = ['on_time', 'at_risk', 'overdue'] as const
 export type ClockStatus = (typeof CLOCK_STATUSES)[number]
 
@@ -33,6 +37,8 @@ export interface ComplaintType extends Named {
   /** Target resolution time in business days. */
   target_days: number
   is_active: boolean
+  /** Residents can choose it in the public form, while it is in use. */
+  is_public: boolean
 }
 
 export interface Holiday {
@@ -68,9 +74,11 @@ export interface Complaint {
   received_at: string
   type: Named
   area: Named
-  zone: Named
+  /** Null while nobody has said it of one that came from the web. */
+  zone: Named | null
   address: string
   state: State
+  origin: Origin
   person: { id: string; full_name: string } | null
   clock: Clock
 }
@@ -87,6 +95,8 @@ export interface TimelineEvent {
   from_type: Named | null
   to_type: Named | null
   note: string
+  /** What the resident reads with their code. */
+  message: string
   at: string
   user: { id: string; full_name: string } | null
 }
@@ -106,11 +116,25 @@ export interface ComplaintDetail extends Omit<Complaint, 'person'> {
   description: string
   /** Who made the complaint and how to reach them; the registry holds the rest. */
   person: { id: string; full_name: string; dni: string | null; phone: string } | null
+  /** What whoever sent it from the web wanted to say of themselves; nobody checked it. */
+  contact: { name: string; name_verified: boolean; email: string; phone: string } | null
+  /** Ids of its photos. */
+  photos: string[]
   /** States this complaint may move to next. */
   moves: State[]
   timeline: TimelineEvent[]
   /** What the resident was told. Null for viewers. */
   notices: ResidentNotice[] | null
+}
+
+/** The residents' form of the public page. */
+export interface Intake {
+  is_open: boolean
+  notice: string
+  /** Days the contact they leave is kept after the complaint ends. */
+  contact_days: number
+  /** Null while the municipality has no public page. */
+  path: string | null
 }
 
 export interface Queue {

@@ -3,9 +3,18 @@ import type { MapBackground } from '../geo/types'
 /** A municipality's configuration, as the API returns it. */
 export interface MunicipalitySettings {
   notification_emails: string[]
+  /** Who receives the weekly digest. Without any, it is not sent. */
+  digest_emails: string[]
   sso_enabled: boolean
   /** Whether the platform has an identity provider configured at all. */
   sso_available: boolean
+  /** Whether the municipality uses CiDi at all. Off, the next two mean nothing. */
+  cidi_enabled: boolean
+  /** Whether members, and residents at the public page, may sign in with CiDi. */
+  cidi_staff_enabled: boolean
+  cidi_residents_enabled: boolean
+  /** Whether this installation can sign people in with CiDi at all. */
+  cidi_sign_in_available: boolean
   /** Counts per zone of sensitive records are shown to viewers from this many up. */
   small_zone_threshold: number
   map_background: string

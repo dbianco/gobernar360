@@ -20,6 +20,8 @@ if TYPE_CHECKING:
 Options = dict[str, Any]
 CREATED, UPDATED, SKIPPED, REJECTED = "created", "updated", "skipped", "rejected"
 ACTIONS = (CREATED, UPDATED, SKIPPED, REJECTED)
+# What to do when the file says something else than what is loaded.
+KEEP, REPLACE, ASK = "keep", "replace", "ask"
 
 
 @dataclass(frozen=True)
@@ -53,6 +55,8 @@ class SourceRow:
 
     line: int
     cells: dict[str, Cell]
+    # What somebody chose for this row's conflicts: KEEP or REPLACE.
+    decision: str | None = None
 
 
 class Problem(ValueError):
@@ -65,15 +69,26 @@ class Problem(ValueError):
         super().__init__(self.message)
 
 
+@dataclass(frozen=True)
+class Conflict:
+    """Something of a record that the file says otherwise, for somebody to decide."""
+
+    field_key: str
+    current: str
+    given: str
+
+
 @dataclass
 class RowResult:
     """What applying the file would do with a row."""
 
     line: int
     action: str
-    # What the row is, to recognise it: a code and a name, never data of a person.
+    # What the row is, to recognise it: a code and a name. Data of a person only if the kind
+    # of file is `personal`.
     label: str = ""
     problems: list[Problem] = field(default_factory=list)
+    conflicts: list[Conflict] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -94,6 +109,8 @@ class ImportPlan:
     totals: list[ControlTotal] = field(default_factory=list)
     # What else will happen, in Spanish: entries that will be created, for example.
     notes: list[str] = field(default_factory=list)
+    # How many records `write` writes, to tell how far it got. As many as rows if not said.
+    records: int | None = None
 
 
 @dataclass(frozen=True)
@@ -127,6 +144,8 @@ class ImportableEntity:
     min_level: Literal["editor", "admin"] = "editor"
     # Run after a file is applied or undone, in the same transaction.
     changed: Callable[[RequestContext, Loaded], None] | None = None
+    # Its rows are about people: once loaded, the import forgets who each one was.
+    personal: bool = False
 
 
 def new_id() -> uuid.UUID:

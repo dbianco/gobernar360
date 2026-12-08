@@ -3,7 +3,8 @@
 These routes connect as the public database role, which can read the published copies
 (`public_*`) and nothing else: no tenant table, no account, no session. They never set a
 municipality. An address that does not exist, a page that is off and anything not
-published all answer the same 404.
+published all answer the same 404. What a visitor can do besides reading is not here: see
+`public_door`.
 """
 
 import hashlib

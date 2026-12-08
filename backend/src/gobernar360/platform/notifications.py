@@ -2,10 +2,12 @@
 
 `gobernar360 notify` runs on a schedule. For each municipality it collects the current
 alerts: the platform's own (a dashboard without a status light for the month that just
-ended) and those each enabled dashboard raises through `DashboardModule.get_alerts`.
+ended, and those of `watch`) and those each enabled dashboard raises through
+`DashboardModule.get_alerts`. Once a week it also sends the digest (`digest`).
 
 Who receives them is the municipality's choice (Configuración): its list of addresses
 gets every alert; with an empty list, each alert goes to its dashboard's administrators.
+Whoever owes a commitment hears that it is overdue, whatever the municipality chose.
 An address that belongs to an account which turned a kind off does not get that kind.
 One email per address and kind, in the municipality's version of the text.
 
@@ -26,18 +28,22 @@ from gobernar360.core.config import get_settings
 from gobernar360.core.db import platform_session, tenant_session
 from gobernar360.dashboards import registry
 from gobernar360.dashboards.registry import Alert
-from gobernar360.platform import email_templates
-from gobernar360.platform.access import AccessLevel, effective_levels, enabled_dashboard_keys
+from gobernar360.platform import digest, email_templates, municipality_settings, watch
+from gobernar360.platform.access import (
+    AccessLevel,
+    effective_levels,
+    enabled_dashboard_keys,
+    system_context,
+)
 from gobernar360.platform.models import (
     DashboardStatus,
     Membership,
     Municipality,
-    MunicipalitySettings,
     NotificationOptOut,
     NotificationSent,
     User,
 )
-from gobernar360.platform.notification_kinds import STATUS_LIGHT_MISSING, all_kinds
+from gobernar360.platform.notification_kinds import STATUS_LIGHT_MISSING, WEEKLY_DIGEST, all_kinds
 from gobernar360.platform.texts import dashboard_name, month_name
 
 __all__ = ["STATUS_LIGHT_MISSING", "all_kinds", "notify", "notify_municipality"]
@@ -72,7 +78,11 @@ def _status_alerts(db: Session, keys: set[str], today: date) -> list[tuple[str, 
 
 def _alerts(db: Session, keys: set[str], today: date) -> list[tuple[str, Alert]]:
     """Current alerts of the municipality the session is scoped to, with their dashboard."""
-    alerts = _status_alerts(db, keys, today)
+    alerts = [
+        *_status_alerts(db, keys, today),
+        *watch.red_lights(db, keys, today),
+        *watch.off_target(db, keys, today),
+    ]
     for key in sorted(keys):
         module = registry.get_module(key)
         if module is not None and module.get_alerts is not None:
@@ -110,9 +120,7 @@ def _recipients(
     db: Session, municipality: Municipality, alerts: list[tuple[str, Alert]]
 ) -> dict[str, list[Alert]]:
     """The alerts each address should hear about, before opt-outs."""
-    settings = db.scalar(
-        select(MunicipalitySettings).where(MunicipalitySettings.municipality_id == municipality.id)
-    )
+    settings = municipality_settings.find(db, municipality.id)
     if settings is not None and settings.notification_emails:
         return {email: [alert for _, alert in alerts] for email in settings.notification_emails}
     memberships = db.scalars(
@@ -139,19 +147,58 @@ def _opted_out(db: Session, email: str) -> set[str]:
     )
 
 
+def _send_digest(db: Session, municipality: Municipality, today: date) -> int:
+    """The digest of the week that ended, to those who have not had it yet. Returns how many."""
+    settings = municipality_settings.find(db, municipality.id)
+    addresses = [
+        email
+        for email in (settings.digest_emails if settings else [])
+        if WEEKLY_DIGEST not in _opted_out(db, email)
+    ]
+    event = Alert(WEEKLY_DIGEST, digest.week_before(today)[0].isoformat())
+    already = set(
+        db.scalars(
+            select(NotificationSent.recipient).where(
+                NotificationSent.kind == WEEKLY_DIGEST,
+                NotificationSent.event_key == event.event_key,
+            )
+        )
+    )
+    pending = [email for email in addresses if email not in already]
+    # It takes a while to work out, and most days nobody is waiting for it.
+    params = digest.params(system_context(db, municipality.id), today) if pending else None
+    if params is None:
+        return 0
+    queued = 0
+    for email in pending:
+        if _claim(db, municipality.id, email, [event]):
+            email_templates.send(
+                db,
+                email,
+                municipality.id,
+                WEEKLY_DIGEST,
+                municipality=municipality.name,
+                **params,
+            )
+            queued += 1
+    return queued
+
+
 def notify_municipality(db: Session, municipality: Municipality, today: date) -> int:
     """Queue the emails for one municipality. `db` must be scoped to it. Returns how many."""
-    alerts = _alerts(db, enabled_dashboard_keys(db, municipality.id), today)
-    if not alerts:
-        return 0
+    keys = enabled_dashboard_keys(db, municipality.id)
+    overdue, own = watch.overdue_commitments(db, municipality.id, keys, today)
+    recipients = _recipients(db, municipality, [*_alerts(db, keys, today), *overdue])
+    for email, theirs in own.items():
+        recipients[email] = [*recipients.get(email, []), *theirs]
     year, month = previous_month(today)
     params = {
         "municipality": municipality.name,
         "month": month_name(month),
         "account_link": get_settings().app_link("/account"),
     }
-    queued = 0
-    for email, theirs in sorted(_recipients(db, municipality, alerts).items()):
+    queued = _send_digest(db, municipality, today)
+    for email, theirs in sorted(recipients.items()):
         opted_out = _opted_out(db, email)
         wanted = [alert for alert in theirs if alert.kind not in opted_out]
         by_kind: dict[str, list[Alert]] = defaultdict(list)

@@ -59,6 +59,14 @@ export const server = setupServer(
   ),
   // The sign-in page asks whether to offer single sign-on.
   http.get('*/api/auth/sso', () => HttpResponse.json({ enabled: false })),
+  // ...or CiDi, which an account can be linked to.
+  http.get('*/api/auth/cidi', () => HttpResponse.json({ enabled: false })),
+  http.get('*/api/auth/cidi/link', () =>
+    HttpResponse.json({ linked: false, linked_at: null, available: false }),
+  ),
+  http.get('*/api/cidi/residents/:slug', () =>
+    HttpResponse.json({ error: { code: 'not_found', message: '' } }, { status: 404 }),
+  ),
   // Several flows end on the home page.
   http.get('*/api/overview', () => HttpResponse.json([])),
   http.get('*/api/dashboards/:key/evolution', () => HttpResponse.json([])),
@@ -87,6 +95,12 @@ export const server = setupServer(
   http.get('*/api/dashboards/:key/geo/:record/:id/location', () =>
     HttpResponse.json({ location: null, kinds: ['Point'], zones: [] }),
   ),
+  // A public page asks whether residents can complain from it.
+  http.get('*/api/public/:slug/complaints', () =>
+    HttpResponse.json({ error: { code: 'not_found', message: '' } }, { status: 404 }),
+  ),
+  // And which surveys they can answer.
+  http.get('*/api/public/:slug/surveys', () => HttpResponse.json([])),
   // The first tab of Configuración says how residents are told things.
   http.get('*/settings/notices', () => HttpResponse.json(NO_NOTICE_SETTINGS)),
 )

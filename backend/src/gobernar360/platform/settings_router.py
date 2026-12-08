@@ -19,11 +19,18 @@ from sqlalchemy import select
 
 from gobernar360.core.config import get_settings
 from gobernar360.core.errors import invalid_reference, map_api_key_required
-from gobernar360.platform import email_templates, municipality_settings, notice_settings
+from gobernar360.platform import (
+    email_templates,
+    municipality_settings,
+    notice_settings,
+    resident_notices,
+)
 from gobernar360.platform.access import RequestContext, require_municipality_admin
 from gobernar360.platform.audit import record_change
 from gobernar360.platform.cidi import adhesion
+from gobernar360.platform.cidi import sign_in as cidi_sign_in
 from gobernar360.platform.clock import Today
+from gobernar360.platform.digest import week_before
 from gobernar360.platform.email_templates import Html, Spec
 from gobernar360.platform.geo import backgrounds
 from gobernar360.platform.geo.background_router import BackgroundOut
@@ -39,14 +46,21 @@ from gobernar360.platform.notice_settings import NoticeSettingsIn, NoticeSetting
 from gobernar360.platform.notifications import previous_month
 from gobernar360.platform.outbox import enqueue
 from gobernar360.platform.schemas import Email
-from gobernar360.platform.texts import format_datetime, month_name, text
+from gobernar360.platform.texts import format_date, format_datetime, month_name, text
 
 
 class SettingsOut(BaseModel):
     notification_emails: list[str]
+    digest_emails: list[str]
     sso_enabled: bool
     # Whether the platform has an identity provider configured at all.
     sso_available: bool
+    # Whether the municipality uses CiDi at all. Off, the next two mean nothing.
+    cidi_enabled: bool
+    cidi_staff_enabled: bool
+    cidi_residents_enabled: bool
+    # Whether this installation can sign people in with CiDi at all.
+    cidi_sign_in_available: bool
 
     small_zone_threshold: int
     map_background: str
@@ -81,6 +95,20 @@ class MapLayersSettingsIn(BaseModel):
     map_cache_limit_mb: Annotated[int, Field(ge=0, le=MAX_MAP_CACHE_LIMIT_MB, strict=True)] | None
 
 
+class DigestSettingsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    digest_emails: Annotated[list[Email], Field(max_length=50)]
+
+
+class CidiSettingsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    cidi_enabled: bool
+    cidi_staff_enabled: bool
+    cidi_residents_enabled: bool
+
+
 class SettingsIn(BaseModel):
     notification_emails: Annotated[list[Email], Field(max_length=50)] = []
     sso_enabled: bool = False
@@ -90,8 +118,13 @@ def settings_out(row: MunicipalitySettings | None) -> SettingsOut:
     conae_layer = row.conae_layer if row else None
     return SettingsOut(
         notification_emails=list(row.notification_emails) if row else [],
+        digest_emails=list(row.digest_emails) if row else [],
         sso_enabled=bool(row and row.sso_enabled),
         sso_available=get_settings().sso_enabled,
+        cidi_enabled=bool(row and row.cidi_enabled),
+        cidi_staff_enabled=bool(row and row.cidi_staff_enabled),
+        cidi_residents_enabled=bool(row and row.cidi_residents_enabled),
+        cidi_sign_in_available=cidi_sign_in.is_available(),
         small_zone_threshold=(row.small_zone_threshold if row else DEFAULT_SMALL_ZONE_THRESHOLD),
         map_background=municipality_settings.background_in_use(row).key,
         map_api_key=row.map_api_key if row else None,
@@ -167,6 +200,8 @@ def _sample(ctx: RequestContext, spec: Spec, today) -> dict[str, object]:
         "link": settings.app_link("/login"),
         "expires": format_datetime(datetime.now(UTC) + timedelta(days=7)),
         "month": month_name(previous_month(today)[1]),
+        "from": format_date(week_before(today)[0]),
+        "to": format_date(week_before(today)[1]),
         "items": Html(f"<ul><li>{item}</li></ul>"),
         "account_link": settings.app_link("/account"),
         "code": text("email.test.code"),
@@ -197,6 +232,29 @@ def build_router(context: Callable[..., RequestContext]) -> APIRouter:
             row,
             {"notification_emails": row.notification_emails, "sso_enabled": row.sso_enabled},
         )
+
+    @router.put("/settings/digest")
+    def update_digest_settings(payload: DigestSettingsIn, ctx: SettingsContext) -> SettingsOut:
+        """Who receives the weekly digest; nobody, with an empty list."""
+        row = own_row(ctx)
+        row.digest_emails = list(dict.fromkeys(payload.digest_emails))
+        return save_settings(ctx, row, {"digest_emails": row.digest_emails})
+
+    @router.put("/settings/cidi")
+    def update_cidi_settings(payload: CidiSettingsIn, ctx: SettingsContext) -> SettingsOut:
+        """Whether the municipality uses CiDi, and who may sign in with it. Any of them can always
+        be turned off; to let somebody sign in, the municipality must have adhered. What it chose
+        stays while CiDi is off."""
+        row = own_row(ctx)
+        changes = payload.model_dump()
+        signing_in = ("cidi_staff_enabled", "cidi_residents_enabled")
+        if any(changes[name] and not getattr(row, name) for name in signing_in):
+            cidi_sign_in.check_ready(ctx.db)
+        if row.cidi_enabled and not payload.cidi_enabled:
+            resident_notices.give_up_on_cidi(ctx)
+        for name, on in changes.items():
+            setattr(row, name, on)
+        return save_settings(ctx, row, changes)
 
     @router.put("/settings/map")
     def update_map_settings(payload: MapSettingsIn, ctx: SettingsContext) -> SettingsOut:

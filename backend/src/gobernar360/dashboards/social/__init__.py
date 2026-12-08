@@ -8,6 +8,7 @@ from gobernar360.dashboards.social import (
     export,
     geography,
     households_router,
+    imports,
     interventions_router,
     parameters_router,
     people_router,
@@ -30,5 +31,6 @@ module = DashboardModule(
     router=router,
     get_summary=summary.get_summary,
     indicators=summary.INDICATORS,
+    importable=(imports.PEOPLE,),
     located=(geography.households,),
 )

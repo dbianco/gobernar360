@@ -1,20 +1,25 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`asks which municipality to work with when none is active > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-[Municipio]
+"[Municipio]
 [Municipio]
 Noetinger
 Saira
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Resumen general
 Compromisos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -22,13 +27,17 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`asks which municipality to work with when none is active > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`blocks direct navigation to a dashboard the user cannot see > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Ayuda
@@ -39,20 +48,25 @@ Pedile al administrador de tu municipio que te habilite."
 exports[`blocks direct navigation to a dashboard the user cannot see > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`changes the municipality from the switcher > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-[Municipio]
+"[Municipio]
 [Municipio]
 Noetinger
 Saira
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Resumen general
 Compromisos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -60,17 +74,22 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`changes the municipality from the switcher > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`does not list dashboards the user has no access to > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -78,10 +97,14 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`does not list dashboards the user has no access to > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`explains the situation to a user without any municipality > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Ayuda
 Todavía no pertenecés a ningún municipio
 Pedile al administrador de tu municipio que te agregue como usuario."
@@ -90,26 +113,33 @@ Pedile al administrador de tu municipio que te agregue como usuario."
 exports[`explains the situation to a user without any municipality > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`gives every navigation link an icon > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
+Social
+Territorio
 Ambiental
 Económico
-Social
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Plataforma
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -119,10 +149,14 @@ exports[`gives every navigation link an icon > screen at the start 1`] = `"[Carg
 exports[`has a help link for everyone, which opens the guide > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`has no notices without a municipality to have them in > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Ayuda
 Todavía no pertenecés a ningún municipio
 Pedile al administrador de tu municipio que te agregue como usuario."
@@ -131,17 +165,22 @@ Pedile al administrador de tu municipio que te agregue como usuario."
 exports[`has no notices without a municipality to have them in > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`hides the users link from non-admin members > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -149,18 +188,23 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`hides the users link from non-admin members > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`lists only the dashboards granted to the user > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -168,18 +212,23 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`lists only the dashboards granted to the user > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`offers reports and the public page to municipality admins only > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -187,19 +236,24 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`offers reports and the public page to municipality admins only > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`opens /admin/publication for a municipality administrator > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Página pública
 Una página que cualquiera puede ver sin ingresar. Se publica solo lo que elegís acá: el tablero (con sus semáforos) y, dentro de él, cada indicador y cada una de las otras cosas que ofrezca, como las áreas del presupuesto. Los informes se publican desde Informes.
@@ -226,19 +280,24 @@ Administrar los datos abiertos"
 exports[`opens /admin/publication for a municipality administrator > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`opens /admin/reports for a municipality administrator > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Informes mensuales
 Cerrar un mes congela su informe: semáforos, indicadores con su variación y meta, hitos y un comentario por tablero. Lo que cambie después en los datos no lo modifica. Para corregirlo hay que reabrirlo, y eso genera una versión nueva.
@@ -310,16 +369,92 @@ Cerrar el mes"
 
 exports[`opens /admin/reports for a municipality administrator > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`opens the configuration at /admin, and the old addresses of users and zones in it > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Transparencia
+Informes
+Página pública
+Datos abiertos
+Configuración
+Ayuda
+Configuración
+Lo que elijas acá vale para todo el municipio.
+[Configuración]
+Correos
+Acceso
+CiDi
+Usuarios
+Mapas y zonas
+Tipo de mapa
+Fondo de los mapas
+El mapa que se ve detrás de las zonas y los registros, para todas las personas del municipio. Los mapas usan los datos abiertos de OpenStreetMap; la imagen satelital, si la hay, es de la CONAE.
+Estándar
+Humanitario
+CyclOSM (bicicletas)
+Estilo alemán
+Estilo francés
+Topográfico (OpenTopoMap)
+Transporte público (ÖPNVKarte)
+Mapa ciclista (Thunderforest)
+Mapa de transporte (Thunderforest)
+Topográfico (Tracestrack)
+MapTiler
+El mapa de openstreetmap.org. Sus servidores son para un uso moderado.
+[Vista previa del mapa]
+[Acercar]
++
+[Alejar]
+−
+500 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors
+Cantidad mínima para mostrar una zona
+En los datos sensibles (grupos familiares de Social), quienes solo tienen lectura no ven las cantidades por zona menores a esta, ni las que permitirían deducirlas. De 2 a 100: con un número más bajo se protege menos a las familias.
+Guardar mapas y zonas
+Fuentes oficiales
+Identifican al municipio en los servicios geográficos oficiales. Los carga quien opera la plataforma.
+Clave en IDECOR
+Seis números, por ejemplo 360124. Con ella se traen el radio urbano y el equipamiento.
+(Sin cargar)
+Capa de la CONAE
+Nombre de la capa con la imagen satelital de la localidad, por ejemplo Localidades:Cordoba_Noetinger_2023. Sin ella no se ofrece el fondo Satélite.
+(Sin cargar)
+Zonas
+Los barrios o distritos del municipio. Cada registro ubicado en el mapa queda en la zona que le corresponde.
+Importar GeoJSON
+Dibujar zona
+Todavía no hay zonas. Dibujá la primera o importá un archivo GeoJSON."
+`;
+
 exports[`opens the configuration at /admin, and the old addresses of users and zones in it > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`opens the open data for whoever was given them, and for nobody else > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -363,7 +498,12 @@ Mostrar en el portal público"
 exports[`opens the open data for whoever was given them, and for nobody else > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`returns to the login page when the session has expired > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 Email
 Contraseña
 [Toggle password visibility]
@@ -374,18 +514,23 @@ Ingresar
 exports[`returns to the login page when the session has expired > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`sends a member who is not an administrator from /admin/publication to the overview > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -393,18 +538,23 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`sends a member who is not an administrator from /admin/publication to the overview > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`sends a member who is not an administrator from /admin/reports to the overview > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -412,18 +562,23 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`sends a member who is not an administrator from /admin/reports to the overview > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`sends a member without the permission from /open-data to the overview > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -431,18 +586,23 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`sends a member without the permission from /open-data to the overview > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`sends a member without the permission from /open-data/compras to the overview > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -450,44 +610,61 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`sends a member without the permission from /open-data/compras to the overview > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`sends a member without the permission from /open-data/transparency/staff to the overview > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Proyectos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
 
 exports[`sends a member without the permission from /open-data/transparency/staff to the overview > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`shows nothing of the frame to whoever is signed out > screen at the end 1`] = `"signed out"`;
+exports[`shows nothing of the frame to whoever is signed out > screen at the end 1`] = `
+"[: cuenta y cierre de sesión]
+signed out"
+`;
 
-exports[`shows nothing of the frame to whoever is signed out > screen at the start 1`] = `"signed out"`;
+exports[`shows nothing of the frame to whoever is signed out > screen at the start 1`] = `
+"[: cuenta y cierre de sesión]
+signed out"
+`;
 
 exports[`shows the configuration link to municipality admins, with the users and zones inside it > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -495,20 +672,25 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`shows the configuration link to municipality admins, with the users and zones inside it > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows the municipality switcher only with several memberships > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-[Municipio]
+"[Municipio]
 [Municipio]
 Noetinger
 Saira
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Resumen general
 Compromisos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -516,13 +698,17 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`shows the municipality switcher only with several memberships > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows what one owes and follows beside the name, and their pages > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Ayuda
@@ -545,27 +731,13 @@ No tenés compromisos que coincidan."
 
 exports[`shows what one owes and follows beside the name, and their pages > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`signs out from an icon that says what it does on hover > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
-[Compromisos a mi cargo: 0 pendientes]
-[Notificaciones: 0 novedades]
-Ana Gómez
-Cerrar sesión
-[Cerrar sesión]
-Resumen general
-Compromisos
-Ayuda
-Resumen general
-No tenés tableros habilitados
-Pedile al administrador de tu municipio que te dé acceso a un tablero."
-`;
-
-exports[`signs out from an icon that says what it does on hover > screen at the start 1`] = `"[Cargando…]"`;
-
 exports[`signs out locally even when the request fails > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 Email
 Contraseña
 [Toggle password visibility]
@@ -576,7 +748,12 @@ Ingresar
 exports[`signs out locally even when the request fails > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`signs the user out > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 Email
 Contraseña
 [Toggle password visibility]
@@ -585,3 +762,315 @@ Ingresar
 `;
 
 exports[`signs the user out > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the groups of the menu > are at the bottom on a phone, with the rest in the menu of the name > screen at the end 1`] = `
+"[gobernar360]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+Noetinger
+Compromisos
+Nuevo compromiso
+A mi cargo
+Los que asigné
+Los que sigo
+Buscar
+(Compromiso o responsable)
+Estado
+Pendientes y vencidos
+Vencido
+Pendiente
+Cumplido
+Descartado
+Todos los estados
+No tenés compromisos que coincidan.
+Inicio
+Gestión
+Hacienda
+Comunidad
+Público"
+`;
+
+exports[`the groups of the menu > are at the bottom on a phone, with the rest in the menu of the name > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the groups of the menu > are closed on the overview and open one at a time > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Gestión
+Proyectos
+Gabinete
+Presupuesto
+Social
+Transparencia
+Informes
+Página pública
+Datos abiertos
+Configuración
+Ayuda
+Resumen general
+Noviembre 2026
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`the groups of the menu > are closed on the overview and open one at a time > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the groups of the menu > are not there for a single thing: it is in the menu by itself > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Gestión
+Proyectos
+Gabinete
+Presupuesto
+Social
+Transparencia
+Informes
+Página pública
+Datos abiertos
+Configuración
+Ayuda
+Resumen general
+Noviembre 2026
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`the groups of the menu > are not there for a single thing: it is in the menu by itself > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the groups of the menu > leave the municipality over the page on a phone, to be read or changed > screen at the end 1`] = `
+"[gobernar360]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+[Municipio]
+[Municipio]
+Noetinger
+Saira
+Resumen general
+Noviembre 2026
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero.
+Inicio"
+`;
+
+exports[`the groups of the menu > leave the municipality over the page on a phone, to be read or changed > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the groups of the menu > mark on a phone the page that is open > screen at the end 1`] = `
+"[gobernar360]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+Noetinger
+Informes mensuales
+Cerrar un mes congela su informe: semáforos, indicadores con su variación y meta, hitos y un comentario por tablero. Lo que cambie después en los datos no lo modifica. Para corregirlo hay que reabrirlo, y eso genera una versión nueva.
+Mes
+Estado
+Cerrado el
+Publicado
+Octubre 2026
+Abierto
+—
+[Cerrar Octubre 2026]
+Cerrar el mes
+Septiembre 2026
+Abierto
+—
+[Cerrar Septiembre 2026]
+Cerrar el mes
+Agosto 2026
+Abierto
+—
+[Cerrar Agosto 2026]
+Cerrar el mes
+Julio 2026
+Abierto
+—
+[Cerrar Julio 2026]
+Cerrar el mes
+Junio 2026
+Abierto
+—
+[Cerrar Junio 2026]
+Cerrar el mes
+Mayo 2026
+Abierto
+—
+[Cerrar Mayo 2026]
+Cerrar el mes
+Abril 2026
+Abierto
+—
+[Cerrar Abril 2026]
+Cerrar el mes
+Marzo 2026
+Abierto
+—
+[Cerrar Marzo 2026]
+Cerrar el mes
+Febrero 2026
+Abierto
+—
+[Cerrar Febrero 2026]
+Cerrar el mes
+Enero 2026
+Abierto
+—
+[Cerrar Enero 2026]
+Cerrar el mes
+Diciembre 2025
+Abierto
+—
+[Cerrar Diciembre 2025]
+Cerrar el mes
+Noviembre 2025
+Abierto
+—
+[Cerrar Noviembre 2025]
+Cerrar el mes
+Inicio
+Gestión
+Hacienda
+Comunidad
+Público
+Transparencia
+Informes
+Página pública
+Datos abiertos"
+`;
+
+exports[`the groups of the menu > mark on a phone the page that is open > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the groups of the menu > start with the one of the page open, and mark the page > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Gestión
+Proyectos
+Gabinete
+Presupuesto
+Social
+Transparencia
+Informes
+Página pública
+Datos abiertos
+Configuración
+Ayuda
+Informes mensuales
+Cerrar un mes congela su informe: semáforos, indicadores con su variación y meta, hitos y un comentario por tablero. Lo que cambie después en los datos no lo modifica. Para corregirlo hay que reabrirlo, y eso genera una versión nueva.
+Mes
+Estado
+Cerrado el
+Publicado
+Octubre 2026
+Abierto
+—
+[Cerrar Octubre 2026]
+Cerrar el mes
+Septiembre 2026
+Abierto
+—
+[Cerrar Septiembre 2026]
+Cerrar el mes
+Agosto 2026
+Abierto
+—
+[Cerrar Agosto 2026]
+Cerrar el mes
+Julio 2026
+Abierto
+—
+[Cerrar Julio 2026]
+Cerrar el mes
+Junio 2026
+Abierto
+—
+[Cerrar Junio 2026]
+Cerrar el mes
+Mayo 2026
+Abierto
+—
+[Cerrar Mayo 2026]
+Cerrar el mes
+Abril 2026
+Abierto
+—
+[Cerrar Abril 2026]
+Cerrar el mes
+Marzo 2026
+Abierto
+—
+[Cerrar Marzo 2026]
+Cerrar el mes
+Febrero 2026
+Abierto
+—
+[Cerrar Febrero 2026]
+Cerrar el mes
+Enero 2026
+Abierto
+—
+[Cerrar Enero 2026]
+Cerrar el mes
+Diciembre 2025
+Abierto
+—
+[Cerrar Diciembre 2025]
+Cerrar el mes
+Noviembre 2025
+Abierto
+—
+[Cerrar Noviembre 2025]
+Cerrar el mes"
+`;
+
+exports[`the groups of the menu > start with the one of the page open, and mark the page > screen at the start 1`] = `"[Cargando…]"`;

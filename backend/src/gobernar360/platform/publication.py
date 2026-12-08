@@ -327,11 +327,12 @@ def refresh_site(ctx: RequestContext, today: date, by: str | None = None) -> Non
     settings = _locked_settings(ctx)
     db.execute(delete(PublicSite).where(PublicSite.municipality_id == ctx.municipality_id))
     db.flush()
-    if settings is None or not settings.enabled:
+    municipality = db.get(Municipality, ctx.municipality_id)
+    # A suspended municipality shows nothing; its selection stays for when it is resumed.
+    if settings is None or not settings.enabled or municipality.is_suspended:
         # These do not go with the site row.
         catalogue.forget_files(ctx)
         return
-    municipality = db.get(Municipality, ctx.municipality_id)
     db.add(
         PublicSite(
             municipality_id=ctx.municipality_id,

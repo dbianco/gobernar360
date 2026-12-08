@@ -17,7 +17,7 @@ import { BASE, BASE_PATH, KEY, useTenders } from './api'
 import { StateBadge } from './Badges'
 import { DirectPurchaseForm } from './DirectPurchaseForm'
 import { closingText } from './format'
-import { PartyNames } from './PartyName'
+import { PartyNames } from '../../platform/parties/PartyName'
 import { TenderForm } from './TenderForm'
 import { CATEGORIES, METHODS, STATUSES, type Tender } from './types'
 

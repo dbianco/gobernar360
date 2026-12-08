@@ -1,10 +1,23 @@
 """Runtime settings, read from GOBERNAR360_* environment variables."""
 
+from base64 import urlsafe_b64decode
 from functools import lru_cache
 from typing import Literal
 from urllib.parse import unquote, urlsplit
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# What deploy/.env.example has where a secret goes.
+PLACEHOLDER = "CAMBIAR"
+MIN_PASSWORD = 16
+
+
+def _is_key(value: str) -> bool:
+    """32 bytes as `Fernet.generate_key` writes them."""
+    try:
+        return len(urlsafe_b64decode(value)) == 32
+    except ValueError:
+        return False
 
 
 def _has_known_password(database_url: str) -> bool:
@@ -34,6 +47,18 @@ class Settings(BaseSettings):
     )
     # Requests per minute and client address to the public routes.
     public_rate_limit_per_minute: int = 120
+    # Complaints accepted from the public page: from one address in an hour, where a whole
+    # neighbourhood may share it, and in all for a municipality in a day.
+    complaints_per_address: int = 10
+    complaints_per_municipality: int = 300
+    # Answers to surveys accepted in a day: from one address (a school, a library) and in all.
+    survey_answers_per_address: int = 30
+    survey_answers_per_municipality: int = 5000
+    # Failed sign-ins accepted in the window: for one email from one address, and in all for the
+    # email or the address.
+    login_failures_limit: int = 10
+    login_failures_total: int = 50
+    login_failures_window_minutes: int = 15
     session_ttl_hours: int = 12
     cookie_secure: bool = False
     cors_origins: list[str] = ["http://localhost:5173"]
@@ -81,6 +106,23 @@ class Settings(BaseSettings):
     # Fernet key that encrypts the secrets municipalities save. Without it none is accepted.
     secrets_key: str = ""
 
+    # "json" writes a line per request and per message, for whatever collects them.
+    log_format: Literal["text", "json"] = "text"
+
+    # Backups (gobernar360 backup). The key encrypts them: without it they cannot be restored.
+    backup_key: str = ""
+    backup_dir: str = "./backups"
+    backup_keep_daily: int = 7
+    backup_keep_weekly: int = 4
+    backup_keep_monthly: int = 12
+    # A second copy in any storage that speaks S3. Empty: only the directory.
+    backup_s3_endpoint: str = ""
+    backup_s3_bucket: str = ""
+    backup_s3_region: str = "us-east-1"
+    backup_s3_access_key: str = ""
+    backup_s3_secret_key: str = ""
+    backup_s3_prefix: str = "gobernar360/"
+
     @property
     def is_production(self) -> bool:
         """Secure cookies are only on behind HTTPS, which is where people work."""
@@ -94,6 +136,23 @@ class Settings(BaseSettings):
             for name in ("database_url", "public_database_url")
             if _has_known_password(getattr(self, name))
         ]
+
+    def weak_secrets(self) -> list[str]:
+        """What has to be changed before an installation starts (`gobernar360 check-settings`):
+        the values of deploy/.env.example and passwords anybody could guess."""
+        weak = [
+            f"GOBERNAR360_{name.upper()}"
+            for name in ("database_url", "admin_database_url", "public_database_url")
+            if _has_known_password(url := getattr(self, name))
+            or len(password := unquote(urlsplit(url).password or "")) < MIN_PASSWORD
+            or PLACEHOLDER in password
+        ]
+        weak += [
+            f"GOBERNAR360_{name.upper()}"
+            for name in ("secrets_key", "backup_key")
+            if not _is_key(getattr(self, name))
+        ]
+        return weak
 
     @property
     def sso_enabled(self) -> bool:

@@ -4,10 +4,15 @@ from fastapi import APIRouter
 
 from gobernar360.dashboards.projects import (
     alerts,
+    digest,
     export,
     geography,
+    headline,
+    imports,
     parameters_router,
+    plan_router,
     projects_router,
+    public,
     report,
     subjects,
     summary,
@@ -18,6 +23,7 @@ from gobernar360.dashboards.registry import DashboardModule
 router = APIRouter()
 router.include_router(parameters_router.router)
 router.include_router(projects_router.router)
+router.include_router(plan_router.router)
 router.include_router(summary.router)
 router.include_router(export.router)
 
@@ -25,11 +31,14 @@ module = DashboardModule(
     key=KEY,
     name="Proyectos",
     router=router,
-    get_summary=summary.get_summary,
+    get_summary=headline.get_summary,
     indicators=summary.INDICATORS,
+    importable=(imports.PROJECTS,),
     report_tables=report.report_tables,
     alert_kinds=(alerts.MILESTONE_OVERDUE,),
     get_alerts=alerts.get_alerts,
-    linkable=(subjects.LINKABLE,),
+    get_digest=digest.get_digest,
+    linkable=subjects.LINKABLE,
     located=(geography.projects,),
+    public_content=public.CONTENT,
 )

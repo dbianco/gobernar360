@@ -6,7 +6,9 @@ route checks it. Everything read or written is the active municipality's.
 
 import io
 import uuid
-from datetime import datetime
+from collections.abc import Callable
+from datetime import date, datetime
+from functools import partial
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Query, Request, Response
@@ -22,10 +24,11 @@ from gobernar360.platform.access import AccessLevel, Context, RequestContext, ef
 from gobernar360.platform.api_types import OrmModel
 from gobernar360.platform.clock import Today
 from gobernar360.platform.csv_export import csv_response, safe_text
-from gobernar360.platform.imports import service
+from gobernar360.platform.imports import jobs, service
 from gobernar360.platform.imports.contract import REJECTED, ImportableEntity
 from gobernar360.platform.imports.models import DataImport, ImportTemplate
 from gobernar360.platform.imports.reader import MAX_BYTES, cell_text
+from gobernar360.platform.jobs import AfterCommit
 from gobernar360.platform.listing import Page, PagingParams
 from gobernar360.platform.models import User
 from gobernar360.platform.tenant_crud import delete_entity, get_or_404
@@ -99,6 +102,21 @@ class SettingsIn(BaseModel):
     options: dict[str, Any] = {}
 
 
+class DecisionIn(BaseModel):
+    # What the file says, or what is loaded. Null: what was chosen for the whole file.
+    decision: Literal["keep", "replace"] | None
+
+
+class JobOut(OrmModel):
+    """How far a large file got."""
+
+    step: Literal["apply", "undo"]
+    state: Literal["running", "done", "failed"]
+    done: int
+    total: int
+    error: str | None
+
+
 class TotalOut(BaseModel):
     label: str
     amount: str
@@ -109,6 +127,8 @@ class PreviewOut(BaseModel):
     counts: dict[str, int]
     totals: list[TotalOut]
     notes: list[str]
+    # Rows that say something else than what is loaded.
+    conflicts: int = 0
 
 
 class ImportOut(BaseModel):
@@ -123,6 +143,8 @@ class ImportOut(BaseModel):
     undone_at: datetime | None
     author: str | None
     preview: PreviewOut | None
+    # Only while it is being loaded or undone, or when that failed.
+    job: JobOut | None
 
 
 class KindRef(BaseModel):
@@ -149,11 +171,19 @@ class ProblemOut(BaseModel):
     message: str
 
 
+class ConflictOut(BaseModel):
+    field: str
+    current: str
+    given: str
+
+
 class RowOut(BaseModel):
     line: int
     action: str
     label: str
     problems: list[ProblemOut]
+    conflicts: list[ConflictOut] = []
+    decision: str | None = None
 
 
 class KindIn(BaseModel):
@@ -176,7 +206,10 @@ def _author(ctx: RequestContext, record: DataImport) -> str | None:
     return author.full_name if author else None
 
 
-def _import_out(record: DataImport, entity: ImportableEntity, author: str | None) -> ImportOut:
+def _import_out(
+    ctx: RequestContext, record: DataImport, entity: ImportableEntity, author: str | None
+) -> ImportOut:
+    job = jobs.find(ctx.db, record.id)
     return ImportOut(
         id=record.id,
         dashboard_key=record.dashboard_key,
@@ -189,6 +222,7 @@ def _import_out(record: DataImport, entity: ImportableEntity, author: str | None
         undone_at=record.undone_at,
         author=author,
         preview=None if record.preview is None else PreviewOut(**record.preview),
+        job=job if job is not None and job.state != jobs.DONE else None,
     )
 
 
@@ -201,7 +235,7 @@ def _draft_out(
     better = service.better_kind(ctx, record, entity)
     below = sheet.rows[settings.header_row : settings.header_row + SAMPLE_ROWS]
     return DraftOut(
-        **_import_out(record, entity, _author(ctx, record)).model_dump(),
+        **_import_out(ctx, record, entity, _author(ctx, record)).model_dump(),
         sheets=[each.name for each in sheets],
         columns=[
             ColumnOut(
@@ -348,7 +382,7 @@ def list_imports(ctx: Context, dashboard_key: str, paging: PagingParams) -> Page
         .where(DataImport.dashboard_key == dashboard_key, DataImport.kind.in_(entities))
     )
     return Page(
-        items=[_import_out(record, entities[record.kind], author) for record, author in rows],
+        items=[_import_out(ctx, record, entities[record.kind], author) for record, author in rows],
         total=total,
     )
 
@@ -394,11 +428,39 @@ def list_rows(
     import_id: uuid.UUID,
     paging: PagingParams,
     action: Action | None = None,
+    conflicts: bool = False,
 ) -> Page[RowOut]:
-    """What applying the file does, or did, with each row."""
+    """What applying the file does, or did, with each row; `conflicts` leaves only those that
+    say something else than what is loaded."""
     record, _ = service.load(ctx, import_id)
-    rows = [row for row in record.rows or [] if action is None or row["action"] == action]
+    rows = [
+        row
+        for row in record.rows or []
+        if (action is None or row["action"] == action) and (not conflicts or row.get("conflicts"))
+    ]
     return Page(items=rows[paging.offset : paging.offset + paging.limit], total=len(rows))
+
+
+@router.put("/{import_id}/rows/{line}/decision")
+def decide_row(
+    ctx: Context, today: Today, import_id: uuid.UUID, line: int, payload: DecisionIn
+) -> DraftOut:
+    """Choose what one row does with what it says otherwise, and check the file again."""
+    record, entity = service.load(ctx, import_id)
+    service.decide(ctx, record, entity, line, payload.decision, today)
+    return _draft_out(ctx, record, entity, today)
+
+
+@router.get("/{import_id}/progress")
+def get_progress(ctx: Context, import_id: uuid.UUID) -> JobOut:
+    """How far loading or undoing a large file got. It never waits for it."""
+    record = get_or_404(ctx, DataImport, import_id)
+    entity = service.entity_of(record.dashboard_key, record.kind)
+    service.require_level(ctx, record.dashboard_key, entity)
+    job = jobs.find(ctx.db, import_id)
+    if job is None:
+        raise not_found()
+    return job
 
 
 @router.get("/{import_id}/rejected.csv")
@@ -430,20 +492,42 @@ def download_rejected(ctx: Context, import_id: uuid.UUID) -> Response:
     )
 
 
+def _leave_working(
+    work: list[Callable[[], None]],
+    ctx: RequestContext,
+    record: DataImport,
+    step: str,
+    total: int,
+    today: date,
+) -> None:
+    jobs.start(ctx, record, step, total)
+    work.append(partial(jobs.run, ctx.municipality_id, ctx.user.id, record.id, step, today))
+
+
 @router.post("/{import_id}/apply")
-def apply(ctx: Context, today: Today, import_id: uuid.UUID) -> ImportOut:
-    """Load the accepted rows, all of them or none."""
+def apply(work: AfterCommit, ctx: Context, today: Today, import_id: uuid.UUID) -> ImportOut:
+    """Load the accepted rows, all of them or none. A large file answers at once, with a `job`
+    to follow."""
     record, entity = service.load(ctx, import_id)
-    service.apply(ctx, record, entity, today)
-    return _import_out(record, entity, _author(ctx, record))
+    rows = service.require_ready(record)
+    if rows > jobs.LARGE:
+        _leave_working(work, ctx, record, jobs.APPLY, rows, today)
+    else:
+        service.apply(ctx, record, entity, today)
+    return _import_out(ctx, record, entity, _author(ctx, record))
 
 
 @router.post("/{import_id}/undo")
-def undo(ctx: Context, import_id: uuid.UUID) -> ImportOut:
-    """Take back everything the import loaded, if nobody changed it since."""
+def undo(work: AfterCommit, ctx: Context, today: Today, import_id: uuid.UUID) -> ImportOut:
+    """Take back everything the import loaded, if nobody changed it since. As when applying,
+    a large one is left working."""
     record, entity = service.load(ctx, import_id)
-    service.undo(ctx, record, entity)
-    return _import_out(record, entity, _author(ctx, record))
+    rows = service.require_applied(record)
+    if rows > jobs.LARGE:
+        _leave_working(work, ctx, record, jobs.UNDO, rows, today)
+    else:
+        service.undo(ctx, record, entity)
+    return _import_out(ctx, record, entity, _author(ctx, record))
 
 
 @router.post("/{import_id}/template", status_code=201)

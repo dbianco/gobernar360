@@ -2,11 +2,6 @@ import { readAmount } from '../../platform/money/amounts'
 import { formatDate } from '../../platform/format'
 import type { Status, Tender } from './types'
 
-/** 30711111118 -> 30-71111111-8 */
-export function formatTaxId(digits: string): string {
-  return digits.replace(/^(\d{2})(\d{8})(\d)$/, '$1-$2-$3')
-}
-
 /** What was typed, as it is sent: null when empty. A form with anything else is not sent. */
 export function typedAmount(typed: string): string | null {
   const reading = readAmount(typed)

@@ -5,6 +5,7 @@ exports[`keeps an editor out of parameters > screen at the end 1`] = `
 Resumen
 Reclamos
 Bandejas
+Mapa
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -14,6 +15,7 @@ exports[`keeps an editor out of parameters > screen at the start 1`] = `
 Resumen
 Reclamos
 Bandejas
+Mapa
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -23,13 +25,13 @@ exports[`moves between sections with the tabs > screen at the end 1`] = `
 Resumen
 Reclamos
 Bandejas
+Mapa
 Parámetros
 [Estado mensual]
 Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -185,7 +187,8 @@ Centro
 Zonas con más reclamos
 Ver como tabla
 Tipos con más reclamos
-Ver como tabla"
+Ver como tabla
+[autosize measurement]"
 `;
 
 exports[`moves between sections with the tabs > screen at the start 1`] = `
@@ -193,12 +196,12 @@ exports[`moves between sections with the tabs > screen at the start 1`] = `
 Resumen
 Reclamos
 Bandejas
+Mapa
 [Estado mensual]
 Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -243,13 +246,13 @@ exports[`shows the reading tabs to everyone and parameters only to admins > scre
 Resumen
 Reclamos
 Bandejas
+Mapa
 Parámetros
 [Estado mensual]
 Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -413,12 +416,12 @@ exports[`shows the reading tabs to everyone and parameters only to admins > scre
 Resumen
 Reclamos
 Bandejas
+Mapa
 [Estado mensual]
 Estado mensual 2026
 [Año anterior]
 [Año siguiente]
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]

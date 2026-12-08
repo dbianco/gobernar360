@@ -12,12 +12,20 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from gobernar360.core.db import get_db, set_tenant
-from gobernar360.core.errors import forbidden, municipality_suspended, not_authenticated
+from gobernar360.core.errors import (
+    cidi_level_needed,
+    forbidden,
+    municipality_suspended,
+    not_authenticated,
+)
 from gobernar360.core.security import hash_token
 from gobernar360.dashboards import registry
 from gobernar360.platform.models import Membership, MunicipalityDashboard, User
 from gobernar360.platform.models import Session as SessionRow
-from gobernar360.platform.municipality_settings import sso_municipality_ids
+from gobernar360.platform.municipality_settings import (
+    cidi_staff_municipality_ids,
+    sso_municipality_ids,
+)
 
 SESSION_COOKIE = "g360_session"
 
@@ -52,18 +60,40 @@ def get_current_user(db: Db, session_row: CurrentSession) -> User:
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
-SSO = "sso"
+PASSWORD, SSO, CIDI = "password", "sso", "cidi"
+# The least level of CiDi for an administrator: `cidi.ports.VERIFIED`.
+ADMINISTRATOR_LEVEL = 2
+
+
+def needs_level(membership: Membership, session_row: SessionRow) -> bool:
+    """Whether CiDi has to know who the person is for what they may do: an administrator's
+    identity must be verified, and not only their email."""
+    return (
+        session_row.auth_method == CIDI
+        and membership.is_admin
+        and session_row.cidi_level < ADMINISTRATOR_LEVEL
+    )
+
+
+def _allowed(
+    db: Session, session_row: SessionRow, memberships: list[Membership]
+) -> list[Membership]:
+    """Those of municipalities that let members sign in the way this session did."""
+    if session_row.auth_method == PASSWORD:
+        return memberships
+    by_cidi = session_row.auth_method == CIDI
+    ids = cidi_staff_municipality_ids(db) if by_cidi else sso_municipality_ids(db)
+    return [m for m in memberships if m.municipality_id in ids]
 
 
 def reachable(
     db: Session, session_row: SessionRow, memberships: list[Membership]
 ) -> list[Membership]:
-    """The memberships a session may use: all of them after a password sign-in; after
-    single sign-on, only those of municipalities that allow it."""
-    if session_row.auth_method != SSO:
-        return memberships
-    allowed = sso_municipality_ids(db)
-    return [m for m in memberships if m.municipality_id in allowed]
+    """The memberships a session may use: all of them after a password sign-in; after single
+    sign-on or CiDi, only those of municipalities that allow it, and with CiDi those its level
+    is enough for."""
+    allowed = _allowed(db, session_row, memberships)
+    return [m for m in allowed if not needs_level(m, session_row)]
 
 
 class AccessLevel(IntEnum):
@@ -109,8 +139,10 @@ def get_context(db: Db, user: CurrentUser, session_row: CurrentSession) -> Reque
             Membership.user_id == user.id, Membership.municipality_id == municipality_id
         )
     )
-    if membership is None or not reachable(db, session_row, [membership]):
+    if membership is None or not _allowed(db, session_row, [membership]):
         raise forbidden("You do not belong to this municipality.")
+    if needs_level(membership, session_row):
+        raise cidi_level_needed()
     # Checked on every request too, so a suspension cuts off sessions already signed in.
     if membership.municipality.is_suspended:
         raise municipality_suspended()
@@ -159,7 +191,7 @@ def require_dashboard(key: str, level: AccessLevel) -> Callable[..., RequestCont
 
 def require_operator(user: CurrentUser, session_row: CurrentSession) -> User:
     # Operating the platform takes the account's password, not another system's word.
-    if not user.is_platform_operator or session_row.auth_method == SSO:
+    if not user.is_platform_operator or session_row.auth_method != PASSWORD:
         raise forbidden()
     return user
 

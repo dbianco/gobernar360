@@ -8,6 +8,7 @@ import {
   Paper,
   SimpleGrid,
   Stack,
+  Text,
   Title,
 } from '@mantine/core'
 import { useState } from 'react'
@@ -19,12 +20,15 @@ import { errorMessage } from '../../platform/errorMessage'
 import { Field } from '../../platform/Field'
 import { formatDate, formatDni } from '../../platform/format'
 import { hasLevel } from '../../platform/access'
+import { LocationPanel } from '../../platform/geo/LocationPanel'
 import { BASE_PATH, KEY, useAreas, useComplaint, useTypes, useZones } from './api'
-import { ClockBadge, StateBadge } from './Badges'
+import { ClockBadge, StateBadge, WebBadge } from './Badges'
 import { CommentForm, EditForm, MoveForm, ReassignForm } from './ComplaintActions'
 import { clockText, formatDateTime } from './format'
+import { COMPLAINTS } from './located'
 import { moveLabelKey } from './moves'
 import { NoticesPanel } from './NoticesPanel'
+import { PhotosPanel } from './PhotosPanel'
 import { Timeline } from './Timeline'
 import { type ComplaintDetail, OPEN_STATES, type State } from './types'
 
@@ -102,6 +106,7 @@ export function ComplaintDetailPage() {
         <Group gap="sm">
           <Title order={3}>{label('title', { number: data.number })}</Title>
           <StateBadge state={data.state} />
+          {data.origin === 'web' && <WebBadge />}
         </Group>
       </Group>
       {canAct && (
@@ -136,9 +141,20 @@ export function ComplaintDetailPage() {
         <Field label={label('area')}>{data.area.name}</Field>
         <Field label={label('received')}>{formatDateTime(data.received_at)}</Field>
         <Field label={label('address')}>{data.address}</Field>
-        <Field label={label('zone')}>{data.zone.name}</Field>
+        <Field label={label('zone')}>{data.zone?.name ?? label('noZone')}</Field>
         <Field label={label('complainant')}>
-          {data.person
+          {data.contact && (
+            <>
+              {[data.contact.name, data.contact.phone, data.contact.email]
+                .filter(Boolean)
+                .join(' · ')}
+              <Text size="xs" c="dimmed" component="span" display="block">
+                {label(data.contact.name_verified ? 'contactVerified' : 'contactHint')}
+              </Text>
+            </>
+          )}
+          {!data.contact &&
+            (data.person
             ? [
                 data.person.full_name,
                 data.person.dni && label('dni', { dni: formatDni(data.person.dni) }),
@@ -146,15 +162,17 @@ export function ComplaintDetailPage() {
               ]
                 .filter(Boolean)
                 .join(' · ')
-            : label('anonymous')}
+            : label(data.origin === 'web' ? 'noContact' : 'anonymous'))}
         </Field>
       </SimpleGrid>
       {data.description && <Field label={label('description')}>{data.description}</Field>}
+      {data.photos.length > 0 && <PhotosPanel complaint={data} canAct={canAct} />}
       <ClockPanel complaint={data} />
+      <LocationPanel kind={COMPLAINTS} recordId={data.id} canEdit={canAct} />
       {data.notices !== null && data.person !== null && <NoticesPanel notices={data.notices} />}
       <Stack gap="xs" component="section" aria-label={label('timeline')}>
         <Title order={4}>{label('timeline')}</Title>
-        <Timeline events={data.timeline} />
+        <Timeline events={data.timeline} fromWeb={data.origin === 'web'} />
       </Stack>
 
       <Modal

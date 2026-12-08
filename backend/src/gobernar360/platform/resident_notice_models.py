@@ -21,7 +21,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
-from gobernar360.core.db import AuditMixin, Base, TenantMixin, uuid_pk
+from gobernar360.core.db import AuditMixin, Base, TenantMixin, not_exported, uuid_pk
 
 CIDI, EMAIL = "cidi", "email"
 CHANNELS = (CIDI, EMAIL)
@@ -109,6 +109,7 @@ class CidiConnectionValue(TenantMixin, AuditMixin, Base):
     __table_args__ = (
         UniqueConstraint("municipality_id", "name"),
         CheckConstraint("num_nulls(value, encrypted) = 1", name="plain_or_secret"),
+        not_exported("its secrets are encrypted with the key of this installation"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()

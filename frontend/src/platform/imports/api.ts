@@ -1,7 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { api, type Query } from '../../api/client'
-import type { ImportDraft, ImportKind, ImportRecord, ImportRow, ImportSettings } from './types'
+import type {
+  ImportDraft,
+  ImportKind,
+  ImportRecord,
+  ImportRow,
+  ImportSettings,
+  RowDecision,
+} from './types'
 
 const BASE = '/imports'
 export const KEY = 'imports'
@@ -34,6 +41,7 @@ export const useRows = (id: string, version: number, query: Query) =>
 
 export const templatePath = (dashboard: string, kind: string) =>
   `${BASE}/dashboards/${dashboard}/kinds/${kind}/template.xlsx`
+export const progressPath = (id: string) => `${BASE}/${id}/progress`
 export const rejectedPath = (id: string) => `${BASE}/${id}/rejected.csv`
 
 export const uploadFile = (dashboard: string, kind: string, file: File) =>
@@ -49,6 +57,8 @@ export const saveSettings = (
 ) => api<ImportDraft>(`${BASE}/${id}`, { method: 'PUT', body: settings })
 export const changeKind = (id: string, kind: string) =>
   api<ImportDraft>(`${BASE}/${id}/kind`, { method: 'PUT', body: { kind } })
+export const decideRow = (id: string, line: number, decision: RowDecision | null) =>
+  api<ImportDraft>(`${BASE}/${id}/rows/${line}/decision`, { method: 'PUT', body: { decision } })
 export const applyImport = (id: string) => api<ImportRecord>(`${BASE}/${id}/apply`, { method: 'POST' })
 export const undoImport = (id: string) => api<ImportRecord>(`${BASE}/${id}/undo`, { method: 'POST' })
 export const discardImport = (id: string) =>

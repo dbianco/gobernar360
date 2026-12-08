@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test'
 
-import { login, PASSWORD } from './helpers.ts'
+import { login, logout, openAccount, PASSWORD } from './helpers.ts'
 
 test('a user updates their contact phone only with their current password', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
-  await page.getByRole('link', { name: 'Leo Lectura' }).click()
+  await openAccount(page)
   const phone = page.getByLabel('Teléfono de contacto')
   await phone.fill('3472 15-123456')
 
@@ -21,6 +21,6 @@ test('a user updates their contact phone only with their current password', asyn
   await page.reload()
   await expect(phone).toHaveValue('3472 15-123456')
   // The password was left empty, so it is still the same.
-  await page.getByRole('button', { name: 'Cerrar sesión' }).click()
+  await logout(page)
   await login(page, 'lectura@noetinger.test')
 })

@@ -19,7 +19,7 @@ import type { IndicatorEvolution } from './types'
 const MUTED = 'var(--mantine-color-dimmed)'
 const INK = 'var(--mantine-color-text)'
 const GRID = 'var(--mantine-color-default-border)'
-const SERIES = 'var(--mantine-primary-color-filled)'
+const SERIES = 'var(--g360-series)'
 
 function Fact(props: { label: string; value: string; detail?: string }) {
   return (

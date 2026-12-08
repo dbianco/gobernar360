@@ -115,7 +115,15 @@ export function ProjectDetailPage() {
           <Paper withBorder p="md">
             <SimpleGrid cols={{ base: 1, xs: 2, md: 3 }}>
               <Field label={label('axis')}>{data.axis.name}</Field>
-              <Field label={label('objective')}>{data.objective?.name ?? t('app.none')}</Field>
+              <Field label={label('objective')}>
+                {data.objective ? (
+                  <Anchor component={Link} to={`/d/projects/plan/${data.objective.id}`}>
+                    {data.objective.name}
+                  </Anchor>
+                ) : (
+                  t('app.none')
+                )}
+              </Field>
               <Field label={label('department')}>{data.department.name}</Field>
               <Field label={label('owner')}>{data.owner?.full_name ?? t('app.none')}</Field>
               <Field label={label('program')}>{data.program?.name ?? t('app.none')}</Field>

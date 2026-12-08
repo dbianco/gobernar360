@@ -1,6 +1,6 @@
 import { expect, type Page, type Request, test } from '@playwright/test'
 
-import { login, logout, openZones, sidebar } from './helpers.ts'
+import { goTo, login, logout, openZones } from './helpers.ts'
 
 const API = '/api/dashboards'
 // A street of the demo that crosses Centro and Norte.
@@ -12,7 +12,7 @@ const TILES = /openstreetmap\.(org|de|fr)\/|opentopomap\.org|memomaps\.de|thunde
 test.beforeEach(({ page }) => page.route(TILES, (route) => route.abort()))
 
 async function open(page: Page, dashboard: string, tabName?: string) {
-  await sidebar(page).getByRole('link', { name: dashboard }).click()
+  await goTo(page, dashboard)
   await expect(page.getByRole('heading', { name: dashboard, level: 2 })).toBeVisible()
   if (tabName) await page.getByRole('tab', { name: tabName, exact: true }).click()
 }
@@ -308,7 +308,7 @@ test('the administrator chooses the background of the maps for everybody', async
   const save = page.getByRole('button', { name: 'Guardar mapas y zonas' })
   const background = page.getByRole('combobox', { name: 'Fondo de los mapas' })
   await login(page, 'admin@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Configuración' }).click()
+  await goTo(page, 'Configuración')
   await page.getByRole('tab', { name: 'Mapas y zonas' }).click()
   await background.selectOption({ label: 'Mapa ciclista (Thunderforest)' })
   await expect(save).toBeDisabled()
@@ -327,7 +327,7 @@ test('the administrator chooses the background of the maps for everybody', async
 
   await logout(page)
   await login(page, 'admin@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Configuración' }).click()
+  await goTo(page, 'Configuración')
   await page.getByRole('tab', { name: 'Mapas y zonas' }).click()
   await background.selectOption({ label: 'Estándar' })
   await save.click()
@@ -335,10 +335,12 @@ test('the administrator chooses the background of the maps for everybody', async
 })
 
 test('the administrator sets how small a count is shown to viewers', async ({ page }) => {
+  // It signs in four times.
+  test.slow()
   const threshold = page.getByRole('textbox', { name: 'Cantidad mínima para mostrar una zona' })
   const set = async (value: string) => {
     await login(page, 'admin@noetinger.test')
-    await sidebar(page).getByRole('link', { name: 'Configuración' }).click()
+    await goTo(page, 'Configuración')
   await page.getByRole('tab', { name: 'Mapas y zonas' }).click()
     await threshold.fill(value)
     await page.getByRole('button', { name: 'Guardar mapas y zonas' }).click()

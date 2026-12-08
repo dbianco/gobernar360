@@ -67,6 +67,27 @@ it.each(['no_account', 'unverified_email', 'failed'])(
   },
 )
 
+it('offers CiDi only when somebody can sign in with it', async () => {
+  mockApi('get', '/auth/cidi', { enabled: true })
+  renderApp(<App />, { me: null, route: '/login' })
+
+  const button = await screen.findByRole('link', { name: t('login.cidi') })
+
+  expect(button).toHaveAttribute('href', '/api/cidi/staff')
+  expect(screen.queryByRole('link', { name: t('login.sso') })).toBeNull()
+})
+
+it.each([
+  ['no_account', 'no_account'],
+  ['level', 'level'],
+  ['whatever', 'failed'],
+])('explains why CiDi did not sign the person in: %s', async (code, text) => {
+  renderApp(<App />, { me: null, route: `/login?cidi_error=${code}` })
+
+  expect(await screen.findByText(t(`login.cidiErrors.${text}`))).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: t('login.cidi') })).toBeNull()
+})
+
 it('leads to password recovery, keeping the email typed so far', async () => {
   renderApp(<App />, { me: null, route: '/login' })
   const user = userEvent.setup()

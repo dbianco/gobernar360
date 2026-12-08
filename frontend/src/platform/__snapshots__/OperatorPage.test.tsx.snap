@@ -77,17 +77,22 @@ Crear municipio"
 `;
 
 exports[`keeps the platform page away from non-operators > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -95,10 +100,14 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`keeps the platform page away from non-operators > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`lands operators without a municipality on the platform page > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 Municipios de la plataforma

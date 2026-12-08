@@ -1,0 +1,172 @@
+# An installation of gobernar360. The guide is docs/instalacion.md:
+#   cp deploy/.env.example deploy/.env     and fill it in
+#   docker compose --env-file deploy/.env -f docker-compose.prod.yml up -d --build
+name: gobernar360
+
+x-database: &database
+  GOBERNAR360_DATABASE_URL: postgresql+psycopg://gobernar360_app:${DB_APP_PASSWORD:-}@db:5432/gobernar360
+  GOBERNAR360_PUBLIC_DATABASE_URL: postgresql+psycopg://gobernar360_public:${DB_PUBLIC_PASSWORD:-}@db:5432/gobernar360
+
+# The owner of the database, whom row-level security does not stop: only for what needs it.
+x-owner: &owner
+  GOBERNAR360_ADMIN_DATABASE_URL: postgresql+psycopg://gobernar360:${DB_OWNER_PASSWORD:-}@db:5432/gobernar360
+
+x-application: &application
+  <<: *database
+  GOBERNAR360_ENVIRONMENT: production
+  GOBERNAR360_COOKIE_SECURE: "true"
+  GOBERNAR360_LOG_FORMAT: json
+  GOBERNAR360_APP_URL: https://${SITE_ADDRESS:-localhost}
+  GOBERNAR360_CORS_ORIGINS: "[]"
+  GOBERNAR360_SECRETS_KEY: ${GOBERNAR360_SECRETS_KEY:-}
+  GOBERNAR360_COMPLAINTS_PER_ADDRESS: ${GOBERNAR360_COMPLAINTS_PER_ADDRESS:-10}
+  GOBERNAR360_COMPLAINTS_PER_MUNICIPALITY: ${GOBERNAR360_COMPLAINTS_PER_MUNICIPALITY:-300}
+  GOBERNAR360_SURVEY_ANSWERS_PER_ADDRESS: ${GOBERNAR360_SURVEY_ANSWERS_PER_ADDRESS:-30}
+  GOBERNAR360_SURVEY_ANSWERS_PER_MUNICIPALITY: ${GOBERNAR360_SURVEY_ANSWERS_PER_MUNICIPALITY:-5000}
+  GOBERNAR360_SMTP_HOST: ${GOBERNAR360_SMTP_HOST:-}
+  GOBERNAR360_SMTP_PORT: ${GOBERNAR360_SMTP_PORT:-587}
+  GOBERNAR360_SMTP_SECURITY: ${GOBERNAR360_SMTP_SECURITY:-starttls}
+  GOBERNAR360_SMTP_USERNAME: ${GOBERNAR360_SMTP_USERNAME:-}
+  GOBERNAR360_SMTP_PASSWORD: ${GOBERNAR360_SMTP_PASSWORD:-}
+  GOBERNAR360_EMAIL_FROM: ${GOBERNAR360_EMAIL_FROM:-gobernar360 <avisos@localhost>}
+  GOBERNAR360_OIDC_ISSUER: ${GOBERNAR360_OIDC_ISSUER:-}
+  GOBERNAR360_OIDC_CLIENT_ID: ${GOBERNAR360_OIDC_CLIENT_ID:-}
+  GOBERNAR360_OIDC_CLIENT_SECRET: ${GOBERNAR360_OIDC_CLIENT_SECRET:-}
+  GOBERNAR360_OCDS_PREFIX: ${GOBERNAR360_OCDS_PREFIX:-ocds-000000}
+
+x-backups: &backups
+  GOBERNAR360_BACKUP_KEY: ${GOBERNAR360_BACKUP_KEY:-}
+  GOBERNAR360_BACKUP_DIR: /backups
+  GOBERNAR360_BACKUP_KEEP_DAILY: ${GOBERNAR360_BACKUP_KEEP_DAILY:-7}
+  GOBERNAR360_BACKUP_KEEP_WEEKLY: ${GOBERNAR360_BACKUP_KEEP_WEEKLY:-4}
+  GOBERNAR360_BACKUP_KEEP_MONTHLY: ${GOBERNAR360_BACKUP_KEEP_MONTHLY:-12}
+  GOBERNAR360_BACKUP_S3_ENDPOINT: ${GOBERNAR360_BACKUP_S3_ENDPOINT:-}
+  GOBERNAR360_BACKUP_S3_BUCKET: ${GOBERNAR360_BACKUP_S3_BUCKET:-}
+  GOBERNAR360_BACKUP_S3_REGION: ${GOBERNAR360_BACKUP_S3_REGION:-us-east-1}
+  GOBERNAR360_BACKUP_S3_ACCESS_KEY: ${GOBERNAR360_BACKUP_S3_ACCESS_KEY:-}
+  GOBERNAR360_BACKUP_S3_SECRET_KEY: ${GOBERNAR360_BACKUP_S3_SECRET_KEY:-}
+
+x-hardened: &hardened
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "5"}
+
+services:
+  # Before anything else, and before the database keeps a password from the example for good.
+  check:
+    <<: *hardened
+    # The same image for all; building it again costs nothing.
+    build: ./backend
+    image: gobernar360-api
+    command: check-settings
+    restart: "no"
+    network_mode: none
+    healthcheck: {disable: true}
+    environment: {<<: [*application, *owner, *backups]}
+
+  db:
+    build: ./deploy/db
+    image: gobernar360-db
+    restart: unless-stopped
+    depends_on:
+      check: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_USER: gobernar360
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:-}
+      POSTGRES_DB: gobernar360
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    networks: [inside]
+    shm_size: 256mb
+    healthcheck:
+      # By the network: while it is being created it only listens inside.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U gobernar360 -d gobernar360"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}
+
+  # Once, as the owner: the API starts only after it ends well.
+  migrate:
+    <<: *hardened
+    build: ./backend
+    image: gobernar360-api
+    command: migrate
+    restart: "no"
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [inside]
+    healthcheck: {disable: true}
+    environment: {<<: [*application, *owner]}
+
+  api:
+    <<: *hardened
+    build: ./backend
+    image: gobernar360-api
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [inside, outside]
+    environment: *application
+
+  # Delivers emails and notices and does the daily work.
+  work:
+    <<: *hardened
+    build: ./backend
+    image: gobernar360-api
+    command: work
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [inside, outside]
+    healthcheck: {disable: true}
+    environment: *application
+
+  backup:
+    <<: *hardened
+    build: ./backend
+    image: gobernar360-api
+    command: ["backup", "--daily-at", "${BACKUP_AT:-02:00}"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [inside, outside]
+    volumes: ["backups:/backups"]
+    # `docker compose ps` says "unhealthy" when a day goes by without a backup.
+    healthcheck:
+      test: ["CMD", "gobernar360", "check-backups"]
+      interval: 30m
+      timeout: 60s
+      start_period: 26h
+    environment: {<<: [*application, *owner, *backups]}
+
+  web:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: deploy/web/Dockerfile
+    image: gobernar360-web
+    depends_on:
+      api: {condition: service_healthy}
+    networks: [outside]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    sysctls: {net.ipv4.ip_unprivileged_port_start: 0}
+    volumes: ["caddy-data:/data", "caddy-config:/config"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+      ACME_EMAIL: ${ACME_EMAIL:-avisos@${SITE_ADDRESS:-localhost}}
+
+networks:
+  # The database has no way out and nobody reaches it from outside.
+  inside: {internal: true}
+  outside: {}
+
+volumes:
+  db-data:
+  backups:
+  caddy-data:
+  caddy-config:

@@ -4,7 +4,7 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, Request, Response
 from pydantic import BaseModel, StringConstraints
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -17,8 +17,9 @@ from gobernar360.core.errors import (
     validation_error,
 )
 from gobernar360.core.security import new_token, normalize_email, verify_password
-from gobernar360.platform import accounts
+from gobernar360.platform import accounts, login_limit
 from gobernar360.platform.access import (
+    PASSWORD,
     SESSION_COOKIE,
     CurrentSession,
     CurrentUser,
@@ -67,7 +68,7 @@ def build_me(db: Session, user: User, session_row: SessionRow) -> Me:
         active_id = None
     profile = UserOut.model_validate(user)
     # Operating the platform needs a password sign-in (see access.require_operator).
-    profile.is_platform_operator = user.is_platform_operator and session_row.auth_method != "sso"
+    profile.is_platform_operator = user.is_platform_operator and session_row.auth_method == PASSWORD
     return Me(
         user=profile,
         has_password=user.password_hash is not None,
@@ -88,7 +89,11 @@ def build_me(db: Session, user: User, session_row: SessionRow) -> Me:
 
 
 def start_session(
-    db: Session, user: User, response: Response, auth_method: str = "password"
+    db: Session,
+    user: User,
+    response: Response,
+    auth_method: str = PASSWORD,
+    cidi_level: int | None = None,
 ) -> SessionRow:
     """Open a session for a user who proved who they are, and set its cookie."""
     settings = get_settings()
@@ -97,6 +102,7 @@ def start_session(
         token_hash=token_hash,
         user_id=user.id,
         auth_method=auth_method,
+        cidi_level=cidi_level,
         expires_at=datetime.now(UTC) + timedelta(hours=settings.session_ttl_hours),
     )
     memberships = _memberships(db, user, session_row)
@@ -121,12 +127,17 @@ def start_session(
 
 
 @router.post("/login")
-def login(payload: LoginIn, response: Response, db: Db) -> Me:
-    user = db.scalar(select(User).where(User.email == normalize_email(payload.email)))
+def login(payload: LoginIn, request: Request, response: Response, db: Db) -> Me:
+    email = normalize_email(payload.email)
+    address = request.client.host if request.client else "unknown"
+    login_limit.check(email, address)
+    user = db.scalar(select(User).where(User.email == email))
     # Unknown emails and accounts without a password still pay for a verification.
     password_ok = verify_password(payload.password, user.password_hash if user else None)
     if user is None or not password_ok or not user.is_active:
+        login_limit.record_failure(email, address)
         raise ApiError(401, "invalid_credentials", "Email or password is incorrect.")
+    login_limit.forget(email, address)
     return build_me(db, user, start_session(db, user, response))
 
 
@@ -167,7 +178,7 @@ class PasswordChangeIn(BaseModel):
     new_password: Password
 
 
-def _check_current_password(user: User, password: str) -> None:
+def check_current_password(user: User, password: str) -> None:
     if not verify_password(password, user.password_hash):
         raise ApiError(403, "invalid_credentials", "The current password is incorrect.")
 
@@ -177,7 +188,7 @@ def change_password(
     payload: PasswordChangeIn, db: Db, user: CurrentUser, session_row: CurrentSession
 ) -> None:
     """Change the signed-in user's password and sign out their other sessions."""
-    _check_current_password(user, payload.current_password)
+    check_current_password(user, payload.current_password)
     accounts.set_password(db, user, payload.new_password, keep_session_id=session_row.id)
 
 
@@ -204,7 +215,7 @@ def update_account(
     its name and phone freely, and gets a password only through a link sent to its address.
     """
     if user.password_hash is not None:
-        _check_current_password(user, payload.current_password or "")
+        check_current_password(user, payload.current_password or "")
     elif payload.new_password is not None:
         raise validation_error(
             "An account without a password chooses one through the link sent by email."

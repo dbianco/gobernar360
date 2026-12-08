@@ -41,6 +41,7 @@ def test_the_cases_csv_has_one_row_per_complaint_with_its_clock(client):
         "zone",
         "address",
         "state",
+        "origin",
         "complainant",
         "target_business_days",
         "business_days_used",

@@ -13,7 +13,7 @@ import { send, useAction } from './api'
 import { StateBadge } from './Badges'
 import { EntryForm } from './EntryForm'
 import { typedAmount } from './format'
-import { PartyName } from './PartyName'
+import { PartyName } from '../../platform/parties/PartyName'
 import { PartySelect } from './PartySelect'
 import { type Offer, OFFER_STATUSES, type OfferStatus, type Tender } from './types'
 

@@ -6,6 +6,11 @@ Read first: `docs/ippl/analysis.md` (method, classes, per-index table, rights no
 "Linkable subjects" and "Dashboard module contract" parts of `CLAUDE.md`, and task 13 of
 `docs/tasks/todo.md` (resident surveys), whose engine this should share.
 
+**State on 2026-12-08: not started.** Surveys are built (task 13) for another purpose: anonymous, up to 10 questions and no
+text. Its tables are not the engine this needs; what can be shared is little (questions in order, frozen once opened).
+Since the analysis was written, 13, 14, 15, 17, 25 and 26 were built: some questions classed as *gap* are now *derived*. Class
+them again before starting.
+
 ## Task description
 
 The IPPL are yes/no self-diagnostics on local public policy (39 distinct indices, 2,251 questions,

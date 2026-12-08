@@ -1,9 +1,11 @@
+import { rem } from '@mantine/core'
+
 import type { SeriesPoint } from './types'
 
 const WIDTH = 132
 const HEIGHT = 32
 const PAD = 3
-const LINE = 'var(--mantine-primary-color-filled)'
+const LINE = 'var(--g360-series)'
 const TARGET = 'var(--mantine-color-dimmed)'
 
 type XY = [number, number]
@@ -31,7 +33,12 @@ const toPoints = (run: XY[]) => run.map(([x, y]) => `${x},${y}`).join(' ')
  * Decorative detail for sighted users: `label` names it, and the card and its detail
  * give the same numbers as text.
  */
-export function Sparkline(props: { points: SeriesPoint[]; label: string }) {
+export function Sparkline(props: {
+  points: SeriesPoint[]
+  label: string
+  /** As wide as its container, up to twice its size. */
+  wide?: boolean
+}) {
   const values = props.points.map((point) => point.value)
   const targets = props.points.map((point) => point.target)
   const known = [...values, ...targets].filter((value): value is number => value !== null)
@@ -58,6 +65,7 @@ export function Sparkline(props: { points: SeriesPoint[]; label: string }) {
       aria-label={props.label}
       width={WIDTH}
       height={HEIGHT}
+      style={props.wide ? { width: '100%', maxWidth: rem(2 * WIDTH), height: 'auto' } : undefined}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       data-sparkline
     >

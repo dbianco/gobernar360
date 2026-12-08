@@ -371,3 +371,46 @@ it('does not mention a catalogue without datasets', async () => {
   expect(await screen.findByRole('region', { name: t('public.reports') })).toBeInTheDocument()
   expect(screen.queryByRole('region', { name: t('public.openData') })).not.toBeInTheDocument()
 })
+
+it('says that an indicator is as it was the month before', async () => {
+  mockApi('get', '/public/noetinger', {
+    ...SITE,
+    indicators: [{ ...RATIO, change_previous_month: 0 }],
+  } as never)
+  renderApp(<App />, { me: null, route: '/p/noetinger' })
+
+  expect(await screen.findByText(t('indicators.samePreviousMonth'))).toBeInTheDocument()
+})
+
+it('lets residents sign in with CiDi where the municipality does', async () => {
+  mockApi('get', '/public/noetinger', SITE)
+  mockApi('get', '/cidi/residents/noetinger', { slug: 'noetinger', name: 'Noetinger' })
+  renderApp(<App />, { me: null, route: '/p/noetinger' })
+  expect(await screen.findByRole('link', { name: t('public.cidi.link') })).toHaveAttribute(
+    'href',
+    '/p/noetinger/cidi',
+  )
+})
+
+it('shows the jobs that are offered', async () => {
+  mockApi('get', '/public/noetinger', {
+    ...SITE,
+    contents: {
+      jobs: {
+        how_to_apply: '',
+        offers: [
+          {
+            title: 'Panadero',
+            employer: 'La Espiga',
+            description: '',
+            requirements: '',
+            openings: 1,
+            closes_on: null,
+          },
+        ],
+      },
+    },
+  })
+  renderApp(<App />, { me: null, route: '/p/noetinger' })
+  expect(await screen.findByRole('article', { name: 'Panadero' })).toBeInTheDocument()
+})

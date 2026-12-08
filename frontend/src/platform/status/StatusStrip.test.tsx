@@ -36,7 +36,7 @@ it('shows the twelve months with their state', async () => {
   expect(await screen.findByRole('img', { name: monthName(3, 'green') })).toBeInTheDocument()
   expect(screen.getByRole('img', { name: monthName(5, 'red') })).toBeInTheDocument()
   expect(screen.getByRole('img', { name: monthName(4, 'none') })).toBeInTheDocument()
-  expect(screen.getAllByRole('columnheader')).toHaveLength(12)
+  expect(screen.getAllByRole('img')).toHaveLength(12)
   expect(requests[0].url.searchParams.get('year')).toBe('2025')
 })
 
@@ -174,6 +174,10 @@ it('shows the numbers of each month under its light', async () => {
     ],
   })
   renderStrip('viewer')
+  // Only when asked for.
+  const ask = await screen.findByRole('button', { name: t('status.showNumbers') })
+  expect(screen.queryByRole('table')).toBeNull()
+  await userEvent.click(ask)
 
   const delayed = await screen.findByRole('row', {
     name: new RegExp(t('overview.indicators.projects.delayed')),
@@ -196,6 +200,10 @@ it('shows the numbers of each month under its light', async () => {
     screen.getByRole('img', { name: monthName(3, 'green') }),
   )
   expect(numbers[0].url.searchParams.get('year')).toBe('2025')
+
+  await userEvent.click(screen.getByRole('button', { name: t('status.hideNumbers') }))
+  expect(screen.queryByRole('table')).toBeNull()
+  expect(screen.getByRole('img', { name: monthName(3, 'green') })).toBeInTheDocument()
 })
 
 const COMMITMENTS = '/subjects/projects/commitments'

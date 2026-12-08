@@ -246,6 +246,7 @@ export function MembersPanel(props: {
                   {dashboards.data?.map((key) => (
                     <Table.Td key={key}>
                       <NativeSelect
+                        size="sm"
                         aria-label={t('users.accessNamed', {
                           dashboard: dashboardName(key),
                           name: member.user.full_name,

@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, func, select, update
 
-from gobernar360 import seed_complaints
+from gobernar360 import seed_complaints, seed_surveys
 from gobernar360.core.db import platform_session, tenant_session
 from gobernar360.dashboards import registry
 from gobernar360.dashboards.budget.models import Line as BudgetLine
@@ -33,6 +33,7 @@ from gobernar360.dashboards.economic.models import (
     ToolSubcategory,
 )
 from gobernar360.dashboards.environment.models import Subcategory, Value, Variable
+from gobernar360.dashboards.jobs import models as jobs
 from gobernar360.dashboards.procedures.models import (
     Area,
     Procedure,
@@ -122,11 +123,14 @@ def test_seeded_accounts_can_sign_in_with_their_roles(client):
         {"key": "cabinet", "level": "editor"},
         {"key": "economic", "level": "editor"},
         {"key": "environment", "level": "editor"},
+        {"key": "jobs", "level": "editor"},
         {"key": "maps", "level": "editor"},
         {"key": "procedures", "level": "editor"},
         {"key": "procurement", "level": "editor"},
         {"key": "projects", "level": "editor"},
         {"key": "social", "level": "editor"},
+        {"key": "surveys", "level": "editor"},
+        {"key": "traffic", "level": "editor"},
     ]
     assert no_access["dashboards"] == []
     assert operator["user"]["is_platform_operator"] is True
@@ -228,6 +232,7 @@ def test_seed_demo_survives_a_demo_database_without_the_second_municipality():
 
 # The complaints dashboard came last and points at the registry, so it goes first of all.
 COMPLAINTS_MODELS = (
+    complaints.Intake,
     complaints.ComplaintEvent,
     complaints.Complaint,
     complaints.ComplaintType,
@@ -248,7 +253,10 @@ SOCIAL_MODELS = (
     InterventionType,
 )
 # The social dashboard came later and shares the registry, so it goes first.
+# They are people of the registry too.
+JOBS_MODELS = (jobs.Application, jobs.Applicant, jobs.Offer, jobs.JobsSettings)
 ECONOMIC_MODELS = (
+    *JOBS_MODELS,
     *SOCIAL_MODELS,
     Assignment,
     ActorPerson,
@@ -271,8 +279,11 @@ def test_seed_demo_adds_the_economic_dashboard_to_an_older_demo_database():
             session.execute(delete(model))
         for model in (DashboardGrant, MunicipalityDashboard):
             session.execute(
-                delete(model).where(model.dashboard_key.in_(["economic", "social", "complaints"]))
+                delete(model).where(
+                    model.dashboard_key.in_(["economic", "social", "complaints", "jobs"])
+                )
             )
+        session.execute(delete(DashboardStatus).where(DashboardStatus.dashboard_key == "jobs"))
     with platform_session() as db:
         noetinger_id = db.scalar(select(Municipality.id).where(Municipality.slug == "noetinger"))
         users_before = _count(db, User)
@@ -326,11 +337,14 @@ def test_seed_demo_adds_the_social_dashboard_to_an_older_demo_database():
     seed_demo()
     # A database seeded before the social dashboard existed.
     with admin_session() as session, session.begin():
-        for model in SOCIAL_MODELS:
+        for model in (*JOBS_MODELS, *SOCIAL_MODELS):
             session.execute(delete(model))
         session.execute(delete(Person).where(Person.id.not_in(select(EconomicPerson.person_id))))
         for model in (DashboardGrant, MunicipalityDashboard):
-            session.execute(delete(model).where(model.dashboard_key.in_(["social", "complaints"])))
+            session.execute(
+                delete(model).where(model.dashboard_key.in_(["social", "complaints", "jobs"]))
+            )
+        session.execute(delete(DashboardStatus).where(DashboardStatus.dashboard_key == "jobs"))
     with platform_session() as db:
         noetinger_id = db.scalar(select(Municipality.id).where(Municipality.slug == "noetinger"))
         users_before = _count(db, User)
@@ -412,6 +426,9 @@ def test_seeded_noetinger_has_lights_in_every_dashboard(client):
         "cabinet",
         "budget",
         "procurement",
+        "surveys",
+        "traffic",
+        "jobs",
     }
     assert all(len(section["status"]) == 6 for section in overview)
     colors = {light["color"] for section in overview for light in section["status"]}
@@ -858,6 +875,76 @@ def test_seeded_complaints_give_a_year_of_analysis_once_enabled(client):
     assert lucia["person"]["full_name"] == "Fernández, Lucía"
 
 
+def test_the_plan_of_the_demo_is_measured_and_not_published(client):
+    seed_demo()
+    login(client, "admin@noetinger.test", DEMO_PASSWORD)
+    base = "/api/dashboards/projects"
+    [term] = client.get(f"{base}/terms").json()
+    plan = client.get(f"{base}/plan", params={"term_id": term["id"]}).json()
+    objectives = [row for axis in plan["axes"] for row in axis["objectives"]]
+    assert 0 < plan["progress"] < 100 and plan["unmeasured"] == 0
+    assert len(objectives) == 6 and all(row["description"] for row in objectives)
+    digital = next(row for row in objectives if row["name"].startswith("Digitalizar"))
+    measures = client.get(f"{base}/objectives/{digital['id']}").json()["measures"]
+    assert [m["indicator_key"] for m in measures] == ["procedures.online_ratio"]
+    assert measures[0]["progress"] is not None
+    assert "projects" not in client.get("/api/public/noetinger").json()["contents"]
+
+
+def test_the_surveys_of_the_demo_have_a_history_and_one_can_be_answered(client):
+    seed_demo()
+    shown = client.get(f"/api/public/noetinger/surveys/{seed_surveys.OPEN_CODE}").json()
+    assert len(shown["questions"]) == 6 and len(shown["zones"]) == 5
+    assert [one["code"] for one in client.get("/api/public/noetinger/surveys").json()] == [
+        seed_surveys.OPEN_CODE
+    ]
+
+    login(client, "admin@noetinger.test", DEMO_PASSWORD)
+    listed = client.get("/api/dashboards/surveys/surveys").json()["items"]
+    assert {one["state"] for one in listed} == {"draft", "open", "closed"}
+    closed = next(one for one in listed if one["responses"] == 140)
+    results = client.get(f"/api/dashboards/surveys/surveys/{closed['id']}/results").json()
+    assert results["enough"] and len(results["zones"]) == 6
+    assert any(zone["responses"] is None for zone in results["zones"])
+    assert any(zone["responses"] is not None for zone in results["zones"])
+    evolution = client.get("/api/dashboards/surveys/evolution").json()
+    cleaning = next(one for one in evolution if one["key"] == "surveys.satisfied_cleaning")
+    assert cleaning["target"] == 0.6
+    assert sum(point["value"] is not None for point in cleaning["series"]) >= 10
+
+
+def test_the_residents_form_of_the_demo_works_once_the_dashboard_is_enabled(client):
+    seed_demo()
+    form = "/api/public/noetinger/complaints"
+    assert client.get(form).status_code == 404
+    with admin_session() as session, session.begin():
+        session.add(
+            MunicipalityDashboard(municipality_id=_noetinger_id(), dashboard_key="complaints")
+        )
+
+    shown = client.get(form).json()
+    assert shown["is_open"] and shown["notice"] and shown["bounds"]
+    assert len(shown["types"]) == len(seed_complaints.TYPES)
+    followed = client.get(
+        f"{form}/tracking", headers={"X-Tracking-Code": seed_complaints.TRACKING_CODE}
+    ).json()
+    assert followed["state"] == "waiting" and followed["steps"][-1]["message"]
+
+    login(client, "admin@noetinger.test", DEMO_PASSWORD)
+    listed = f"{COMPLAINTS_API}/complaints"
+    total, web = (
+        client.get(listed, params=query).json()["total"] for query in ({}, {"origin": "web"})
+    )
+    assert 0.05 < web / total < 0.4
+    zones = client.get(f"{COMPLAINTS_API}/geo/complaints/zones").json()["zones"]
+    assert {zone["zone"]["name"] for zone in zones if zone["values"]["complaints"]} == {
+        "Centro",
+        "Norte",
+        "Sur",
+        "Oeste",
+    }
+
+
 def test_seeded_complaints_stay_inside_noetinger(client):
     seed_demo()
     login(client, "admin@comuna-demo.test", DEMO_PASSWORD)
@@ -1235,3 +1322,24 @@ def test_seeded_transparency_is_loaded_and_not_published(client):
     assert document.content.startswith(b"%PDF-")
     # Loading the demo again adds nothing.
     assert seed_demo() is False
+
+
+def test_the_traffic_and_the_jobs_of_the_demo_have_something_to_show(client):
+    seed_demo()
+    login(client, "carga@noetinger.test", DEMO_PASSWORD)
+    year = date.today().year
+
+    summary = client.get("/api/dashboards/traffic/summary", params={"year": year - 1}).json()
+    incidents = client.get("/api/dashboards/traffic/incidents").json()
+    zones = client.get("/api/dashboards/traffic/geo/incidents/zones").json()
+    jobs_now = client.get("/api/dashboards/jobs/summary").json()
+    offers = client.get("/api/dashboards/jobs/offers").json()["items"]
+
+    assert summary["totals"]["incidents"] > 20 and summary["fines"] > 500
+    assert summary["by_kind"][0]["incidents"] > 5 and len(summary["by_infraction"]) == 6
+    # Some are still to be placed on the map, and one was outside every zone.
+    assert incidents["total"] == 75
+    assert any(row["values"]["incidents"] for row in zones["zones"])
+    assert jobs_now["open_offers"] == 2 and jobs_now["expired"] == 1
+    assert {offer["state"] for offer in offers} == {"open", "expired", "filled", "closed"}
+    assert client.get("/api/dashboards/jobs/applicants").json()["total"] == 12

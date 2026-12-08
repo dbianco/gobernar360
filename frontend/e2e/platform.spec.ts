@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { login, logout, openUsers, PASSWORD, passwordLink, sidebar, theEmailTo } from './helpers.ts'
+import { goTo, login, logout, openUsers, PASSWORD, passwordLink, sidebar, theEmailTo } from './helpers.ts'
 
 test('operator creates a municipality, configures it and its administrator signs in', async ({
   page,
@@ -47,9 +47,9 @@ test('operator creates a municipality, configures it and its administrator signs
   await expect(page.getByText('Tu contraseña quedó guardada. Ya podés ingresar.')).toBeVisible()
 
   await login(page, 'admin@villa-prueba.test', 'clave-de-vera-123')
-  await expect(page.getByRole('banner').getByText('Villa Prueba Norte')).toBeVisible()
+  await expect(sidebar(page).getByText('Villa Prueba Norte')).toBeVisible()
   await expect(sidebar(page).getByRole('link', { name: 'Proyectos' })).toBeVisible()
-  await expect(sidebar(page).getByRole('link', { name: 'Plataforma' })).toHaveCount(0)
+  await expect(sidebar(page).getByRole('link', { name: 'Plataforma', includeHidden: true })).toHaveCount(0)
   // A municipality administrator has no way into another municipality's configuration.
   const response = await page.request.get('/api/platform/municipalities')
   expect(response.status()).toBe(403)
@@ -94,7 +94,7 @@ test('member without grants does not see the projects dashboard', async ({ page 
   await login(page, 'sinacceso@noetinger.test')
 
   await expect(page.getByText('No tenés tableros habilitados')).toBeVisible()
-  await expect(sidebar(page).getByRole('link', { name: 'Proyectos' })).toHaveCount(0)
+  await expect(sidebar(page).getByRole('link', { name: 'Proyectos', includeHidden: true })).toHaveCount(0)
 
   await page.goto('/d/projects')
   await expect(page.getByText('No tenés acceso a este tablero')).toBeVisible()
@@ -112,7 +112,7 @@ test('admin grants a user read access and the dashboard appears for them', async
   await logout(page)
 
   await login(page, 'sinacceso@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Proyectos' }).click()
+  await goTo(page, 'Proyectos')
   await expect(page.getByRole('heading', { name: 'Proyectos', level: 2 })).toBeVisible()
   await expect(
     page.getByRole('region', { name: 'Indicadores clave' }).getByText('Proyectos activos'),

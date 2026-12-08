@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 
 import { expect, type Page, test } from '@playwright/test'
 
-import { login, logout, openMaps, sidebar } from './helpers.ts'
+import { goTo, login, logout, openMaps, sidebar } from './helpers.ts'
 
 // The API answers layers with the saved IDECOR samples (GOBERNAR360_IDECOR_MODE=fake), and
 // the tests run offline: background tiles never arrive.
@@ -31,7 +31,7 @@ async function expectDrawn(page: Page, title: string) {
 }
 
 async function openLayersSettings(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Configuración' }).click()
+  await goTo(page, 'Configuración')
   await page.getByRole('tab', { name: 'Capas' }).click()
   await expect(page.getByRole('heading', { name: 'Capas guardadas' })).toBeVisible()
 }
@@ -62,6 +62,8 @@ test('the operator turns Mapas on for a municipality and its administrator finds
 test('a member draws a layer, keeps the view and shares it; who may not see it does not', async ({
   page,
 }) => {
+  // A long story: several people, one after another.
+  test.slow()
   const name = `Baldíos e2e ${Date.now()}`
   await login(page, 'carga@noetinger.test')
   await openMaps(page)
@@ -116,7 +118,7 @@ test('a member draws a layer, keeps the view and shares it; who may not see it d
 
   // Without a grant on Mapas there is no menu entry and the link leads nowhere.
   await login(page, 'sinacceso@noetinger.test')
-  await expect(sidebar(page).getByRole('link', { name: 'Mapas' })).toHaveCount(0)
+  await expect(sidebar(page).getByRole('link', { name: 'Mapas', includeHidden: true })).toHaveCount(0)
   await page.goto(link)
   await expect(page.getByText('No tenés acceso a este tablero')).toBeVisible()
   await expect(page.getByText(name)).toHaveCount(0)

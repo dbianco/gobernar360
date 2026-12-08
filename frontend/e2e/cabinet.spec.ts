@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 
 import { expect, type Page, test } from '@playwright/test'
 
-import { choosePerson, login, logout, sidebar, statValue } from './helpers.ts'
+import { choosePerson, goTo, login, logout, statValue } from './helpers.ts'
 
 const MONTHS = [
   'Enero',
@@ -50,7 +50,7 @@ function inDays(days: number): string {
 const openCommitments = (page: Page) => page.getByRole('region', { name: 'Compromisos pendientes' })
 
 async function openCabinet(page: Page, tab?: string) {
-  await sidebar(page).getByRole('link', { name: 'Gabinete' }).click()
+  await goTo(page, 'Gabinete')
   await expect(page.getByRole('heading', { name: 'Gabinete', level: 2 })).toBeVisible()
   if (tab) await page.getByRole('tab', { name: tab, exact: true }).click()
 }
@@ -147,7 +147,7 @@ test('commitments appear on the project and beside the red month they are about'
   await expect(openCommitments(page)).toContainText(ABOUT_PROJECT)
   await expect(openCommitments(page)).toContainText('Leo Lectura')
 
-  await sidebar(page).getByRole('link', { name: 'Ambiental' }).click()
+  await goTo(page, 'Ambiental')
   await page.getByRole('combobox', { name: 'Año' }).selectOption(String(lastMonth.getFullYear()))
   const month = openCommitments(page).getByRole('group', { name: `${MONTH}: Crítico` })
   await expect(month).toContainText(ABOUT_LIGHT)
@@ -225,7 +225,7 @@ test('an editor marks it done and it leaves the month and the pending ones', asy
   const history = page.getByRole('region', { name: 'Avance e historial' })
   await expect(history).toContainText('Balanza nueva instalada.')
   await expect(history).toContainText('Estado: Pendiente → Cumplido')
-  await sidebar(page).getByRole('link', { name: 'Ambiental' }).click()
+  await goTo(page, 'Ambiental')
   await page.getByRole('combobox', { name: 'Año' }).selectOption(String(lastMonth.getFullYear()))
   await expect(page.getByRole('region', { name: 'Estado mensual' })).toBeVisible()
   await expect(page.getByText(ABOUT_LIGHT)).toHaveCount(0)
@@ -237,7 +237,7 @@ test('a viewer follows their own commitments and adds notes to them', async ({ p
   await login(page, 'lectura@noetinger.test')
   await openCabinet(page, 'Reuniones')
   await expect(page.getByRole('link', { name: /Preparar|Continuar/ })).toHaveCount(0)
-  await sidebar(page).getByRole('link', { name: 'Compromisos' }).click()
+  await goTo(page, 'Compromisos')
   await page.getByRole('link', { name: ABOUT_PROJECT }).click()
 
   await page.getByLabel('Nota de avance').fill('Pedí los presupuestos.')

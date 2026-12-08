@@ -2,21 +2,27 @@
 
 exports[`keeps the configuration of a municipality away from non-operators > screen at the end 1`] = `
 "[autosize measurement]
-[Abrir menú]
-gobernar360
-Noetinger
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -28,10 +34,14 @@ exports[`keeps the configuration of a municipality away from non-operators > scr
 
 exports[`leaves the users and the zones to the municipality, which has its own screen for them > screen at the end 1`] = `
 "[autosize measurement]
-[Abrir menú]
-gobernar360
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Volver al municipio
@@ -41,47 +51,19 @@ Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Mapas y zonas
 Avisos por email
 Destinatarios de los avisos
-Direcciones separadas por comas. Reciben todos los avisos del municipio: hitos vencidos y tableros sin el estado del mes anterior. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
+Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
 (intendencia@municipio.gob.ar, prensa@municipio.gob.ar)
 jefa@noetinger.test
 Guardar destinatarios
-Avisos a vecinos
-Cómo se le avisa a un vecino que su reclamo se resolvió o se rechazó.
-Medio para avisar a los vecinos
-«Entregado a CiDi» significa que el aviso se envió a la cuenta del vecino; no afirma efectos legales.
-Solo correo
-CiDi y, si no, correo
-Solo CiDi
-Para poder elegir CiDi falta: que la adhesión esté aprobada, el nombre del sistema, la dirección de publicación, el contacto.
-Ordenanza que respalda el uso de CiDi
-Opcional, por ejemplo Ordenanza 12.985. Es solo información.
-Conexión con CiDi
-La adhesión a CiDi la hace el municipio ante la Provincia, con este formulario firmado por su máxima autoridad.
-Ver e imprimir la solicitud de adhesión
-Estado de la adhesión
-Sin pedir
-Pedida
-Aprobada
-Fecha
-(dd/mm/aaaa)
-[Abrir calendario]
-Número de expediente
-Nombre del sistema
-Como figura en la solicitud, por ejemplo gobernar360 – Noetinger.
-Dirección de publicación
-Contacto
-Quién responde por la conexión en el municipio.
-Claves de la conexión
-Las que entrega la Provincia al aprobar la adhesión. Se guardan cifradas y no se vuelven a mostrar: solo se ve que están cargadas.
-Ninguna clave cargada.
-Nombre de la clave nueva
-En minúsculas, sin espacios, por ejemplo api_key. Con el nombre de una cargada, la reemplaza.
-Valor de la clave nueva
-[Toggle password visibility]
-Guardar avisos a vecinos
+Resumen semanal
+Destinatarios del resumen semanal
+Direcciones separadas por comas, por ejemplo la de la intendencia. Una vez por semana reciben un correo con lo que cambió: semáforos, indicadores fuera de su meta, hitos, reclamos y compromisos. Si la dejás vacía, no se envía.
+(intendencia@municipio.gob.ar, prensa@municipio.gob.ar)
+Guardar resumen semanal
 Textos de los correos
 Cada correo que envía el municipio usa el texto por defecto hasta que guardes uno propio. Las variables se reemplazan al enviar: por ejemplo, {{name}} por el nombre de la persona.
 Correo
@@ -163,13 +145,17 @@ exports[`leaves the users and the zones to the municipality, which has its own s
 
 exports[`never shows the stored layers to the operator, even with the Maps dashboard > screen at the end 1`] = `
 "[autosize measurement]
-[Abrir menú]
-gobernar360
-Noetinger
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Mapas
@@ -182,47 +168,19 @@ Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Mapas y zonas
 Avisos por email
 Destinatarios de los avisos
-Direcciones separadas por comas. Reciben todos los avisos del municipio: hitos vencidos y tableros sin el estado del mes anterior. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
+Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
 (intendencia@municipio.gob.ar, prensa@municipio.gob.ar)
 jefa@noetinger.test
 Guardar destinatarios
-Avisos a vecinos
-Cómo se le avisa a un vecino que su reclamo se resolvió o se rechazó.
-Medio para avisar a los vecinos
-«Entregado a CiDi» significa que el aviso se envió a la cuenta del vecino; no afirma efectos legales.
-Solo correo
-CiDi y, si no, correo
-Solo CiDi
-Para poder elegir CiDi falta: que la adhesión esté aprobada, el nombre del sistema, la dirección de publicación, el contacto.
-Ordenanza que respalda el uso de CiDi
-Opcional, por ejemplo Ordenanza 12.985. Es solo información.
-Conexión con CiDi
-La adhesión a CiDi la hace el municipio ante la Provincia, con este formulario firmado por su máxima autoridad.
-Ver e imprimir la solicitud de adhesión
-Estado de la adhesión
-Sin pedir
-Pedida
-Aprobada
-Fecha
-(dd/mm/aaaa)
-[Abrir calendario]
-Número de expediente
-Nombre del sistema
-Como figura en la solicitud, por ejemplo gobernar360 – Noetinger.
-Dirección de publicación
-Contacto
-Quién responde por la conexión en el municipio.
-Claves de la conexión
-Las que entrega la Provincia al aprobar la adhesión. Se guardan cifradas y no se vuelven a mostrar: solo se ve que están cargadas.
-Ninguna clave cargada.
-Nombre de la clave nueva
-En minúsculas, sin espacios, por ejemplo api_key. Con el nombre de una cargada, la reemplaza.
-Valor de la clave nueva
-[Toggle password visibility]
-Guardar avisos a vecinos
+Resumen semanal
+Destinatarios del resumen semanal
+Direcciones separadas por comas, por ejemplo la de la intendencia. Una vez por semana reciben un correo con lo que cambió: semáforos, indicadores fuera de su meta, hitos, reclamos y compromisos. Si la dejás vacía, no se envía.
+(intendencia@municipio.gob.ar, prensa@municipio.gob.ar)
+Guardar resumen semanal
 Textos de los correos
 Cada correo que envía el municipio usa el texto por defecto hasta que guardes uno propio. Las variables se reemplazan al enviar: por ejemplo, {{name}} por el nombre de la persona.
 Correo
@@ -268,10 +226,14 @@ exports[`never shows the stored layers to the operator, even with the Maps dashb
 
 exports[`saves what the operator changes in that municipality > screen at the end 1`] = `
 "[autosize measurement]
-[Abrir menú]
-gobernar360
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Volver al municipio
@@ -281,47 +243,19 @@ Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Mapas y zonas
 Avisos por email
 Destinatarios de los avisos
-Direcciones separadas por comas. Reciben todos los avisos del municipio: hitos vencidos y tableros sin el estado del mes anterior. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
+Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
 (intendencia@municipio.gob.ar, prensa@municipio.gob.ar)
 jefa@noetinger.test
 Guardar destinatarios
-Avisos a vecinos
-Cómo se le avisa a un vecino que su reclamo se resolvió o se rechazó.
-Medio para avisar a los vecinos
-«Entregado a CiDi» significa que el aviso se envió a la cuenta del vecino; no afirma efectos legales.
-Solo correo
-CiDi y, si no, correo
-Solo CiDi
-Para poder elegir CiDi falta: que la adhesión esté aprobada, el nombre del sistema, la dirección de publicación, el contacto.
-Ordenanza que respalda el uso de CiDi
-Opcional, por ejemplo Ordenanza 12.985. Es solo información.
-Conexión con CiDi
-La adhesión a CiDi la hace el municipio ante la Provincia, con este formulario firmado por su máxima autoridad.
-Ver e imprimir la solicitud de adhesión
-Estado de la adhesión
-Sin pedir
-Pedida
-Aprobada
-Fecha
-(dd/mm/aaaa)
-[Abrir calendario]
-Número de expediente
-Nombre del sistema
-Como figura en la solicitud, por ejemplo gobernar360 – Noetinger.
-Dirección de publicación
-Contacto
-Quién responde por la conexión en el municipio.
-Claves de la conexión
-Las que entrega la Provincia al aprobar la adhesión. Se guardan cifradas y no se vuelven a mostrar: solo se ve que están cargadas.
-Ninguna clave cargada.
-Nombre de la clave nueva
-En minúsculas, sin espacios, por ejemplo api_key. Con el nombre de una cargada, la reemplaza.
-Valor de la clave nueva
-[Toggle password visibility]
-Guardar avisos a vecinos
+Resumen semanal
+Destinatarios del resumen semanal
+Direcciones separadas por comas, por ejemplo la de la intendencia. Una vez por semana reciben un correo con lo que cambió: semáforos, indicadores fuera de su meta, hitos, reclamos y compromisos. Si la dejás vacía, no se envía.
+(intendencia@municipio.gob.ar, prensa@municipio.gob.ar)
+Guardar resumen semanal
 Textos de los correos
 Cada correo que envía el municipio usa el texto por defecto hasta que guardes uno propio. Las variables se reemplazan al enviar: por ejemplo, {{name}} por el nombre de la persona.
 Correo
@@ -371,10 +305,14 @@ exports[`saves what the operator changes in that municipality > screen at the st
 
 exports[`says so when the municipality does not exist > screen at the end 1`] = `
 "[autosize measurement]
-[Abrir menú]
-gobernar360
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Volver al municipio
@@ -388,10 +326,14 @@ exports[`says so when the municipality does not exist > screen at the start 1`] 
 
 exports[`says when the municipality cannot be loaded > screen at the end 1`] = `
 "[autosize measurement]
-[Abrir menú]
-gobernar360
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Volver al municipio
@@ -404,10 +346,14 @@ exports[`says when the municipality cannot be loaded > screen at the start 1`] =
 `;
 
 exports[`shows the operator the configuration of the municipality, with a way back > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
 Plataforma
 Ayuda
 ← Volver al municipio
@@ -417,47 +363,19 @@ Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Mapas y zonas
 Avisos por email
 Destinatarios de los avisos
-Direcciones separadas por comas. Reciben todos los avisos del municipio: hitos vencidos y tableros sin el estado del mes anterior. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
+Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
 (intendencia@municipio.gob.ar, prensa@municipio.gob.ar)
 jefa@noetinger.test
 Guardar destinatarios
-Avisos a vecinos
-Cómo se le avisa a un vecino que su reclamo se resolvió o se rechazó.
-Medio para avisar a los vecinos
-«Entregado a CiDi» significa que el aviso se envió a la cuenta del vecino; no afirma efectos legales.
-Solo correo
-CiDi y, si no, correo
-Solo CiDi
-Para poder elegir CiDi falta: que la adhesión esté aprobada, el nombre del sistema, la dirección de publicación, el contacto.
-Ordenanza que respalda el uso de CiDi
-Opcional, por ejemplo Ordenanza 12.985. Es solo información.
-Conexión con CiDi
-La adhesión a CiDi la hace el municipio ante la Provincia, con este formulario firmado por su máxima autoridad.
-Ver e imprimir la solicitud de adhesión
-Estado de la adhesión
-Sin pedir
-Pedida
-Aprobada
-Fecha
-(dd/mm/aaaa)
-[Abrir calendario]
-Número de expediente
-Nombre del sistema
-Como figura en la solicitud, por ejemplo gobernar360 – Noetinger.
-Dirección de publicación
-Contacto
-Quién responde por la conexión en el municipio.
-Claves de la conexión
-Las que entrega la Provincia al aprobar la adhesión. Se guardan cifradas y no se vuelven a mostrar: solo se ve que están cargadas.
-Ninguna clave cargada.
-Nombre de la clave nueva
-En minúsculas, sin espacios, por ejemplo api_key. Con el nombre de una cargada, la reemplaza.
-Valor de la clave nueva
-[Toggle password visibility]
-Guardar avisos a vecinos
+Resumen semanal
+Destinatarios del resumen semanal
+Direcciones separadas por comas, por ejemplo la de la intendencia. Una vez por semana reciben un correo con lo que cambió: semáforos, indicadores fuera de su meta, hitos, reclamos y compromisos. Si la dejás vacía, no se envía.
+(intendencia@municipio.gob.ar, prensa@municipio.gob.ar)
+Guardar resumen semanal
 Textos de los correos
 Cada correo que envía el municipio usa el texto por defecto hasta que guardes uno propio. Las variables se reemplazan al enviar: por ejemplo, {{name}} por el nombre de la persona.
 Correo

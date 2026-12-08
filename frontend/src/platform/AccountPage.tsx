@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next'
 
 import { api, ApiError } from '../api/client'
 import { useAuth } from './authContext'
+import { CidiLinkPanel } from './CidiLinkPanel'
 import { errorMessage } from './errorMessage'
 import type { Me } from './types'
 import { useAction } from './useAction'
@@ -201,6 +202,7 @@ export function AccountPage() {
           <AccountForm me={me} />
         </Paper>
       )}
+      {me && <CidiLinkPanel hasPassword={me.has_password} />}
       <Paper withBorder p="md">
         <NotificationSettings />
       </Paper>

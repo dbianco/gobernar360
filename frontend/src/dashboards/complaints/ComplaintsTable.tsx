@@ -1,11 +1,11 @@
-import { Anchor, Stack, Table, Text } from '@mantine/core'
+import { Anchor, Group, Stack, Table, Text } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { formatDate } from '../../platform/format'
 import { HelpTh } from '../../platform/HelpTh'
 import { BASE_PATH } from './api'
-import { ClockBadge, StateBadge } from './Badges'
+import { ClockBadge, StateBadge, WebBadge } from './Badges'
 import { clockText, formatDay } from './format'
 import { type Complaint, OPEN_STATES } from './types'
 
@@ -41,18 +41,21 @@ export function ComplaintsTable(props: {
             return (
               <Table.Tr key={complaint.id}>
                 <Table.Td>
-                  <Anchor
-                    component={Link}
-                    to={`${BASE_PATH}/complaints/${complaint.id}`}
-                    aria-label={label('openNamed', { number: complaint.number })}
-                  >
-                    {complaint.number}
-                  </Anchor>
+                  <Group gap={6} wrap="nowrap">
+                    <Anchor
+                      component={Link}
+                      to={`${BASE_PATH}/complaints/${complaint.id}`}
+                      aria-label={label('openNamed', { number: complaint.number })}
+                    >
+                      {complaint.number}
+                    </Anchor>
+                    {complaint.origin === 'web' && <WebBadge />}
+                  </Group>
                 </Table.Td>
                 <Table.Td>{formatDay(complaint.received_at)}</Table.Td>
                 <Table.Td>{complaint.type.name}</Table.Td>
                 {props.showArea && <Table.Td>{complaint.area.name}</Table.Td>}
-                <Table.Td>{complaint.zone.name}</Table.Td>
+                <Table.Td>{complaint.zone?.name ?? t('app.none')}</Table.Td>
                 <Table.Td>{complaint.address}</Table.Td>
                 <Table.Td>
                   <StateBadge state={complaint.state} />

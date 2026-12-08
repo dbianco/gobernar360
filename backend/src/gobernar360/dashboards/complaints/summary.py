@@ -174,6 +174,11 @@ def by_area(complaint: Complaint) -> tuple[uuid.UUID, str]:
     return complaint.area_id, complaint.area.name
 
 
+def zone_name(complaint: Complaint) -> str:
+    """Empty while nobody has said the zone of one that came from the web."""
+    return complaint.zone.name if complaint.zone else ""
+
+
 def _backlog(cases: Sequence[Case], today: date) -> Backlog:
     open_cases = [case for case in cases if case.open]
     states = Counter(case.complaint.state for case in open_cases)
@@ -244,7 +249,7 @@ def repeated_groups(cases: Sequence[Case], repeat_days: int) -> list[RepeatedGro
         RepeatedGroup(
             type=run[-1].complaint.type.name,
             address=run[-1].complaint.address,
-            zone=run[-1].complaint.zone.name,
+            zone=zone_name(run[-1].complaint),
             count=len(run),
             first_received=run[0].received_on,
             last_received=run[-1].received_on,
@@ -276,7 +281,7 @@ def summary_of(
         by_type=resolution_by(period, by_type),
         by_area=resolution_by(period, by_area),
         repeated=repeated_groups(period, repeat_days),
-        top_zones=_top(case.complaint.zone.name for case in period),
+        top_zones=_top(name for case in period if (name := zone_name(case.complaint))),
         top_types=_top(case.complaint.type.name for case in period),
     )
 

@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import { t } from '../../test/render'
 import { mockApi, mockApiError } from '../../test/server'
 import { ParametersPage } from './ParametersPage'
-import { LAMP, LIGHTS, WORKS } from './testData'
+import { INTAKE, LAMP, LIGHTS, WORKS } from './testData'
 import { BASE, renderComplaints } from './testRender'
 
 const label = (key: string, options = {}) => t(`complaints.parameters.${key}`, options)
@@ -44,6 +44,7 @@ it('adds a type routed to an area with its target', async () => {
     area_id: WORKS.id,
     target_days: 2,
     is_active: true,
+    is_public: true,
   })
 })
 
@@ -188,4 +189,64 @@ it('shows why a type, the weekdays or a holiday could not be saved', async () =>
   await user.click(screen.getByRole('button', { name: label('addHoliday') }))
   expect(await screen.findByText(t('errors.conflict'))).toBeInTheDocument()
   expect(screen.getByRole('textbox', { name: label('holidayName') })).toHaveValue('Independencia')
+})
+
+// The residents' form
+
+const address = () => screen.queryByRole('link', { name: `${location.origin}/p/noetinger/reclamos` })
+
+it('opens the residents form and shows its address', async () => {
+  renderParameters()
+  const user = userEvent.setup()
+  const form = await screen.findByRole('switch', { name: label('intakeOpen') })
+  expect(form).not.toBeChecked()
+  expect(address()).not.toBeInTheDocument()
+  const saved = mockApi('put', `${BASE}/intake`, {})
+  mockApi('get', `${BASE}/intake`, { ...INTAKE, is_open: true, notice: 'De 7 a 13' })
+
+  await user.click(form)
+  await user.type(screen.getByRole('textbox', { name: label('intakeNotice') }), 'De 7 a 13')
+  const days = screen.getByRole('textbox', { name: label('contactDays') })
+  expect(days).toHaveValue('365')
+  await user.clear(days)
+  await user.type(days, '180')
+  const section = form.closest('form')!
+  await user.click(within(section).getByRole('button', { name: t('app.save') }))
+
+  await waitFor(() => expect(address()).toBeInTheDocument())
+  expect(saved[0].body).toEqual({ is_open: true, notice: 'De 7 a 13', contact_days: 180 })
+})
+
+it('says what is missing for residents to see the form', async () => {
+  renderParameters()
+  mockApi('get', `${BASE}/intake`, { ...INTAKE, is_open: true, path: null })
+  mockApi('get', `${BASE}/types`, [{ ...LAMP, is_public: false }])
+
+  expect(await screen.findByText(label('intakeNoPage'))).toBeInTheDocument()
+  expect(screen.getByText(label('intakeNoTypes'))).toBeInTheDocument()
+  expect(address()).not.toBeInTheDocument()
+})
+
+it('gives no address of a form nobody could use', async () => {
+  renderParameters()
+  mockApi('get', `${BASE}/intake`, { ...INTAKE, is_open: true })
+  mockApi('get', `${BASE}/types`, [{ ...LAMP, is_active: false }])
+
+  expect(await screen.findByText(label('intakeNoTypes'))).toBeInTheDocument()
+  expect(screen.queryByText(label('intakeNoPage'))).not.toBeInTheDocument()
+  expect(address()).not.toBeInTheDocument()
+})
+
+it('a type can be kept from the residents', async () => {
+  const changed = mockApi('patch', `${BASE}/types/${LAMP.id}`, {})
+  renderParameters()
+  const user = userEvent.setup()
+  await user.click(
+    await screen.findByRole('button', { name: label('editNamed', { name: LAMP.name }) }),
+  )
+  const dialog = within(await screen.findByRole('dialog'))
+  await user.click(dialog.getByRole('checkbox', { name: label('isPublic') }))
+  await user.click(dialog.getByRole('button', { name: t('app.save') }))
+  await waitFor(() => expect(changed).toHaveLength(1))
+  expect(changed[0].body).toMatchObject({ is_active: true, is_public: false })
 })

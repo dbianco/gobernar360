@@ -1,0 +1,93 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`changes the size even if the browser refuses to keep it > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+Tamaño de letra
+Chica
+AaBbCc
+Normal
+AaBbCc
+Grande
+AaBbCc
+Muy grande
+AaBbCc
+[Pasar al tema oscuro]"
+`;
+
+exports[`changes the size even if the browser refuses to keep it > screen at the start 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]"
+`;
+
+exports[`changes the size of the letters, keeps it and stays open to compare > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+Tamaño de letra
+Chica
+AaBbCc
+Normal
+AaBbCc
+Grande
+AaBbCc
+Muy grande
+AaBbCc
+[Pasar al tema oscuro]"
+`;
+
+exports[`changes the size of the letters, keeps it and stays open to compare > screen at the start 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]"
+`;
+
+exports[`goes from the light theme to the dark one and back, with the lamp lit only in the light > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+Pasar al tema oscuro
+[Pasar al tema oscuro]"
+`;
+
+exports[`goes from the light theme to the dark one and back, with the lamp lit only in the light > screen at the start 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]"
+`;
+
+exports[`starts from the size the page already has > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+Tamaño de letra
+Chica
+AaBbCc
+Normal
+AaBbCc
+Grande
+AaBbCc
+Muy grande
+AaBbCc
+[Pasar al tema oscuro]"
+`;
+
+exports[`starts from the size the page already has > screen at the start 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]"
+`;

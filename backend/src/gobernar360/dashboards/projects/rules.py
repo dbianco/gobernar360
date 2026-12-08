@@ -1,8 +1,9 @@
 """Rules that derive a project's delay, alerts and progress. Pure functions, no database."""
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
 
 FINISHED = "finished"
 DELAYED = "delayed"
@@ -42,3 +43,38 @@ def progress_percent(
         completed = sum(1 for m in milestones if m.completed_on is not None)
         return round(100 * completed / len(milestones))
     return manual_progress or 0
+
+
+def _percent(part: Decimal | float) -> int:
+    """From 0 to 100, rounded as people do: a half goes up."""
+    return int(min(max(float(part), 0.0), 1.0) * 100 + 0.5)
+
+
+def average(values: Iterable[int | None]) -> int | None:
+    """The average of those that have a value, rounded as people do; None when none has."""
+    known = [value for value in values if value is not None]
+    return (2 * sum(known) + len(known)) // (2 * len(known)) if known else None
+
+
+def advance(
+    baseline: Decimal | None, current: Decimal | None, target: Decimal | None
+) -> int | None:
+    """How much of the way from where it started (0 if nobody said) to its target an indicator has
+    gone. Whether it has to go up or down follows from which is greater."""
+    start = baseline or Decimal(0)
+    if current is None or target is None or target == start:
+        return None
+    return _percent((current - start) / (target - start))
+
+
+def target_progress(
+    value: int | float | None, target: int | float | None, higher_is_better: bool
+) -> int | None:
+    """How near this year's target an indicator is. It has no starting point: reaching half of a
+    target of more is 50, and so is having twice as much as a target of less."""
+    if value is None or target is None:
+        return None
+    if value >= target if higher_is_better else value <= target:
+        return 100
+    part, whole = (value, target) if higher_is_better else (target, value)
+    return _percent(part / whole) if whole > 0 else 0

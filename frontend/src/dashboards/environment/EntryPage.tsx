@@ -1,7 +1,8 @@
-import { Alert, Group, Loader, NativeSelect, Stack, Table, Text, TextInput, Title } from '@mantine/core'
-import { useRef, useState } from 'react'
+import { Alert, Group, Loader, NativeSelect, Stack, Table, Text, Title } from '@mantine/core'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { GridCell } from '../../platform/GridCell'
 import { HelpTh } from '../../platform/HelpTh'
 import { errorMessage } from '../../platform/errorMessage'
 import { send, useAction, useValues, useVariables } from './api'
@@ -12,62 +13,6 @@ import { YearSelect } from './YearSelect'
 import { Pager } from '../../platform/Pager'
 import { useLocalTable } from '../../platform/paging'
 import { SearchInput } from '../../platform/SearchInput'
-
-/**
- * One period of one variable. It saves when the person leaves the cell, and only if the
- * text changed; an empty cell removes the value.
- */
-function Cell(props: {
-  label: string
-  value: number | undefined
-  onSave: (value: string | null) => Promise<boolean>
-}) {
-  const stored = numberText(props.value)
-  // null while the cell shows what is stored; text while it holds an unsaved edit.
-  const [draft, setDraft] = useState<string | null>(null)
-  const [invalid, setInvalid] = useState(false)
-
-  // What the field holds right now, readable after an await.
-  const latest = useRef<string | null>(null)
-
-  function edit(text: string | null) {
-    latest.current = text
-    setDraft(text)
-  }
-
-  async function commit() {
-    const committed = draft
-    if (committed === null) return
-    // Typing that continued while the save was running must not be thrown away.
-    const settle = (failed: boolean, done: boolean) => {
-      if (latest.current !== committed) return
-      setInvalid(failed)
-      if (done) edit(null)
-    }
-    if (committed.trim() === stored) return settle(false, true)
-    const value = parseNumber(committed)
-    if (value === undefined) return settle(true, false)
-    const saved = await props.onSave(value)
-    settle(!saved, saved)
-  }
-
-  return (
-    <TextInput
-      aria-label={props.label}
-      aria-invalid={invalid}
-      error={invalid}
-      size="xs"
-      inputMode="decimal"
-      miw={76}
-      value={draft ?? stored}
-      onChange={(event) => {
-        edit(event.currentTarget.value)
-        setInvalid(false)
-      }}
-      onBlur={() => void commit()}
-    />
-  )
-}
 
 /** Grid where the values of a year are loaded, one row per variable. */
 export function EntryPage() {
@@ -104,14 +49,15 @@ export function EntryPage() {
   )
 
   const cell = (variable: Variable, period: number) => (
-    <Cell
+    <GridCell
       // Keyed by year so an unsaved edit never carries over to another year.
       key={`${variable.id}:${period}:${year}`}
       label={t('environment.entry.cell', {
         variable: variable.name,
         period: period === WHOLE_YEAR ? year : t(`environment.monthNames.${period}`),
       })}
-      value={stored.get(`${variable.id}:${period}`)}
+      stored={numberText(stored.get(`${variable.id}:${period}`))}
+      parse={parseNumber}
       onSave={async (value) =>
         (await action.run(async () => {
           await send('PUT', '/values', { variable_id: variable.id, year, period, value })

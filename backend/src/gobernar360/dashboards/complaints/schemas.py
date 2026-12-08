@@ -6,7 +6,12 @@ from typing import Annotated, ClassVar, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from gobernar360.dashboards.complaints.models import MAX_TARGET_DAYS
+from gobernar360.dashboards.complaints.models import (
+    DEFAULT_CONTACT_DAYS,
+    MAX_CONTACT_DAYS,
+    MAX_TARGET_DAYS,
+    MIN_CONTACT_DAYS,
+)
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel
 from gobernar360.platform.people import PersonIn, PersonOut
 from gobernar360.platform.resident_notices import MAX_MESSAGE
@@ -14,6 +19,7 @@ from gobernar360.platform.resident_notices import MAX_MESSAGE
 State = Literal[
     "received", "assigned", "in_progress", "waiting", "resolved", "closed", "rejected", "reopened"
 ]
+Origin = Literal["staff", "web"]
 ClockStatus = Literal["on_time", "at_risk", "overdue"]
 Address = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Description = Annotated[str, StringConstraints(strip_whitespace=True, max_length=5000)]
@@ -41,6 +47,7 @@ class TypeIn(BaseModel):
     area_id: uuid.UUID
     target_days: TargetDays
     is_active: bool = True
+    is_public: bool = True
 
 
 class TypePatch(PatchModel):
@@ -50,6 +57,7 @@ class TypePatch(PatchModel):
     area_id: uuid.UUID | None = None
     target_days: TargetDays | None = None
     is_active: bool | None = None
+    is_public: bool | None = None
 
 
 class TypeOut(OrmModel):
@@ -58,6 +66,7 @@ class TypeOut(OrmModel):
     area: NamedRef
     target_days: int
     is_active: bool
+    is_public: bool
 
 
 class HolidayIn(BaseModel):
@@ -159,9 +168,11 @@ class ComplaintOut(BaseModel):
     received_at: datetime
     type: NamedRef
     area: NamedRef
-    zone: NamedRef
+    # Null while nobody has said it of one that came from the web.
+    zone: NamedRef | None
     address: str
     state: State
+    origin: Origin
     person: PersonRef | None
     clock: ClockOut
 
@@ -181,6 +192,8 @@ class EventOut(OrmModel):
     from_type: NamedRef | None
     to_type: NamedRef | None
     note: str
+    # What the resident can read with their code.
+    message: str
     at: datetime
     user: UserRef | None
 
@@ -206,14 +219,46 @@ class NoticeOut(OrmModel):
     handed_over_at: datetime | None
 
 
+class ContactOut(BaseModel):
+    """How to reach whoever sent it from the web: what they wanted to say. Nobody checked it,
+    except the name when CiDi gave it."""
+
+    name: str
+    name_verified: bool
+    email: str
+    phone: str
+
+
 class ComplaintDetail(ComplaintOut):
     description: str
     person: ResidentOut | None
+    # Null when they left nothing.
+    contact: ContactOut | None
+    # Ids of its photos, in the order they were sent.
+    photos: list[uuid.UUID]
     # States this complaint may move to next.
     moves: list[State]
     timeline: list[EventOut]
     # Null for viewers.
     notices: list[NoticeOut] | None
+
+
+class IntakeIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    is_open: bool
+    notice: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] = ""
+    contact_days: Annotated[int, Field(ge=MIN_CONTACT_DAYS, le=MAX_CONTACT_DAYS)] = (
+        DEFAULT_CONTACT_DAYS
+    )
+
+
+class IntakeOut(BaseModel):
+    is_open: bool
+    notice: str
+    contact_days: int
+    # Path of the form in the web app. Null while the municipality has no public page.
+    path: str | None
 
 
 class LookupOut(BaseModel):

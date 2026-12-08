@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useParams } from 'react-router-dom'
 
 import { api, ApiError, downloadUrl } from '../api/client'
+import { DisplayTools } from '../platform/display/DisplayTools'
 import { errorMessage } from '../platform/errorMessage'
 import { formatBytes, formatDate, formatTimestampDate } from '../platform/format'
 import { DatasetHistory } from './DatasetHistory'
@@ -186,7 +187,10 @@ export function PublicCatalogPage() {
   }, [loaded, hash])
 
   return (
-    <Container size="md" py="xl">
+    <Container size="md" py="md">
+      <Group justify="flex-end">
+        <DisplayTools />
+      </Group>
       {catalog.isLoading && <Loader aria-label={t('app.loading')} />}
       {notFound && (
         <Stack gap="xs">

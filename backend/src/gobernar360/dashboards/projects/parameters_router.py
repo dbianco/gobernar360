@@ -7,6 +7,7 @@ from fastapi import APIRouter
 from sqlalchemy import or_, select
 
 from gobernar360.core.errors import in_use, validation_error
+from gobernar360.dashboards.projects import publishing
 from gobernar360.dashboards.projects.access import Admin, Viewer
 from gobernar360.dashboards.projects.models import (
     AnnualBudget,
@@ -28,12 +29,14 @@ from gobernar360.dashboards.projects.schemas import (
     NamePatch,
     ObjectiveIn,
     ObjectiveOut,
+    ObjectivePatch,
     OwnerIn,
     OwnerOut,
     TermIn,
     TermOut,
     TermPatch,
 )
+from gobernar360.platform.access import RequestContext
 from gobernar360.platform.tenant_crud import (
     create_entity,
     delete_entity,
@@ -43,6 +46,12 @@ from gobernar360.platform.tenant_crud import (
 )
 
 router = APIRouter()
+
+
+def _published[T](ctx: RequestContext, entity: T) -> T:
+    """What was written, once the published plan says it too."""
+    publishing.refresh(ctx)
+    return entity
 
 
 # Terms and their annual budgets
@@ -73,12 +82,13 @@ def update_term(term_id: uuid.UUID, payload: TermPatch, ctx: Admin) -> TermOut:
         )
         if ctx.db.scalar(outside.limit(1)) is not None:
             raise in_use("The term has projects or budgets in the years being removed.")
-    return update_entity(ctx, term, changes)
+    return _published(ctx, update_entity(ctx, term, changes))
 
 
 @router.delete("/terms/{term_id}", status_code=204)
 def delete_term(term_id: uuid.UUID, ctx: Admin) -> None:
     delete_entity(ctx, get_or_404(ctx, Term, term_id))
+    publishing.refresh(ctx)
 
 
 @router.get("/terms/{term_id}/budgets")
@@ -121,17 +131,18 @@ def list_axes(ctx: Viewer, term_id: uuid.UUID | None = None) -> list[AxisOut]:
 @router.post("/axes", status_code=201)
 def create_axis(payload: AxisIn, ctx: Admin) -> AxisOut:
     resolve(ctx, Term, payload.term_id, "term_id")
-    return create_entity(ctx, Axis(**payload.model_dump()), payload.model_dump())
+    return _published(ctx, create_entity(ctx, Axis(**payload.model_dump()), payload.model_dump()))
 
 
 @router.patch("/axes/{axis_id}")
 def update_axis(axis_id: uuid.UUID, payload: NamePatch, ctx: Admin) -> AxisOut:
-    return update_entity(ctx, get_or_404(ctx, Axis, axis_id), payload.model_dump())
+    return _published(ctx, update_entity(ctx, get_or_404(ctx, Axis, axis_id), payload.model_dump()))
 
 
 @router.delete("/axes/{axis_id}", status_code=204)
 def delete_axis(axis_id: uuid.UUID, ctx: Admin) -> None:
     delete_entity(ctx, get_or_404(ctx, Axis, axis_id))
+    publishing.refresh(ctx)
 
 
 @router.get("/objectives")
@@ -149,17 +160,21 @@ def list_objectives(
 @router.post("/objectives", status_code=201)
 def create_objective(payload: ObjectiveIn, ctx: Admin) -> ObjectiveOut:
     resolve(ctx, Axis, payload.axis_id, "axis_id")
-    return create_entity(ctx, Objective(**payload.model_dump()), payload.model_dump())
+    return _published(
+        ctx, create_entity(ctx, Objective(**payload.model_dump()), payload.model_dump())
+    )
 
 
 @router.patch("/objectives/{objective_id}")
-def update_objective(objective_id: uuid.UUID, payload: NamePatch, ctx: Admin) -> ObjectiveOut:
-    return update_entity(ctx, get_or_404(ctx, Objective, objective_id), payload.model_dump())
+def update_objective(objective_id: uuid.UUID, payload: ObjectivePatch, ctx: Admin) -> ObjectiveOut:
+    changes = payload.model_dump(exclude_unset=True)
+    return _published(ctx, update_entity(ctx, get_or_404(ctx, Objective, objective_id), changes))
 
 
 @router.delete("/objectives/{objective_id}", status_code=204)
 def delete_objective(objective_id: uuid.UUID, ctx: Admin) -> None:
     delete_entity(ctx, get_or_404(ctx, Objective, objective_id))
+    publishing.refresh(ctx)
 
 
 # Departments, programs and owners

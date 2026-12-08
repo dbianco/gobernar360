@@ -369,3 +369,18 @@ it('shows no clock for a rejected complaint', async () => {
     expect(row.queryByText(t(`complaints.statuses.${status}`))).not.toBeInTheDocument()
   }
 })
+
+it('tells those that came from the web, and lists only them', async () => {
+  const requests = mockApi('get', `${BASE}/complaints`, {
+    items: [makeComplaint({ origin: 'web', zone: null, person: null })],
+    total: 1,
+  })
+  renderComplaints(<ComplaintsPage />)
+  const row = await screen.findByRole('row', { name: /San Martín 450/ })
+  expect(within(row).getByText(t('complaints.web'))).toBeInTheDocument()
+  expect(within(row).getByText(t('app.none'))).toBeInTheDocument()
+
+  await userEvent.selectOptions(screen.getByLabelText(t('complaints.list.origin')), 'web')
+
+  await waitFor(() => expect(requests.at(-1)?.url.searchParams.get('origin')).toBe('web'))
+})

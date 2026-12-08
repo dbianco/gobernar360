@@ -1,5 +1,7 @@
 """Secrets at rest, encrypted with the installation's key (GOBERNAR360_SECRETS_KEY)."""
 
+import hashlib
+import hmac
 import json
 
 from cryptography.fernet import Fernet, InvalidToken
@@ -28,6 +30,14 @@ def is_available() -> bool:
     except SecretsUnavailable:
         return False
     return True
+
+
+def fingerprint(value: str, scope: str) -> str:
+    """Something that is always the same for a value in a scope, and from which nobody without
+    the key can tell the value, not even by trying them all. With another key it is another."""
+    _fernet()
+    key = hmac.digest(get_settings().secrets_key.encode(), b"gobernar360 fingerprint", "sha256")
+    return hmac.new(key, f"{scope}\n{value}".encode(), hashlib.sha256).hexdigest()
 
 
 def encrypt(value: str, owner: str) -> bytes:

@@ -18,7 +18,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from gobernar360.core.db import AuditMixin, Base, TenantMixin, uuid_pk
+from gobernar360.core.db import AuditMixin, Base, TenantMixin, not_exported, uuid_pk
 from gobernar360.platform.geo.types import Geometry
 
 
@@ -82,7 +82,10 @@ class RecordZone(TenantMixin, Base):
     the migration), so it cannot drift from the locations and boundaries."""
 
     __tablename__ = "record_zones"
-    __table_args__ = (Index("ix_record_zones_record", "record_table", "record_id"),)
+    __table_args__ = (
+        Index("ix_record_zones_record", "record_table", "record_id"),
+        not_exported("the triggers write it again"),
+    )
 
     zone_version_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("zone_versions.id", ondelete="CASCADE"), primary_key=True

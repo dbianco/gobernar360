@@ -17,8 +17,9 @@ import { IndicatorTargets } from '../../platform/indicators/IndicatorTargets'
 import { EditableList } from '../../platform/EditableList'
 import { errorMessage } from '../../platform/errorMessage'
 import { HelpTh } from '../../platform/HelpTh'
-import { send, useAction, useAreas, useCalendar, useTypes, useZones } from './api'
+import { send, useAction, useAreas, useCalendar, useIntake, useTypes, useZones } from './api'
 import { CalendarPanel } from './CalendarPanel'
+import { IntakePanel } from './IntakePanel'
 import { TypeForm } from './TypeForm'
 import type { ComplaintType } from './types'
 
@@ -41,14 +42,15 @@ export function ParametersPage() {
   const zones = useZones()
   const types = useTypes()
   const calendar = useCalendar()
+  const intake = useIntake()
   const action = useAction()
   const [editing, setEditing] = useState<ComplaintType | 'new' | null>(null)
   const label = (key: string, options = {}) => t(`complaints.parameters.${key}`, options)
   const help = (key: string) => t(`complaints.help.types.${key}`)
 
-  const failed = [areas, zones, types, calendar].find((query) => query.isError)
+  const failed = [areas, zones, types, calendar, intake].find((query) => query.isError)
   if (failed) return <Alert color="red">{errorMessage(failed.error)}</Alert>
-  if (!areas.data || !zones.data || !types.data || !calendar.data) {
+  if (!areas.data || !zones.data || !types.data || !calendar.data || !intake.data) {
     return <Loader aria-label={t('app.loading')} />
   }
   const catalog = (path: string) => ({
@@ -95,6 +97,7 @@ export function ParametersPage() {
                     {label('target')}
                   </HelpTh>
                   <HelpTh help={help('active')}>{label('active')}</HelpTh>
+                  <HelpTh help={help('public')}>{label('public')}</HelpTh>
                   <Table.Th />
                 </Table.Tr>
               </Table.Thead>
@@ -114,6 +117,9 @@ export function ParametersPage() {
                           {label('inactive')}
                         </Badge>
                       )}
+                    </Table.Td>
+                    <Table.Td>
+                      {t(type.is_active && type.is_public ? 'app.yes' : 'app.no')}
                     </Table.Td>
                     <Table.Td>
                       <Group gap="xs" justify="flex-end" wrap="nowrap">
@@ -143,6 +149,13 @@ export function ParametersPage() {
           </Table.ScrollContainer>
         )}
       </Stack>
+
+      <Section title={label('intake')} hint={label('intakeHint')}>
+        <IntakePanel
+          intake={intake.data}
+          offered={types.data.some((type) => type.is_active && type.is_public)}
+        />
+      </Section>
 
       <Section title={label('calendar')} hint={label('calendarHint')}>
         <CalendarPanel key={calendar.data.weekdays.join()} calendar={calendar.data} />

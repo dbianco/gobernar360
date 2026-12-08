@@ -4,6 +4,7 @@ import hashlib
 import json
 import uuid
 from collections import Counter
+from collections.abc import Callable
 from datetime import UTC, date, datetime
 from typing import Any
 
@@ -15,13 +16,14 @@ from gobernar360.core.errors import (
     import_finished,
     import_not_ready,
     import_outdated,
+    import_running,
     not_found,
     validation_error,
 )
 from gobernar360.dashboards import registry
 from gobernar360.platform.access import AccessLevel, RequestContext, effective_level
 from gobernar360.platform.audit import apply_audit_fields, record_change
-from gobernar360.platform.imports import writer
+from gobernar360.platform.imports import jobs, writer
 from gobernar360.platform.imports.contract import (
     ACTIONS,
     CREATED,
@@ -49,6 +51,9 @@ from gobernar360.platform.imports.reader import (
     read_file,
 )
 
+# Told how many records are written, of how many.
+Progress = Callable[[int, int], None]
+
 
 def entity_of(dashboard_key: str, kind: str) -> ImportableEntity:
     module = registry.get_module(dashboard_key)
@@ -66,6 +71,13 @@ def require_level(ctx: RequestContext, dashboard_key: str, entity: ImportableEnt
 
 def load(ctx: RequestContext, import_id: uuid.UUID) -> tuple[DataImport, ImportableEntity]:
     """An import the member may handle. Locked, so that two people never apply it at once."""
+    # Asked before waiting for the lock, which the job keeps until it ends.
+    if jobs.is_running(ctx.db, import_id):
+        raise import_running()
+    return load_locked(ctx, import_id)
+
+
+def load_locked(ctx: RequestContext, import_id: uuid.UUID) -> tuple[DataImport, ImportableEntity]:
     record = ctx.db.scalar(select(DataImport).where(DataImport.id == import_id).with_for_update())
     if record is None:
         raise not_found()
@@ -137,6 +149,7 @@ def _first_settings(
         "header_row": row,
         "columns": _suggested_columns(ctx, dashboard_key, entity, headers_of(sheet, row)),
         "options": {option.key: option.default for option in entity.options(ctx, today)},
+        "decisions": {},
     }
 
 
@@ -260,6 +273,28 @@ def choose(
         "header_row": row,
         "columns": columns,
         "options": _checked_options(ctx, entity, settings["options"], today),
+        # They are about rows: those of another sheet are others.
+        "decisions": {} if moved else record.settings.get("decisions", {}),
+    }
+    apply_audit_fields(ctx, record, creating=False)
+    check(ctx, record, entity, today)
+
+
+def decide(
+    ctx: RequestContext,
+    record: DataImport,
+    entity: ImportableEntity,
+    line: int,
+    decision: str | None,
+    today: date,
+) -> None:
+    """Say what to do with the conflicts of one row, whatever was said for the whole file."""
+    require_draft(record)
+    if not any(row["line"] == line and row.get("conflicts") for row in record.rows or []):
+        raise validation_error("That row has nothing to decide.")
+    decisions = {**record.settings.get("decisions", {}), str(line): decision}
+    record.settings = record.settings | {
+        "decisions": {line: chosen for line, chosen in decisions.items() if chosen}
     }
     apply_audit_fields(ctx, record, creating=False)
     check(ctx, record, entity, today)
@@ -271,6 +306,7 @@ def choose(
 def _source_rows(record: DataImport) -> list[SourceRow]:
     """The rows under the header that have something in a chosen column."""
     settings = record.settings
+    decisions = settings.get("decisions", {})
     rows = []
     sheet = sheets_of(record)[settings["sheet"]]
     for line, cells in enumerate(sheet.rows, start=1):
@@ -281,7 +317,7 @@ def _source_rows(record: DataImport) -> list[SourceRow]:
             for key, index in settings["columns"].items()
         }
         if any(cell is not None for cell in chosen.values()):
-            rows.append(SourceRow(line, chosen))
+            rows.append(SourceRow(line, chosen, decisions.get(str(line))))
     return rows
 
 
@@ -301,7 +337,15 @@ def _plan(
 
 def _digest(plan: ImportPlan) -> str:
     """Identifies what applying the plan would do, to notice when that changed."""
-    outcome = [[row.line, row.action, row.label] for row in plan.results]
+    outcome = [
+        [
+            row.line,
+            row.action,
+            row.label,
+            *([item.field_key, item.current, item.given] for item in row.conflicts),
+        ]
+        for row in plan.results
+    ]
     totals = [[total.label, str(total.amount)] for total in plan.totals]
     return hashlib.sha256(json.dumps([outcome, totals, plan.notes]).encode()).hexdigest()
 
@@ -324,6 +368,7 @@ def check(ctx: RequestContext, record: DataImport, entity: ImportableEntity, tod
                 for total in plan.totals
             ],
             "notes": plan.notes,
+            "conflicts": sum(bool(row.conflicts) for row in plan.results),
             "digest": _digest(plan),
             # The file goes once it is applied; its rejected rows can still be downloaded.
             "headers": headers_of(sheets_of(record)[settings["sheet"]], settings["header_row"]),
@@ -336,6 +381,7 @@ def _rows_kept(
     ctx: RequestContext, record: DataImport, entity: ImportableEntity, plan: ImportPlan
 ) -> list[dict[str, Any]]:
     labels = {field.key: field.label for field in entity.fields(ctx)}
+    decisions = record.settings.get("decisions", {})
     sheet = sheets_of(record)[record.settings["sheet"]]
     kept = []
     for row in plan.results:
@@ -351,6 +397,16 @@ def _rows_kept(
                 for problem in row.problems
             ],
         }
+        if row.conflicts:
+            entry["decision"] = decisions.get(str(row.line))
+            entry["conflicts"] = [
+                {
+                    "field": labels[conflict.field_key],
+                    "current": conflict.current,
+                    "given": conflict.given,
+                }
+                for conflict in row.conflicts
+            ]
         if row.action == REJECTED:
             entry["cells"] = [cell_text(cell) for cell in sheet.rows[row.line - 1]]
         kept.append(entry)
@@ -388,41 +444,79 @@ def _tell(ctx: RequestContext, record: DataImport, entity: ImportableEntity, und
     entity.changed(ctx, Loaded(record.file_name, undone, changes))
 
 
-def apply(ctx: RequestContext, record: DataImport, entity: ImportableEntity, today: date) -> None:
-    """Write every accepted row, or none: the request is one transaction.
+def require_ready(record: DataImport) -> int:
+    """A draft that can be applied; how many of its rows will be."""
+    require_draft(record)
+    counts = (record.preview or {}).get("counts", {})
+    to_write = counts.get(CREATED, 0) + counts.get(UPDATED, 0)
+    if to_write == 0:
+        raise import_not_ready()
+    return to_write
+
+
+def apply(
+    ctx: RequestContext,
+    record: DataImport,
+    entity: ImportableEntity,
+    today: date,
+    advance: Progress = lambda done, total: None,
+) -> None:
+    """Write every accepted row, or none: it is all one transaction.
 
     The file is checked again first. If anything changed since it was shown, the new check is
     what has to be looked at, so nothing is written.
     """
-    require_draft(record)
+    to_write = require_ready(record)
     _one_at_a_time(ctx, record.dashboard_key)
-    if record.preview is None:
-        raise import_not_ready()
     plan = _plan(ctx, record, entity, today)
     if _digest(plan) != record.preview["digest"]:
         raise import_outdated()
-    counts = record.preview["counts"]
-    if counts[CREATED] + counts[UPDATED] == 0:
-        raise import_not_ready()
+    counts, total = record.preview["counts"], plan.records or to_write
     try:
-        plan.write(writer.Writer(ctx, record))
+        plan.write(writer.Writer(ctx, record, lambda done: advance(done, total)))
     except IntegrityError as error:
         # Somebody typed one of its records while it was being written.
         raise import_outdated() from error
     record.status = APPLIED
     record.applied_at = _now()
     record.content = None
+    if entity.personal:
+        record.rows = [
+            {key: value for key, value in row.items() if key not in ("conflicts", "decision")}
+            | {"label": ""}
+            for row in record.rows
+        ]
     apply_audit_fields(ctx, record, creating=False)
     ctx.db.flush()
     record_change(ctx, "update", record, {"status": APPLIED, "counts": counts})
     _tell(ctx, record, entity, undone=False)
 
 
-def undo(ctx: RequestContext, record: DataImport, entity: ImportableEntity) -> None:
+def require_applied(record: DataImport) -> int:
+    """An import that can be undone; how many of its rows will be."""
     if record.status != APPLIED:
         raise import_finished()
+    return record.preview["counts"][CREATED] + record.preview["counts"][UPDATED]
+
+
+def count_changes(ctx: RequestContext, record: DataImport) -> int:
+    return ctx.db.scalar(
+        select(func.count())
+        .select_from(DataImportChange)
+        .where(DataImportChange.import_id == record.id)
+    )
+
+
+def undo(
+    ctx: RequestContext,
+    record: DataImport,
+    entity: ImportableEntity,
+    advance: Progress = lambda done, total: None,
+) -> None:
+    require_applied(record)
     _one_at_a_time(ctx, record.dashboard_key)
-    writer.undo(ctx, record)
+    total = count_changes(ctx, record)
+    writer.undo(ctx, record, lambda done: advance(done, total))
     record.status = UNDONE
     record.undone_at = _now()
     apply_audit_fields(ctx, record, creating=False)

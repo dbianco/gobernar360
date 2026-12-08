@@ -21,7 +21,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
-from gobernar360.core.db import AuditMixin, Base, TenantMixin, uuid_pk
+from gobernar360.core.db import AuditMixin, Base, TenantMixin, not_exported, uuid_pk
 from gobernar360.platform.open_data.vocabulary import LICENSES
 
 
@@ -144,7 +144,10 @@ def _site_fk() -> Mapped[uuid.UUID]:
 
 class PublicCatalog(Base):
     __tablename__ = "public_catalogs"
-    __table_args__ = (UniqueConstraint("municipality_id"),)
+    __table_args__ = (
+        UniqueConstraint("municipality_id"),
+        not_exported("publication.refresh_site writes it again"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     municipality_id: Mapped[uuid.UUID] = _site_fk()
@@ -161,7 +164,10 @@ class PublicCatalog(Base):
 
 class PublicDataset(Base):
     __tablename__ = "public_catalog_datasets"
-    __table_args__ = (UniqueConstraint("municipality_id", "dataset_key"),)
+    __table_args__ = (
+        UniqueConstraint("municipality_id", "dataset_key"),
+        not_exported("publication.refresh_site writes it again"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     municipality_id: Mapped[uuid.UUID] = _site_fk()
@@ -184,7 +190,10 @@ class PublicDatasetVersion(Base):
     """An entry of the public log of changes of a dataset."""
 
     __tablename__ = "public_dataset_versions"
-    __table_args__ = (UniqueConstraint("municipality_id", "dataset_key", "number"),)
+    __table_args__ = (
+        UniqueConstraint("municipality_id", "dataset_key", "number"),
+        not_exported("publication.refresh_site writes it again"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     municipality_id: Mapped[uuid.UUID] = _site_fk()
@@ -216,7 +225,10 @@ class PublicDatasetFile(Base):
     """
 
     __tablename__ = "public_dataset_files"
-    __table_args__ = (UniqueConstraint("municipality_id", "dataset_key", "name"),)
+    __table_args__ = (
+        UniqueConstraint("municipality_id", "dataset_key", "name"),
+        not_exported("publication.refresh_site writes it again"),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     municipality_id: Mapped[uuid.UUID] = mapped_column(

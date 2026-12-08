@@ -12,6 +12,11 @@ import { answerConfirm } from '../../test/confirm'
 
 const SETTINGS: MunicipalitySettings = {
   notification_emails: ['jefa@noetinger.test'],
+  digest_emails: [],
+  cidi_enabled: true,
+  cidi_staff_enabled: false,
+  cidi_residents_enabled: false,
+  cidi_sign_in_available: true,
   sso_enabled: false,
   sso_available: true,
   ...MAP_SETTINGS,
@@ -104,6 +109,38 @@ it('points out malformed addresses without saving', async () => {
   expect(requests).toHaveLength(0)
 })
 
+it('saves who receives the weekly digest', async () => {
+  const requests = mockApi('put', '/admin/settings/digest', {
+    ...SETTINGS,
+    digest_emails: ['intendencia@noetinger.test'],
+  })
+  renderSettings()
+  const user = userEvent.setup()
+
+  const field = await screen.findByLabelText(t('settings.digest.label'))
+  expect(field).toHaveValue('')
+  await user.type(field, 'Intendencia@noetinger.test, Intendencia@noetinger.test')
+  await user.click(screen.getByRole('button', { name: t('settings.digest.save') }))
+
+  expect(await screen.findByText(t('settings.saved'))).toBeInTheDocument()
+  expect(requests[0].body).toEqual({
+    digest_emails: ['Intendencia@noetinger.test', 'Intendencia@noetinger.test'],
+  })
+  // As they were kept.
+  expect(field).toHaveValue('intendencia@noetinger.test')
+})
+
+it('says why the recipients of the digest could not be saved', async () => {
+  mockApiError('put', '/admin/settings/digest', 500, 'generic')
+  renderSettings()
+  const user = userEvent.setup()
+
+  await user.type(await screen.findByLabelText(t('settings.digest.label')), 'a@b.test')
+  await user.click(screen.getByRole('button', { name: t('settings.digest.save') }))
+
+  expect(await screen.findByText(t('errors.generic'))).toBeInTheDocument()
+})
+
 it('turns single sign-on on for the municipality', async () => {
   const requests = mockApi('put', '/admin/settings', { ...SETTINGS, sso_enabled: true })
   renderAccess()
@@ -120,6 +157,84 @@ it('turns single sign-on on for the municipality', async () => {
     notification_emails: ['jefa@noetinger.test'],
     sso_enabled: true,
   })
+})
+
+const renderCidi = (settings = SETTINGS) => renderSettings(settings, undefined, '/cidi')
+const cidiSwitch = (who: string) =>
+  screen.findByRole('switch', {
+    name: (name) => name.startsWith(t(`settings.cidi.signIn.${who}.label`)),
+  })
+
+it('lets members or residents sign in with CiDi, each apart', async () => {
+  const requests = mockApi('put', '/admin/settings/cidi', { ...SETTINGS, cidi_staff_enabled: true })
+  renderCidi()
+  const user = userEvent.setup()
+  const staff = await cidiSwitch('cidi_staff_enabled')
+  expect(staff).not.toBeChecked()
+  await user.click(staff)
+  await waitFor(() => expect(staff).toBeChecked())
+  await user.click(await cidiSwitch('cidi_residents_enabled'))
+  await waitFor(() => expect(requests).toHaveLength(2))
+  expect(requests.map((request) => request.body)).toEqual([
+    { cidi_enabled: true, cidi_staff_enabled: true, cidi_residents_enabled: false },
+    { cidi_enabled: true, cidi_staff_enabled: true, cidi_residents_enabled: true },
+  ])
+})
+
+it('says that the municipality must adhere to CiDi first', async () => {
+  mockApiError('put', '/admin/settings/cidi', 422, 'cidi_not_ready')
+  renderCidi()
+  const user = userEvent.setup()
+  await user.click(await cidiSwitch('cidi_residents_enabled'))
+  expect(await screen.findByText(t('errors.cidi_not_ready'))).toBeInTheDocument()
+})
+
+it('where CiDi cannot be used it can only be turned off', async () => {
+  renderCidi({ ...SETTINGS, cidi_sign_in_available: false, cidi_residents_enabled: true })
+  expect(await screen.findByText(t('settings.cidi.signIn.unavailable'))).toBeInTheDocument()
+  expect(await cidiSwitch('cidi_staff_enabled')).toBeDisabled()
+  expect(await cidiSwitch('cidi_residents_enabled')).toBeEnabled()
+})
+
+const useSwitch = () =>
+  screen.findByRole('switch', { name: (name) => name.startsWith(t('settings.cidi.enabled')) })
+
+it('shows nothing of CiDi but its switch while the municipality does not use it', async () => {
+  const requests = mockApi('put', '/admin/settings/cidi', SETTINGS)
+  renderCidi({ ...SETTINGS, cidi_enabled: false })
+  const user = userEvent.setup()
+  expect(await useSwitch()).not.toBeChecked()
+  expect(heading('notices')).toBeNull()
+  expect(heading('cidi.signIn')).toBeNull()
+  await user.click(await useSwitch())
+  expect(await screen.findByRole('heading', { name: t('settings.notices.connection') })).toBeVisible()
+  expect(heading('cidi.signIn')).toBeVisible()
+  expect(requests[0].body).toMatchObject({ cidi_enabled: true })
+})
+
+it('stops using CiDi only after confirming what that means', async () => {
+  const requests = mockApi('put', '/admin/settings/cidi', { ...SETTINGS, cidi_enabled: false })
+  renderCidi()
+  // Whoever turns it off may have signed in with it.
+  const profile = mockApi('get', '/auth/me', makeMe({ isAdmin: true }))
+  const user = userEvent.setup()
+  await user.click(await useSwitch())
+  expect(await screen.findByText(t('settings.cidi.offConfirm'))).toBeInTheDocument()
+  await answerConfirm(user, false)
+  expect(requests).toHaveLength(0)
+  await user.click(await useSwitch())
+  await answerConfirm(user, true)
+  await waitFor(() => expect(profile.length).toBeGreaterThan(0))
+  await waitFor(() => expect(heading('cidi.signIn')).toBeNull())
+  expect(requests).toHaveLength(1)
+})
+
+it('says why it could not be changed', async () => {
+  mockApiError('put', '/admin/settings/cidi', 500, 'generic')
+  renderCidi({ ...SETTINGS, cidi_enabled: false })
+  const user = userEvent.setup()
+  await user.click(await useSwitch())
+  expect(await screen.findByText(t('errors.generic'))).toBeInTheDocument()
 })
 
 it('explains that single sign-on needs a provider the platform does not have', async () => {
@@ -458,6 +573,7 @@ it('orders what can be configured in tabs, each with its own address', async () 
   expect(tabs.getAllByRole('tab').map((one) => one.textContent)).toEqual([
     t('settings.tabs.emails'),
     t('settings.tabs.access'),
+    t('settings.tabs.cidi'),
     t('settings.tabs.users'),
     t('settings.tabs.maps'),
   ])
