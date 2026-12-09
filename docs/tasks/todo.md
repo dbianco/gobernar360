@@ -28,9 +28,9 @@ file keeps how each thing was decided and judged, by number.
 | What | Why it is open |
 |---|---|
 | Send `docs/cidi/questions-for-province.md` | it unblocks 19B, 22, 23 and 24 |
-| Run `./deploy/test-stack.sh` and the workflow `.github/workflows/ci.yml` | no session had Docker; neither has ever been run (task 09) |
+| Run the workflow `.github/workflows/ci.yml`, and follow `docs/instalacion.md` on a clean machine | `./deploy/test-stack.sh` passed on 2026-12-08; the workflow has never run and nobody has installed from the guide (task 09) |
 | Run `npm ci` and `uv sync` with the real registries, and every suite | F14: some locked versions were not available where it was built. pillow and `uqr` were added to the lock files by hand |
-| Look at the map backgrounds (F5), the satellite image and the first import from IDECOR with internet | built offline, with saved answers |
+| Look at the map backgrounds that need a provider key (F5) | the free ones, the satellite image (Noetinger only) and the import from IDECOR were tried with internet on 2026-12-08; no key has been tried |
 | Walk the manual checks of tasks 04 and 07 (F13), and those "by hand" of each brief built since | they have automatic tests; nobody has signed them off by eye |
 | Run `uv run gobernar360 seed-demo --reset` on the development database (F16) | it deletes what is there |
 | Load a month of a municipality's own road incidents (25), and ask whether it runs a job board (26) | both were built from what the IPPL ask, not from a municipality's request |
@@ -54,7 +54,7 @@ cd backend && uv run pytest --cov && uv run ruff check . && uv run ruff format -
 cd frontend && npm test -- --run && npm run test:coverage && npm run lint && npm run build && npm run e2e
 ```
 
-Reference figures on 2026-12-08: backend 3865 tests, 99 % coverage; frontend 2050 tests, 99.8 % of statements and
+Reference figures on 2026-12-09: backend 3865 tests, 99 % coverage; frontend 2057 tests, 99.8 % of statements and
 98.9 % of branches; e2e 151. A task must not lower coverage under 95 % per file, and must add its own
 cross-municipality isolation test for every new tenant table.
 
