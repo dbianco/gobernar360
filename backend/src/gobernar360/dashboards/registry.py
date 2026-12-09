@@ -154,6 +154,12 @@ class LinkableRecord:
     funds: bool = False
     # Whether it is a project that something else (a purchase) can be part of.
     project: bool = False
+    # Where the records with these ids are, as (latitude, longitude), for those that have a
+    # place. Like the others, it does not check who is asking.
+    place: (
+        Callable[[RequestContext, Collection[uuid.UUID]], dict[uuid.UUID, tuple[float, float]]]
+        | None
+    ) = None
 
     def __post_init__(self) -> None:
         if self.kind == MONTH:

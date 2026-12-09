@@ -86,3 +86,14 @@ def boundary_geometry(geometry: Any) -> dict[str, Any]:
         "type": "MultiPolygon",
         "coordinates": [[next(rings) for _ in polygon] for polygon in polygons],
     }
+
+
+def first_place(geometry: Any) -> tuple[float, float] | None:
+    """(latitude, longitude) of a stored location: the point, or where a line begins."""
+    if not isinstance(geometry, dict):
+        return None
+    coordinates = geometry.get("coordinates")
+    while isinstance(coordinates, list) and coordinates and isinstance(coordinates[0], list):
+        coordinates = coordinates[0]
+    position = _position(coordinates)
+    return None if position is None else (position[1], position[0])

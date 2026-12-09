@@ -151,6 +151,41 @@ def _levels(ctx: RequestContext) -> dict[str, AccessLevel]:
     return effective_levels(ctx.db, ctx.membership)
 
 
+def knows(ctx: RequestContext, subject: Subject) -> bool:
+    """Whether the member may know what the subject is."""
+    return _sees(_levels(ctx), subject.dashboard_key, subject.kind)
+
+
+def can_edit(ctx: RequestContext, subject: Subject) -> bool:
+    """Whether the member may change what the subject points at: editor of its dashboard."""
+    return knows(ctx, subject) and (
+        _levels(ctx).get(subject.dashboard_key, AccessLevel.NONE) >= AccessLevel.EDITOR
+    )
+
+
+def place_of(
+    ctx: RequestContext, subjects: Iterable[Subject]
+) -> dict[Subject, tuple[float, float]]:
+    """Where those subjects are, as (latitude, longitude), only those the member may know."""
+    levels = _levels(ctx)
+    found: dict[Subject, tuple[float, float]] = {}
+    by_kind: dict[tuple[str, str], list[Subject]] = {}
+    for subject in subjects:
+        if _sees(levels, subject.dashboard_key, subject.kind):
+            by_kind.setdefault((subject.dashboard_key, subject.kind), []).append(subject)
+    for (dashboard_key, kind), group in by_kind.items():
+        record = _linkable(dashboard_key, kind)
+        if record is None or record.place is None:
+            continue
+        ids = {parsed for subject in group if (parsed := _parse_id(subject.ref)) is not None}
+        places = record.place(ctx, ids)
+        for subject in group:
+            where = places.get(_parse_id(subject.ref))
+            if where is not None:
+                found[subject] = where
+    return found
+
+
 def visible_kinds(ctx: RequestContext) -> list[tuple[str, str]]:
     """Every (dashboard, kind) the member may link to; a dashboard's month comes first."""
     levels = _levels(ctx)

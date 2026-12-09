@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from gobernar360.dashboards.projects.models import Axis, Objective, Project, Term
 from gobernar360.dashboards.registry import LinkableRecord, SubjectRecord
 from gobernar360.platform.access import RequestContext
+from gobernar360.platform.geo.geojson import first_place
 from gobernar360.platform.listing import every_word
 
 PROJECT, OBJECTIVE = "project", "objective"
@@ -55,7 +56,14 @@ def _describe_objectives(ctx: RequestContext, ids: Collection[uuid.UUID]) -> lis
     return [_objective(*row) for row in rows]
 
 
+def _places(
+    ctx: RequestContext, ids: Collection[uuid.UUID]
+) -> dict[uuid.UUID, tuple[float, float]]:
+    rows = ctx.db.execute(select(Project.id, Project.location).where(Project.id.in_(ids)))
+    return {key: place for key, location in rows if (place := first_place(location)) is not None}
+
+
 LINKABLE = (
-    LinkableRecord(kind=PROJECT, search=_search, describe=_describe, project=True),
+    LinkableRecord(kind=PROJECT, search=_search, describe=_describe, project=True, place=_places),
     LinkableRecord(kind=OBJECTIVE, search=_search_objectives, describe=_describe_objectives),
 )
