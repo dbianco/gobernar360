@@ -2,19 +2,17 @@ import { NativeSelect, SimpleGrid, Textarea, TextInput } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 
 import { SubjectSelect } from '../../platform/subjects/SubjectSelect'
-import { currentYear } from '../../platform/years'
+import { selectableYears } from '../../platform/years'
 import { CATEGORIES, type Category } from './types'
 import type { ProcessValues, SetValue, useLinks } from './processValues'
 
-const YEARS_BACK = 10
 
 /** First, what it is. */
 export function WhatFields(props: { values: ProcessValues; set: SetValue; lockCurrency?: boolean }) {
   const { t } = useTranslation()
   const { values, set } = props
   const label = (key: string) => t(`procurement.form.${key}`)
-  const newest = currentYear() + 1
-  const years = Array.from({ length: YEARS_BACK + 2 }, (_, index) => newest - index)
+  const years = selectableYears()
   if (!years.includes(values.year)) years.push(values.year)
 
   return (

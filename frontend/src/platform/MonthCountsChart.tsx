@@ -12,11 +12,10 @@ import {
   YAxis,
 } from 'recharts'
 
+import { INK, MUTED } from './chartInk'
 import { formatNumber } from './format'
 import { HelpTh } from './HelpTh'
 
-const MUTED = 'var(--mantine-color-dimmed)'
-const INK = 'var(--mantine-color-text)'
 const GRID = 'var(--mantine-color-default-border)'
 // What is being told, and what it is compared with.
 const COLORS = ['var(--g360-series)', 'var(--mantine-color-gray-5)']

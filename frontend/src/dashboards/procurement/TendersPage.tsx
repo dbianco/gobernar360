@@ -12,7 +12,7 @@ import { HelpTh } from '../../platform/HelpTh'
 import { Pager } from '../../platform/Pager'
 import { fitPage, usePaging } from '../../platform/paging'
 import { SearchInput } from '../../platform/SearchInput'
-import { currentYear } from '../../platform/years'
+import { selectableYears } from '../../platform/years'
 import { BASE, BASE_PATH, KEY, useTenders } from './api'
 import { StateBadge } from './Badges'
 import { DirectPurchaseForm } from './DirectPurchaseForm'
@@ -21,7 +21,6 @@ import { PartyNames } from '../../platform/parties/PartyName'
 import { TenderForm } from './TenderForm'
 import { CATEGORIES, METHODS, STATUSES, type Tender } from './types'
 
-const YEARS_BACK = 10
 const FILTERS = ['year', 'status', 'method', 'category'] as const
 
 /** Every purchase, found by what it is. The filters are in the address, so they can be linked. */
@@ -60,10 +59,7 @@ export function TendersPage() {
   }
 
   const options = {
-    year: Array.from({ length: YEARS_BACK + 2 }, (_, index) => {
-      const year = String(currentYear() + 1 - index)
-      return { value: year, label: year }
-    }),
+    year: selectableYears().map((year) => ({ value: String(year), label: String(year) })),
     status: STATUSES.map((value) => ({ value, label: t(`procurement.statuses.tender.${value}`) })),
     method: METHODS.map((value) => ({ value, label: t(`procurement.methods.${value}`) })),
     category: CATEGORIES.map((value) => ({ value, label: t(`procurement.categories.${value}`) })),

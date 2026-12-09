@@ -22,7 +22,7 @@ import { api } from '../../api/client'
 import { useConfirm } from '../confirmContext'
 import { errorMessage } from '../errorMessage'
 import { formatMoney } from '../format'
-import { currentYear } from '../years'
+import { MONTHS, currentYear } from '../years'
 import { ReadTemplate } from './ReadTemplate'
 import { SaveProblem } from './SaveProblem'
 import type { Scale, ScaleItem } from './types'
@@ -37,7 +37,6 @@ interface Row {
 
 const EMPTY_ROW: Row = { post: '', category: '', basic_salary: '' }
 const CENTS = 2
-const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
 
 function thisMonth(): string {
   const now = new Date()

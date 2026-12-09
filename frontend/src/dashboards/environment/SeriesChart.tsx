@@ -13,6 +13,7 @@ import {
 } from 'recharts'
 
 import { HelpTh } from '../../platform/HelpTh'
+import { INK, MUTED } from '../../platform/chartInk'
 import { formatNumber } from '../../platform/format'
 
 export interface SeriesPoint {
@@ -23,8 +24,6 @@ export interface SeriesPoint {
   value: number | null
 }
 
-const MUTED = 'var(--mantine-color-dimmed)'
-const INK = 'var(--mantine-color-text)'
 const GRID = 'var(--mantine-color-default-border)'
 const SERIES = 'var(--g360-series)'
 

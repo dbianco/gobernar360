@@ -13,10 +13,9 @@ import {
 } from 'recharts'
 
 import { HelpTh } from '../../platform/HelpTh'
+import { INK, MUTED } from '../../platform/chartInk'
 import { formatMonth } from './format'
 
-const MUTED = 'var(--mantine-color-dimmed)'
-const INK = 'var(--mantine-color-text)'
 
 /** Complaints received against complaints resolved, month by month; also as a table. */
 export function FlowChart(props: {

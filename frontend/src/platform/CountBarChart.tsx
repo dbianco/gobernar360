@@ -1,6 +1,7 @@
 import { Button, Group, Paper, Table, Text, Title } from '@mantine/core'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { INK, MUTED } from './chartInk'
 import { Bar, BarChart, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 export interface CountRow {
@@ -9,8 +10,6 @@ export interface CountRow {
 }
 
 const ROW_HEIGHT = 34
-const MUTED = 'var(--mantine-color-dimmed)'
-const INK = 'var(--mantine-color-text)'
 
 /**
  * A count per category as horizontal bars. One series, so one color and no legend;

@@ -74,7 +74,7 @@ it('asks for the chosen year and links the download of that year', async () => {
   const user = userEvent.setup()
 
   await user.selectOptions(
-    await screen.findByLabelText(t('environment.year')),
+    await screen.findByLabelText(t('app.year')),
     String(THIS_YEAR - 1),
   )
 

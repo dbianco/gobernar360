@@ -9,13 +9,12 @@ import { errorMessage } from '../../platform/errorMessage'
 import { formatNumber } from '../../platform/format'
 import { GridCell } from '../../platform/GridCell'
 import { HelpTh } from '../../platform/HelpTh'
-import { currentYear } from '../../platform/years'
+import { MONTHS, currentYear } from '../../platform/years'
 import { YearSelect } from '../../platform/YearSelect'
 import { BASE_PATH, csv, KEY, send, useAction, useFines, useInfractions } from './api'
 import { parseCount } from './counts'
 import type { Infraction } from './types'
 
-const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
 
 /** How many fines of each kind were made each month. Those who load them type them here. */
 export function FinesPage() {

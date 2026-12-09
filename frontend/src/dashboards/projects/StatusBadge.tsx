@@ -1,6 +1,4 @@
-import { Badge } from '@mantine/core'
-import { useTranslation } from 'react-i18next'
-
+import { LabelledBadge } from '../../platform/LabelledBadge'
 import type { EffectiveStatus } from './types'
 
 const COLORS: Record<EffectiveStatus, string> = {
@@ -12,10 +10,5 @@ const COLORS: Record<EffectiveStatus, string> = {
 
 /** Project status. The label always accompanies the color. */
 export function StatusBadge({ status }: { status: EffectiveStatus }) {
-  const { t } = useTranslation()
-  return (
-    <Badge color={COLORS[status]} variant="light">
-      {t(`projects.status.${status}`)}
-    </Badge>
-  )
+  return <LabelledBadge value={status} colors={COLORS} labels="projects.status" />
 }
