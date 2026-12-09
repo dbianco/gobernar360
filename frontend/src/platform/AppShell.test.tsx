@@ -49,9 +49,10 @@ it('lists only the dashboards granted to the user', async () => {
     'href',
     '/commitments',
   )
-  // Only the name, the overview, the commitments, the one dashboard this build knows about,
-  // and help.
-  expect(nav.getAllByRole('link')).toHaveLength(5)
+  expect(nav.getByRole('link', { name: t('nav.visits') })).toHaveAttribute('href', '/visits')
+  // Only the name, the overview, the commitments, the visits, the one dashboard this build
+  // knows about, and help.
+  expect(nav.getAllByRole('link')).toHaveLength(6)
 })
 
 it('does not list dashboards the user has no access to', async () => {
@@ -169,9 +170,9 @@ it('gives every navigation link an icon', async () => {
 
   const menu = (await navigation()).getAllByRole('link', { hidden: true })
 
-  // The name, overview, commitments, four dashboards, reports, public page, open data,
+  // The name, overview, commitments, visits, four dashboards, reports, public page, open data,
   // settings, platform and help.
-  expect(menu).toHaveLength(13)
+  expect(menu).toHaveLength(14)
   for (const link of menu.slice(1)) expect(link.querySelector('svg')).not.toBeNull()
 })
 

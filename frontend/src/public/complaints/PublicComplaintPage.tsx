@@ -32,7 +32,7 @@ import { PhotoPicker } from './PhotoPicker'
 import { PlaceField } from './PlaceField'
 import { residentKey, useResidentDoor, useResidentSession } from '../residentDoor'
 import { Sent } from './Sent'
-import { shrinkPhoto } from './shrinkPhoto'
+import { shrinkPhoto } from '../../platform/shrinkPhoto'
 import { SignedAs } from './SignedAs'
 
 const NOTHING = {

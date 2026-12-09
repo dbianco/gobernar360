@@ -1,0 +1,121 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a change that fails says so > screen at the end 1`] = `
+"Visitas pendientes
+Alguno de los datos seleccionados ya no existe.
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Cómo llegar
+Descartar
+Cordón cuneta
+[Subir]
+[Bajar]
+La dio Leo Paz
+Descartar"
+`;
+
+exports[`a list that cannot be read shows the error > screen at the end 1`] = `"Ocurrió un error. Intentá de nuevo."`;
+
+exports[`dropping one asks first, and does nothing when the answer is no > screen at the end 1`] = `
+"Visitas pendientes
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Cómo llegar
+Descartar"
+`;
+
+exports[`dropping one takes it off the list > screen at the end 1`] = `
+"Visitas pendientes
+No tenés visitas pendientes."
+`;
+
+exports[`moving one down sends the new order too > screen at the end 1`] = `
+"Visitas pendientes
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Cómo llegar
+Descartar
+Cordón cuneta
+[Subir]
+[Bajar]
+La dio Leo Paz
+Descartar"
+`;
+
+exports[`moving one sends the new order > screen at the end 1`] = `
+"Visitas pendientes
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Cómo llegar
+Descartar
+Cordón cuneta
+[Subir]
+[Bajar]
+La dio Leo Paz
+Descartar"
+`;
+
+exports[`the day is a list in the order the member chose, with the way only where there is a place > screen at the end 1`] = `
+"Visitas pendientes
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Cómo llegar
+Descartar
+Cordón cuneta
+[Subir]
+[Bajar]
+La dio Leo Paz
+Descartar"
+`;
+
+exports[`the first cannot go up and the last cannot go down > screen at the end 1`] = `
+"Visitas pendientes
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Cómo llegar
+Descartar
+Cordón cuneta
+[Subir]
+[Bajar]
+La dio Leo Paz
+Descartar"
+`;
+
+exports[`what was made is listed apart, without buttons > screen at the end 1`] = `
+"Visitas pendientes
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Cómo llegar
+Descartar
+Hechas
+Escuela 12
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+· Hecha el 10/03/2026"
+`;
+
+exports[`with nothing to visit it says so > screen at the end 1`] = `
+"Visitas pendientes
+No tenés visitas pendientes."
+`;
