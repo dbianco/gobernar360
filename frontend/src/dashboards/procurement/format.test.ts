@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 
-import { blockedMove, closingText, formatTaxId, latest, moveLabelKey, typedAmount } from './format'
+import { blockedMove, closingText, latest, moveLabelKey, typedAmount } from './format'
+import { formatTaxId } from '../../platform/parties/types'
 import { makeAward, makeTender } from './testData'
 
 it('writes a CUIT with its dashes', () => {

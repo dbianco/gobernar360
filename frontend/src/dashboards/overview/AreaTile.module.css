@@ -1,0 +1,42 @@
+.tile {
+  display: block;
+  padding: 1.25rem;
+  border-radius: var(--mantine-radius-lg);
+  background-color: var(--mantine-color-body);
+  color: inherit;
+  text-decoration: none;
+}
+.tile:hover {
+  box-shadow: 0 0 0 2px var(--g360-series);
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.125rem 1.5rem;
+  border-radius: var(--mantine-radius-lg);
+  background-color: var(--g360-nav);
+  color: #fff;
+}
+.strip p + p {
+  color: #b5c7d9;
+}
+.stripLink {
+  margin-inline-start: auto;
+  padding: 0.625rem 1.25rem;
+  border-radius: 2rem;
+  background-color: #fff;
+  color: var(--mantine-color-navy-8);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.stripLink:hover {
+  background-color: #d8e3ee;
+}
+.stripLink:focus-visible {
+  outline: 3px solid var(--mantine-color-amber-3);
+  outline-offset: 2px;
+}

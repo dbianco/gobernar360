@@ -27,7 +27,9 @@ function renderRoutes(level: AccessLevel, route = '/d/budget') {
   )
 }
 
-const tab = (key: string) => screen.queryByRole('tab', { name: t(`budget.tabs.${key}`) })
+// The one of the files is called the same in every dashboard.
+const nameOf = (key: string) => t(key === 'load' ? 'imports.tab' : `budget.tabs.${key}`)
+const tab = (key: string) => screen.queryByRole('tab', { name: nameOf(key) })
 const tabs = () => screen.getAllByRole('tab').map((element) => element.textContent)
 
 it.each([
@@ -38,7 +40,7 @@ it.each([
   renderRoutes(level)
 
   await screen.findByRole('region', { name: t('budget.summary.byArea') })
-  expect(tabs()).toEqual(sections.map((key) => t(`budget.tabs.${key}`)))
+  expect(tabs()).toEqual(sections.map(nameOf))
 })
 
 it.each([

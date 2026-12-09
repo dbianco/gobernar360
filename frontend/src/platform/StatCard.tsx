@@ -8,7 +8,7 @@ export function StatCard(props: { label: string; value: ReactNode; hint?: ReactN
       <Text size="sm" c="dimmed">
         {props.label}
       </Text>
-      <Text fz={28} fw={700} lh={1.2}>
+      <Text fz="2.25rem" fw={600} lh={1.15}>
         {props.value}
       </Text>
       {props.hint && (

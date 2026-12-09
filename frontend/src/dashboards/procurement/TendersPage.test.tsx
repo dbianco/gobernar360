@@ -71,7 +71,7 @@ it('lists the purchases with what is known of each', async () => {
   expect(second).toHaveTextContent('Cotejo de precios')
   expect(second).not.toHaveTextContent(t('procurement.methods.limited'))
   expect(second).toHaveTextContent(
-    `Hormigones del Sudeste SA${t('procurement.party.restricted')}`,
+    `Hormigones del Sudeste SA${t('parties.restricted')}`,
   )
   expect(within(second).queryByRole('link', { name: /Hormigones/ })).not.toBeInTheDocument()
 })

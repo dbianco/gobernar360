@@ -4,7 +4,7 @@ import type { AccessLevel } from '../../platform/types'
 import { makeMe } from '../../test/fixtures'
 import { renderApp } from '../../test/render'
 import { mockApi } from '../../test/server'
-import { CALENDAR, CENTRE, LIGHTS, NORTH, TYPES, WORKS } from './testData'
+import { CALENDAR, CENTRE, INTAKE, LIGHTS, NORTH, TYPES, WORKS } from './testData'
 
 export const BASE = '/dashboards/complaints'
 
@@ -15,6 +15,7 @@ export function mockCatalog() {
     zones: mockApi('get', `${BASE}/zones`, [CENTRE, NORTH]),
     types: mockApi('get', `${BASE}/types`, TYPES),
     calendar: mockApi('get', `${BASE}/calendar`, CALENDAR),
+    intake: mockApi('get', `${BASE}/intake`, INTAKE),
   }
 }
 

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from '../../platform/errorMessage'
 import { IndicatorTargets } from '../../platform/indicators/IndicatorTargets'
 import { KEY, send, useAction, useSettings } from './api'
-import { formatTaxId } from './format'
+import { formatTaxId } from '../../platform/parties/types'
 import type { Settings } from './types'
 
 const MAX_DAYS = 60

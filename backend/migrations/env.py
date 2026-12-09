@@ -24,18 +24,24 @@ import gobernar360.dashboards.cabinet.models  # noqa: E402, F401
 import gobernar360.dashboards.complaints.models  # noqa: E402, F401
 import gobernar360.dashboards.economic.models  # noqa: E402, F401
 import gobernar360.dashboards.environment.models  # noqa: E402, F401
+import gobernar360.dashboards.jobs.models  # noqa: E402, F401
 import gobernar360.dashboards.maps.models  # noqa: E402, F401
 import gobernar360.dashboards.procedures.models  # noqa: E402, F401
 import gobernar360.dashboards.procurement.models  # noqa: E402, F401
 import gobernar360.dashboards.projects.models  # noqa: E402, F401
 import gobernar360.dashboards.social.models  # noqa: E402, F401
+import gobernar360.dashboards.surveys.models  # noqa: E402, F401
+import gobernar360.dashboards.traffic.models  # noqa: E402, F401
 import gobernar360.platform.commitment_models  # noqa: E402, F401
 import gobernar360.platform.geo.models  # noqa: E402, F401
 import gobernar360.platform.imports.models  # noqa: E402, F401
+import gobernar360.platform.lifecycle.models  # noqa: E402, F401
 import gobernar360.platform.models  # noqa: E402, F401
 import gobernar360.platform.open_data.models  # noqa: E402, F401
 import gobernar360.platform.resident_notice_models  # noqa: E402, F401
+import gobernar360.platform.residents  # noqa: E402, F401
 import gobernar360.platform.transparency.models  # noqa: E402, F401
+import gobernar360.platform.visitor_limit  # noqa: E402, F401
 from gobernar360.core.config import get_settings  # noqa: E402
 from gobernar360.core.db import Base  # noqa: E402
 from gobernar360.platform.geo.types import is_ours  # noqa: E402

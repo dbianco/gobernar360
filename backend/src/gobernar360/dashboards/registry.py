@@ -230,6 +230,9 @@ class DashboardModule:
     alert_kinds: tuple[str, ...] = ()
     # Current alerts, given a session scoped to one municipality and today's date.
     get_alerts: Callable[[Session, date], list[Alert]] | None = None
+    # What happened in it between two days, for the weekly digest: short sentences with no data of
+    # residents. Empty when there is nothing to tell.
+    get_digest: Callable[[RequestContext, date, date], list[str]] | None = None
     # Kinds of notice to residents the dashboard asks for (`platform.resident_notices`). Each
     # needs its text, `email.templates.notice.<kind>`.
     notice_kinds: tuple[str, ...] = ()
@@ -259,6 +262,13 @@ class DashboardModule:
     # its kind and its id. A record that is needed cannot be deleted (`subjects.refuse_if_used`).
     # What it publishes is written again when such a record changes.
     needs: Callable[[RequestContext, str, str, uuid.UUID], bool] | None = None
+    # What anyone can do without signing in, at /api/public/<slug>/<key>. Its routes take their
+    # context from `platform.public_door` and answer nothing the visitor did not bring.
+    public_router: APIRouter | None = None
+    # What residents signed in with CiDi can do, at /api/resident/<slug>/<key>. Its routes take a
+    # `platform.residents.Resident` or `VerifiedResident`, and look at whether the municipality has
+    # the dashboard.
+    resident_router: APIRouter | None = None
     # Records that can be loaded from a spreadsheet (`platform.imports`).
     importable: tuple[ImportableEntity, ...] = ()
     # Records with a place: they get maps, zones and breakdowns by zone from the platform.

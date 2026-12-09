@@ -23,6 +23,10 @@ class Geometry(UserDefinedType):
         # Reflection (alembic's comparison) hands the type's arguments over as text.
         self.srid = int(srid)
 
+    @property
+    def python_type(self) -> type:
+        return dict
+
     def get_col_spec(self, **kw: Any) -> str:
         return f"geometry({self.kind},{self.srid})"
 

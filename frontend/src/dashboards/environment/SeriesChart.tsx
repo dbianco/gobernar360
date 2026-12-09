@@ -26,7 +26,7 @@ export interface SeriesPoint {
 const MUTED = 'var(--mantine-color-dimmed)'
 const INK = 'var(--mantine-color-text)'
 const GRID = 'var(--mantine-color-default-border)'
-const SERIES = 'var(--mantine-primary-color-filled)'
+const SERIES = 'var(--g360-series)'
 
 /**
  * One variable over time. A single series, so one color and no legend: the title names

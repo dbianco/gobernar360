@@ -1,0 +1,151 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`coming back to one already answered does not ask again > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+¿Cómo está tu barrio?
+Ya contestaste esta encuesta
+Noetinger recibió tus respuestas y las va a sumar a las de los demás vecinos.
+Publicado con gobernar360."
+`;
+
+exports[`coming back to one already answered does not ask again > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`keeps what was answered when it cannot be sent, and says why > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+¿Cómo está tu barrio?
+Son dos minutos.
+Es anónima: no se guarda quién sos ni desde dónde contestás. Podés dejar preguntas sin contestar.
+Hasta el 15/12/2026.
+1
+.
+¿Y la limpieza?
+Muy mal
+Mal
+Regular
+Bien
+Muy bien
+[Borrar la respuesta 1]
+Borrar respuesta
+2
+.
+¿Qué falta?
+Árboles
+Luces
+¿En qué zona vivís? (opcional)
+Ayuda a saber dónde hace falta mejorar.
+Prefiero no decirlo
+Centro
+Norte
+Se enviaron muchas respuestas desde esta conexión. Probá de nuevo mañana o desde otra.
+Enviar respuestas
+Contestaste 1 de 2.
+Publicado con gobernar360."
+`;
+
+exports[`keeps what was answered when it cannot be sent, and says why > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`nothing is compulsory, and an answer can be taken back > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+¿Cómo está tu barrio?
+¡Gracias por contestar!
+Noetinger recibió tus respuestas y las va a sumar a las de los demás vecinos.
+Publicado con gobernar360."
+`;
+
+exports[`nothing is compulsory, and an answer can be taken back > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`one that closed says so > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Esta encuesta no está abierta
+Puede que ya haya cerrado o que la dirección no sea correcta."
+`;
+
+exports[`one that closed says so > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`sends what was answered, of nobody, and thanks > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+¿Cómo está tu barrio?
+¡Gracias por contestar!
+Noetinger recibió tus respuestas y las va a sumar a las de los demás vecinos.
+Publicado con gobernar360."
+`;
+
+exports[`sends what was answered, of nobody, and thanks > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the public page shows those open, and nothing when there is none > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
+Noetinger
+Transparencia de la gestión
+[Tu opinión]
+Tu opinión
+El municipio quiere saber qué pensás. Son encuestas cortas y anónimas.
+Tu barrio
+Hasta el 15/12/2026.
+Plazas
+[Informes mensuales]
+Informes mensuales
+Todavía no hay informes publicados.
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`the public page shows those open, and nothing when there is none > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`what fills in every field is told apart from people > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+¿Cómo está tu barrio?
+¡Gracias por contestar!
+Noetinger recibió tus respuestas y las va a sumar a las de los demás vecinos.
+Publicado con gobernar360."
+`;
+
+exports[`what fills in every field is told apart from people > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`who already answered is told so, here or by the server > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+¿Cómo está tu barrio?
+Ya contestaste esta encuesta
+Noetinger recibió tus respuestas y las va a sumar a las de los demás vecinos.
+Publicado con gobernar360."
+`;
+
+exports[`who already answered is told so, here or by the server > screen at the start 1`] = `"[Cargando…]"`;

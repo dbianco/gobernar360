@@ -1,9 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import App from '../App'
 import { makeMe, NOETINGER } from '../test/fixtures'
+import { formatDateTime } from './format'
 import { renderApp, t } from '../test/render'
 import { mockApi, mockApiError } from '../test/server'
 
@@ -24,8 +25,18 @@ const CARLA = {
   grants: { projects: 'viewer' },
 }
 
-function renderPage(options: { me?: ReturnType<typeof makeMe>; id?: string } = {}) {
-  mockApi('get', '/platform/municipalities', [{ ...NOETINGER, dashboards: ['projects'] }])
+function renderPage(
+  options: { me?: ReturnType<typeof makeMe>; id?: string; municipality?: object } = {},
+) {
+  mockApi('get', '/platform/municipalities', [
+    {
+      ...NOETINGER,
+      dashboards: ['projects'],
+      suspension: null,
+      exported_at: null,
+      ...options.municipality,
+    },
+  ])
   mockApi('get', '/platform/dashboards', ['environment', 'projects'])
   mockApi('get', `${BASE}/users`, { items: [ADMIN, CARLA], total: 2 })
   mockApi('get', `${BASE}/dashboards`, ['projects'])
@@ -383,4 +394,84 @@ it('links to the configuration of the municipality', async () => {
     'href',
     `/platform/municipalities/${NOETINGER.id}/settings`,
   )
+})
+
+describe('the complete copy and the deletion', () => {
+  const label = (key: string, options = {}) => t(`platform.archive.${key}`, options)
+  const suspension = { at: '2026-12-01T12:00:00-03:00', reason: 'Se muda', by: 'Olga' }
+  const remove = () => screen.findByRole('button', { name: label('delete') })
+
+  it('says that there is none yet and what it takes to delete', async () => {
+    renderPage()
+
+    expect(await remove()).toBeDisabled()
+    expect(screen.getByText(label('never'))).toBeInTheDocument()
+    expect(screen.getByText(label('suspendFirst'))).toBeInTheDocument()
+    expect(screen.getByText(label('exportAfter'))).toBeInTheDocument()
+  })
+
+  it('downloads one, and says why when it cannot', async () => {
+    vi.stubGlobal(
+      'URL',
+      Object.assign(URL, { createObjectURL: () => 'blob:1', revokeObjectURL: () => undefined }),
+    )
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
+    renderPage()
+    const user = userEvent.setup()
+    mockApiError('post', `${BASE}/export`, 500, 'boom')
+    await user.click(await screen.findByRole('button', { name: label('export') }))
+    expect(await screen.findByText(t('errors.generic'))).toBeInTheDocument()
+    expect(click).not.toHaveBeenCalled()
+
+    const requests = mockApi('post', `${BASE}/export`, {})
+    await user.click(screen.getByRole('button', { name: label('export') }))
+
+    await waitFor(() => expect(click).toHaveBeenCalledTimes(1))
+    expect(requests).toHaveLength(1)
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  it('does not take a copy made before the suspension', async () => {
+    renderPage({ municipality: { suspension, exported_at: '2026-11-30T12:00:00-03:00' } })
+
+    expect(await remove()).toBeDisabled()
+    expect(screen.getByText(label('suspendDone'))).toBeInTheDocument()
+    expect(screen.getByText(label('last', { at: formatDateTime('2026-11-30T12:00:00-03:00') }))).toBeInTheDocument()
+  })
+
+  it('deletes it once its name is typed, and goes back to the list', async () => {
+    renderPage({ municipality: { suspension, exported_at: '2026-12-01T12:05:00-03:00' } })
+    const user = userEvent.setup()
+    await user.click(await remove())
+    const dialog = within(await screen.findByRole('dialog'))
+    const confirm = dialog.getByRole('button', { name: label('delete') })
+    const typed = dialog.getByRole('textbox', { name: label('typeName', { name: 'Noetinger' }) })
+    await user.type(typed, 'noetinger')
+    expect(confirm).toBeDisabled()
+
+    await user.clear(typed)
+    await user.type(typed, 'Noetinger ')
+    mockApiError('delete', BASE, 409, 'municipality_not_exported')
+    await user.click(confirm)
+    expect(
+      await dialog.findByText(t('errors.municipality_not_exported')),
+    ).toBeInTheDocument()
+
+    const requests = mockApi('delete', BASE, null, 204)
+    await user.click(confirm)
+
+    expect(await screen.findByRole('heading', { name: t('platform.title') })).toBeInTheDocument()
+    expect(requests[0].body).toEqual({ name: 'Noetinger' })
+  })
+
+  it('can be left without deleting anything', async () => {
+    renderPage({ municipality: { suspension, exported_at: '2026-12-01T12:05:00-03:00' } })
+    const user = userEvent.setup()
+    await user.click(await remove())
+
+    await user.click(await screen.findByRole('button', { name: t('app.cancel') }))
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  })
 })

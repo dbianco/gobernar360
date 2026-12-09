@@ -22,6 +22,7 @@ interface RequestOptions {
   /** Sent as it is, instead of a JSON body. */
   file?: Blob
   query?: Query
+  headers?: Record<string, string>
   /** Cancels the request, e.g. when the map moved on before it was answered. */
   signal?: AbortSignal
 }
@@ -53,10 +54,12 @@ export function setMunicipalitySuspendedHandler(handler: (() => void) | null) {
   onMunicipalitySuspended = handler
 }
 
-export async function api<T = unknown>(path: string, options: RequestOptions = {}): Promise<T> {
+/** Ask the API for something and fail with an `ApiError` unless it went well. */
+async function send(path: string, options: RequestOptions): Promise<Response> {
   const headers: Record<string, string> = {
     // The API rejects unsafe requests without this header (CSRF protection).
     'X-Requested-With': 'gobernar360',
+    ...options.headers,
   }
   if (options.file) headers['Content-Type'] = options.file.type || 'application/octet-stream'
   else if (options.body !== undefined) headers['Content-Type'] = 'application/json'
@@ -75,20 +78,39 @@ export async function api<T = unknown>(path: string, options: RequestOptions = {
     throw new ApiError(0, 'network', 'Could not reach the server.')
   }
 
-  if (response.status === 204) return undefined as T
+  if (response.ok) return response
   const payload = await response.json().catch(() => null)
-  if (!response.ok) {
-    const error = payload?.error
-    // Sign-in and profile checks answer 401 as part of normal use; anything else lost its session.
-    if (response.status === 401 && !path.startsWith('/auth/')) onSessionLost?.()
-    // The operator suspended the municipality while the user was working in it.
-    if (error?.code === 'municipality_suspended') onMunicipalitySuspended?.()
-    throw new ApiError(
-      response.status,
-      error?.code ?? 'generic',
-      error?.message ?? response.statusText,
-      error?.details,
-    )
-  }
-  return payload as T
+  const error = payload?.error
+  // Sign-in and profile checks answer 401 as part of normal use, and a resident has a session of
+  // their own; anything else lost its session.
+  if (response.status === 401 && !/^\/(auth|resident)\//.test(path)) onSessionLost?.()
+  // The operator suspended the municipality while the user was working in it.
+  if (error?.code === 'municipality_suspended') onMunicipalitySuspended?.()
+  throw new ApiError(
+    response.status,
+    error?.code ?? 'generic',
+    error?.message ?? response.statusText,
+    error?.details,
+  )
+}
+
+export async function api<T = unknown>(path: string, options: RequestOptions = {}): Promise<T> {
+  const response = await send(path, options)
+  if (response.status === 204) return undefined as T
+  return (await response.json().catch(() => null)) as T
+}
+
+/**
+ * Save what the API answers as a file, under the name it gives. For what is made on request;
+ * a file that is just read is a plain link (`downloadUrl`).
+ */
+export async function saveFile(path: string, options: RequestOptions = {}): Promise<void> {
+  const response = await send(path, options)
+  const named = /filename="([^"]+)"/.exec(response.headers.get('Content-Disposition') ?? '')
+  const url = URL.createObjectURL(await response.blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = named?.[1] ?? ''
+  link.click()
+  URL.revokeObjectURL(url)
 }

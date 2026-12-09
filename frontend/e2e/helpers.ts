@@ -12,31 +12,58 @@ export async function login(page: Page, email: string, password = PASSWORD) {
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Contraseña').fill(password)
   await page.getByRole('button', { name: 'Ingresar' }).click()
-  await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toBeVisible()
+  await expect(accountMenu(page)).toBeVisible()
+}
+
+/** The button with the user's name: who is signed in has it. */
+export const accountMenu = (page: Page) =>
+  page.getByRole('button', { name: /: cuenta y cierre de sesión$/ })
+
+/** "Mi cuenta", in the menu of the user's name. */
+export async function openAccount(page: Page) {
+  await accountMenu(page).click()
+  await page.getByRole('menuitem', { name: 'Mi cuenta' }).click()
 }
 
 export async function logout(page: Page) {
-  await page.getByRole('button', { name: 'Cerrar sesión' }).click()
+  await accountMenu(page).click()
+  await page.getByRole('menuitem', { name: 'Cerrar sesión' }).click()
   await expect(page.getByRole('heading', { name: 'Ingresar a la plataforma' })).toBeVisible()
 }
 
 export const sidebar = (page: Page) => page.getByRole('navigation')
 
+/** Open something from the menu, opening first the group it is in. */
+export async function goTo(page: Page, name: string) {
+  const link = sidebar(page).getByRole('link', { name, exact: true, includeHidden: true })
+  await expect(link).toHaveCount(1)
+  if (!(await link.isVisible())) {
+    await link.locator('xpath=ancestor::ul[@hidden]/preceding-sibling::button').click()
+  }
+  await link.click()
+}
+
+/** A dashboard on the overview. */
+export const tile = (page: Page, dashboard: string) =>
+  page
+    .getByRole('region', { name: 'Estado de los tableros' })
+    .getByRole('link', { name: new RegExp(`^${dashboard}`) })
+
 /** The users of the municipality: a tab of Configuración. */
 export async function openUsers(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Configuración' }).click()
+  await goTo(page, 'Configuración')
   await page.getByRole('tab', { name: 'Usuarios' }).click()
 }
 
 /** The zones of the municipality, below the kind of map: a tab of Configuración. */
 export async function openZones(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Configuración' }).click()
+  await goTo(page, 'Configuración')
   await page.getByRole('tab', { name: 'Mapas y zonas' }).click()
 }
 
 /** The Mapas dashboard, from the menu. */
 export async function openMaps(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Mapas', exact: true }).click()
+  await goTo(page, 'Mapas')
   await expect(page.getByRole('heading', { name: 'Mapas', level: 2 })).toBeVisible()
 }
 
@@ -152,4 +179,40 @@ export async function configureNoetinger(
   })
   expect(response.status()).toBe(200)
   await logout(page)
+}
+
+/** Say that Noetinger adhered to CiDi and who may sign in with it, as its administrator. */
+export async function allowCidi(page: Page, staff: boolean, residents: boolean) {
+  const headers = { 'X-Requested-With': 'gobernar360' }
+  await page.context().clearCookies()
+  await login(page, 'admin@noetinger.test')
+  const { resident_notice_channel, cidi_ordinance, system_name, publication_url, contact } = await (
+    await page.request.get('/api/admin/settings/notices')
+  ).json()
+  const adhered = await page.request.put('/api/admin/settings/notices', {
+    headers,
+    data: {
+      resident_notice_channel,
+      cidi_ordinance,
+      system_name,
+      publication_url,
+      contact,
+      adhesion_state: 'approved',
+      adhesion_date: '2026-03-02',
+      adhesion_file: '0425-1/2026',
+    },
+  })
+  expect(adhered.status(), await adhered.text()).toBe(200)
+  const allowed = await page.request.put('/api/admin/settings/cidi', {
+    headers,
+    data: { cidi_enabled: true, cidi_staff_enabled: staff, cidi_residents_enabled: residents },
+  })
+  expect(allowed.status(), await allowed.text()).toBe(200)
+  await page.context().clearCookies()
+}
+
+/** Say who one is at the fake CiDi. */
+export async function beAtCidi(page: Page, name: string) {
+  await expect(page.getByRole('heading', { name: 'CiDi simulado' })).toBeVisible()
+  await page.getByRole('button', { name: new RegExp(`^${name}`) }).click()
 }

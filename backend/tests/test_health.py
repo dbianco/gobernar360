@@ -1,7 +1,10 @@
 import pytest
+from alembic.script import ScriptDirectory
 from fastapi.testclient import TestClient
 
+from gobernar360.core.db import SCHEMA_REVISION
 from gobernar360.main import create_app
+from gobernar360.operations.database import BACKEND
 
 
 @pytest.fixture
@@ -20,6 +23,12 @@ def test_health_endpoint_reports_ok(app):
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_the_code_knows_which_migration_is_the_last_one():
+    scripts = ScriptDirectory(str(BACKEND / "migrations"))
+
+    assert scripts.get_current_head() == SCHEMA_REVISION
 
 
 def test_the_api_documents_itself_under_api(client):

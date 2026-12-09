@@ -5,10 +5,10 @@ still gets its author and its entry in the audit log, as if it had been typed.
 """
 
 import uuid
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from datetime import date
 from decimal import Decimal
-from itertools import groupby
+from itertools import batched, groupby
 from typing import Any
 
 from sqlalchemy import delete, inspect, select
@@ -21,8 +21,13 @@ from gobernar360.platform.audit import apply_audit_fields, insert_many, record_c
 from gobernar360.platform.imports.contract import CREATED, UPDATED
 from gobernar360.platform.imports.models import DataImport, DataImportChange
 
+BATCH = 1000
 # Who created and changed a record, and when, is not part of what it says.
 BOOKKEEPING = {"municipality_id", "created_at", "updated_at", "created_by", "updated_by"}
+
+
+def _ignore(position: int) -> None:
+    """Nobody asked how far it got."""
 
 
 def _plain(value: Any) -> Any:
@@ -54,10 +59,14 @@ class Writer:
     """Given to `ImportPlan.write`. Records created together must not point at each other:
     those pointed at are created in an earlier call."""
 
-    def __init__(self, ctx: RequestContext, record: DataImport) -> None:
+    def __init__(
+        self, ctx: RequestContext, record: DataImport, advance: Callable[[int], None] = _ignore
+    ) -> None:
         self._ctx = ctx
         self._import = record
         self._position = 0
+        # Told how many records are written, every so often.
+        self._advance = advance
 
     def _remember(self, entries: list[_Change]) -> None:
         """The trace of each record and what is needed to undo it."""
@@ -86,24 +95,32 @@ class Writer:
             ],
         )
         self._position += len(entries)
+        self._advance(self._position)
 
     def create(self, entities: list[Any]) -> None:
         """Insert new records, all of the same kind and with their id. They are not added to
         the session: the rest of the file refers to them by that id."""
+        for group in batched(entities, BATCH):
+            self._create(list(group))
+
+    def _create(self, entities: list[Any]) -> None:
         states = [_state(entity) for entity in entities]
-        if entities:
-            author = str(self._ctx.user.id)
-            authors = (
-                {"created_by": author, "updated_by": author}
-                if hasattr(entities[0], "created_by")
-                else {}
-            )
-            insert_many(self._ctx, type(entities[0]), [state | authors for state in states])
+        author = str(self._ctx.user.id)
+        authors = (
+            {"created_by": author, "updated_by": author}
+            if hasattr(entities[0], "created_by")
+            else {}
+        )
+        insert_many(self._ctx, type(entities[0]), [state | authors for state in states])
         self._remember(
             [(entity, CREATED, None, state) for entity, state in zip(entities, states, strict=True)]
         )
 
     def update(self, changes: list[tuple[Any, dict[str, Any]]]) -> None:
+        for group in batched(changes, BATCH):
+            self._update(list(group))
+
+    def _update(self, changes: list[tuple[Any, dict[str, Any]]]) -> None:
         entries: list[_Change] = []
         for entity, values in changes:
             before = _state(entity, values)
@@ -134,7 +151,7 @@ def _restored(entity: Any, before: dict[str, Any]) -> dict[str, Any]:
     return values
 
 
-def undo(ctx: RequestContext, record: DataImport) -> None:
+def undo(ctx: RequestContext, record: DataImport, advance: Callable[[int], None] = _ignore) -> None:
     """Take back everything an import wrote, or refuse and change nothing: a record edited,
     deleted or used since belongs to whoever did that."""
     models = _models()
@@ -143,12 +160,16 @@ def undo(ctx: RequestContext, record: DataImport) -> None:
         .where(DataImportChange.import_id == record.id)
         .order_by(DataImportChange.position.desc())
     )
+    done = 0
     try:
         # Backwards and by groups: what points at others goes before them.
         for (name, action), group in groupby(
             changes, key=lambda change: (change.entity_type, change.action)
         ):
-            _undo_group(ctx, models[name], action, list(group))
+            for some in batched(group, BATCH):
+                _undo_group(ctx, models[name], action, list(some))
+                done += len(some)
+                advance(done)
     except IntegrityError as error:
         raise import_changed() from error
 

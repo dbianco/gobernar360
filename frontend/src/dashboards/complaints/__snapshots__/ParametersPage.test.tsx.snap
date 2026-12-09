@@ -1,475 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`adds a type routed to an area with its target > screen at the end 1`] = `
-"Áreas
-Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
-[Renombrar Alumbrado Público]
-Editar
-[Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
-[Renombrar Obras Públicas]
-Editar
-[Eliminar Obras Públicas]
-Eliminar
-[Nueva área]
-(Nueva área)
-Agregar
-Zonas
-Partes de la localidad en las que se ubica cada reclamo.
-Centro
-[Renombrar Centro]
-Editar
-[Eliminar Centro]
-Eliminar
-Norte
-[Renombrar Norte]
-Editar
-[Eliminar Norte]
-Eliminar
-[Nueva zona]
-(Nueva zona)
-Agregar
-Tipos de reclamo
-Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
-Agregar tipo
-[Tipos de reclamo]
-Nombre
-[Qué significa Nombre]
-Qué se reclama.
-Área
-[Qué significa Área]
-Área a la que se derivan los reclamos nuevos de este tipo.
-Plazo
-[Qué significa Plazo]
-En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.
-Vigente
-[Qué significa Vigente]
-Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
-Bache
-Obras Públicas
-15 días hábiles
-Sí
-[Editar tipo: Bache]
-Editar
-[Eliminar tipo: Bache]
-Eliminar
-Luminaria apagada
-Alumbrado Público
-3 días hábiles
-Sí
-[Editar tipo: Luminaria apagada]
-Editar
-[Eliminar tipo: Luminaria apagada]
-Eliminar
-Operativo de ramas
-Alumbrado Público
-10 días hábiles
-No vigente
-[Editar tipo: Operativo de ramas]
-Editar
-[Eliminar tipo: Operativo de ramas]
-Eliminar
-Calendario
-Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
-Días hábiles de la semana
-Lunes
-Martes
-Miércoles
-Jueves
-Viernes
-Sábado
-Domingo
-Guardar días hábiles
-Feriados
-[Feriados]
-Fecha
-[Qué significa Fecha]
-Día que el reloj de servicio no cuenta.
-Motivo
-[Qué significa Motivo]
-Por qué no se trabaja ese día.
-24/03/2026
-Día de la Memoria
-[Eliminar feriado: Día de la Memoria 24/03/2026]
-Eliminar
-Fecha
-(dd/mm/aaaa)
-[Abrir calendario]
-Motivo
-Agregar feriado
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
-`;
-
-exports[`adds a type routed to an area with its target > screen at the start 1`] = `"[Cargando…]"`;
-
-exports[`adds, renames and deletes areas and zones > screen at the end 1`] = `
-"Áreas
-Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
-[Renombrar Alumbrado Público]
-Editar
-[Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
-[Renombrar Obras Públicas]
-Editar
-[Eliminar Obras Públicas]
-Eliminar
-[Nueva área]
-(Nueva área)
-Agregar
-Zonas
-Partes de la localidad en las que se ubica cada reclamo.
-Centro
-[Renombrar Centro]
-Editar
-[Eliminar Centro]
-Eliminar
-Norte
-[Renombrar Norte]
-Editar
-[Eliminar Norte]
-Eliminar
-[Nueva zona]
-(Nueva zona)
-Agregar
-Tipos de reclamo
-Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
-Agregar tipo
-[Tipos de reclamo]
-Nombre
-[Qué significa Nombre]
-Qué se reclama.
-Área
-[Qué significa Área]
-Área a la que se derivan los reclamos nuevos de este tipo.
-Plazo
-[Qué significa Plazo]
-En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.
-Vigente
-[Qué significa Vigente]
-Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
-Bache
-Obras Públicas
-15 días hábiles
-Sí
-[Editar tipo: Bache]
-Editar
-[Eliminar tipo: Bache]
-Eliminar
-Luminaria apagada
-Alumbrado Público
-3 días hábiles
-Sí
-[Editar tipo: Luminaria apagada]
-Editar
-[Eliminar tipo: Luminaria apagada]
-Eliminar
-Operativo de ramas
-Alumbrado Público
-10 días hábiles
-No vigente
-[Editar tipo: Operativo de ramas]
-Editar
-[Eliminar tipo: Operativo de ramas]
-Eliminar
-Calendario
-Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
-Días hábiles de la semana
-Lunes
-Martes
-Miércoles
-Jueves
-Viernes
-Sábado
-Domingo
-Guardar días hábiles
-Feriados
-[Feriados]
-Fecha
-[Qué significa Fecha]
-Día que el reloj de servicio no cuenta.
-Motivo
-[Qué significa Motivo]
-Por qué no se trabaja ese día.
-24/03/2026
-Día de la Memoria
-[Eliminar feriado: Día de la Memoria 24/03/2026]
-Eliminar
-Fecha
-(dd/mm/aaaa)
-[Abrir calendario]
-Motivo
-Agregar feriado
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
-`;
-
-exports[`adds, renames and deletes areas and zones > screen at the start 1`] = `"[Cargando…]"`;
-
-exports[`asks for an area before any type > screen at the end 1`] = `
-"Áreas
-Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Todavía no hay elementos cargados.
-[Nueva área]
-(Nueva área)
-Agregar
-Zonas
-Partes de la localidad en las que se ubica cada reclamo.
-Centro
-[Renombrar Centro]
-Editar
-[Eliminar Centro]
-Eliminar
-Norte
-[Renombrar Norte]
-Editar
-[Eliminar Norte]
-Eliminar
-[Nueva zona]
-(Nueva zona)
-Agregar
-Tipos de reclamo
-Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
-Agregar tipo
-Para cargar tipos primero cargá un área.
-Todavía no hay tipos cargados.
-Calendario
-Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
-Días hábiles de la semana
-Lunes
-Martes
-Miércoles
-Jueves
-Viernes
-Sábado
-Domingo
-Guardar días hábiles
-Feriados
-[Feriados]
-Fecha
-[Qué significa Fecha]
-Día que el reloj de servicio no cuenta.
-Motivo
-[Qué significa Motivo]
-Por qué no se trabaja ese día.
-24/03/2026
-Día de la Memoria
-[Eliminar feriado: Día de la Memoria 24/03/2026]
-Eliminar
-Fecha
-(dd/mm/aaaa)
-[Abrir calendario]
-Motivo
-Agregar feriado
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
-`;
-
-exports[`asks for an area before any type > screen at the start 1`] = `"[Cargando…]"`;
-
-exports[`closes the type form without saving > screen at the end 1`] = `
-"Áreas
-Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
-[Renombrar Alumbrado Público]
-Editar
-[Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
-[Renombrar Obras Públicas]
-Editar
-[Eliminar Obras Públicas]
-Eliminar
-[Nueva área]
-(Nueva área)
-Agregar
-Zonas
-Partes de la localidad en las que se ubica cada reclamo.
-Centro
-[Renombrar Centro]
-Editar
-[Eliminar Centro]
-Eliminar
-Norte
-[Renombrar Norte]
-Editar
-[Eliminar Norte]
-Eliminar
-[Nueva zona]
-(Nueva zona)
-Agregar
-Tipos de reclamo
-Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
-Agregar tipo
-[Tipos de reclamo]
-Nombre
-[Qué significa Nombre]
-Qué se reclama.
-Área
-[Qué significa Área]
-Área a la que se derivan los reclamos nuevos de este tipo.
-Plazo
-[Qué significa Plazo]
-En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.
-Vigente
-[Qué significa Vigente]
-Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
-Bache
-Obras Públicas
-15 días hábiles
-Sí
-[Editar tipo: Bache]
-Editar
-[Eliminar tipo: Bache]
-Eliminar
-Luminaria apagada
-Alumbrado Público
-3 días hábiles
-Sí
-[Editar tipo: Luminaria apagada]
-Editar
-[Eliminar tipo: Luminaria apagada]
-Eliminar
-Operativo de ramas
-Alumbrado Público
-10 días hábiles
-No vigente
-[Editar tipo: Operativo de ramas]
-Editar
-[Eliminar tipo: Operativo de ramas]
-Eliminar
-Calendario
-Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
-Días hábiles de la semana
-Lunes
-Martes
-Miércoles
-Jueves
-Viernes
-Sábado
-Domingo
-Guardar días hábiles
-Feriados
-[Feriados]
-Fecha
-[Qué significa Fecha]
-Día que el reloj de servicio no cuenta.
-Motivo
-[Qué significa Motivo]
-Por qué no se trabaja ese día.
-24/03/2026
-Día de la Memoria
-[Eliminar feriado: Día de la Memoria 24/03/2026]
-Eliminar
-Fecha
-(dd/mm/aaaa)
-[Abrir calendario]
-Motivo
-Agregar feriado
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
-`;
-
-exports[`closes the type form without saving > screen at the start 1`] = `"[Cargando…]"`;
-
-exports[`deletes a type, showing why when it is in use > screen at the end 1`] = `
-"No se puede eliminar porque está siendo usado por otros registros.
+exports[`a type can be kept from the residents > screen at the end 1`] = `
+"[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
 Alumbrado Público
@@ -516,9 +48,13 @@ En cuántos días hábiles debería resolverse, sin contar los días de espera a
 Vigente
 [Qué significa Vigente]
 Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
 Bache
 Obras Públicas
 15 días hábiles
+Sí
 Sí
 [Editar tipo: Bache]
 Editar
@@ -528,6 +64,7 @@ Luminaria apagada
 Alumbrado Público
 3 días hábiles
 Sí
+Sí
 [Editar tipo: Luminaria apagada]
 Editar
 [Eliminar tipo: Luminaria apagada]
@@ -536,10 +73,19 @@ Operativo de ramas
 Alumbrado Público
 10 días hábiles
 No vigente
+No
 [Editar tipo: Operativo de ramas]
 Editar
 [Eliminar tipo: Operativo de ramas]
 Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+Guardar
 Calendario
 Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
 Días hábiles de la semana
@@ -595,7 +141,821 @@ Meta 2026
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
 `;
 
-exports[`deletes a type, showing why when it is in use > screen at the start 1`] = `"[Cargando…]"`;
+exports[`a type can be kept from the residents > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`adds a type routed to an area with its target > screen at the end 1`] = `
+"[autosize measurement]
+Áreas
+Oficinas que resuelven reclamos. Cada una tiene su bandeja.
+Alumbrado Público
+[Renombrar Alumbrado Público]
+Editar
+[Eliminar Alumbrado Público]
+Eliminar
+Obras Públicas
+[Renombrar Obras Públicas]
+Editar
+[Eliminar Obras Públicas]
+Eliminar
+[Nueva área]
+(Nueva área)
+Agregar
+Zonas
+Partes de la localidad en las que se ubica cada reclamo.
+Centro
+[Renombrar Centro]
+Editar
+[Eliminar Centro]
+Eliminar
+Norte
+[Renombrar Norte]
+Editar
+[Eliminar Norte]
+Eliminar
+[Nueva zona]
+(Nueva zona)
+Agregar
+Tipos de reclamo
+Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
+Agregar tipo
+[Tipos de reclamo]
+Nombre
+[Qué significa Nombre]
+Qué se reclama.
+Área
+[Qué significa Área]
+Área a la que se derivan los reclamos nuevos de este tipo.
+Plazo
+[Qué significa Plazo]
+En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.
+Vigente
+[Qué significa Vigente]
+Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
+Bache
+Obras Públicas
+15 días hábiles
+Sí
+Sí
+[Editar tipo: Bache]
+Editar
+[Eliminar tipo: Bache]
+Eliminar
+Luminaria apagada
+Alumbrado Público
+3 días hábiles
+Sí
+Sí
+[Editar tipo: Luminaria apagada]
+Editar
+[Eliminar tipo: Luminaria apagada]
+Eliminar
+Operativo de ramas
+Alumbrado Público
+10 días hábiles
+No vigente
+No
+[Editar tipo: Operativo de ramas]
+Editar
+[Eliminar tipo: Operativo de ramas]
+Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+Guardar
+Calendario
+Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
+Días hábiles de la semana
+Lunes
+Martes
+Miércoles
+Jueves
+Viernes
+Sábado
+Domingo
+Guardar días hábiles
+Feriados
+[Feriados]
+Fecha
+[Qué significa Fecha]
+Día que el reloj de servicio no cuenta.
+Motivo
+[Qué significa Motivo]
+Por qué no se trabaja ese día.
+24/03/2026
+Día de la Memoria
+[Eliminar feriado: Día de la Memoria 24/03/2026]
+Eliminar
+Fecha
+(dd/mm/aaaa)
+[Abrir calendario]
+Motivo
+Agregar feriado
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`adds a type routed to an area with its target > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`adds, renames and deletes areas and zones > screen at the end 1`] = `
+"[autosize measurement]
+Áreas
+Oficinas que resuelven reclamos. Cada una tiene su bandeja.
+Alumbrado Público
+[Renombrar Alumbrado Público]
+Editar
+[Eliminar Alumbrado Público]
+Eliminar
+Obras Públicas
+[Renombrar Obras Públicas]
+Editar
+[Eliminar Obras Públicas]
+Eliminar
+[Nueva área]
+(Nueva área)
+Agregar
+Zonas
+Partes de la localidad en las que se ubica cada reclamo.
+Centro
+[Renombrar Centro]
+Editar
+[Eliminar Centro]
+Eliminar
+Norte
+[Renombrar Norte]
+Editar
+[Eliminar Norte]
+Eliminar
+[Nueva zona]
+(Nueva zona)
+Agregar
+Tipos de reclamo
+Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
+Agregar tipo
+[Tipos de reclamo]
+Nombre
+[Qué significa Nombre]
+Qué se reclama.
+Área
+[Qué significa Área]
+Área a la que se derivan los reclamos nuevos de este tipo.
+Plazo
+[Qué significa Plazo]
+En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.
+Vigente
+[Qué significa Vigente]
+Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
+Bache
+Obras Públicas
+15 días hábiles
+Sí
+Sí
+[Editar tipo: Bache]
+Editar
+[Eliminar tipo: Bache]
+Eliminar
+Luminaria apagada
+Alumbrado Público
+3 días hábiles
+Sí
+Sí
+[Editar tipo: Luminaria apagada]
+Editar
+[Eliminar tipo: Luminaria apagada]
+Eliminar
+Operativo de ramas
+Alumbrado Público
+10 días hábiles
+No vigente
+No
+[Editar tipo: Operativo de ramas]
+Editar
+[Eliminar tipo: Operativo de ramas]
+Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+Guardar
+Calendario
+Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
+Días hábiles de la semana
+Lunes
+Martes
+Miércoles
+Jueves
+Viernes
+Sábado
+Domingo
+Guardar días hábiles
+Feriados
+[Feriados]
+Fecha
+[Qué significa Fecha]
+Día que el reloj de servicio no cuenta.
+Motivo
+[Qué significa Motivo]
+Por qué no se trabaja ese día.
+24/03/2026
+Día de la Memoria
+[Eliminar feriado: Día de la Memoria 24/03/2026]
+Eliminar
+Fecha
+(dd/mm/aaaa)
+[Abrir calendario]
+Motivo
+Agregar feriado
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`adds, renames and deletes areas and zones > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`asks for an area before any type > screen at the end 1`] = `
+"[autosize measurement]
+Áreas
+Oficinas que resuelven reclamos. Cada una tiene su bandeja.
+Todavía no hay elementos cargados.
+[Nueva área]
+(Nueva área)
+Agregar
+Zonas
+Partes de la localidad en las que se ubica cada reclamo.
+Centro
+[Renombrar Centro]
+Editar
+[Eliminar Centro]
+Eliminar
+Norte
+[Renombrar Norte]
+Editar
+[Eliminar Norte]
+Eliminar
+[Nueva zona]
+(Nueva zona)
+Agregar
+Tipos de reclamo
+Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
+Agregar tipo
+Para cargar tipos primero cargá un área.
+Todavía no hay tipos cargados.
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+No hay ningún tipo de reclamo vigente que los vecinos puedan elegir, así que el formulario no se ve.
+Guardar
+Calendario
+Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
+Días hábiles de la semana
+Lunes
+Martes
+Miércoles
+Jueves
+Viernes
+Sábado
+Domingo
+Guardar días hábiles
+Feriados
+[Feriados]
+Fecha
+[Qué significa Fecha]
+Día que el reloj de servicio no cuenta.
+Motivo
+[Qué significa Motivo]
+Por qué no se trabaja ese día.
+24/03/2026
+Día de la Memoria
+[Eliminar feriado: Día de la Memoria 24/03/2026]
+Eliminar
+Fecha
+(dd/mm/aaaa)
+[Abrir calendario]
+Motivo
+Agregar feriado
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`asks for an area before any type > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`closes the type form without saving > screen at the end 1`] = `
+"[autosize measurement]
+Áreas
+Oficinas que resuelven reclamos. Cada una tiene su bandeja.
+Alumbrado Público
+[Renombrar Alumbrado Público]
+Editar
+[Eliminar Alumbrado Público]
+Eliminar
+Obras Públicas
+[Renombrar Obras Públicas]
+Editar
+[Eliminar Obras Públicas]
+Eliminar
+[Nueva área]
+(Nueva área)
+Agregar
+Zonas
+Partes de la localidad en las que se ubica cada reclamo.
+Centro
+[Renombrar Centro]
+Editar
+[Eliminar Centro]
+Eliminar
+Norte
+[Renombrar Norte]
+Editar
+[Eliminar Norte]
+Eliminar
+[Nueva zona]
+(Nueva zona)
+Agregar
+Tipos de reclamo
+Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
+Agregar tipo
+[Tipos de reclamo]
+Nombre
+[Qué significa Nombre]
+Qué se reclama.
+Área
+[Qué significa Área]
+Área a la que se derivan los reclamos nuevos de este tipo.
+Plazo
+[Qué significa Plazo]
+En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.
+Vigente
+[Qué significa Vigente]
+Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
+Bache
+Obras Públicas
+15 días hábiles
+Sí
+Sí
+[Editar tipo: Bache]
+Editar
+[Eliminar tipo: Bache]
+Eliminar
+Luminaria apagada
+Alumbrado Público
+3 días hábiles
+Sí
+Sí
+[Editar tipo: Luminaria apagada]
+Editar
+[Eliminar tipo: Luminaria apagada]
+Eliminar
+Operativo de ramas
+Alumbrado Público
+10 días hábiles
+No vigente
+No
+[Editar tipo: Operativo de ramas]
+Editar
+[Eliminar tipo: Operativo de ramas]
+Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+Guardar
+Calendario
+Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
+Días hábiles de la semana
+Lunes
+Martes
+Miércoles
+Jueves
+Viernes
+Sábado
+Domingo
+Guardar días hábiles
+Feriados
+[Feriados]
+Fecha
+[Qué significa Fecha]
+Día que el reloj de servicio no cuenta.
+Motivo
+[Qué significa Motivo]
+Por qué no se trabaja ese día.
+24/03/2026
+Día de la Memoria
+[Eliminar feriado: Día de la Memoria 24/03/2026]
+Eliminar
+Fecha
+(dd/mm/aaaa)
+[Abrir calendario]
+Motivo
+Agregar feriado
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`closes the type form without saving > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`deletes a type, showing why when it is in use > screen at the end 1`] = `
+"[autosize measurement]
+No se puede eliminar porque está siendo usado por otros registros.
+Áreas
+Oficinas que resuelven reclamos. Cada una tiene su bandeja.
+Alumbrado Público
+[Renombrar Alumbrado Público]
+Editar
+[Eliminar Alumbrado Público]
+Eliminar
+Obras Públicas
+[Renombrar Obras Públicas]
+Editar
+[Eliminar Obras Públicas]
+Eliminar
+[Nueva área]
+(Nueva área)
+Agregar
+Zonas
+Partes de la localidad en las que se ubica cada reclamo.
+Centro
+[Renombrar Centro]
+Editar
+[Eliminar Centro]
+Eliminar
+Norte
+[Renombrar Norte]
+Editar
+[Eliminar Norte]
+Eliminar
+[Nueva zona]
+(Nueva zona)
+Agregar
+Tipos de reclamo
+Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
+Agregar tipo
+[Tipos de reclamo]
+Nombre
+[Qué significa Nombre]
+Qué se reclama.
+Área
+[Qué significa Área]
+Área a la que se derivan los reclamos nuevos de este tipo.
+Plazo
+[Qué significa Plazo]
+En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.
+Vigente
+[Qué significa Vigente]
+Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
+Bache
+Obras Públicas
+15 días hábiles
+Sí
+Sí
+[Editar tipo: Bache]
+Editar
+[Eliminar tipo: Bache]
+Eliminar
+Luminaria apagada
+Alumbrado Público
+3 días hábiles
+Sí
+Sí
+[Editar tipo: Luminaria apagada]
+Editar
+[Eliminar tipo: Luminaria apagada]
+Eliminar
+Operativo de ramas
+Alumbrado Público
+10 días hábiles
+No vigente
+No
+[Editar tipo: Operativo de ramas]
+Editar
+[Eliminar tipo: Operativo de ramas]
+Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+Guardar
+Calendario
+Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
+Días hábiles de la semana
+Lunes
+Martes
+Miércoles
+Jueves
+Viernes
+Sábado
+Domingo
+Guardar días hábiles
+Feriados
+[Feriados]
+Fecha
+[Qué significa Fecha]
+Día que el reloj de servicio no cuenta.
+Motivo
+[Qué significa Motivo]
+Por qué no se trabaja ese día.
+24/03/2026
+Día de la Memoria
+[Eliminar feriado: Día de la Memoria 24/03/2026]
+Eliminar
+Fecha
+(dd/mm/aaaa)
+[Abrir calendario]
+Motivo
+Agregar feriado
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`deletes a type, showing why when it is in use > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`gives no address of a form nobody could use > screen at the end 1`] = `
+"[autosize measurement]
+Áreas
+Oficinas que resuelven reclamos. Cada una tiene su bandeja.
+Alumbrado Público
+[Renombrar Alumbrado Público]
+Editar
+[Eliminar Alumbrado Público]
+Eliminar
+Obras Públicas
+[Renombrar Obras Públicas]
+Editar
+[Eliminar Obras Públicas]
+Eliminar
+[Nueva área]
+(Nueva área)
+Agregar
+Zonas
+Partes de la localidad en las que se ubica cada reclamo.
+Centro
+[Renombrar Centro]
+Editar
+[Eliminar Centro]
+Eliminar
+Norte
+[Renombrar Norte]
+Editar
+[Eliminar Norte]
+Eliminar
+[Nueva zona]
+(Nueva zona)
+Agregar
+Tipos de reclamo
+Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
+Agregar tipo
+[Tipos de reclamo]
+Nombre
+[Qué significa Nombre]
+Qué se reclama.
+Área
+[Qué significa Área]
+Área a la que se derivan los reclamos nuevos de este tipo.
+Plazo
+[Qué significa Plazo]
+En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.
+Vigente
+[Qué significa Vigente]
+Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
+Luminaria apagada
+Alumbrado Público
+3 días hábiles
+No vigente
+No
+[Editar tipo: Luminaria apagada]
+Editar
+[Eliminar tipo: Luminaria apagada]
+Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+No hay ningún tipo de reclamo vigente que los vecinos puedan elegir, así que el formulario no se ve.
+Guardar
+Calendario
+Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
+Días hábiles de la semana
+Lunes
+Martes
+Miércoles
+Jueves
+Viernes
+Sábado
+Domingo
+Guardar días hábiles
+Feriados
+[Feriados]
+Fecha
+[Qué significa Fecha]
+Día que el reloj de servicio no cuenta.
+Motivo
+[Qué significa Motivo]
+Por qué no se trabaja ese día.
+24/03/2026
+Día de la Memoria
+[Eliminar feriado: Día de la Memoria 24/03/2026]
+Eliminar
+Fecha
+(dd/mm/aaaa)
+[Abrir calendario]
+Motivo
+Agregar feriado
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`gives no address of a form nobody could use > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
 
 exports[`lists the types with their area, target and whether they are offered > screen at the end 1`] = `
 "Áreas
@@ -644,9 +1004,13 @@ En cuántos días hábiles debería resolverse, sin contar los días de espera a
 Vigente
 [Qué significa Vigente]
 Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
 Bache
 Obras Públicas
 15 días hábiles
+Sí
 Sí
 [Editar tipo: Bache]
 Editar
@@ -656,6 +1020,7 @@ Luminaria apagada
 Alumbrado Público
 3 días hábiles
 Sí
+Sí
 [Editar tipo: Luminaria apagada]
 Editar
 [Eliminar tipo: Luminaria apagada]
@@ -664,10 +1029,19 @@ Operativo de ramas
 Alumbrado Público
 10 días hábiles
 No vigente
+No
 [Editar tipo: Operativo de ramas]
 Editar
 [Eliminar tipo: Operativo de ramas]
 Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+Guardar
 Calendario
 Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
 Días hábiles de la semana
@@ -720,13 +1094,15 @@ Sentido
 Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+[autosize measurement]"
 `;
 
 exports[`lists the types with their area, target and whether they are offered > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`removes a holiday > screen at the end 1`] = `
-"Áreas
+exports[`opens the residents form and shows its address > screen at the end 1`] = `
+"[autosize measurement]
+Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
 Alumbrado Público
 [Renombrar Alumbrado Público]
@@ -772,9 +1148,13 @@ En cuántos días hábiles debería resolverse, sin contar los días de espera a
 Vigente
 [Qué significa Vigente]
 Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
 Bache
 Obras Públicas
 15 días hábiles
+Sí
 Sí
 [Editar tipo: Bache]
 Editar
@@ -784,6 +1164,7 @@ Luminaria apagada
 Alumbrado Público
 3 días hábiles
 Sí
+Sí
 [Editar tipo: Luminaria apagada]
 Editar
 [Eliminar tipo: Luminaria apagada]
@@ -792,10 +1173,25 @@ Operativo de ramas
 Alumbrado Público
 10 días hábiles
 No vigente
+No
 [Editar tipo: Operativo de ramas]
 Editar
 [Eliminar tipo: Operativo de ramas]
 Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+De 7 a 13
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/reclamos
+Copiar la dirección
+Descargar el QR
+Guardar
 Calendario
 Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
 Días hábiles de la semana
@@ -851,14 +1247,170 @@ Meta 2026
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
 `;
 
-exports[`removes a holiday > screen at the start 1`] = `"[Cargando…]"`;
+exports[`opens the residents form and shows its address > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
 
-exports[`reports parameters that fail to load > screen at the end 1`] = `"Ocurrió un error. Intentá de nuevo."`;
+exports[`removes a holiday > screen at the end 1`] = `
+"[autosize measurement]
+Áreas
+Oficinas que resuelven reclamos. Cada una tiene su bandeja.
+Alumbrado Público
+[Renombrar Alumbrado Público]
+Editar
+[Eliminar Alumbrado Público]
+Eliminar
+Obras Públicas
+[Renombrar Obras Públicas]
+Editar
+[Eliminar Obras Públicas]
+Eliminar
+[Nueva área]
+(Nueva área)
+Agregar
+Zonas
+Partes de la localidad en las que se ubica cada reclamo.
+Centro
+[Renombrar Centro]
+Editar
+[Eliminar Centro]
+Eliminar
+Norte
+[Renombrar Norte]
+Editar
+[Eliminar Norte]
+Eliminar
+[Nueva zona]
+(Nueva zona)
+Agregar
+Tipos de reclamo
+Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
+Agregar tipo
+[Tipos de reclamo]
+Nombre
+[Qué significa Nombre]
+Qué se reclama.
+Área
+[Qué significa Área]
+Área a la que se derivan los reclamos nuevos de este tipo.
+Plazo
+[Qué significa Plazo]
+En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.
+Vigente
+[Qué significa Vigente]
+Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
+Bache
+Obras Públicas
+15 días hábiles
+Sí
+Sí
+[Editar tipo: Bache]
+Editar
+[Eliminar tipo: Bache]
+Eliminar
+Luminaria apagada
+Alumbrado Público
+3 días hábiles
+Sí
+Sí
+[Editar tipo: Luminaria apagada]
+Editar
+[Eliminar tipo: Luminaria apagada]
+Eliminar
+Operativo de ramas
+Alumbrado Público
+10 días hábiles
+No vigente
+No
+[Editar tipo: Operativo de ramas]
+Editar
+[Eliminar tipo: Operativo de ramas]
+Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+Guardar
+Calendario
+Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
+Días hábiles de la semana
+Lunes
+Martes
+Miércoles
+Jueves
+Viernes
+Sábado
+Domingo
+Guardar días hábiles
+Feriados
+[Feriados]
+Fecha
+[Qué significa Fecha]
+Día que el reloj de servicio no cuenta.
+Motivo
+[Qué significa Motivo]
+Por qué no se trabaja ese día.
+24/03/2026
+Día de la Memoria
+[Eliminar feriado: Día de la Memoria 24/03/2026]
+Eliminar
+Fecha
+(dd/mm/aaaa)
+[Abrir calendario]
+Motivo
+Agregar feriado
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
 
-exports[`reports parameters that fail to load > screen at the start 1`] = `"[Cargando…]"`;
+exports[`removes a holiday > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`reports parameters that fail to load > screen at the end 1`] = `
+"[autosize measurement]
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`reports parameters that fail to load > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
 
 exports[`retires a type > screen at the end 1`] = `
-"Áreas
+"[autosize measurement]
+Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
 Alumbrado Público
 [Renombrar Alumbrado Público]
@@ -904,9 +1456,13 @@ En cuántos días hábiles debería resolverse, sin contar los días de espera a
 Vigente
 [Qué significa Vigente]
 Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
 Bache
 Obras Públicas
 15 días hábiles
+Sí
 Sí
 [Editar tipo: Bache]
 Editar
@@ -916,6 +1472,7 @@ Luminaria apagada
 Alumbrado Público
 3 días hábiles
 Sí
+Sí
 [Editar tipo: Luminaria apagada]
 Editar
 [Eliminar tipo: Luminaria apagada]
@@ -924,10 +1481,19 @@ Operativo de ramas
 Alumbrado Público
 10 días hábiles
 No vigente
+No
 [Editar tipo: Operativo de ramas]
 Editar
 [Eliminar tipo: Operativo de ramas]
 Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+Guardar
 Calendario
 Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
 Días hábiles de la semana
@@ -983,10 +1549,144 @@ Meta 2026
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
 `;
 
-exports[`retires a type > screen at the start 1`] = `"[Cargando…]"`;
+exports[`retires a type > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`says what is missing for residents to see the form > screen at the end 1`] = `
+"[autosize measurement]
+Áreas
+Oficinas que resuelven reclamos. Cada una tiene su bandeja.
+Alumbrado Público
+[Renombrar Alumbrado Público]
+Editar
+[Eliminar Alumbrado Público]
+Eliminar
+Obras Públicas
+[Renombrar Obras Públicas]
+Editar
+[Eliminar Obras Públicas]
+Eliminar
+[Nueva área]
+(Nueva área)
+Agregar
+Zonas
+Partes de la localidad en las que se ubica cada reclamo.
+Centro
+[Renombrar Centro]
+Editar
+[Eliminar Centro]
+Eliminar
+Norte
+[Renombrar Norte]
+Editar
+[Eliminar Norte]
+Eliminar
+[Nueva zona]
+(Nueva zona)
+Agregar
+Tipos de reclamo
+Qué se reclama, a qué área se deriva y en cuántos días hábiles debería resolverse.
+Agregar tipo
+[Tipos de reclamo]
+Nombre
+[Qué significa Nombre]
+Qué se reclama.
+Área
+[Qué significa Área]
+Área a la que se derivan los reclamos nuevos de este tipo.
+Plazo
+[Qué significa Plazo]
+En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.
+Vigente
+[Qué significa Vigente]
+Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
+Luminaria apagada
+Alumbrado Público
+3 días hábiles
+Sí
+No
+[Editar tipo: Luminaria apagada]
+Editar
+[Eliminar tipo: Luminaria apagada]
+Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+El municipio todavía no tiene su página pública activada. Quien administra la activa en «Página pública»; hasta entonces, el formulario no se ve.
+No hay ningún tipo de reclamo vigente que los vecinos puedan elegir, así que el formulario no se ve.
+Guardar
+Calendario
+Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
+Días hábiles de la semana
+Lunes
+Martes
+Miércoles
+Jueves
+Viernes
+Sábado
+Domingo
+Guardar días hábiles
+Feriados
+[Feriados]
+Fecha
+[Qué significa Fecha]
+Día que el reloj de servicio no cuenta.
+Motivo
+[Qué significa Motivo]
+Por qué no se trabaja ese día.
+24/03/2026
+Día de la Memoria
+[Eliminar feriado: Día de la Memoria 24/03/2026]
+Eliminar
+Fecha
+(dd/mm/aaaa)
+[Abrir calendario]
+Motivo
+Agregar feriado
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`says what is missing for residents to see the form > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
 
 exports[`sets the working weekdays and adds a holiday > screen at the end 1`] = `
-"Áreas
+"[autosize measurement]
+Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
 Alumbrado Público
 [Renombrar Alumbrado Público]
@@ -1032,9 +1732,13 @@ En cuántos días hábiles debería resolverse, sin contar los días de espera a
 Vigente
 [Qué significa Vigente]
 Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
 Bache
 Obras Públicas
 15 días hábiles
+Sí
 Sí
 [Editar tipo: Bache]
 Editar
@@ -1044,6 +1748,7 @@ Luminaria apagada
 Alumbrado Público
 3 días hábiles
 Sí
+Sí
 [Editar tipo: Luminaria apagada]
 Editar
 [Eliminar tipo: Luminaria apagada]
@@ -1052,10 +1757,19 @@ Operativo de ramas
 Alumbrado Público
 10 días hábiles
 No vigente
+No
 [Editar tipo: Operativo de ramas]
 Editar
 [Eliminar tipo: Operativo de ramas]
 Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+Guardar
 Calendario
 Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
 Días hábiles de la semana
@@ -1111,10 +1825,14 @@ Meta 2026
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
 `;
 
-exports[`sets the working weekdays and adds a holiday > screen at the start 1`] = `"[Cargando…]"`;
+exports[`sets the working weekdays and adds a holiday > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
 
 exports[`shows why a type, the weekdays or a holiday could not be saved > screen at the end 1`] = `
-"Áreas
+"[autosize measurement]
+Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
 Alumbrado Público
 [Renombrar Alumbrado Público]
@@ -1160,9 +1878,13 @@ En cuántos días hábiles debería resolverse, sin contar los días de espera a
 Vigente
 [Qué significa Vigente]
 Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.
+En la web
+[Qué significa En la web]
+Si los vecinos pueden elegirlo en el formulario de la página web.
 Bache
 Obras Públicas
 15 días hábiles
+Sí
 Sí
 [Editar tipo: Bache]
 Editar
@@ -1172,6 +1894,7 @@ Luminaria apagada
 Alumbrado Público
 3 días hábiles
 Sí
+Sí
 [Editar tipo: Luminaria apagada]
 Editar
 [Eliminar tipo: Luminaria apagada]
@@ -1180,10 +1903,19 @@ Operativo de ramas
 Alumbrado Público
 10 días hábiles
 No vigente
+No
 [Editar tipo: Operativo de ramas]
 Editar
 [Eliminar tipo: Operativo de ramas]
 Eliminar
+Reclamos desde la página web
+Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.
+Recibir reclamos desde la página web
+Aviso para los vecinos (opcional)
+Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.
+Días que se guardan los datos de contacto
+Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.
+Guardar
 Calendario
 Los días que cuenta el reloj de servicio. Un cambio acá se aplica también a los reclamos anteriores.
 Días hábiles de la semana
@@ -1230,4 +1962,7 @@ Meta 2026
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
 `;
 
-exports[`shows why a type, the weekdays or a holiday could not be saved > screen at the start 1`] = `"[Cargando…]"`;
+exports[`shows why a type, the weekdays or a holiday could not be saved > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;

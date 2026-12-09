@@ -1,6 +1,6 @@
 import { type Browser, expect, type Page, test } from '@playwright/test'
 
-import { login, sidebar } from './helpers.ts'
+import { goTo, login } from './helpers.ts'
 
 // Choices are saved on the server first and then shown, so they are clicked, not checked.
 const MONTHS = [
@@ -15,7 +15,7 @@ const CSRF = { 'X-Requested-With': 'gobernar360' }
 const REGISTRY = ['Diego Sosa', 'Rosa Aguirre', 'Elena Paz', 'Norma Moyano', '36987654', '30222111']
 
 async function openReports(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Informes' }).click()
+  await goTo(page, 'Informes')
   await expect(page.getByRole('heading', { name: 'Informes mensuales' })).toBeVisible()
 }
 
@@ -63,7 +63,7 @@ test('a closed month gives the same document after its data changes', async ({ p
 
 test('the public page shows exactly what was published, to anyone', async ({ page, browser }) => {
   await login(page, 'admin@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Página pública' }).click()
+  await goTo(page, 'Página pública')
   await page.getByRole('checkbox', { name: 'Publicar Proyectos retrasados' }).click()
   await expect(page.getByRole('checkbox', { name: 'Publicar Proyectos retrasados' })).toBeChecked()
   await page.getByRole('checkbox', { name: 'Publicar Prestaciones del año' }).click()
@@ -96,7 +96,7 @@ test('the public page shows exactly what was published, to anyone', async ({ pag
   await expect(visitor.getByRole('heading', { name: 'Esta página no existe' })).toBeVisible()
 
   // Unpublishing takes effect at once.
-  await sidebar(page).getByRole('link', { name: 'Página pública' }).click()
+  await goTo(page, 'Página pública')
   await page.getByRole('checkbox', { name: 'Publicar Prestaciones del año' }).click()
   await expect(page.getByRole('checkbox', { name: 'Publicar Prestaciones del año' }))
     .not.toBeChecked()

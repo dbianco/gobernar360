@@ -212,14 +212,19 @@ it('says that its chart icon shows the last twelve months', async () => {
 
 it('says when the value is exactly at the target and did not change', () => {
   const card = renderCard(
-    delayed({ target: 6, deviation: 0, on_track: true, change_previous_month: 0 }),
+    delayed({
+      target: 6,
+      deviation: 0,
+      on_track: true,
+      change_previous_month: 0,
+      change_last_year: 0,
+    }),
   )
 
   expect(card.getByText(t('indicators.atTarget', { target: '6' }))).toBeInTheDocument()
-  expect(card.getByText(t('indicators.vsPreviousMonth', { change: '0' }))).toHaveAttribute(
-    'data-trend',
-    'same',
-  )
+  for (const key of ['samePreviousMonth', 'sameLastYear']) {
+    expect(card.getByText(t(`indicators.${key}`))).toHaveAttribute('data-trend', 'same')
+  }
 })
 
 it('shows the target alone while there is no value to compare', () => {

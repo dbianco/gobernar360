@@ -19,7 +19,7 @@ it('shows the current value against the target', async () => {
 })
 
 it('shows a dash when the indicator has no target', async () => {
-  mockApi('get', `${BASE}/indicators`, [makeIndicator({ target: null })])
+  mockApi('get', `${BASE}/indicators`, [makeIndicator({ target: null, progress: null })])
   renderProjects(<IndicatorsPage />)
 
   const row = within(await screen.findByRole('row', { name: /Cuadras pavimentadas/ }))
@@ -161,8 +161,8 @@ it('asks for objectives before indicators can be added', async () => {
 it('writes values without a unit, without a target, or without a value', async () => {
   mockApi('get', `${BASE}/indicators`, [
     makeIndicator({ id: 'i-1', name: 'Sin unidad', unit: '' }),
-    makeIndicator({ id: 'i-2', name: 'Sin meta', target: null }),
-    makeIndicator({ id: 'i-3', name: 'Sin valor', current_value: null }),
+    makeIndicator({ id: 'i-2', name: 'Sin meta', target: null, progress: null }),
+    makeIndicator({ id: 'i-3', name: 'Sin valor', current_value: null, progress: null }),
   ])
   renderProjects(<IndicatorsPage />, { level: 'viewer' })
 

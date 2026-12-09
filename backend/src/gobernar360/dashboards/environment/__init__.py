@@ -2,7 +2,13 @@
 
 from fastapi import APIRouter
 
-from gobernar360.dashboards.environment import export, parameters_router, summary, values_router
+from gobernar360.dashboards.environment import (
+    export,
+    imports,
+    parameters_router,
+    summary,
+    values_router,
+)
 from gobernar360.dashboards.environment.access import KEY
 from gobernar360.dashboards.registry import DashboardModule
 
@@ -18,4 +24,5 @@ module = DashboardModule(
     router=router,
     get_summary=summary.get_summary,
     indicators=summary.INDICATORS,
+    importable=(imports.VALUES,),
 )

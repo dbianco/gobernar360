@@ -1,0 +1,56 @@
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding-inline: 0.5rem;
+  border-radius: 2rem;
+  background-color: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  text-decoration: none;
+}
+
+.tool:hover {
+  box-shadow: 0 0 0 2px var(--mantine-color-default-border);
+}
+
+.letters {
+  composes: tool;
+  gap: 0;
+  padding-inline: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* In px on purpose: the button shows the three sizes whatever the one chosen. */
+.letters span:nth-child(1) {
+  font-size: 13px;
+}
+.letters span:nth-child(2) {
+  font-size: 16px;
+}
+.letters span:nth-child(3) {
+  font-size: 20px;
+}
+
+@media (max-width: 30em) {
+  .tool {
+    min-width: 40px;
+    height: 44px;
+    padding-inline: 4px;
+  }
+  .letters {
+    padding-inline: 8px;
+  }
+  .letters span:nth-child(1) {
+    font-size: 11px;
+  }
+  .letters span:nth-child(2) {
+    font-size: 13px;
+  }
+  .letters span:nth-child(3) {
+    font-size: 16px;
+  }
+}

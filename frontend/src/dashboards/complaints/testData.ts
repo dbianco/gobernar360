@@ -4,6 +4,7 @@ import type {
   Complaint,
   ComplaintDetail,
   ComplaintType,
+  Intake,
   Named,
   Queue,
   Summary,
@@ -21,6 +22,7 @@ export const LAMP: ComplaintType = {
   area: LIGHTS,
   target_days: 3,
   is_active: true,
+  is_public: true,
 }
 export const POTHOLE: ComplaintType = {
   id: 'ty-2',
@@ -28,6 +30,7 @@ export const POTHOLE: ComplaintType = {
   area: WORKS,
   target_days: 15,
   is_active: true,
+  is_public: true,
 }
 export const RETIRED: ComplaintType = {
   id: 'ty-3',
@@ -35,6 +38,7 @@ export const RETIRED: ComplaintType = {
   area: LIGHTS,
   target_days: 10,
   is_active: false,
+  is_public: true,
 }
 export const TYPES = [POTHOLE, LAMP, RETIRED]
 
@@ -42,6 +46,8 @@ export const CALENDAR: Calendar = {
   weekdays: [1, 2, 3, 4, 5],
   holidays: [{ id: 'ho-1', date: '2026-03-24', name: 'Día de la Memoria' }],
 }
+
+export const INTAKE: Intake = { is_open: false, notice: '', contact_days: 365, path: '/p/noetinger/reclamos' }
 
 export function makeClock(overrides: Partial<Clock> = {}): Clock {
   return {
@@ -66,6 +72,7 @@ export function makeComplaint(overrides: Partial<Complaint> = {}): Complaint {
     zone: CENTRE,
     address: 'San Martín 450',
     state: 'in_progress',
+    origin: 'staff',
     person: { id: 'pe-1', full_name: 'Fernández, Lucía' },
     clock: makeClock(),
     ...overrides,
@@ -82,6 +89,7 @@ const event = (overrides: Partial<TimelineEvent>): TimelineEvent => ({
   from_type: null,
   to_type: null,
   note: '',
+  message: '',
   at: '2026-03-02T12:30:00Z',
   user: { id: 'us-1', full_name: 'Carla Carga' },
   ...overrides,
@@ -116,6 +124,8 @@ export function makeDetail(overrides: Partial<ComplaintDetail> = {}): ComplaintD
       dni: '33123456',
       phone: '3472 55-1234',
     },
+    contact: null,
+    photos: [],
     moves: ['waiting', 'resolved', 'rejected'],
     timeline: TIMELINE,
     notices: [],

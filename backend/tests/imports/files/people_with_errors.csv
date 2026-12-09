@@ -1,0 +1,12 @@
+Apellido;Nombres;Documento;CUIL;Fecha de nacimiento;Teléfono;Domicilio;Barrio
+Aguirre;Rosa;24.444.444;;15/06/1975;3472 410101;Belgrano 250;Centro
+Domínguez;Mirta;14333222;;;;Sarmiento 80;Centro
+Funes;Abril;45100200;;03/09/2004;;Mitre 15;Sur
+Funes;Bruno;45.100.201;;03/09/2004;;Mitre 15;Sur
+Funes;Bruno;45100201;;;;;
+Tello;Nadia;1234;;;;;
+Tello;Nadia;45100202;;31/02/2001;;;
+;Omar;45100203;;;;;
+Godoy;Iris;45100204;20-45100999-1;;;;
+Peralta;Ugo;17555666;;;;;
+Paz;Elena;30222111;;;;;

@@ -6,9 +6,12 @@ import type {
   AnnualBudget,
   Axis,
   Indicator,
+  Measurable,
   NamedRef,
   Objective,
+  ObjectiveDetail,
   Owner,
+  Plan,
   Project,
   ProjectFilters,
   Summary,
@@ -44,6 +47,14 @@ export const useSummary = (termId: string, filters: ProjectFilters) =>
   useGet<Summary>('summary', '/summary', { term_id: termId, ...filters })
 export const useIndicators = (termId: string) =>
   useGet<Indicator[]>('indicators', '/indicators', { term_id: termId })
+
+export const usePlan = (termId: string) => useGet<Plan>('plan', '/plan', { term_id: termId })
+export const useLatestPlan = (enabled: boolean) =>
+  useGet<Plan | null>('plan', '/plan', undefined, enabled)
+export const useObjective = (id: string) =>
+  useGet<ObjectiveDetail>('objective', `/objectives/${id}`)
+export const useMeasurable = () =>
+  useGet<Measurable[]>('measurable', '/measurable-indicators')
 
 /** Changes to projects data refresh every projects query and the general overview. */
 export const useAction = () => usePlatformAction([KEY, 'overview'])

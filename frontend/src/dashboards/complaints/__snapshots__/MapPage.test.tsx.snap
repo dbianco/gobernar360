@@ -1,0 +1,84 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`shows the open complaints, and those of the filters chosen > screen at the end 1`] = `
+"Buscar
+(Número, dirección o vecino)
+[Borrar la búsqueda]
+Estado
+Todos los estados
+Abiertos
+Recibido
+Asignado
+En curso
+Esperando al vecino
+Resuelto
+Cerrado
+Rechazado
+Reabierto
+Tipo
+Todos los tipos
+Bache
+Luminaria apagada
+Operativo de ramas
+Área
+Todas las áreas
+Alumbrado Público
+Obras Públicas
+Origen
+Todos
+Cargado por el municipio
+Página web
+[Mapa de reclamos]
+[Acercar]
++
+[Alejar]
+−
+500 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors
+0 registros en el área visible.
+[Reclamos sin zona]
+Reclamos sin zona
+[Qué revisar]
+Fuera de las zonas
+Sin ubicación
+Buscar
+(Buscar por nombre)
+Todo lo ubicado está dentro de alguna zona."
+`;
+
+exports[`shows the open complaints, and those of the filters chosen > screen at the start 1`] = `
+"Buscar
+(Número, dirección o vecino)
+Estado
+Todos los estados
+Abiertos
+Recibido
+Asignado
+En curso
+Esperando al vecino
+Resuelto
+Cerrado
+Rechazado
+Reabierto
+Tipo
+Todos los tipos
+Área
+Todas las áreas
+Origen
+Todos
+Cargado por el municipio
+Página web
+[Cargando…]
+[Reclamos sin zona]
+Reclamos sin zona
+[Qué revisar]
+Fuera de las zonas
+Sin ubicación
+Buscar
+(Buscar por nombre)
+[Cargando…]"
+`;

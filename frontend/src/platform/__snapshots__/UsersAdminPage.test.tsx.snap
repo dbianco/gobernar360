@@ -221,25 +221,31 @@ Buscar
 `;
 
 exports[`is reachable for municipality admins > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Usuarios
 Mapas y zonas
 Usuarios del municipio
@@ -443,17 +449,22 @@ Buscar
 `;
 
 exports[`redirects non-admin members away > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;

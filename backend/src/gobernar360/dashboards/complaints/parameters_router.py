@@ -1,4 +1,4 @@
-"""Areas, zones, complaint types and the working calendar.
+"""Areas, zones, complaint types, the working calendar and the residents' form.
 
 Everyone with access reads them; only dashboard admins change them.
 """
@@ -15,13 +15,17 @@ from gobernar360.dashboards.complaints.models import (
     Area,
     ComplaintType,
     Holiday,
+    Intake,
     WorkingWeek,
     Zone,
 )
+from gobernar360.dashboards.complaints.purge import contact_days
 from gobernar360.dashboards.complaints.schemas import (
     CalendarOut,
     HolidayIn,
     HolidayOut,
+    IntakeIn,
+    IntakeOut,
     NamedRef,
     NameIn,
     TypeIn,
@@ -30,6 +34,7 @@ from gobernar360.dashboards.complaints.schemas import (
     WorkingWeekIn,
 )
 from gobernar360.platform.access import RequestContext
+from gobernar360.platform.models import PublicSite
 from gobernar360.platform.tenant_crud import (
     create_entity,
     delete_entity,
@@ -137,3 +142,33 @@ def add_holiday(payload: HolidayIn, ctx: Admin) -> HolidayOut:
 @router.delete("/calendar/holidays/{holiday_id}", status_code=204)
 def delete_holiday(holiday_id: uuid.UUID, ctx: Admin) -> None:
     delete_entity(ctx, get_or_404(ctx, Holiday, holiday_id))
+
+
+def _intake(ctx: RequestContext) -> IntakeOut:
+    intake = ctx.db.scalar(select(Intake))
+    # Everybody can read the copies of every municipality, so this one has to be asked for.
+    slug = ctx.db.scalar(
+        select(PublicSite.slug).where(PublicSite.municipality_id == ctx.municipality_id)
+    )
+    return IntakeOut(
+        is_open=intake.is_open if intake else False,
+        notice=intake.notice if intake else "",
+        contact_days=contact_days(ctx),
+        path=f"/p/{slug}/reclamos" if slug else None,
+    )
+
+
+@router.get("/intake")
+def get_intake(ctx: Viewer) -> IntakeOut:
+    return _intake(ctx)
+
+
+@router.put("/intake")
+def set_intake(payload: IntakeIn, ctx: Admin) -> IntakeOut:
+    """Open or close the form of the public page. Those who sent something still follow it."""
+    intake = ctx.db.scalar(select(Intake))
+    if intake is None:
+        create_entity(ctx, Intake(**payload.model_dump()), payload.model_dump())
+    else:
+        update_entity(ctx, intake, payload.model_dump())
+    return _intake(ctx)

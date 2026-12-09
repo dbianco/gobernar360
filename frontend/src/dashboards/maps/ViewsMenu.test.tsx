@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 
 import { mapFrame } from '../../platform/geo/testData'
 import { answerConfirm } from '../../test/confirm'
@@ -143,4 +143,24 @@ it('copy link copies the address', async () => {
 
   expect(await navigator.clipboard.readText()).toBe(`${location.origin}/d/maps/v/${SHARED.id}`)
   expect(await screen.findByText(t('maps.views.copied'))).toBeInTheDocument()
+})
+
+it('without a clipboard the address is shown to be copied by hand', async () => {
+  const { user } = renderMaps()
+  vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
+  await openMenu(user)
+
+  await user.click(await screen.findByRole('button', { name: t('maps.views.copy', { name: SHARED.name }) }))
+
+  const link = `${location.origin}/d/maps/v/${SHARED.id}`
+  expect(await screen.findByText(t('maps.views.copyFailed', { link }))).toBeInTheDocument()
+})
+
+it('a view opens from the list, which closes', async () => {
+  const { user } = renderMaps()
+  await openMenu(user)
+
+  await user.click(await screen.findByRole('button', { name: t('maps.views.open', { name: MINE.name }) }))
+
+  await waitFor(() => expect(screen.queryByText(MINE.name)).toBeNull())
 })

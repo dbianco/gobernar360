@@ -1,4 +1,25 @@
-# Task 24: Staff sign-in with CiDi
+# Task 24: Staff sign-in with CiDi - BUILT WITH A FAKE CIDI
+
+Built on 2026-12-08 with task 22, on the same port and the same fake (`docs/tasks/22-cidi-resident-identity.md`
+says what the real one needs).
+
+## What was built
+
+- **Linking:** a member links their CiDi account from *Mi cuenta*: they give their password, go to CiDi and come
+  back. Nobody types a CUIL, neither the person nor an administrator, so an account can only be tied to a
+  CiDi account its owner proved to have. The account keeps a fingerprint of the CUIL (`users.cidi_fingerprint`),
+  unique, and not the CUIL. It can be unlinked, which closes what CiDi had opened.
+- **Signing in:** "Ingresar con CiDi" on the sign-in page, when some municipality allows it. Nothing is created. An
+  unknown CUIL and an account turned off get the same answer.
+- **Where it reaches:** only municipalities that use CiDi and let their team in (*Configuración > CiDi*, off at first, with
+  an approved adhesion), looked at on every request. It never operates the platform.
+- **Level:** administrators need level 2. It is checked when signing in and on every request (`access.needs_level`),
+  so somebody who becomes an administrator meanwhile is asked for it at once. With level 1 they still work where
+  they are not administrators.
+- The password keeps working.
+
+The rest of this document is the brief as it was written.
+
 
 Priority: **low**.
 Read first: `docs/tasks/01-email-accounts-and-notifications.md`, the "Single sign-on" part of

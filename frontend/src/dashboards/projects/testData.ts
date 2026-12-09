@@ -1,4 +1,12 @@
-import type { Indicator, Milestone, Project, Summary, Term } from './types'
+import type {
+  Indicator,
+  Milestone,
+  ObjectiveDetail,
+  Plan,
+  Project,
+  Summary,
+  Term,
+} from './types'
 
 export const TERM: Term = { id: 't-1', name: 'Gestión 2023-2027', start_year: 2023, end_year: 2027 }
 export const OLD_TERM: Term = {
@@ -12,8 +20,8 @@ export const AXES = [
   { id: 'a-2', term_id: 't-1', name: 'Ciudad segura' },
 ]
 export const OBJECTIVES = [
-  { id: 'o-1', axis_id: 'a-1', name: 'Reducir el déficit habitacional' },
-  { id: 'o-2', axis_id: 'a-2', name: 'Más iluminación' },
+  { id: 'o-1', axis_id: 'a-1', name: 'Reducir el déficit habitacional', description: '' },
+  { id: 'o-2', axis_id: 'a-2', name: 'Más iluminación', description: '' },
 ]
 export const DEPARTMENTS = [
   { id: 'd-1', name: 'Obras Públicas' },
@@ -92,8 +100,100 @@ export function makeIndicator(overrides: Partial<Indicator> = {}): Indicator {
     baseline: 120,
     target: 200,
     current_value: 150,
+    progress: 75,
     objective: OBJECTIVES[0],
     axis: AXES[0],
     ...overrides,
   }
+}
+
+export const PLAN: Plan = {
+  term: TERM,
+  progress: 52,
+  unmeasured: 1,
+  axes: [
+    {
+      ...AXES[0],
+      progress: 52,
+      objectives: [
+        {
+          ...OBJECTIVES[0],
+          description: '120 casas.',
+          progress: 52,
+          projects: 3,
+          finished: 1,
+          delayed: 1,
+          indicators: 2,
+        },
+        {
+          id: 'o-3',
+          name: 'Zanjas',
+          description: '',
+          progress: null,
+          projects: 0,
+          finished: 0,
+          delayed: 0,
+          indicators: 0,
+        },
+      ],
+    },
+    { ...AXES[1], progress: null, objectives: [] },
+  ],
+}
+
+export const OBJECTIVE: ObjectiveDetail = {
+  id: 'o-1',
+  name: 'Reducir el déficit habitacional',
+  description: '120 casas.',
+  axis: AXES[0],
+  term_id: TERM.id,
+  progress: 52,
+  projects: [
+    { id: 'pr-1', name: 'Lotes', effective_status: 'delayed', progress: 50, by_hand: false },
+    { id: 'pr-2', name: 'Mejoras', effective_status: 'in_progress', progress: 30, by_hand: true },
+  ],
+  indicators: [
+    {
+      id: 'i-1',
+      name: 'Familias',
+      unit: 'familias',
+      baseline: 0,
+      current_value: 40,
+      target: 120,
+      progress: 33,
+    },
+    {
+      id: 'i-2',
+      name: 'Escrituras',
+      unit: '',
+      baseline: null,
+      current_value: null,
+      target: 10,
+      progress: null,
+    },
+  ],
+  measures: [
+    {
+      id: 'me-1',
+      access: 'visible',
+      indicator_key: 'procedures.online_ratio',
+      dashboard_key: 'procedures',
+      unit: 'ratio',
+      higher_is_better: true,
+      value: 0.24,
+      target: 0.3,
+      progress: 80,
+    },
+    {
+      id: 'me-2',
+      access: 'restricted',
+      indicator_key: null,
+      dashboard_key: null,
+      unit: null,
+      higher_is_better: null,
+      value: null,
+      target: null,
+      progress: null,
+    },
+  ],
 }

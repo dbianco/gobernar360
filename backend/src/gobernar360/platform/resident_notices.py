@@ -31,6 +31,7 @@ from gobernar360.platform.models import (
 from gobernar360.platform.resident_notice_models import (
     CIDI,
     EMAIL,
+    FAILED,
     HANDED_OVER,
     NO_CHANNEL,
     QUEUED,
@@ -39,15 +40,16 @@ from gobernar360.platform.resident_notice_models import (
 from gobernar360.platform.schemas import valid_email
 from gobernar360.platform.subjects import Subject
 from gobernar360.platform.tenant_crud import resolve
+from gobernar360.platform.texts import text as text_of
 
 MAX_MESSAGE = 500
 MESSAGE = "message"
 
 
 def policy(db: Session, municipality_id: uuid.UUID) -> str:
-    """The channels the municipality chose."""
+    """The channels the municipality chose, while it uses CiDi."""
     row = municipality_settings.find(db, municipality_id)
-    return row.resident_notice_channel if row else EMAIL_ONLY
+    return row.resident_notice_channel if row and row.cidi_enabled else EMAIL_ONLY
 
 
 def email_of(person: Person) -> str | None:
@@ -158,11 +160,53 @@ def queue(
     return notice
 
 
+def write_to(
+    ctx: RequestContext,
+    address: str,
+    name: str,
+    kind: str,
+    message: str,
+    **params: object,
+) -> None:
+    """The same email to somebody who left an address and is not in the registry.
+
+    Nobody checked that the address is theirs, so it is only for what an employee decides to
+    tell. It is not a notice: there is no person it could be shown to have been sent to. A
+    municipality that only uses CiDi writes nothing.
+    """
+    if policy(ctx.db, ctx.municipality_id) == CIDI_ONLY:
+        return
+    values = {
+        "name": name or text_of("notices.anonymous"),
+        "municipality": ctx.db.get(Municipality, ctx.municipality_id).name,
+    }
+    rendered = _render(ctx, kind, message, values | params)
+    email_templates.send_rendered(ctx.db, address, rendered)
+
+
 def fall_back(ctx: RequestContext, notice: ResidentNotice, person: Person) -> bool:
     """Email what could not be handed over to CiDi, word for word, if the municipality wants
     that and the person has an address. A second notice: the first keeps what happened."""
+    if policy(ctx.db, ctx.municipality_id) != CIDI_THEN_EMAIL:
+        return False
+    return _email_instead(ctx, notice, person)
+
+
+def give_up_on_cidi(ctx: RequestContext) -> None:
+    """Email what was still waiting for CiDi, to whoever has an address: the municipality no longer
+    uses it, and nothing would take it there."""
+    waiting = select(ResidentNotice).where(
+        ResidentNotice.channel == CIDI, ResidentNotice.state == QUEUED
+    )
+    for notice in ctx.db.scalars(waiting.order_by(ResidentNotice.created_at).with_for_update()):
+        notice.state, notice.last_error = FAILED, "The municipality turned CiDi off."
+        ctx.db.flush()
+        _email_instead(ctx, notice, ctx.db.get(Person, notice.person_id))
+
+
+def _email_instead(ctx: RequestContext, notice: ResidentNotice, person: Person) -> bool:
     address = email_of(person)
-    if policy(ctx.db, ctx.municipality_id) != CIDI_THEN_EMAIL or address is None:
+    if address is None:
         return False
     second = _insert(
         ctx,

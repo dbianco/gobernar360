@@ -44,8 +44,13 @@ def test_the_account_emails_come_first_then_one_per_kind_of_notification_and_not
     )
     assert specs[1] == Spec("membership_added", ("name", "inviter", "municipality", "link"), ())
     assert specs[2] == Spec("password_reset", ("name", "link", "expires"), ("link",))
+    digest = ("municipality", "from", "to", "items", "link", "account_link")
     for spec in specs[3:notifications]:
-        assert spec.variables == ("municipality", "month", "items", "account_link")
+        assert spec.variables == (
+            digest
+            if spec.key == "weekly_digest"
+            else ("municipality", "month", "items", "account_link")
+        )
         assert (spec.required, spec.notification) == (("items",), True)
 
 

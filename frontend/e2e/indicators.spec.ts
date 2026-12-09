@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { login, logout, openUsers, sidebar } from './helpers.ts'
+import { goTo, login, logout, openUsers, tile } from './helpers.ts'
 
 const headline = (page: Page) => page.getByRole('region', { name: 'Indicadores clave' })
 const headlineCard = (page: Page, label: string) =>
@@ -8,7 +8,7 @@ const headlineCard = (page: Page, label: string) =>
 const combined = (page: Page) => page.getByRole('region', { name: 'Indicadores combinados' })
 
 async function openProjects(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Proyectos' }).click()
+  await goTo(page, 'Proyectos')
   await expect(headline(page)).toBeVisible()
 }
 
@@ -24,13 +24,14 @@ test('every headline card of the projects summary shows its evolution', async ({
   await openProjects(page)
 
   const cards = headline(page).locator('[data-indicator]')
-  await expect(cards).toHaveCount(6)
+  await expect(cards).toHaveCount(7)
   for (const card of await cards.all()) {
-    await expect(card).toContainText('respecto del mes anterior')
+    await expect(card).toContainText('mes anterior')
     await expect(card.getByRole('img', { name: /en los últimos 12 meses/ })).toBeVisible()
   }
   // The month's numbers sit under each light of the status strip.
   const strip = page.getByRole('region', { name: 'Estado mensual' })
+  await strip.getByRole('button', { name: 'Ver valores mes a mes' }).click()
   await expect(strip.getByRole('row', { name: /Proyectos retrasados/ })).toBeVisible()
 
   await headline(page)
@@ -80,8 +81,7 @@ test('combined indicators are shown only to members who see both dashboards', as
 
   try {
     await login(page, 'sinacceso@noetinger.test')
-    await expect(page.getByRole('heading', { name: 'Social', level: 3 })).toBeVisible()
-    await expect(page.locator('[data-indicator]').first()).toBeVisible()
+    await expect(tile(page, 'Social')).toContainText('Prestaciones del año')
     await expect(combined(page)).toHaveCount(0)
     const response = await page.request.get('/api/overview/combined')
     expect(await response.json()).toEqual([])
@@ -93,28 +93,14 @@ test('combined indicators are shown only to members who see both dashboards', as
   }
 })
 
-test('the overview shows only the dashboards chosen next to its title', async ({ page }) => {
+test('the overview has the dashboards in the groups of the menu', async ({ page }) => {
   await login(page, 'admin@noetinger.test')
-  const lights = page.getByRole('region', { name: 'Estado de los tableros' })
-  // One light per enabled dashboard; another spec may have enabled one more.
-  await expect(lights.getByRole('group', { name: 'Económico' })).toBeVisible()
-  const all = await lights.getByRole('group').count()
-  expect(all).toBeGreaterThanOrEqual(5)
+  const area = (name: string) => page.getByRole('region', { name, exact: true })
 
-  await page.getByRole('button', { name: 'Ocultar Económico' }).click()
-
-  await expect(lights.getByRole('group')).toHaveCount(all - 1)
-  await expect(lights.getByRole('group', { name: 'Económico' })).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: 'Económico', level: 3 })).toHaveCount(0)
-  await expect(combined(page).locator('[data-indicator]')).toHaveCount(1)
-  await expect(combined(page)).not.toContainText('actor económico')
-
-  await page.getByRole('button', { name: 'Mostrar Económico' }).click()
-  await expect(page.getByRole('heading', { name: 'Económico', level: 3 })).toBeVisible()
-  await expect(combined(page).locator('[data-indicator]')).toHaveCount(2)
-
-  // Not remembered: opening the page again shows every dashboard.
-  await page.getByRole('button', { name: 'Ocultar Social' }).click()
-  await page.reload()
-  await expect(lights.getByRole('group')).toHaveCount(all)
+  await expect(area('Gestión').getByRole('link')).toHaveCount(2)
+  await expect(area('Hacienda').getByRole('link', { name: /^Presupuesto/ })).toBeVisible()
+  await expect(area('Territorio').getByRole('link', { name: /^Económico/ })).toBeVisible()
+  // The first thing is what one owes and is late.
+  await page.getByRole('link', { name: 'Ver compromiso' }).click()
+  await expect(page.getByText('Certificar la segunda etapa de la pavimentación')).toBeVisible()
 })

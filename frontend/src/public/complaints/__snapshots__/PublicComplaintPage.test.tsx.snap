@@ -1,0 +1,691 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a closed form still leads to those already sent > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Noetinger no está recibiendo reclamos por esta página en este momento.
+Ya tengo un código: quiero ver cómo va mi reclamo
+Publicado con gobernar360."
+`;
+
+exports[`a closed form still leads to those already sent > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`a mark can be taken away > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Contale a Noetinger qué pasa y dónde. No hace falta registrarse ni decir quién sos.
+Si hay peligro ahora, no uses este formulario: llamá al 911, al 100 (bomberos) o al 107 (emergencias médicas).
+Atendemos de 7 a 13. Los cortes de luz, a la cooperativa.
+[¿Qué pasa?]
+¿Qué pasa?
+Tipo de problema
+Elegí una opción
+Bache
+Luminaria apagada
+Detalles (opcional)
+Lo que ayude a encontrarlo y arreglarlo: desde cuándo, qué tan grande es.
+[Fotos (opcional)]
+Fotos (opcional)
+Hasta 3. Las ve solo el municipio; tratá de que no se vean personas ni patentes.
+Agregar fotos
+[¿Dónde?]
+¿Dónde?
+Dirección o referencia
+Calle y número, o algo cercano: «frente a la escuela».
+Tocá el mapa para marcar el lugar.
+[Mapa para marcar el lugar]
+[Acercar]
++
+[Alejar]
+−
+500 m
+Leaflet
+|
+Mapa de prueba
+[¿Querés que te avisemos?]
+¿Querés que te avisemos?
+Es opcional. Si nos dejás un correo, te escribimos cuando se resuelva. Estos datos los ve solo el municipio, los usa solo para este reclamo y los borra 365 días después de terminarlo.
+Nombre (opcional)
+Correo (opcional)
+Teléfono (opcional)
+Enviar
+Ya tengo un código: quiero ver cómo va mi reclamo
+Publicado con gobernar360."
+`;
+
+exports[`a mark can be taken away > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`a municipality without a page has no form > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Esta página no existe
+Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta."
+`;
+
+exports[`a municipality without a page has no form > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`a photo that fails does not lose the complaint, and can be tried again > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Recibimos tu reclamo N.º 12
+Noetinger ya lo tiene y lo deriva al área que lo resuelve.
+[Código de seguimiento]
+Código de seguimiento
+K7M4P-2QX9R
+Guardalo: es la única forma de ver cómo va, y no lo podemos volver a mostrar.
+Copiar
+Ver cómo va
+Informar otro problema
+Publicado con gobernar360."
+`;
+
+exports[`a photo that fails does not lose the complaint, and can be tried again > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`another one starts empty, but for who sends it > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Contale a Noetinger qué pasa y dónde. No hace falta registrarse ni decir quién sos.
+Si hay peligro ahora, no uses este formulario: llamá al 911, al 100 (bomberos) o al 107 (emergencias médicas).
+Atendemos de 7 a 13. Los cortes de luz, a la cooperativa.
+[¿Qué pasa?]
+¿Qué pasa?
+Tipo de problema
+Elegí una opción
+Bache
+Luminaria apagada
+Detalles (opcional)
+Lo que ayude a encontrarlo y arreglarlo: desde cuándo, qué tan grande es.
+[Fotos (opcional)]
+Fotos (opcional)
+Hasta 3. Las ve solo el municipio; tratá de que no se vean personas ni patentes.
+Agregar fotos
+[¿Dónde?]
+¿Dónde?
+Dirección o referencia
+Calle y número, o algo cercano: «frente a la escuela».
+Marcar en el mapa
+[¿Querés que te avisemos?]
+¿Querés que te avisemos?
+Es opcional. Si nos dejás un correo, te escribimos cuando se resuelva. Estos datos los ve solo el municipio, los usa solo para este reclamo y los borra 365 días después de terminarlo.
+Nombre (opcional)
+Correo (opcional)
+Teléfono (opcional)
+Enviar
+Ya tengo un código: quiero ver cómo va mi reclamo
+Publicado con gobernar360."
+`;
+
+exports[`another one starts empty, but for who sends it > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`copies and shares the code with its address > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Recibimos tu reclamo N.º 12
+Noetinger ya lo tiene y lo deriva al área que lo resuelve.
+[Código de seguimiento]
+Código de seguimiento
+K7M4P-2QX9R
+Guardalo: es la única forma de ver cómo va, y no lo podemos volver a mostrar.
+Copiado
+Compartir
+Ver cómo va
+Informar otro problema
+Publicado con gobernar360."
+`;
+
+exports[`copies and shares the code with its address > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`does not add the same photo twice > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Contale a Noetinger qué pasa y dónde. No hace falta registrarse ni decir quién sos.
+Si hay peligro ahora, no uses este formulario: llamá al 911, al 100 (bomberos) o al 107 (emergencias médicas).
+Atendemos de 7 a 13. Los cortes de luz, a la cooperativa.
+[¿Qué pasa?]
+¿Qué pasa?
+Tipo de problema
+Elegí una opción
+Bache
+Luminaria apagada
+Detalles (opcional)
+Lo que ayude a encontrarlo y arreglarlo: desde cuándo, qué tan grande es.
+[Fotos (opcional)]
+Fotos (opcional)
+Hasta 3. Las ve solo el municipio; tratá de que no se vean personas ni patentes.
+[Quitar la foto 1]
+[Quitar la foto 2]
+Agregar fotos
+[¿Dónde?]
+¿Dónde?
+Dirección o referencia
+Calle y número, o algo cercano: «frente a la escuela».
+Marcar en el mapa
+[¿Querés que te avisemos?]
+¿Querés que te avisemos?
+Es opcional. Si nos dejás un correo, te escribimos cuando se resuelva. Estos datos los ve solo el municipio, los usa solo para este reclamo y los borra 365 días después de terminarlo.
+Nombre (opcional)
+Correo (opcional)
+Teléfono (opcional)
+Enviar
+Ya tengo un código: quiero ver cómo va mi reclamo
+Publicado con gobernar360."
+`;
+
+exports[`does not add the same photo twice > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`goes without it when they would rather not say who they are > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Recibimos tu reclamo N.º 12
+Noetinger ya lo tiene y lo deriva al área que lo resuelve.
+[Código de seguimiento]
+Código de seguimiento
+K7M4P-2QX9R
+Guardalo: es la única forma de ver cómo va, y no lo podemos volver a mostrar.
+Copiar
+Ver cómo va
+Informar otro problema
+Publicado con gobernar360."
+`;
+
+exports[`goes without it when they would rather not say who they are > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`keeps what was written when it cannot be sent, and says why > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Contale a Noetinger qué pasa y dónde. No hace falta registrarse ni decir quién sos.
+Si hay peligro ahora, no uses este formulario: llamá al 911, al 100 (bomberos) o al 107 (emergencias médicas).
+Atendemos de 7 a 13. Los cortes de luz, a la cooperativa.
+[¿Qué pasa?]
+¿Qué pasa?
+Tipo de problema
+Elegí una opción
+Bache
+Luminaria apagada
+Detalles (opcional)
+Lo que ayude a encontrarlo y arreglarlo: desde cuándo, qué tan grande es.
+[Fotos (opcional)]
+Fotos (opcional)
+Hasta 3. Las ve solo el municipio; tratá de que no se vean personas ni patentes.
+Agregar fotos
+[¿Dónde?]
+¿Dónde?
+Dirección o referencia
+Calle y número, o algo cercano: «frente a la escuela».
+Marcar en el mapa
+[¿Querés que te avisemos?]
+¿Querés que te avisemos?
+Es opcional. Si nos dejás un correo, te escribimos cuando se resuelva. Estos datos los ve solo el municipio, los usa solo para este reclamo y los borra 365 días después de terminarlo.
+Nombre (opcional)
+Correo (opcional)
+Teléfono (opcional)
+Se enviaron muchos reclamos en poco tiempo. Probá de nuevo más tarde o acercate al municipio.
+Enviar
+Ya tengo un código: quiero ver cómo va mi reclamo
+Publicado con gobernar360."
+`;
+
+exports[`keeps what was written when it cannot be sent, and says why > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`keeps what was written when the session ended meanwhile > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Recibimos tu reclamo N.º 12
+Noetinger ya lo tiene y lo deriva al área que lo resuelve.
+[Código de seguimiento]
+Código de seguimiento
+K7M4P-2QX9R
+Guardalo: es la única forma de ver cómo va, y no lo podemos volver a mostrar.
+Copiar
+Ver cómo va
+Informar otro problema
+Publicado con gobernar360."
+`;
+
+exports[`keeps what was written when the session ended meanwhile > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`marks the place on the map, which opens only when asked for > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Recibimos tu reclamo N.º 12
+Noetinger ya lo tiene y lo deriva al área que lo resuelve.
+[Código de seguimiento]
+Código de seguimiento
+K7M4P-2QX9R
+Guardalo: es la única forma de ver cómo va, y no lo podemos volver a mostrar.
+Copiar
+Ver cómo va
+Informar otro problema
+Publicado con gobernar360."
+`;
+
+exports[`marks the place on the map, which opens only when asked for > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`marks where the phone is > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Recibimos tu reclamo N.º 12
+Noetinger ya lo tiene y lo deriva al área que lo resuelve.
+[Código de seguimiento]
+Código de seguimiento
+K7M4P-2QX9R
+Guardalo: es la única forma de ver cómo va, y no lo podemos volver a mostrar.
+Copiar
+Ver cómo va
+Informar otro problema
+Publicado con gobernar360."
+`;
+
+exports[`marks where the phone is > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`says so when the phone does not tell where it is > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Contale a Noetinger qué pasa y dónde. No hace falta registrarse ni decir quién sos.
+Si hay peligro ahora, no uses este formulario: llamá al 911, al 100 (bomberos) o al 107 (emergencias médicas).
+Atendemos de 7 a 13. Los cortes de luz, a la cooperativa.
+[¿Qué pasa?]
+¿Qué pasa?
+Tipo de problema
+Elegí una opción
+Bache
+Luminaria apagada
+Detalles (opcional)
+Lo que ayude a encontrarlo y arreglarlo: desde cuándo, qué tan grande es.
+[Fotos (opcional)]
+Fotos (opcional)
+Hasta 3. Las ve solo el municipio; tratá de que no se vean personas ni patentes.
+Agregar fotos
+[¿Dónde?]
+¿Dónde?
+Dirección o referencia
+Calle y número, o algo cercano: «frente a la escuela».
+Usar mi ubicación
+No pudimos saber dónde estás. Marcá el lugar en el mapa o dejá solo la dirección.
+Tocá el mapa para marcar el lugar.
+[Mapa para marcar el lugar]
+[Acercar]
++
+[Alejar]
+−
+500 m
+Leaflet
+|
+Mapa de prueba
+[¿Querés que te avisemos?]
+¿Querés que te avisemos?
+Es opcional. Si nos dejás un correo, te escribimos cuando se resuelva. Estos datos los ve solo el municipio, los usa solo para este reclamo y los borra 365 días después de terminarlo.
+Nombre (opcional)
+Correo (opcional)
+Teléfono (opcional)
+Enviar
+Ya tengo un código: quiero ver cómo va mi reclamo
+Publicado con gobernar360."
+`;
+
+exports[`says so when the phone does not tell where it is > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`says what signing in with CiDi is for, and comes back to the form > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Contale a Noetinger qué pasa y dónde. No hace falta registrarse ni decir quién sos.
+Si hay peligro ahora, no uses este formulario: llamá al 911, al 100 (bomberos) o al 107 (emergencias médicas).
+Atendemos de 7 a 13. Los cortes de luz, a la cooperativa.
+No hace falta, pero si ingresás con CiDi el reclamo toma tu nombre.
+Ingresar con CiDi
+[¿Qué pasa?]
+¿Qué pasa?
+Tipo de problema
+Elegí una opción
+Bache
+Luminaria apagada
+Detalles (opcional)
+Lo que ayude a encontrarlo y arreglarlo: desde cuándo, qué tan grande es.
+[Fotos (opcional)]
+Fotos (opcional)
+Hasta 3. Las ve solo el municipio; tratá de que no se vean personas ni patentes.
+Agregar fotos
+[¿Dónde?]
+¿Dónde?
+Dirección o referencia
+Calle y número, o algo cercano: «frente a la escuela».
+Marcar en el mapa
+[¿Querés que te avisemos?]
+¿Querés que te avisemos?
+Es opcional. Si nos dejás un correo, te escribimos cuando se resuelva. Estos datos los ve solo el municipio, los usa solo para este reclamo y los borra 365 días después de terminarlo.
+Nombre (opcional)
+Correo (opcional)
+Teléfono (opcional)
+Enviar
+Ya tengo un código: quiero ver cómo va mi reclamo
+Publicado con gobernar360."
+`;
+
+exports[`says what signing in with CiDi is for, and comes back to the form > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`says what the municipality wants said, and asks for no name > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Contale a Noetinger qué pasa y dónde. No hace falta registrarse ni decir quién sos.
+Si hay peligro ahora, no uses este formulario: llamá al 911, al 100 (bomberos) o al 107 (emergencias médicas).
+Atendemos de 7 a 13. Los cortes de luz, a la cooperativa.
+[¿Qué pasa?]
+¿Qué pasa?
+Tipo de problema
+Elegí una opción
+Bache
+Luminaria apagada
+Detalles (opcional)
+Lo que ayude a encontrarlo y arreglarlo: desde cuándo, qué tan grande es.
+[Fotos (opcional)]
+Fotos (opcional)
+Hasta 3. Las ve solo el municipio; tratá de que no se vean personas ni patentes.
+Agregar fotos
+[¿Dónde?]
+¿Dónde?
+Dirección o referencia
+Calle y número, o algo cercano: «frente a la escuela».
+Marcar en el mapa
+[¿Querés que te avisemos?]
+¿Querés que te avisemos?
+Es opcional. Si nos dejás un correo, te escribimos cuando se resuelva. Estos datos los ve solo el municipio, los usa solo para este reclamo y los borra 365 días después de terminarlo.
+Nombre (opcional)
+Correo (opcional)
+Teléfono (opcional)
+Enviar
+Ya tengo un código: quiero ver cómo va mi reclamo
+Publicado con gobernar360.
+[autosize measurement]"
+`;
+
+exports[`says what the municipality wants said, and asks for no name > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says when the form could not be read > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`says when the form could not be read > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`sends only what and where, and gives the code to follow it > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Recibimos tu reclamo N.º 12
+Noetinger ya lo tiene y lo deriva al área que lo resuelve.
+[Código de seguimiento]
+Código de seguimiento
+K7M4P-2QX9R
+Guardalo: es la única forma de ver cómo va, y no lo podemos volver a mostrar.
+Copiar
+Ver cómo va
+Informar otro problema
+Publicado con gobernar360."
+`;
+
+exports[`sends only what and where, and gives the code to follow it > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`sends the details, the photos one by one and how to be told > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Recibimos tu reclamo N.º 12
+Noetinger ya lo tiene y lo deriva al área que lo resuelve.
+[Código de seguimiento]
+Código de seguimiento
+K7M4P-2QX9R
+Guardalo: es la única forma de ver cómo va, y no lo podemos volver a mostrar.
+Copiar
+Ver cómo va
+Informar otro problema
+Publicado con gobernar360."
+`;
+
+exports[`sends the details, the photos one by one and how to be told > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`takes the name of whoever CiDi verified, and does not send one > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Recibimos tu reclamo N.º 12
+Noetinger ya lo tiene y lo deriva al área que lo resuelve.
+[Código de seguimiento]
+Código de seguimiento
+K7M4P-2QX9R
+Guardalo: es la única forma de ver cómo va, y no lo podemos volver a mostrar.
+Copiar
+Ver cómo va
+Informar otro problema
+Publicado con gobernar360."
+`;
+
+exports[`takes the name of whoever CiDi verified, and does not send one > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`tells whoever is not verified why it does not take their name > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Informar un problema
+Contale a Noetinger qué pasa y dónde. No hace falta registrarse ni decir quién sos.
+Si hay peligro ahora, no uses este formulario: llamá al 911, al 100 (bomberos) o al 107 (emergencias médicas).
+Atendemos de 7 a 13. Los cortes de luz, a la cooperativa.
+Ingresaste con CiDi, pero tu identidad no está verificada (nivel 2): el reclamo no toma tu nombre.
+[¿Qué pasa?]
+¿Qué pasa?
+Tipo de problema
+Elegí una opción
+Bache
+Luminaria apagada
+Detalles (opcional)
+Lo que ayude a encontrarlo y arreglarlo: desde cuándo, qué tan grande es.
+[Fotos (opcional)]
+Fotos (opcional)
+Hasta 3. Las ve solo el municipio; tratá de que no se vean personas ni patentes.
+Agregar fotos
+[¿Dónde?]
+¿Dónde?
+Dirección o referencia
+Calle y número, o algo cercano: «frente a la escuela».
+Marcar en el mapa
+[¿Querés que te avisemos?]
+¿Querés que te avisemos?
+Es opcional. Si nos dejás un correo, te escribimos cuando se resuelva. Estos datos los ve solo el municipio, los usa solo para este reclamo y los borra 365 días después de terminarlo.
+Nombre (opcional)
+Correo (opcional)
+Teléfono (opcional)
+Enviar
+Ya tengo un código: quiero ver cómo va mi reclamo
+Publicado con gobernar360."
+`;
+
+exports[`tells whoever is not verified why it does not take their name > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
+exports[`the public page leads to the form only while it is open > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
+Noetinger
+Transparencia de la gestión
+[Informes mensuales]
+Informes mensuales
+Todavía no hay informes publicados.
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`the public page leads to the form only while it is open > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;

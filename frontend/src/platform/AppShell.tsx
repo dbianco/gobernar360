@@ -1,33 +1,25 @@
-import {
-  ActionIcon,
-  Anchor,
-  AppShell as Shell,
-  Burger,
-  Group,
-  NavLink,
-  Text,
-  Title,
-  Tooltip,
-} from '@mantine/core'
-import { useDisclosure } from '@mantine/hooks'
+import { AppShell as Shell, Box, Group, Text } from '@mantine/core'
+import { useMediaQuery } from '@mantine/hooks'
 import {
   IconBuildingCommunity,
   IconChecklist,
   IconDatabaseShare,
   IconFileReport,
-  IconLayoutDashboard,
   IconHelp,
+  IconLayoutDashboard,
   IconSettings,
-  IconLogout,
   IconWorld,
-  type Icon,
 } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom'
 
 import { dashboards } from '../dashboards/registry'
+import { AccountMenu } from './AccountMenu'
+import classes from './AppShell.module.css'
 import { useAuth } from './authContext'
+import { BottomMenu } from './BottomMenu'
 import { HeaderNotices } from './commitments/HeaderNotices'
+import { DisplayTools } from './display/DisplayTools'
 import {
   MunicipalityChooser,
   MunicipalitySwitcher,
@@ -35,38 +27,69 @@ import {
   SuspendedMunicipality,
 } from './MunicipalitySwitcher'
 import { activeMembership, managesOpenData } from './access'
+import { GROUPS, type GroupKey, type NavGroup, type NavItem } from './navigation'
+import { SideMenu } from './SideMenu'
+import type { Me } from './types'
 
-/** Page frame for signed-in users: header, navigation limited to what they may see, content. */
+type Translate = (key: string) => string
+
+/** What the user may open, in the groups of the menu. */
+function menuOf(me: Me, t: Translate) {
+  const membership = activeMembership(me)
+  const isAdmin = membership?.is_admin === true
+  const granted = new Set(me.dashboards.map((dashboard) => dashboard.key))
+  const item = (to: string, label: string, icon: NavItem['icon']): NavItem => ({ to, label, icon })
+  const published: NavItem[] = [
+    ...(isAdmin
+      ? [
+          item('/admin/reports', t('nav.reports'), IconFileReport),
+          item('/admin/publication', t('nav.publication'), IconWorld),
+        ]
+      : []),
+    ...(managesOpenData(me) ? [item('/open-data', t('nav.openData'), IconDatabaseShare)] : []),
+  ]
+  const itemsOf = (group: GroupKey) =>
+    group === 'transparency'
+      ? published
+      : dashboards
+          .filter((dashboard) => dashboard.group === group && granted.has(dashboard.key))
+          .map((dashboard) => item(dashboard.basePath, t(dashboard.labelKey), dashboard.icon))
+  const groups: NavGroup[] = membership
+    ? GROUPS.map((key) => ({ key, items: itemsOf(key) })).filter(({ items }) => items.length > 0)
+    : []
+  return {
+    overview: membership ? [item('/', t('nav.overview'), IconLayoutDashboard)] : [],
+    commitments: membership
+      ? [item('/commitments', t('commitments.section'), IconChecklist)]
+      : [],
+    groups,
+    last: [
+      ...(isAdmin ? [item('/admin/settings', t('nav.settings'), IconSettings)] : []),
+      ...(me.user.is_platform_operator
+        ? [item('/platform', t('nav.platform'), IconBuildingCommunity)]
+        : []),
+      item('/help', t('nav.help'), IconHelp),
+    ],
+  }
+}
+
+/**
+ * Page frame for signed-in users: the menu limited to what they may see (at the side, or at
+ * the bottom of a phone), what is theirs at the top, and the content.
+ */
 export function AppShell() {
   const { t } = useTranslation()
-  const { me, logout } = useAuth()
+  const { me } = useAuth()
   const location = useLocation()
-  const [menuOpen, menu] = useDisclosure(false)
+  const onPhone = useMediaQuery('(max-width: 61.99em)', false, { getInitialValueInEffect: false })
   if (!me) return null
 
   const membership = activeMembership(me)
-  const granted = new Set(me.dashboards.map((dashboard) => dashboard.key))
-  const visibleDashboards = dashboards.filter((dashboard) => granted.has(dashboard.key))
-  const isOperator = me.user.is_platform_operator
+  const menu = menuOf(me, t)
   // Pages that do not need an active municipality.
   const onPlatformPages = ['/platform', '/account'].some((path) =>
     location.pathname.startsWith(path),
   )
-
-  const isActive = (path: string) =>
-    path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)
-  const link = (to: string, label: string, LinkIcon: Icon) => (
-    <NavLink
-      key={to}
-      component={Link}
-      to={to}
-      label={label}
-      leftSection={<LinkIcon size={20} stroke={1.5} aria-hidden />}
-      active={isActive(to)}
-      onClick={menu.close}
-    />
-  )
-
 
   let content = <Outlet />
   if (!membership && !onPlatformPages) {
@@ -74,85 +97,71 @@ export function AppShell() {
     // Every municipality of the user is suspended by the platform operator.
     else if (me.suspended_municipalities.length > 0) content = <SuspendedMunicipality />
     // Operators who belong to no municipality only have the platform page.
-    else content = isOperator ? <Navigate to="/platform" replace /> : <NoMunicipality />
+    else if (me.user.is_platform_operator) content = <Navigate to="/platform" replace />
+    else content = <NoMunicipality />
   }
 
+  const switches = me.memberships.length > 1 && membership !== null
   return (
     <Shell
-      header={{ height: 56 }}
-      navbar={{ width: 240, breakpoint: 'sm', collapsed: { mobile: !menuOpen } }}
-      padding="md"
+      layout="alt"
+      header={{ height: { base: 64, md: 80 } }}
+      navbar={{ width: 280, breakpoint: 'md', collapsed: { mobile: true } }}
+      footer={{ height: 64, collapsed: !onPhone }}
+      padding={{ base: 'md', md: 'xl' }}
     >
-      <Shell.Header>
-        <Group h="100%" px="md" justify="space-between" wrap="nowrap">
-          <Group gap="sm" wrap="nowrap" miw={0}>
-            <Burger
-              opened={menuOpen}
-              onClick={menu.toggle}
-              hiddenFrom="sm"
-              size="sm"
-              aria-label={t('nav.openMenu')}
-            />
-            {/* On a phone the room goes to what is useful. */}
-            <Group gap="xs" wrap="nowrap" visibleFrom="sm">
-              <img src="/favicon-32.png" alt="" width={28} height={28} />
-              <Title order={4}>{t('app.name')}</Title>
-            </Group>
-            {me.memberships.length > 1 && membership ? (
-              <MunicipalitySwitcher />
-            ) : (
-              membership && (
-                <Text c="dimmed" truncate>
-                  {membership.municipality.name}
-                </Text>
-              )
-            )}
-          </Group>
-          <Group gap="sm" wrap="nowrap" style={{ flexShrink: 0 }}>
-            {membership && <HeaderNotices />}
-            <Anchor
-              component={Link}
-              to="/account"
-              size="sm"
-              title={t('account.link')}
-              truncate
-              maw={{ base: 72, sm: 260 }}
-            >
-              {me.user.full_name}
-            </Anchor>
-            <Tooltip
-              label={t('app.logout')}
-              withArrow
-              events={{ hover: true, focus: true, touch: true }}
-            >
-              <ActionIcon
-                variant="subtle"
-                color="gray"
-                size="lg"
-                aria-label={t('app.logout')}
-                onClick={() => void logout()}
-              >
-                <IconLogout size={20} stroke={1.5} aria-hidden />
-              </ActionIcon>
-            </Tooltip>
-          </Group>
+      <Shell.Header className={classes.header} withBorder={false}>
+        <Group gap="xs" wrap="nowrap" miw={0}>
+          {onPhone && (
+            <Link to="/" aria-label={t('app.name')}>
+              <img src="/apple-touch-icon.png" alt="" width={28} height={28} />
+            </Link>
+          )}
+          {!onPhone && switches && <MunicipalitySwitcher />}
+        </Group>
+        <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
+          <DisplayTools />
+          {membership && <HeaderNotices />}
+          <AccountMenu more={onPhone ? [...menu.commitments, ...menu.last] : []} />
         </Group>
       </Shell.Header>
 
-      <Shell.Navbar p="xs">
-        {membership && link('/', t('nav.overview'), IconLayoutDashboard)}
-        {membership && link('/commitments', t('commitments.section'), IconChecklist)}
-        {membership && visibleDashboards.map((d) => link(d.basePath, t(d.labelKey), d.icon))}
-        {membership?.is_admin && link('/admin/settings', t('nav.settings'), IconSettings)}
-        {membership?.is_admin && link('/admin/reports', t('nav.reports'), IconFileReport)}
-        {membership?.is_admin &&
-          link('/admin/publication', t('nav.publication'), IconWorld)}
-        {managesOpenData(me) && link('/open-data', t('nav.openData'), IconDatabaseShare)}
-        {isOperator && link('/platform', t('nav.platform'), IconBuildingCommunity)}
-        {link('/help', t('nav.help'), IconHelp)}
-      </Shell.Navbar>
+      {!onPhone && (
+        <Shell.Navbar className={classes.side} withBorder={false}>
+          <Link to="/" className={classes.brand}>
+            <img src="/apple-touch-icon.png" alt="" />
+            {t('app.name')}
+          </Link>
+          <div className={classes.municipality}>
+            {!switches && membership?.municipality.name}
+          </div>
+          <SideMenu
+            first={[...menu.overview, ...menu.commitments]}
+            groups={menu.groups}
+            last={menu.last}
+          />
+        </Shell.Navbar>
+      )}
 
-      <Shell.Main>{content}</Shell.Main>
+      <Shell.Main className={classes.main}>
+        {/* At the top of a phone there is no room for it. */}
+        {onPhone && membership && (
+          <Box mb="xs">
+            {switches ? (
+              <MunicipalitySwitcher />
+            ) : (
+              <Text c="dimmed">{membership.municipality.name}</Text>
+            )}
+          </Box>
+        )}
+        {content}
+      </Shell.Main>
+
+      {onPhone && (
+        <Shell.Footer component="nav" className={classes.bottom} withBorder={false}>
+          <BottomMenu groups={menu.groups} />
+        </Shell.Footer>
+      )}
     </Shell>
   )
 }

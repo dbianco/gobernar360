@@ -1,0 +1,9 @@
+Trámite;Área responsable;Para quién es;Cómo se hace;Página web;Nivel de CiDi;Costo;Días que demora;Cantidad por año;Requisito;Obligatorio;Formato;Aclaración
+Permiso de poda;Obras Privadas;personas;presencial;;;2.500;10;80;DNI;sí;papel;
+Permiso de poda;;;;;;;;;Foto del árbol;no;digital;De frente
+Libre deuda en línea;Rentas;ambos;en línea;https://noetinger.test/deuda;2;0;1;1.200;;;;
+Permiso de evento;Obras Privadas;;;;;;;;DNI;;;
+Permiso de evento;;;;;;;;;DNI;;;
+Certificado raro;Área que no existe;;;;;;;;;;;
+Registro presencial;Rentas;;presencial;;2;;;;;;;
+Sitio roto;Rentas;;en línea;javascript:alert(1);;;;;;;;

@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { login, logout, sidebar } from './helpers.ts'
+import { goTo, login, logout } from './helpers.ts'
 
 const TITLES = [
   'Nómina de funcionarios',
@@ -11,7 +11,7 @@ const TITLES = [
 const FILES = '/api/public/noetinger/datasets'
 
 async function openTransparency(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Datos abiertos' }).click()
+  await goTo(page, 'Datos abiertos')
   await page.getByRole('link', { name: 'Transparencia activa' }).click()
 }
 
@@ -31,7 +31,7 @@ test('the four datasets of the Province are made from what is kept, names only b
   // Two people, four datasets and what the public gets of each.
   test.slow()
   await login(page, 'admin@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Datos abiertos' }).click()
+  await goTo(page, 'Datos abiertos')
   await expect(page.getByRole('link', { name: 'Transparencia activa' })).toBeVisible()
   // The test of the open data may have presented the catalogue already.
   if (await page.getByText('Completá la presentación del catálogo').isVisible()) {

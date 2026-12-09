@@ -143,3 +143,10 @@ it('asks for this year and says when nothing repeats', async () => {
     expect(requests.at(-1)?.url.searchParams.get('from')).toBe(`${currentYear()}-01-01`),
   )
 })
+
+it('leaves the zone of a repeated one empty while nobody has said it', async () => {
+  const [repeated] = makeSummary().repeated
+  renderSummary(makeSummary({ repeated: [{ ...repeated, zone: '' }] }))
+  const row = await screen.findByRole('row', { name: /San Martín 450/ })
+  expect(within(row).getByText(t('app.none'))).toBeInTheDocument()
+})

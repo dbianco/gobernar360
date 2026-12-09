@@ -1,4 +1,25 @@
-# Task 09: Production deployment, backups and verified restore
+# Task 09: Production deployment, backups and verified restore - BUILT (its test with Docker is pending)
+
+Built on 2026-12-07: `docker-compose.prod.yml`, `deploy/`, `backend/Dockerfile`,
+`backend/src/gobernar360/operations`, `.github/workflows/ci.yml` and `docs/instalacion.md`.
+
+**Not run yet: `./deploy/test-stack.sh` and the workflow.** The session that built it had no Docker.
+What it did instead, with the same commands and the same `Caddyfile` but without containers: an
+installation with its own PostgreSQL 16, HTTPS and `ENVIRONMENT=production`; the six specs of
+`frontend/e2e-stack` (every screen under the security policy); a backup, the loss of the database
+and of its roles, and its restore with the same counts; and an upgrade from the previous migration.
+So what is left to be seen is what only containers have: the images themselves on amd64 and arm64,
+their permissions and read-only file systems, and the order the services start in.
+
+What was decided along the way:
+
+- Caddy is both the web server and the proxy that ends HTTPS: one container less, the same origin.
+- The stack has a browser suite of its own. The one of `e2e` needs the fake CiDi, the mail catcher
+  and the local sign-on provider, which production refuses.
+- A restore goes into a new database that then takes the place of the old one, which stays aside.
+- Backups are encrypted with AES-256-GCM by the application, and go to S3 with a client of its own
+  (`operations/storage.py`), tried against Amazon's published examples and a fake, not a real service.
+- Emails are not required to start: an installation without SMTP works and invites nobody.
 
 ## Task description
 

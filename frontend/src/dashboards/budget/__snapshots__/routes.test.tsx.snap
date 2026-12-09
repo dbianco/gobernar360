@@ -7,7 +7,6 @@ Partidas
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -139,7 +138,6 @@ exports[`goes to the summary from an address that does not exist > screen at the
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -168,13 +166,17 @@ Dic
 `;
 
 exports[`is one of the dashboards of the application > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Presupuesto
@@ -185,7 +187,6 @@ Partidas
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -317,7 +318,6 @@ exports[`is one of the dashboards of the application > screen at the start 1`] =
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -383,7 +383,6 @@ Parámetros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -515,7 +514,6 @@ exports[`moves between sections with the tabs > screen at the start 1`] = `
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -552,7 +550,6 @@ Parámetros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -684,7 +681,6 @@ exports[`offers a admin the sections they can use > screen at the start 1`] = `
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -720,7 +716,6 @@ Cargar archivos
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -852,7 +847,6 @@ exports[`offers a editor the sections they can use > screen at the start 1`] = `
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -887,7 +881,6 @@ Partidas
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -1019,7 +1012,6 @@ exports[`offers a viewer the sections they can use > screen at the start 1`] = `
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]

@@ -11,9 +11,10 @@ import { StateBadge } from './Badges'
 import { ContractForm, ContractPanel } from './ContractPanel'
 import { EntryForm, ReasonField } from './EntryForm'
 import { latest, typedAmount } from './format'
-import { PartyName } from './PartyName'
+import { PartyName } from '../../platform/parties/PartyName'
+import { refOfParty } from '../../platform/parties/types'
 import { PartySelect } from './PartySelect'
-import { type Award, refOfParty, type Tender } from './types'
+import type { Award, Tender } from './types'
 
 function AwardForm(props: { tender: Tender; award?: Award; onDone: () => void }) {
   const { t } = useTranslation()

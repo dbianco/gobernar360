@@ -36,6 +36,42 @@ contributors"
 
 exports[`a maps administrator can delete a shared view > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`a view opens from the list, which closes > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Descargar imagen
+Vistas guardadas
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`a view opens from the list, which closes > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`copy link copies the address > screen at the end 1`] = `
 "Qué mostrar en el mapa
 (Buscá un mapa de fondo, una zona o una capa)
@@ -252,3 +288,52 @@ contributors"
 `;
 
 exports[`shows the limit error when saving is refused > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`without a clipboard the address is shown to be copied by hand > screen at the end 1`] = `
+"Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Mapas de fondo
+Estándar
+CyclOSM (bicicletas)
+Zonas
+Centro
+Norte
+Capas
+Cursos de agua
+Áreas quemadas 2025
+Cuartel de bomberos voluntarios
+Centro
+[Quitar Centro]
+Norte
+[Quitar Norte]
+Descargar imagen
+Vistas guardadas
+Guardar vista
+No se pudo copiar. Copialo a mano: http://localhost:3000/d/maps/v/v-2
+[Abrir Mi recorrido]
+Mi recorrido
+[Compartir Mi recorrido con el municipio]
+Compartida
+[Copiar link de Mi recorrido]
+[Renombrar Mi recorrido]
+[Eliminar Mi recorrido]
+[Abrir Zonas de riesgo]
+Zonas de riesgo
+de Luis Pérez
+[Copiar link de Zonas de riesgo]
+[Mapa del municipio con las zonas y capas elegidas]
+Centro
+Norte
+[Acercar]
++
+[Alejar]
+−
+50 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`without a clipboard the address is shown to be copied by hand > screen at the start 1`] = `"[Cargando…]"`;

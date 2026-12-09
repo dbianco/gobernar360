@@ -54,6 +54,7 @@ def test_admin_manages_types(client):
         "area": {"id": str(lights.id), "name": "Alumbrado"},
         "target_days": 3,
         "is_active": True,
+        "is_public": True,
     }
 
     changed = client.patch(

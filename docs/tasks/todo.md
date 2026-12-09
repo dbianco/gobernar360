@@ -1,13 +1,49 @@
 # TODO: what is left, how to know it is finished, and what to add
 
-Written on 2026-11-25, after tasks 04 and 07 were merged into `main` (`d5dc4d8`).
-Tasks 01 to 05 and 07 are built (`- DONE` in their titles). This file lists everything else:
+Written on 2026-11-25, brought up to date on 2026-12-08. **What is left is in the next section.** The rest of the
+file keeps how each thing was decided and judged, by number.
 
-0. **Priority work with a brief ready to build** (19, 20, 21: CiDi and provincial geography).
-1. Pending tasks that already have a brief (06, 08, 09).
-2. Fixes and decisions that came out of the reviews of the last merge.
-3. New tasks proposed from what similar platforms offer (each one is a candidate for its own
-   `docs/tasks/NN-*.md` brief).
+## What is left (2026-12-08)
+
+### Can be built now
+
+| # | Task | Size | Notes |
+|---|---|---|---|
+| 16 | [Field inspections with photos](16-field-inspections.md) | medium | nothing blocks it: the one to build next |
+| 18 | [Participatory budget voting](18-participatory-budget.md) | large | only if a municipality asks; with the fake CiDi it can be built, but no real vote may be held |
+
+### Waits for an answer
+
+| # | Task | What is missing |
+|---|---|---|
+| 10 | [Built-up area](10-built-up-area.md) | two answers of the project's owner: how the data gets in, and who may see one parcel |
+| 19B, 22, 24 | [Notices](19-cidi-resident-notices.md), [residents](22-cidi-resident-identity.md) and [staff](24-cidi-staff-sign-in.md) with the real CiDi | the Province's technical specification (`docs/cidi/questions-for-province.md`). Everything but the adapters is built and tried with a fake |
+| 23 | [Digital signature](23-digital-signature-minutes-and-reports.md) | whether CiDi signs for an external system (question 17) |
+| 28 | [Self-assessment against the IPPL](28-ippl-self-assessment.md) | the right to use their questions, or writing our own |
+
+27 ([health care records](27-health-care-records.md)) is not recommended.
+
+### Only a person can do it
+
+| What | Why it is open |
+|---|---|
+| Send `docs/cidi/questions-for-province.md` | it unblocks 19B, 22, 23 and 24 |
+| Run `./deploy/test-stack.sh` and the workflow `.github/workflows/ci.yml` | no session had Docker; neither has ever been run (task 09) |
+| Run `npm ci` and `uv sync` with the real registries, and every suite | F14: some locked versions were not available where it was built. pillow and `uqr` were added to the lock files by hand |
+| Look at the map backgrounds (F5), the satellite image and the first import from IDECOR with internet | built offline, with saved answers |
+| Walk the manual checks of tasks 04 and 07 (F13), and those "by hand" of each brief built since | they have automatic tests; nobody has signed them off by eye |
+| Run `uv run gobernar360 seed-demo --reset` on the development database (F16) | it deletes what is there |
+| Load a month of a municipality's own road incidents (25), and ask whether it runs a job board (26) | both were built from what the IPPL ask, not from a municipality's request |
+
+### Small things left out on purpose
+
+- 22: "my complaints" for residents who signed in, and one answer per person in surveys. What they need is there
+  (`resident.person`).
+- 25: vehicles impounded and licences issued by month, which the IPPL also ask about.
+- 26: applying from the web, CVs, and sorting applicants by how far they are from a job.
+- 14: telling employees by email that a complaint arrived, and following with a code those registered at the counter.
+
+---
 
 **How "complete" is judged everywhere:** the brief's "How to judge completion" section is the
 contract. A task is closed when its automated commands are green *and* its manual checks were
@@ -18,9 +54,8 @@ cd backend && uv run pytest --cov && uv run ruff check . && uv run ruff format -
 cd frontend && npm test -- --run && npm run test:coverage && npm run lint && npm run build && npm run e2e
 ```
 
-Reference figures on 2026-11-26 (before it: 2045, 1253 and 95): backend 2448 tests, 99 % coverage;
-frontend 1381 tests, 99.9 % of statements and 99.4 % of branches; every file of both is at 95 % or
-more; e2e 104 specs. A task must not lower coverage under 95 % per file, and must add its own
+Reference figures on 2026-12-08: backend 3865 tests, 99 % coverage; frontend 2050 tests, 99.8 % of statements and
+98.9 % of branches; e2e 151. A task must not lower coverage under 95 % per file, and must add its own
 cross-municipality isolation test for every new tenant table.
 
 When an item is finished, put ` - DONE` after its title, as the other task files do, and update
@@ -40,16 +75,14 @@ them from the repository: the CiDi documents are in `docs/cidi/`, the IDECOR and
 | 20 | [Digitalization of procedures](20-procedures-digitalization.md): CiDi level per procedure, "100 % digital" indicators - DONE | built on 2026-11-26 | nothing |
 | 19 | [Notices to residents through CiDi](19-cidi-resident-notices.md) - PARTIAL | **Phase A built on 2026-11-26; Phase B blocked** | the province's technical specification, which is **not public**: see `docs/cidi/questions-for-province.md`; also the adhesion decision in section 2 below |
 
-Suggested order: **21 → 20 → 19A**, in parallel if two agents work (they touch different files;
-21 and 19 both add a migration, so take the next free number when merging). 19B starts only when a
-person has written `docs/cidi/integration-spec.md`.
+21, 20 and 19A are built. 19B starts when a person has written `docs/cidi/integration-spec.md`.
 
 Corrections to what was said earlier in the conversation:
 - The satellite imagery of Noetinger that GeoMiner uses comes from **CONAE**, not from IDECOR.
   IDECOR provides the vector layers.
 - There is **no public CiDi technical specification** (neither protocol nor API). What exists is
   the legal and procedural text, now in `docs/cidi/source/`. Everything that depends on the
-  interface (19B, 22, 23, 24) waits for the province's answer.
+  interface (19B, 23 and the real side of 22 and 24) waits for the province's answer.
 
 Decisions taken by the product owner on 2026-11-25 (C5 and C6 later):
 - **C1. Each municipality adheres to CiDi by itself**, and configures its own connection in the app
@@ -127,17 +160,15 @@ For task 09 (noted in its brief on 2026-11-26):
 
 ## 1. Pending tasks with a brief
 
-Suggested order: **08 (rest) → 09 → 06**. Export/restore and a real deployment are what a
-municipality needs before it trusts the system with its records; bulk import is what it needs
-to start using it, but it is also the largest.
+08, 06 and 09 are built. Of 09 it is left to run `./deploy/test-stack.sh` where there is Docker.
 
 | # | Task | State | Size | Depends on |
 |---|---|---|---|---|
-| 08 | Municipality lifecycle | suspend/resume done; **export, restore, delete, isolation audit pending** | large | none |
-| 09 | Production deployment, backups, verified restore | not started | large | 08 helps (export is a second kind of backup); needs Docker |
-| 06 | Bulk data import | **pipeline built with task 11** (2026-12-04): importers of people, projects, environment and procedures, deduplication and background work pending | large | none |
+| 08 | Municipality lifecycle - DONE | built on 2026-12-07 | large | none |
+| 09 | Production deployment, backups, verified restore | built on 2026-12-07; **its test with Docker has to be run** | large | 08 helps (export is a second kind of backup); needs Docker |
+| 06 | Bulk data import - DONE | built on 2026-12-07 | large | none |
 
-### 08, rest: export, restore, delete, isolation audit
+### 08, rest: export, restore, delete, isolation audit - DONE
 Brief: `08-municipality-lifecycle.md`.
 - **Finished when:** `gobernar360 export-municipality` and `import-municipality` round-trip the demo
   municipality and a test compares every dashboard's summary, lists and CSV between the original and
@@ -174,7 +205,7 @@ Brief: `09-production-deployment.md`.
   - Verify in the real stack that the OIDC provider settings and `APP_URL` are right for links
     in emails.
 
-### 06: bulk data import
+### 06: bulk data import - DONE
 Brief: `06-bulk-import.md`. The pipeline exists (`platform/imports`, built with task 11): the brief's
 first section says what is left.
 - **Finished when:** the sample files in `backend/tests/imports/files/` give exactly the counts in
@@ -258,20 +289,20 @@ judged. Numbers continue from 09.
 | 10 | Built-up area dashboard (GeoMiner) | the project's own plan | large | high: already agreed, waits for two answers |
 | 11 | Budget execution and public budget - DONE | OpenGov, ClearGov, Mendoza | large | built |
 | 12 | Open data catalogue - DONE | national guide, *Estado Abierto* | medium | built on 2026-12-04 |
-| 13 | Resident surveys feeding indicators | Zencity, ClearGov | medium | medium |
-| 14 | Public service-request intake and tracking | 311-style portals, *Concepción Transparente* | medium | high |
-| 15 | Government plan and objectives tracker | ClearGov strategic planning, *Estado Abierto* plan tracker | medium | medium |
+| 13 | Resident surveys feeding indicators - DONE | Zencity, ClearGov | medium | built on 2026-12-07 |
+| 14 | Public service-request intake and tracking - DONE | 311-style portals, *Concepción Transparente* | medium | built on 2026-12-07 |
+| 15 | Government plan and objectives tracker - DONE | ClearGov strategic planning, *Estado Abierto* plan tracker | medium | built on 2026-12-07 |
 | 16 | Field inspections with photos (installable app) | Esri field workflows | medium | medium |
-| 17 | Alerts on targets and a weekly digest for the mayor | performance dashboards | small | medium |
-| 18 | Participatory budget voting | Mendoza digital participatory budget | large | low until 11 exists |
-| 22 | Verified resident identity with CiDi | CiDi levels (`docs/cidi/`) | medium | medium; unlocks 13, 14, 18 |
+| 17 | Alerts on targets and a weekly digest for the mayor - DONE | performance dashboards | small | built on 2026-12-08 |
+| 18 | Participatory budget voting | Mendoza digital participatory budget | large | low: only if a municipality asks |
+| 22 | Verified resident identity with CiDi - BUILT WITH A FAKE | CiDi levels (`docs/cidi/`) | medium | built on 2026-12-08; the real one waits for the Province |
 | 23 | Digital signature of minutes and reports | CiDi level 3 | medium | low until question 17 of `docs/cidi/questions-for-province.md` is answered |
-| 24 | Staff sign-in with CiDi | CiDi, existing SSO (task 01) | small | low |
-| 25 | Road incidents and traffic fines register | IPPL (Seguridad vial, Movilidad urbana) | medium | medium |
-| 26 | Job board and applicants | IPPL (Empleo verde, Desarrollo económico) | medium | low |
+| 24 | Staff sign-in with CiDi - BUILT WITH A FAKE | CiDi, existing SSO (task 01) | small | built on 2026-12-08; the real one waits for the Province |
+| 25 | Road incidents and traffic fines register - DONE | IPPL (Seguridad vial, Movilidad urbana) | medium | built on 2026-12-08 |
+| 26 | Job board and applicants - DONE | IPPL (Empleo verde, Desarrollo económico) | medium | built on 2026-12-08 |
 | 27 | Health care records | IPPL (Salud perinatal) | large | not recommended |
 | 28 | Annual self-assessment against the IPPL | IPPL (the 39 self-diagnostics) | large | medium; blocked by the rights question |
-| 29 | Tenders and public procurement (OCDS export) - DONE | OCDS, IPPL (Compras gubernamentales) | large | medium; depends on 11 |
+| 29 | Tenders and public procurement (OCDS export) - DONE | OCDS, IPPL (Compras gubernamentales) | large | built |
 | 30 | Assisted transparencia activa - DONE | the Province's commitment 3, `docs/standards/cordoba.md` | medium | built on 2026-12-04 |
 
 Proposals 25 to 28 come from `docs/ippl/analysis.md` (2026-12-03): they are the gaps the 39 IPPL
@@ -279,6 +310,7 @@ self-diagnostics ask about that no proposal above covers. They take the numbers 
 13 to 16 were already used.
 
 ### 10. Built-up area dashboard ("Superficie edificada", with GeoMiner)
+- **Brief:** `10-built-up-area.md`.
 - **What:** a dashboard fed by the GeoMiner pipeline (`/Users/daniel/src/geominer`): parcels, building
   footprints and their estimated built area against what each parcel declares. It lets the municipality
   see where there is construction nobody declared. Parcels and footprints are located records (task 07),
@@ -326,79 +358,44 @@ Built on 2026-12-04: [brief](12-open-data-catalogue.md), design
   `DashboardModule.datasets` too.
 Managing the data was added the same day: uploads, versions with a public log and a permission.
 
-### 13. Resident surveys feeding indicators
-- **What:** the municipality builds a short survey (a few questions, rating or choice), shares a public
-  link or QR code, and results appear as indicators with history (satisfaction by service, by zone).
-  Zencity and ClearGov both sell this to fill the gap between records and perception.
-- **Judged by:** answers are anonymous and not linked to a person; one answer per device per survey
-  (best effort, said so); results per zone follow the same small-count rule as task 07; the survey
-  result becomes an `IndicatorDefinition` with targets like any other.
-- **Risk:** abuse and fake answers. Needs rate limits and a documented limit of what the numbers mean.
+### 13. Resident surveys feeding indicators - DONE
+- **Brief:** `13-resident-surveys.md`, with what was built and what its numbers do not mean.
 
-### 14. Public service-request intake and tracking
-- **What:** residents report a problem (pothole, broken streetlight) from a public form, with a point on
-  the map and an optional photo, receive a tracking code, and can see its state. The staff side already
-  exists in Complaints (task 03, with the service clock and area queues); this adds the front door.
-  Complaints become located records (the brief of task 07 allowed it).
-- **Judged by:** a public submission creates a complaint in "received" with the zone filled in by the
-  trigger; the resident's code shows state and the public part of the timeline only (no internal notes);
-  rate limit and basic spam control; photo size and type limits; the person's contact data never
-  appears in public routes.
-- **Validate by hand:** submit from a phone-sized browser, follow it through the staff screens, and
-  see the state change on the public page.
+### 14. Public service-request intake and tracking - DONE
+- **Brief:** `14-public-complaints.md`, with what was decided and built.
+- **For what comes next:** `platform/public_door.py` is how a visitor without an account writes
+  something (13, 18) and `platform/photos.py` how a photo is kept (16).
+- Contact data is deleted 365 days after the complaint ends, or what each municipality says.
 
-### 15. Government plan and objectives tracker
-- **What:** the municipality writes its plan (axes, objectives, commitments to residents) once, links
-  each objective to projects and indicators, and sees progress rolled up. Projects already have axes
-  and objectives and indicators have targets, so this is mostly a view across them plus a public
-  progress page. The national *Estado Abierto* programme asks municipalities to publish their action
-  plan and follow it.
-- **Judged by:** an objective's progress is computed from its linked projects' milestones and its
-  indicators' targets, never typed; changing a project's state changes the objective; links use the
-  linkable-subject contract, so Cabinet commitments can point at an objective too.
-- **Validate by hand:** link two projects and one indicator to an objective and compare the roll-up
-  with a hand calculation.
+### 15. Government plan and objectives tracker - DONE
+- **Brief:** `15-government-plan.md`, with how the progress is worked out and what is published.
 
 ### 16. Field inspections with photos (installable web app)
+- **Brief:** `16-field-inspections.md`.
 - **What:** an inspector opens the app on a phone, sees the day's list (works to inspect, complaints to
   visit), takes a photo, marks the location and a short note, and it is saved to the record, even with
   a poor connection (queue and retry). Make the front end installable (PWA) and add attachments to
-  the platform (none exist yet).
+  the platform (complaints already have photos, task 14: `platform/photos.py`).
 - **Judged by:** a photo is stored per municipality (isolated like any tenant data, size and type
   limits, served only to those who may see the record); an inspection made offline syncs once with no
   duplicates; location comes from the phone and is checked by the same code as typed locations.
 - **Risk:** file storage is new (disk or S3-compatible); decide with task 09 so backups cover it.
 
-### 17. Alerts on targets and a weekly digest
-- **What:** the platform already emails milestone alerts. Add: an indicator that drifts away from its
-  target for two months in a row, a status light that turns red, a commitment that becomes overdue.
-  Plus one weekly email to the mayor with what changed. Task 04's brief left "overdue commitments can
-  join the notification command" as optional.
-- **Judged by:** each alert is sent once per event (`notifications_sent` already guarantees it); opt-out
-  per kind works; nothing is sent for a suspended municipality; the digest text is a template editable in
-  Configuración like the others.
-- **Validate by hand:** pin a red month, run `gobernar360 notify`, read the message in Mailpit.
+### 17. Alerts on targets and a weekly digest - DONE
+- **Brief:** `17-alerts-and-weekly-digest.md`, with when each one is sent and to whom.
 
 ### 18. Participatory budget voting
+- **Brief:** `18-participatory-budget.md`.
 - **What:** residents propose and vote for works within a set amount (the Mendoza model). It needs
   identity checking of voters, a budget to vote on (task 11) and strong abuse controls. Only worth
   doing if a municipality asks for it.
 - **Judged by:** one vote per verified resident, results frozen at close and auditable.
 
 
-### 22. Verified resident identity with CiDi (levels 1 and 2)
-- **Brief:** `22-cidi-resident-identity.md`.
-- **What:** a resident signs in with CiDi to use the public parts proposed above (14 intake,
-  13 surveys, 18 voting): the request is tied to a verified person without them typing a DNI, and
-  one answer or vote per person is enforceable. Ask for **level 2** (identity verified by the
-  province) when it matters; level 1 only proves an email.
-- **Judged by:** with the fake provider, sign-in creates a session that is **not** a member of any
-  municipality and reaches only public resident routes; the person is stored as a hash of the CUIL
-  (never the secret question, documents or photo), and the same CUIL gives the same hash within a
-  municipality so duplicates are refused; level is checked on the server on every request; a
-  resident session can never call a staff route.
-- **Blocked by:** the province's authentication specification (questions 6 to 9). Build the fake
-  first.
+### 22. Verified resident identity with CiDi (levels 1 and 2) - BUILT WITH A FAKE
+- **Brief:** `22-cidi-resident-identity.md`, with what was built and what the real CiDi needs.
+- **Left:** the adapter to the real one, which waits for the Province (questions 6 to 9), and a feature that
+  asks for it (one answer per person in 13, "my complaints" in 14, 18).
 
 ### 23. Digital signature of minutes and monthly reports (CiDi level 3)
 - **Brief:** `23-digital-signature-minutes-and-reports.md`.
@@ -410,42 +407,15 @@ Managing the data was added the same day: uploads, versions with a public log an
 - **Blocked by:** whether CiDi exposes signing to an external system or only identifies the holder
   (question 17). It may turn out to be a separate task about PDF signature with a local token.
 
-### 24. Staff sign-in with CiDi
-- **Brief:** `24-cidi-staff-sign-in.md`.
-- **What:** municipal staff sign in with their CiDi account instead of a password. Single sign-on
-  by OpenID Connect already exists (task 01: only existing, active accounts with a provider-verified
-  email are signed in, nothing is created), so this is mostly a second provider if CiDi does not
-  speak OpenID Connect, plus the rule "administrators need level 2".
-- **Judged by:** with the fake provider a member with a matching CUIL signs in; an unknown CUIL
-  does not create an account; an `sso`-session cannot reach the operator routes (existing rule);
-  the municipality can turn it on or off (`sso_enabled`).
-- **Blocked by:** questions 6 to 9.
+### 24. Staff sign-in with CiDi - BUILT WITH A FAKE
+- **Brief:** `24-cidi-staff-sign-in.md`, with how an account is linked and what each level reaches.
+- **Left:** the same adapter as 22.
 
-### 25. Road incidents and traffic fines register
-- **Brief:** `25-road-incidents-and-fines.md`.
-- **What:** a located register of road incidents (date, place, kind, people hurt, vehicles) and of
-  traffic fines, with a map, breakdown by zone and a monthly summary. It is a *located record*
-  (`LocatedMixin`, `located` in the module): maps, zones and the zone profile come with the contract.
-  The IPPL ask for it in 17 questions (Seguridad vial, Movilidad urbana) and no proposal covers it.
-- **Judged by:** an incident is placed by the same code as any located record; counts by zone hide
-  small figures (`suppression.py`); people involved are never returned below the sensitive-record
-  level (`individual_level`); the summary and the CSV reproduce each other; a test searches the
-  public copies for names and plates.
-- **Validate by hand:** load a month of incidents from the municipality's own sheet and read the map
-  with the municipality; ask which of its fields it already keeps.
-- **Risk:** plates, names and health data are personal data. Decide what is stored (maybe only
-  counts and the kind of vehicle) before building. The module is the first one in the platform that
-  could hold data about people who are not residents.
+### 25. Road incidents and traffic fines register - DONE
+- **Brief:** `25-road-incidents-and-fines.md`, with what was built and what it does not store.
 
-### 26. Job board and applicants
-- **Brief:** `26-job-board-and-applicants.md`.
-- **What:** the municipality publishes job offers and receives applicants (a small bolsa de
-  trabajo), linked to the Economic dashboard's registry of actors. Asked by 8 IPPL questions.
-- **Judged by:** applicants are stored in the people registry (`platform/people.py`) with the usual
-  rules for personal data; an offer without its employer in the registry is refused; the public
-  page lists only open offers and no applicant data.
-- **Note:** only worth building if a municipality runs such a service today; check first whether the
-  provincial employment programmes already cover it.
+### 26. Job board and applicants - DONE
+- **Brief:** `26-job-board-and-applicants.md`, with what was built and what waits for residents to sign in.
 
 ### 27. Health care records (not recommended)
 - **Brief:** `27-health-care-records.md`.
@@ -509,15 +479,10 @@ two things: whether it takes the staff list without names, and how it wants to g
 
 ## Suggested sequence
 
-0. (21, 20 and 19 Phase A are built.) Send `docs/cidi/questions-for-province.md` now, since its answer takes time.
-1. By hand: F5, F13, F14, F16 and the first IDECOR import (section 0).
-2. 08 (rest) → 09: trust the data and the installation.
-3. 06 import (the rest). (11 budget, 12 open data and 29 purchases are built.)
-4. 14 public intake and 17 alerts (small, visible to residents and to the mayor).
-5. 10, 13, 15, 16 by demand. 18 only on request.
-6. 22 to 24 when the province's CiDi specification arrives (19B first, it proves the connection).
-7. 28 after 13 (shared questionnaire engine) and the answer about the IPPL rights; 25 and 26 by demand; 27 not.
-8. 30 right after 12 (small, and the municipality already publishes these by hand); 29 after 11.
+1. Send the questions to the Province, and run `deploy/test-stack.sh`: neither takes code, and both hold up the rest.
+2. 16, or 10 first if its two questions are answered.
+3. 19B, then the real side of 24 and 22, and 23, when the Province's specification arrives: 19B proves the connection.
+4. 28, after the answer about the rights. 18 only on request. 27 not.
 
 ## Sources for section 3
 

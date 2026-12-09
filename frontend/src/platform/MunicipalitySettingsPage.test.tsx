@@ -13,6 +13,11 @@ const OPERATOR = makeMe({ isOperator: true, municipalities: [] })
 const BASE = `/platform/municipalities/${NOETINGER.id}`
 const SETTINGS: MunicipalitySettings = {
   notification_emails: ['jefa@noetinger.test'],
+  digest_emails: [],
+  cidi_enabled: true,
+  cidi_staff_enabled: false,
+  cidi_residents_enabled: false,
+  cidi_sign_in_available: true,
   sso_enabled: false,
   sso_available: true,
   ...MAP_SETTINGS,
@@ -116,6 +121,7 @@ it('leaves the users and the zones to the municipality, which has its own screen
   expect(tabs.map((one) => one.textContent)).toEqual([
     t('settings.tabs.emails'),
     t('settings.tabs.access'),
+    t('settings.tabs.cidi'),
     t('settings.tabs.maps'),
   ])
   await userEvent.setup().click(screen.getByRole('tab', { name: t('settings.tabs.maps') }))

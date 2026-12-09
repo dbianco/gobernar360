@@ -95,6 +95,7 @@ def present(complaint: Complaint, reading: ClockReading) -> dict[str, Any]:
         "type": complaint.type,
         "area": complaint.area,
         "zone": complaint.zone,
+        "origin": complaint.origin,
         "address": complaint.address,
         "state": complaint.state,
         "person": complaint.person,
@@ -134,7 +135,8 @@ def next_number(ctx: RequestContext) -> int:
 def add_event(
     ctx: RequestContext, complaint: Complaint, kind: str, at: datetime, **fields: Any
 ) -> ComplaintEvent:
-    """Append an entry to the complaint's timeline, signed by the member acting."""
+    """Append an entry to the complaint's timeline, signed by the member acting; by nobody when
+    a resident sent the complaint."""
     last = ctx.db.scalar(
         select(func.max(ComplaintEvent.position)).where(ComplaintEvent.complaint_id == complaint.id)
     )
@@ -144,7 +146,7 @@ def add_event(
         position=0 if last is None else last + 1,
         kind=kind,
         at=at,
-        user_id=ctx.user.id,
+        user_id=ctx.user.id if ctx.user else None,
         **fields,
     )
     ctx.db.add(event)

@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
-import { login, logout, sidebar } from './helpers.ts'
+import { goTo, login, logout } from './helpers.ts'
 
 // Everything of a purchase, as a municipality goes through it, and what each reader is told.
 const TITLE = 'Bancos para la plaza central'
@@ -17,7 +17,7 @@ function day(from: number): string {
 }
 
 async function openPurchases(page: Page, tab?: string) {
-  await sidebar(page).getByRole('link', { name: 'Compras' }).click()
+  await goTo(page, 'Compras')
   await expect(page.getByRole('heading', { name: 'Compras', level: 2 })).toBeVisible()
   if (tab) await page.getByRole('tab', { name: tab }).click()
 }
@@ -43,6 +43,8 @@ test('a purchase goes from the need to the last payment, and is published as ope
   page,
   browser,
 }) => {
+  // A long story: several people, one after another.
+  test.slow()
   await login(page, 'carga@noetinger.test')
   await openPurchases(page, 'Compras')
   await page.getByRole('button', { name: 'Nueva compra' }).click()
@@ -100,7 +102,7 @@ test('a purchase goes from the need to the last payment, and is published as ope
 
   // It is published while offers compete: the page does not tell them either.
   await login(page, 'admin@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Página pública' }).click()
+  await goTo(page, 'Página pública')
   const publish = async (name: string) => {
     const choice = page.getByRole('checkbox', { name: `Publicar ${name}` })
     if (await choice.isChecked()) return

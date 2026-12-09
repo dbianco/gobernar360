@@ -29,7 +29,9 @@ export function makeRecord(overrides: Partial<ImportRecord> = {}): ImportRecord 
       counts: { created: 5, updated: 2, skipped: 1, rejected: 0 },
       totals: [],
       notes: [],
+      conflicts: 0,
     },
+    job: null,
     ...overrides,
   }
 }
@@ -41,6 +43,7 @@ export function makeDraft(overrides: Partial<ImportDraft> = {}): ImportDraft {
       counts: { created: 5, updated: 2, skipped: 1, rejected: 3 },
       totals: [{ label: 'Gastos aprobados', amount: '1234.50', currency: 'ARS' }],
       notes: ['Se crea el presupuesto 2026.'],
+      conflicts: 0,
     },
     sheets: ['Hoja 1', 'Anexo'],
     columns: [
@@ -86,5 +89,14 @@ export const REJECTED: ImportRow = {
     { field: 'Aprobado', message: '«x» no es un importe.' },
     { field: null, message: 'Falta el dato.' },
   ],
+  conflicts: [],
+  decision: null,
 }
-export const CREATED: ImportRow = { line: 8, action: 'created', label: '1.03', problems: [] }
+export const CREATED: ImportRow = {
+  line: 8,
+  action: 'created',
+  label: '1.03',
+  problems: [],
+  conflicts: [],
+  decision: null,
+}

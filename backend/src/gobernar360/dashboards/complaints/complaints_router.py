@@ -7,8 +7,8 @@ Every change is stamped with the server's time: a step cannot be dated back.
 import uuid
 from typing import Any, Literal
 
-from fastapi import APIRouter
-from sqlalchemy import or_, select
+from fastapi import APIRouter, Response
+from sqlalchemy import select
 
 from gobernar360.core.errors import (
     case_not_open,
@@ -29,6 +29,7 @@ from gobernar360.dashboards.complaints.cases import (
     reading_of,
     readings,
 )
+from gobernar360.dashboards.complaints.geography import ComplaintFilters, complaint_conditions
 from gobernar360.dashboards.complaints.lifecycle import (
     COMMENT,
     CREATED,
@@ -44,9 +45,11 @@ from gobernar360.dashboards.complaints.lifecycle import (
     is_open,
 )
 from gobernar360.dashboards.complaints.models import (
+    WEB,
     Area,
     Complaint,
     ComplaintEvent,
+    ComplaintPhoto,
     ComplaintType,
     Zone,
 )
@@ -59,22 +62,27 @@ from gobernar360.dashboards.complaints.schemas import (
     ComplaintOut,
     ComplaintPatch,
     LookupOut,
+    Origin,
     QueueOut,
     State,
     TransitionIn,
 )
-from gobernar360.platform import people, resident_notices
+from gobernar360.platform import people, photos, resident_notices
 from gobernar360.platform.access import AccessLevel, RequestContext, effective_level
 from gobernar360.platform.clock import Now, Today
-from gobernar360.platform.listing import Page, PagingParams, SearchText, contains, page_of
+from gobernar360.platform.listing import Page, PagingParams, SearchText, page_of
 from gobernar360.platform.models import Person
 from gobernar360.platform.subjects import Subject
-from gobernar360.platform.tenant_crud import create_entity, get_or_404, resolve, update_entity
+from gobernar360.platform.tenant_crud import (
+    create_entity,
+    delete_entity,
+    get_or_404,
+    resolve,
+    update_entity,
+)
 
 router = APIRouter()
 
-# Digits of the largest complaint number the column holds.
-MAX_NUMBER_DIGITS = 9
 NEWEST_FIRST = (Complaint.received_at.desc(), Complaint.number.desc())
 
 
@@ -89,6 +97,12 @@ def _detail(ctx: RequestContext, complaint: Complaint, today) -> dict[str, Any]:
     ).all()
     return present(complaint, reading) | {
         "description": complaint.description,
+        "contact": _contact(complaint),
+        "photos": ctx.db.scalars(
+            select(ComplaintPhoto.id)
+            .where(ComplaintPhoto.complaint_id == complaint.id)
+            .order_by(ComplaintPhoto.position)
+        ).all(),
         "moves": list(allowed_moves(complaint.state)),
         "timeline": timeline,
         # What residents were told is for those who handle the case.
@@ -98,6 +112,17 @@ def _detail(ctx: RequestContext, complaint: Complaint, today) -> dict[str, Any]:
             else None
         ),
     }
+
+
+def _contact(complaint: Complaint) -> dict[str, Any] | None:
+    contact = {
+        "name": complaint.contact_name,
+        "email": complaint.contact_email,
+        "phone": complaint.contact_phone,
+    }
+    if not any(contact.values()):
+        return None
+    return contact | {"name_verified": complaint.name_verified}
 
 
 def notice_subject(complaint: Complaint) -> Subject:
@@ -126,33 +151,14 @@ def list_complaints(
     type_id: uuid.UUID | None = None,
     area_id: uuid.UUID | None = None,
     zone_id: uuid.UUID | None = None,
+    origin: Origin | None = None,
     status: ClockStatus | None = None,
 ) -> Page[ComplaintOut]:
     """Newest first. `q` matches the number, the address or the resident's name."""
-    query = select(Complaint).outerjoin(Person, Complaint.person_id == Person.id)
-    for word in (q or "").split():
-        matches = [
-            contains(Complaint.address, word),
-            contains(Person.first_name, word),
-            contains(Person.last_name, word),
-        ]
-        # Plain digits only, and no more than a complaint number can have: "²" is a digit
-        # to Python and not a number, and a longer one does not fit the column.
-        if word.isascii() and word.isdigit() and len(word) <= MAX_NUMBER_DIGITS:
-            matches.append(Complaint.number == int(word))
-        query = query.where(or_(*matches))
-    if state == "open":
-        query = query.where(Complaint.state.in_(OPEN_STATES))
-    elif state is not None:
-        query = query.where(Complaint.state == state)
-    for column, value in (
-        (Complaint.type_id, type_id),
-        (Complaint.area_id, area_id),
-        (Complaint.zone_id, zone_id),
-    ):
-        if value is not None:
-            query = query.where(column == value)
-    query = query.order_by(*NEWEST_FIRST)
+    filters = ComplaintFilters(
+        q=q, state=state, type_id=type_id, area_id=area_id, zone_id=zone_id, origin=origin
+    )
+    query = select(Complaint).where(*complaint_conditions(filters)).order_by(*NEWEST_FIRST)
     if status is None:
         page = page_of(ctx, query, paging)
         return {"items": present_many(ctx, page["items"], today), "total": page["total"]}
@@ -241,7 +247,10 @@ def move_complaint(
     if to_state in NOTE_REQUIRED and not payload.note:
         raise validation_error(f"Moving a complaint to {to_state} needs a note saying why.")
     tells = to_state in NOTICE_KINDS
-    if payload.message_to_resident and (not tells or complaint.person is None):
+    # Whoever sent it from the web reads every move with their code; somebody of the registry
+    # is only written to when it ends.
+    from_web = complaint.origin == WEB
+    if payload.message_to_resident and not from_web and (not tells or complaint.person is None):
         raise validation_error("There is nobody to send that message to.")
     update_entity(ctx, complaint, {"state": to_state})
     event = add_event(
@@ -252,6 +261,7 @@ def move_complaint(
         from_state=from_state,
         to_state=to_state,
         note=payload.note,
+        message=payload.message_to_resident if from_web else "",
     )
     if tells and complaint.person is not None:
         # The note is the employees': only the message written for the resident goes along.
@@ -261,6 +271,16 @@ def move_complaint(
             NOTICE_KINDS[to_state],
             f"complaint:{complaint.id}:{to_state}:{event.id}",
             notice_subject(complaint),
+            payload.message_to_resident,
+            code=complaint.number,
+            type=complaint.type.name,
+        )
+    elif tells and complaint.contact_email:
+        resident_notices.write_to(
+            ctx,
+            complaint.contact_email,
+            complaint.contact_name,
+            NOTICE_KINDS[to_state],
             payload.message_to_resident,
             code=complaint.number,
             type=complaint.type.name,
@@ -300,6 +320,25 @@ def comment_complaint(
     complaint = lock_complaint(ctx, complaint_id)
     add_event(ctx, complaint, COMMENT, now, note=payload.note)
     return _detail(ctx, complaint, local_date(now))
+
+
+def _photo(ctx: RequestContext, complaint_id: uuid.UUID, photo_id: uuid.UUID) -> ComplaintPhoto:
+    photo = get_or_404(ctx, ComplaintPhoto, photo_id)
+    if photo.complaint_id != complaint_id:
+        raise not_found()
+    return photo
+
+
+@router.get("/complaints/{complaint_id}/photos/{photo_id}", response_class=Response)
+def get_photo(complaint_id: uuid.UUID, photo_id: uuid.UUID, ctx: Viewer) -> Response:
+    """For the employees only: whoever sent it did not publish it."""
+    return Response(_photo(ctx, complaint_id, photo_id).body, media_type=photos.MEDIA_TYPE)
+
+
+@router.delete("/complaints/{complaint_id}/photos/{photo_id}", status_code=204)
+def delete_photo(complaint_id: uuid.UUID, photo_id: uuid.UUID, ctx: Editor) -> None:
+    """One that shows somebody, or that has nothing to do with the complaint."""
+    delete_entity(ctx, _photo(ctx, complaint_id, photo_id))
 
 
 def _open_readings(ctx: RequestContext, today, area_id: uuid.UUID | None = None):

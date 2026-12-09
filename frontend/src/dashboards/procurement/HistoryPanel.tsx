@@ -7,7 +7,7 @@ import { HelpTh } from '../../platform/HelpTh'
 import { Pager } from '../../platform/Pager'
 import { usePaging } from '../../platform/paging'
 import { useHistory } from './api'
-import { PartyName } from './PartyName'
+import { PartyName } from '../../platform/parties/PartyName'
 import type { EventChange, Tender, TenderEvent } from './types'
 
 const AMOUNTS = ['value', 'amount']

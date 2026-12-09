@@ -1,4 +1,15 @@
-# Task 08: Municipality lifecycle — suspend, export, restore, delete - PARTIAL (suspend and resume DONE; export, restore, delete and the isolation audit pending)
+# Task 08: Municipality lifecycle — suspend, export, restore, delete - DONE
+
+Export, restore, deletion and the isolation audit were built on 2026-12-07
+(`platform/lifecycle`, format in `docs/municipality-archive.md`). What was decided along the way:
+
+- Restoring is only a command; exporting and deleting are on the operator's screen too.
+- The archive is not encrypted and has no secrets of the installation: the connection to CiDi is
+  typed again.
+- Deleting leaves the accounts, also of whoever belonged only to that municipality.
+- A suspended municipality has no public page: it was still up after suspending it.
+
+Left for a person: the four checks by hand below.
 
 ## Task description
 

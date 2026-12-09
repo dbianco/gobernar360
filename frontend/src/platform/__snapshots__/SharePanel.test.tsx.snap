@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`does not say that it copied what it could not > screen at the end 1`] = `
+"[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/reclamos
+Copiar la dirección
+Descargar el QR"
+`;
+
+exports[`does not say that it copied what it could not > screen at the start 1`] = `
+"[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/reclamos
+Copiar la dirección
+Descargar el QR"
+`;
+
+exports[`downloads the code as a picture to print > screen at the end 1`] = `
+"[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/reclamos
+Copiar la dirección
+Descargar el QR"
+`;
+
+exports[`downloads the code as a picture to print > screen at the start 1`] = `
+"[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/reclamos
+Copiar la dirección
+Descargar el QR"
+`;
+
+exports[`shows a public address as a link and as a code, and copies it > screen at the end 1`] = `
+"[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/reclamos
+Copiada
+Descargar el QR"
+`;
+
+exports[`shows a public address as a link and as a code, and copies it > screen at the start 1`] = `
+"[Código QR de la dirección]
+Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.
+http://localhost:3000/p/noetinger/reclamos
+Copiar la dirección
+Descargar el QR"
+`;

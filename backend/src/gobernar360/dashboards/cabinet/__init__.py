@@ -8,6 +8,7 @@ from fastapi import APIRouter
 
 from gobernar360.dashboards.cabinet import (
     commitments_router,
+    digest,
     export,
     meetings_router,
     present,
@@ -28,5 +29,6 @@ module = DashboardModule(
     router=router,
     get_summary=summary.get_summary,
     indicators=summary.INDICATORS,
+    get_digest=digest.get_digest,
     get_commitment_origins=present.origins,
 )

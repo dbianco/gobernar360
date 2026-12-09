@@ -1,7 +1,12 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`does not offer single sign-on when it is off > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 Email
 Contraseña
 [Toggle password visibility]
@@ -12,7 +17,12 @@ Ingresar
 exports[`does not offer single sign-on when it is off > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`explains any other single sign-on failure in general terms > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 No se pudo completar el inicio de sesión único. Intentá de nuevo.
 Email
 Contraseña
@@ -23,8 +33,64 @@ Ingresar
 
 exports[`explains any other single sign-on failure in general terms > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`explains why CiDi did not sign the person in: level > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
+Quien administra un municipio necesita una cuenta de CiDi de nivel 2, con la identidad verificada. Ingresá con tu contraseña.
+Email
+Contraseña
+[Toggle password visibility]
+Ingresar
+¿Olvidaste tu contraseña?"
+`;
+
+exports[`explains why CiDi did not sign the person in: level > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`explains why CiDi did not sign the person in: no_account > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
+Ninguna cuenta activa tiene vinculado ese CiDi. Ingresá con tu contraseña y vinculalo desde Mi cuenta.
+Email
+Contraseña
+[Toggle password visibility]
+Ingresar
+¿Olvidaste tu contraseña?"
+`;
+
+exports[`explains why CiDi did not sign the person in: no_account > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`explains why CiDi did not sign the person in: whatever > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
+No se pudo ingresar con CiDi. Probá de nuevo.
+Email
+Contraseña
+[Toggle password visibility]
+Ingresar
+¿Olvidaste tu contraseña?"
+`;
+
+exports[`explains why CiDi did not sign the person in: whatever > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`explains why single sign-on did not sign the person in: failed > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 No se pudo completar el inicio de sesión único. Intentá de nuevo.
 Email
 Contraseña
@@ -36,7 +102,12 @@ Ingresar
 exports[`explains why single sign-on did not sign the person in: failed > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`explains why single sign-on did not sign the person in: no_account > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 No hay una cuenta de gobernar360 con el email de ese inicio de sesión. Pedile acceso a quien administra tu municipio.
 Email
 Contraseña
@@ -48,7 +119,12 @@ Ingresar
 exports[`explains why single sign-on did not sign the person in: no_account > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`explains why single sign-on did not sign the person in: unverified_email > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 El proveedor de identidad no confirmó que el email sea tuyo, así que no se puede usar para ingresar.
 Email
 Contraseña
@@ -60,7 +136,12 @@ Ingresar
 exports[`explains why single sign-on did not sign the person in: unverified_email > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`leads to password recovery, keeping the email typed so far > screen at the end 1`] = `
-"Recuperar contraseña
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Recuperar contraseña
 Escribí el email de tu cuenta y te enviamos un enlace para elegir una contraseña nueva.
 Email
 Enviar enlace
@@ -69,8 +150,31 @@ Volver a ingresar"
 
 exports[`leads to password recovery, keeping the email typed so far > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`offers CiDi only when somebody can sign in with it > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
+Email
+Contraseña
+[Toggle password visibility]
+Ingresar
+¿Olvidaste tu contraseña?
+o
+Ingresar con CiDi"
+`;
+
+exports[`offers CiDi only when somebody can sign in with it > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`offers single sign-on only when the server has it configured > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 Email
 Contraseña
 [Toggle password visibility]
@@ -83,17 +187,22 @@ Ingresar con inicio de sesión único"
 exports[`offers single sign-on only when the server has it configured > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`redirects to the overview after a successful login > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Ayuda
 Resumen general
+Noviembre 2026
 No tenés tableros habilitados
 Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
@@ -101,7 +210,12 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 exports[`redirects to the overview after a successful login > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`sends signed-out visitors to the login page > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 Email
 Contraseña
 [Toggle password visibility]
@@ -112,7 +226,12 @@ Ingresar
 exports[`sends signed-out visitors to the login page > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows an error message when credentials are rejected > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 El email o la contraseña no son correctos.
 Email
 Contraseña
@@ -124,7 +243,12 @@ Ingresar
 exports[`shows an error message when credentials are rejected > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`treats a profile check the server could not answer as signed out > screen at the end 1`] = `
-"Ingresar a la plataforma
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Ingresar a la plataforma
 Email
 Contraseña
 [Toggle password visibility]

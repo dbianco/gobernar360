@@ -14,6 +14,11 @@ const label = (key: string) => t(`settings.geography.${key}`)
 const LAYER = 'Localidades:Cordoba_Noetinger_2023'
 const SETTINGS: MunicipalitySettings = {
   notification_emails: [],
+  digest_emails: [],
+  cidi_enabled: true,
+  cidi_staff_enabled: false,
+  cidi_residents_enabled: false,
+  cidi_sign_in_available: true,
   sso_enabled: false,
   sso_available: false,
   ...MAP_SETTINGS,

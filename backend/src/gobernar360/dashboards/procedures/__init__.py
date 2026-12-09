@@ -6,6 +6,7 @@ from fastapi import APIRouter
 from gobernar360.dashboards.procedures import (
     catalog_router,
     export,
+    imports,
     procedures_router,
     report,
     summary,
@@ -25,5 +26,6 @@ module = DashboardModule(
     router=router,
     get_summary=summary.get_summary,
     indicators=summary.INDICATORS,
+    importable=(imports.PROCEDURES,),
     report_tables=report.report_tables,
 )

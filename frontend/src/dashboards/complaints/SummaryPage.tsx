@@ -20,6 +20,7 @@ import { useAuth } from '../../platform/authContext'
 import { CountBarChart } from '../../platform/CountBarChart'
 import { errorMessage } from '../../platform/errorMessage'
 import { formatDate, formatNumber, formatRatio, todayIso } from '../../platform/format'
+import { ZoneBreakdown } from '../../platform/geo/ZoneBreakdown'
 import { HelpTh } from '../../platform/HelpTh'
 import { StatCard } from '../../platform/StatCard'
 import { StatusStrip } from '../../platform/status/StatusStrip'
@@ -28,6 +29,7 @@ import { hasLevel } from '../../platform/access'
 import { currentYear } from '../../platform/years'
 import { BASE, BASE_PATH, KEY, useSummary } from './api'
 import { FlowChart } from './FlowChart'
+import { COMPLAINTS } from './located'
 import type { GroupResolution, Summary } from './types'
 
 const PERIODS = ['last12', 'thisYear', 'lastYear'] as const
@@ -128,7 +130,7 @@ function RepeatedTable({ data }: { data: Summary }) {
                 <Table.Tr key={row.numbers.join()}>
                   <Table.Td>{row.type}</Table.Td>
                   <Table.Td>{row.address}</Table.Td>
-                  <Table.Td>{row.zone}</Table.Td>
+                  <Table.Td>{row.zone || t('app.none')}</Table.Td>
                   <Table.Td ta="right">{row.count}</Table.Td>
                   <Table.Td>{formatDate(row.first_received)}</Table.Td>
                   <Table.Td>{formatDate(row.last_received)}</Table.Td>
@@ -292,6 +294,7 @@ export function SummaryPage() {
               rows={data.top_types}
             />
           </SimpleGrid>
+          <ZoneBreakdown kind={COMPLAINTS} filters={{}} />
         </>
       )}
     </Stack>

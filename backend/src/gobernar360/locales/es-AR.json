@@ -9,7 +9,10 @@
     "cabinet": "Gabinete",
     "maps": "Mapas",
     "budget": "Presupuesto",
-    "procurement": "Compras"
+    "procurement": "Compras",
+    "surveys": "Encuestas",
+    "traffic": "Tránsito",
+    "jobs": "Empleo"
   },
   "months": {
     "1": "enero",
@@ -37,7 +40,8 @@
       "month": "Un estado mensual de un tablero al que no tenés acceso",
       "record": "Un registro de un tablero al que no tenés acceso",
       "projects": {
-        "project": "Un proyecto al que no tenés acceso"
+        "project": "Un proyecto al que no tenés acceso",
+        "objective": "Un objetivo del plan al que no tenés acceso"
       },
       "budget": {
         "line": "Una partida del presupuesto al que no tenés acceso"
@@ -49,7 +53,8 @@
     "deleted": {
       "record": "Un registro que ya no existe",
       "projects": {
-        "project": "Un proyecto que ya no existe"
+        "project": "Un proyecto que ya no existe",
+        "objective": "Un objetivo del plan que ya no existe"
       },
       "budget": {
         "line": "Una partida que ya no existe"
@@ -163,12 +168,32 @@
       "tender_closing": {
         "subject": "Llamados por cerrar en {{municipality}}",
         "html": "<p>Hola:</p><p>Estos llamados a ofertas de {{municipality}} están por cerrar:</p>{{items}}<p>Quien administra {{municipality}} en gobernar360 elige quiénes reciben estos avisos. Si tenés cuenta, podés dejar de recibirlos desde <a href=\"{{account_link}}\">Mi cuenta</a>.</p><p>—<br>gobernar360<br>Este mensaje se envió automáticamente; no hace falta responderlo.</p>"
+      },
+      "status_light_red": {
+        "subject": "Un tablero de {{municipality}} pasó a crítico",
+        "html": "<p>Hola:</p><p>Quien administra estos tableros de {{municipality}} marcó el mes como crítico:</p>{{items}}<p>Quien administra {{municipality}} en gobernar360 elige quiénes reciben estos avisos. Si tenés cuenta, podés dejar de recibirlos desde <a href=\"{{account_link}}\">Mi cuenta</a>.</p><p>—<br>gobernar360<br>Este mensaje se envió automáticamente; no hace falta responderlo.</p>"
+      },
+      "indicator_off_target": {
+        "subject": "Indicadores que se alejan de su meta en {{municipality}}",
+        "html": "<p>Hola:</p><p>Estos indicadores de {{municipality}} están fuera de su meta y empeoraron al menos dos meses seguidos, hasta el cierre de {{month}}:</p>{{items}}<p>Se avisa una sola vez, mientras sigan empeorando.</p><p>Quien administra {{municipality}} en gobernar360 elige quiénes reciben estos avisos. Si tenés cuenta, podés dejar de recibirlos desde <a href=\"{{account_link}}\">Mi cuenta</a>.</p><p>—<br>gobernar360<br>Este mensaje se envió automáticamente; no hace falta responderlo.</p>"
+      },
+      "commitment_overdue": {
+        "subject": "Compromisos vencidos en {{municipality}}",
+        "html": "<p>Hola:</p><p>Estos compromisos de {{municipality}} pasaron su fecha sin cumplirse:</p>{{items}}<p>Si ya está hecho, marcalo como cumplido; si hace falta más tiempo, cambiá la fecha.</p><p>Recibís este aviso porque un compromiso está a tu cargo o porque {{municipality}} te eligió para recibir sus avisos. Si tenés cuenta, podés dejar de recibirlos desde <a href=\"{{account_link}}\">Mi cuenta</a>.</p><p>—<br>gobernar360<br>Este mensaje se envió automáticamente; no hace falta responderlo.</p>"
+      },
+      "weekly_digest": {
+        "subject": "La semana en {{municipality}}: del {{from}} al {{to}}",
+        "html": "<p>Hola:</p><p>Esto es lo que pasó en {{municipality}} del {{from}} al {{to}}.</p>{{items}}<p><a href=\"{{link}}\">Abrir el resumen general</a></p><p>Quien administra {{municipality}} en gobernar360 elige quiénes reciben estos avisos. Si tenés cuenta, podés dejar de recibirlos desde <a href=\"{{account_link}}\">Mi cuenta</a>.</p><p>—<br>gobernar360<br>Este mensaje se envió automáticamente; no hace falta responderlo.</p>"
       }
     },
     "items": {
       "status_light_missing": "<a href=\"{{link}}\">{{dashboard}}</a>",
       "milestone_overdue": "<a href=\"{{link}}\">{{project}}</a>: «{{milestone}}», vencía el {{due_date}}.",
-      "tender_closing": "<a href=\"{{link}}\">{{tender}}</a>: recibe ofertas hasta el {{closes}}."
+      "tender_closing": "<a href=\"{{link}}\">{{tender}}</a>: recibe ofertas hasta el {{closes}}.",
+      "status_light_red": "<a href=\"{{link}}\">{{dashboard}}</a>, {{light_month}}.",
+      "indicator_off_target": "<a href=\"{{link}}\">{{dashboard}}</a>: {{indicator}}, {{value}} (la meta es {{target}}). Empeora desde {{since}}.",
+      "commitment_overdue": "<a href=\"{{link}}\">{{commitment}}</a>, a cargo de {{owner}}. Vencía el {{due_date}}.",
+      "weekly_digest": "{{line}}"
     },
     "test": {
       "subjectPrefix": "[Prueba] ",
@@ -221,7 +246,28 @@
       "repeated_entry": "Hay más de una entrada llamada «{{value}}»: usá el código.",
       "entry_of_other_kind": "{{classification}} no se usa para {{kind}}.",
       "phase_of_other_kind": "No corresponde a {{kind}}.",
-      "later_months_loaded": "Ya está cargado {{month}}: con importes acumulados, corregí desde este mes hasta ese en el mismo archivo."
+      "later_months_loaded": "Ya está cargado {{month}}: con importes acumulados, corregí desde este mes hasta ese en el mismo archivo.",
+      "more_than_four_decimals": "«{{value}}» tiene más de cuatro decimales.",
+      "not_a_number": "«{{value}}» no es un número.",
+      "not_a_whole_number": "«{{value}}» no es un número entero.",
+      "not_a_date": "«{{value}}» no es una fecha: escribila como 31/10/2026.",
+      "not_yes_or_no": "«{{value}}» no es sí ni no.",
+      "not_a_choice": "«{{value}}» no es una de las opciones: {{choices}}.",
+      "repeated_name": "Hay más de una entrada llamada «{{value}}» en {{catalogue}}.",
+      "unknown_name": "«{{value}}» no está en {{catalogue}}. Solo quien administra el tablero puede agregarlo.",
+      "repeated_in_file": "Ya está en la fila {{line}} del archivo.",
+      "conflict": "No coincide con lo que ya está cargado: elegí cuál vale.",
+      "cuil_of_other_document": "El CUIL «{{value}}» no es de ese documento.",
+      "cuil_taken": "El CUIL «{{value}}» ya es de otra persona.",
+      "not_a_place": "La latitud y la longitud tienen que ir las dos y ser de un lugar.",
+      "year_outside_term": "{{value}} no está dentro de {{term}}.",
+      "ends_before_starting": "Termina antes de empezar.",
+      "no_term": "Todavía no hay una gestión: creala en los parámetros del tablero.",
+      "project_rejected": "El proyecto no se puede cargar: mirá la fila {{line}}.",
+      "procedure_rejected": "El trámite no se puede cargar: mirá la fila {{line}}.",
+      "month_needed": "Falta el mes.",
+      "measured_once_a_year": "«{{value}}» se mide una vez por año: va en la columna del valor, sin mes.",
+      "cidi_in_person": "Un trámite presencial no tiene nivel de CiDi."
     },
     "budget": {
       "lines": {
@@ -293,6 +339,142 @@
         "resource_kind": "recurso",
         "entry": "Ejemplo de {{name}}"
       }
+    },
+    "notes": {
+      "new_names": "{{catalogue}}: se agregan {{count}} ({{names}}).",
+      "many_new_names": "{{catalogue}}: se agregan {{count}} ({{names}} y {{more}} más)."
+    },
+    "people": {
+      "name": "Personas",
+      "social": "Las personas que el municipio asiste: una fila por persona. Quien ya esté en otro tablero no se carga dos veces.",
+      "economic": "Las personas de la economía local, con su situación laboral y su ocupación: una fila por persona. Quien ya esté en otro tablero no se carga dos veces.",
+      "fields": {
+        "last_name": "Apellido",
+        "first_name": "Nombre",
+        "dni": "DNI",
+        "cuil": "CUIL",
+        "birth_date": "Fecha de nacimiento",
+        "phone": "Teléfono",
+        "email": "Email",
+        "address": "Domicilio",
+        "neighborhood": "Barrio",
+        "employment_status": "Situación laboral",
+        "occupation": "Ocupación"
+      },
+      "options": {
+        "conflicts": "Si el archivo dice otra cosa de alguien ya cargado",
+        "conflicts_hint": "Los datos que faltan se completan siempre. En cada fila se puede elegir otra cosa.",
+        "ask": "Dejar la fila sin cargar hasta que yo elija",
+        "keep": "Vale lo que ya está cargado",
+        "replace": "Vale lo que dice el archivo"
+      },
+      "notes": {
+        "reused": "Personas que ya estaban en el registro del municipio y se usan: {{count}}.",
+        "without_document": "Filas sin DNI ni CUIL: {{count}}. Si alguna de esas personas ya está cargada con su documento, va a quedar dos veces."
+      }
+    },
+    "projects": {
+      "name": "Proyectos e hitos",
+      "description": "Una fila por hito. La primera de cada proyecto dice cómo es el proyecto; las demás repiten su nombre y agregan un hito.",
+      "fields": {
+        "name": "Proyecto",
+        "axis": "Eje",
+        "objective": "Objetivo",
+        "department": "Dependencia",
+        "owner": "Responsable",
+        "program": "Programa",
+        "priority": "Prioridad",
+        "year": "Año",
+        "start_date": "Inicio",
+        "end_date": "Fin",
+        "planned_budget": "Presupuesto planificado",
+        "executed_budget": "Presupuesto ejecutado",
+        "status": "Estado",
+        "manual_progress": "Avance",
+        "description": "Descripción",
+        "latitude": "Latitud",
+        "longitude": "Longitud",
+        "milestone": "Hito",
+        "milestone_due": "Fecha del hito",
+        "milestone_done": "Hito cumplido el"
+      },
+      "options": {
+        "term": "Gestión",
+        "none": "Ninguna todavía",
+        "priority": "Prioridad",
+        "priority_hint": "Para los proyectos nuevos que no la digan en una columna."
+      },
+      "lists": {
+        "axes": "Ejes",
+        "objectives": "Objetivos",
+        "departments": "Dependencias",
+        "owners": "Responsables",
+        "programs": "Programas",
+        "projects": "los proyectos"
+      },
+      "totals": {
+        "planned": "Presupuesto planificado de los proyectos nuevos"
+      }
+    },
+    "environment": {
+      "name": "Valores de un año",
+      "description": "Lo medido de cada variable: una fila por variable con una columna por mes, o una fila por mes.",
+      "fields": {
+        "variable": "Variable",
+        "month": "Mes",
+        "value": "Valor"
+      },
+      "options": {
+        "year": "Año"
+      },
+      "variables": "las variables",
+      "example": "Energía consumida",
+      "notes": {
+        "values": "Valores de {{year}}: se agregan {{created}} y se corrigen {{updated}}."
+      }
+    },
+    "procedures": {
+      "name": "Trámites y requisitos",
+      "description": "Una fila por requisito. La primera de cada trámite dice cómo es el trámite; las demás repiten su nombre y agregan un requisito.",
+      "fields": {
+        "name": "Trámite",
+        "area": "Área responsable",
+        "description": "Descripción",
+        "audience": "Para quién es",
+        "channel": "Cómo se hace",
+        "url": "Página web",
+        "cidi_level": "Nivel de CiDi",
+        "cost": "Costo",
+        "duration_days": "Días que demora",
+        "annual_volume": "Cantidad por año",
+        "is_active": "Vigente",
+        "requirement": "Requisito",
+        "mandatory": "Obligatorio",
+        "format": "Formato",
+        "note": "Aclaración"
+      },
+      "lists": {
+        "areas": "Áreas",
+        "requirements": "Requisitos",
+        "procedures": "los trámites"
+      }
+    },
+    "traffic": {
+      "name": "Multas de un año",
+      "description": "Cuántas multas se hicieron de cada tipo de infracción: una fila por tipo con una columna por mes, o una fila por mes. Solo cantidades: ninguna columna con nombres, documentos ni patentes.",
+      "fields": {
+        "infraction": "Tipo de infracción",
+        "month": "Mes",
+        "count": "Multas"
+      },
+      "options": {
+        "year": "Año"
+      },
+      "infractions": "los tipos de infracción",
+      "example": "Exceso de velocidad",
+      "notes": {
+        "fines": "Multas de {{year}}: se agregan {{created}} cantidades y se corrigen {{updated}}."
+      }
     }
   },
   "procurement": {
@@ -333,6 +515,78 @@
         "closes_on": "fecha de cierre",
         "closes_at": "hora de cierre"
       }
+    }
+  },
+  "notices": {
+    "anonymous": "vecino o vecina"
+  },
+  "projects": {
+    "public": {
+      "title": "Plan de gobierno",
+      "hint": "Los ejes y objetivos de la gestión, con lo que se comprometió en cada uno y cuánto se avanzó. El avance se calcula con los proyectos y los indicadores; nadie lo escribe.",
+      "plan": "Plan de gobierno: {{term}}",
+      "projects": "Los proyectos de cada objetivo, con su nombre y su estado"
+    }
+  },
+  "digest": {
+    "lights": "Semáforos",
+    "light": "{{dashboard}}, {{month}}: {{state}}.",
+    "targets": "Indicadores fuera de meta",
+    "offTarget": "{{dashboard}}: {{indicator}}, {{value}} (la meta es {{target}}).",
+    "more": "Y {{count}} más.",
+    "projects": {
+      "completed": "Hitos cumplidos: {{count}}. {{names}}.",
+      "overdue": "Hitos que vencieron sin cumplirse: {{count}}. {{names}}.",
+      "andMore": "; y {{count}} más",
+      "plan": "Avance del plan de gobierno: {{progress}} %."
+    },
+    "complaints": {
+      "week": "Reclamos recibidos: {{received}} ({{web}} por la página web). Resueltos: {{resolved}}.",
+      "overdue": "Reclamos abiertos con el plazo vencido: {{count}}."
+    },
+    "surveys": {
+      "answers": "Respuestas a encuestas: {{count}}."
+    },
+    "cabinet": {
+      "done": "Compromisos cumplidos: {{count}}.",
+      "overdue": "Compromisos vencidos: {{count}}.",
+      "next": "Compromisos que vencen esta semana: {{count}}."
+    },
+    "traffic": {
+      "incidents": "Siniestros viales: {{incidents}}. Personas heridas: {{injured}}. Fallecidas: {{killed}}."
+    },
+    "jobs": {
+      "week": "Ofertas de empleo nuevas: {{offers}}. Postulaciones: {{applications}}. Personas contratadas: {{hired}}."
+    }
+  },
+  "traffic": {
+    "kinds": {
+      "collision": "Choque",
+      "run_over": "Atropello",
+      "fall": "Caída",
+      "other": "Otro"
+    }
+  },
+  "jobs": {
+    "public": {
+      "title": "Ofertas de empleo",
+      "hint": "Se muestran mientras están abiertas, con el puesto, lo que se pide, hasta cuándo hay tiempo y quién lo ofrece si es una empresa u organización. Nunca se publica nada de las personas que se postulan, ni cuántas son."
+    },
+    "report": {
+      "offers": "Ofertas nuevas",
+      "applications": "Postulaciones",
+      "hired": "Personas contratadas"
+    }
+  },
+  "cidi": {
+    "fake": {
+      "title": "CiDi simulado",
+      "note": "Esto no es CiDi. Es una página de prueba de gobernar360: elegí quién querés ser.",
+      "cuil": "Otro CUIL",
+      "level": "Nivel",
+      "enter": "Ingresar con ese CUIL",
+      "cancel": "Volver sin ingresar",
+      "name": "Nombre y apellido"
     }
   }
 }

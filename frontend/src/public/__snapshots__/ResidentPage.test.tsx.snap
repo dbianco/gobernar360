@@ -1,0 +1,148 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`is not found where residents cannot sign in > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Esta página no existe
+Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta."
+`;
+
+exports[`is not found where residents cannot sign in > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`leads to the complaint form while it is open:  > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Ingresar con CiDi
+Ingresaste con CiDi
+CiDi confirmó tu correo, pero no tu identidad (nivel 1).
+Algunos servicios piden nivel 2. Se obtiene en la aplicación de CiDi, con la clave fiscal o en un Centro de Constatación de Identidad.
+No guardamos tu CUIL. Tu nombre, solo mientras dure la sesión, que se cierra sola a las dos horas; si enviás un reclamo a tu nombre, queda en ese reclamo.
+Hacer un reclamo
+Cerrar sesión
+Publicado con gobernar360."
+`;
+
+exports[`leads to the complaint form while it is open:  > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`leads to the complaint form while it is open: Ana Peralta > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Ingresar con CiDi
+Ingresaste con CiDi como Ana Peralta
+Tu identidad está verificada (nivel 2).
+No guardamos tu CUIL. Tu nombre, solo mientras dure la sesión, que se cierra sola a las dos horas; si enviás un reclamo a tu nombre, queda en ese reclamo.
+Hacer un reclamo a mi nombre
+Cerrar sesión
+Publicado con gobernar360."
+`;
+
+exports[`leads to the complaint form while it is open: Ana Peralta > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`offers to sign in with CiDi and says what is kept > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Ingresar con CiDi
+Con tu cuenta de Ciudadano Digital, la de los trámites de la Provincia.
+Ingresar con CiDi
+No guardamos tu CUIL. Tu nombre, solo mientras dure la sesión, que se cierra sola a las dos horas; si enviás un reclamo a tu nombre, queda en ese reclamo.
+Publicado con gobernar360."
+`;
+
+exports[`offers to sign in with CiDi and says what is kept > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`reports a session that cannot be read > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Ingresar con CiDi
+Ocurrió un error. Intentá de nuevo.
+Publicado con gobernar360."
+`;
+
+exports[`reports a session that cannot be read > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says that they came back with cancelled > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Ingresar con CiDi
+Volviste sin ingresar a CiDi.
+Con tu cuenta de Ciudadano Digital, la de los trámites de la Provincia.
+Ingresar con CiDi
+No guardamos tu CUIL. Tu nombre, solo mientras dure la sesión, que se cierra sola a las dos horas; si enviás un reclamo a tu nombre, queda en ese reclamo.
+Publicado con gobernar360."
+`;
+
+exports[`says that they came back with cancelled > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says that they came back with whatever > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Ingresar con CiDi
+No se pudo ingresar con CiDi. Probá de nuevo.
+Con tu cuenta de Ciudadano Digital, la de los trámites de la Provincia.
+Ingresar con CiDi
+No guardamos tu CUIL. Tu nombre, solo mientras dure la sesión, que se cierra sola a las dos horas; si enviás un reclamo a tu nombre, queda en ese reclamo.
+Publicado con gobernar360."
+`;
+
+exports[`says that they came back with whatever > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`tells whoever has level 1 what they lack and how to get it > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Ingresar con CiDi
+Ingresaste con CiDi
+CiDi confirmó tu correo, pero no tu identidad (nivel 1).
+Algunos servicios piden nivel 2. Se obtiene en la aplicación de CiDi, con la clave fiscal o en un Centro de Constatación de Identidad.
+No guardamos tu CUIL. Tu nombre, solo mientras dure la sesión, que se cierra sola a las dos horas; si enviás un reclamo a tu nombre, queda en ese reclamo.
+Cerrar sesión
+Publicado con gobernar360."
+`;
+
+exports[`tells whoever has level 1 what they lack and how to get it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`tells whoever signed in how sure CiDi is of who they are, and lets them out > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Ingresar con CiDi
+Con tu cuenta de Ciudadano Digital, la de los trámites de la Provincia.
+Ingresar con CiDi
+No guardamos tu CUIL. Tu nombre, solo mientras dure la sesión, que se cierra sola a las dos horas; si enviás un reclamo a tu nombre, queda en ese reclamo.
+Publicado con gobernar360."
+`;
+
+exports[`tells whoever signed in how sure CiDi is of who they are, and lets them out > screen at the start 1`] = `"[Cargando…]"`;

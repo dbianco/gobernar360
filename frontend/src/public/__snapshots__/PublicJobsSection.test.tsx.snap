@@ -1,0 +1,61 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`leaves out what closed since the copy was made, and itself when nothing is left > screen at the end 1`] = `
+"[Ofertas de empleo]
+Ofertas de empleo
+[Ayudante de panadería]
+Ayudante de panadería
+Panadería La Espiga
+2 puestos · Hasta el 20/12/2999
+Se pide:
+Madrugar.
+De martes a domingo."
+`;
+
+exports[`leaves out what closed since the copy was made, and itself when nothing is left > screen at the start 1`] = `
+"[Ofertas de empleo]
+Ofertas de empleo
+[Ayudante de panadería]
+Ayudante de panadería
+Panadería La Espiga
+2 puestos · Hasta el 20/12/2999
+Se pide:
+Madrugar.
+De martes a domingo."
+`;
+
+exports[`says what is offered, until when and how to apply > screen at the end 1`] = `
+"[Ofertas de empleo]
+Ofertas de empleo
+Cómo postularse
+En la Municipalidad.
+[Ayudante de panadería]
+Ayudante de panadería
+Panadería La Espiga
+2 puestos · Hasta el 20/12/2999
+Se pide:
+Madrugar.
+De martes a domingo.
+[Costurera]
+Costurera
+Empleador particular
+1 puesto · Sin fecha límite"
+`;
+
+exports[`says what is offered, until when and how to apply > screen at the start 1`] = `
+"[Ofertas de empleo]
+Ofertas de empleo
+Cómo postularse
+En la Municipalidad.
+[Ayudante de panadería]
+Ayudante de panadería
+Panadería La Espiga
+2 puestos · Hasta el 20/12/2999
+Se pide:
+Madrugar.
+De martes a domingo.
+[Costurera]
+Costurera
+Empleador particular
+1 puesto · Sin fecha límite"
+`;

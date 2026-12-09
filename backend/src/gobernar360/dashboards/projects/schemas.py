@@ -74,15 +74,25 @@ class AxisOut(OrmModel):
     name: str
 
 
+Commitment = Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)]
+
+
 class ObjectiveIn(BaseModel):
     axis_id: uuid.UUID
     name: Name
+    description: Commitment = ""
+
+
+class ObjectivePatch(PatchModel):
+    name: Name | None = None
+    description: Commitment | None = None
 
 
 class ObjectiveOut(OrmModel):
     id: uuid.UUID
     axis_id: uuid.UUID
     name: str
+    description: str
 
 
 class NamePatch(BaseModel):
@@ -248,5 +258,92 @@ class IndicatorOut(BaseModel):
     baseline: float | None
     target: float | None
     current_value: float | None
+    # From where it started to its target, from 0 to 100 (`rules.advance`).
+    progress: int | None
     objective: NamedRef
     axis: NamedRef
+
+
+class ObjectiveRow(BaseModel):
+    """An objective of the plan. Its progress is worked out (`plan.py`): null with nothing to
+    measure it."""
+
+    id: uuid.UUID
+    name: str
+    description: str
+    progress: int | None
+    projects: int
+    finished: int
+    delayed: int
+    indicators: int
+
+
+class AxisPlanOut(BaseModel):
+    id: uuid.UUID
+    name: str
+    progress: int | None
+    objectives: list[ObjectiveRow]
+
+
+class PlanOut(BaseModel):
+    term: TermOut
+    progress: int | None
+    # Objectives that do not count because nothing measures them.
+    unmeasured: int
+    axes: list[AxisPlanOut]
+
+
+class PlanProjectOut(BaseModel):
+    id: uuid.UUID
+    name: str
+    effective_status: EffectiveStatus
+    progress: int
+    # It has no milestones, so its progress is what somebody typed.
+    by_hand: bool
+
+
+class PlanIndicatorOut(BaseModel):
+    id: uuid.UUID
+    name: str
+    unit: str
+    baseline: float | None
+    current_value: float | None
+    target: float | None
+    # Null without a figure, a target or a way between them.
+    progress: int | None
+
+
+class MeasureOut(BaseModel):
+    """An indicator another dashboard works out. Restricted: of one the member does not see."""
+
+    id: uuid.UUID
+    access: Literal["visible", "restricted"]
+    indicator_key: str | None = None
+    dashboard_key: str | None = None
+    unit: str | None = None
+    higher_is_better: bool | None = None
+    value: float | int | None = None
+    # This year's.
+    target: float | int | None = None
+    progress: int | None = None
+
+
+class ObjectiveDetail(BaseModel):
+    id: uuid.UUID
+    name: str
+    description: str
+    axis: NamedRef
+    term_id: uuid.UUID
+    progress: int | None
+    projects: list[PlanProjectOut]
+    indicators: list[PlanIndicatorOut]
+    measures: list[MeasureOut]
+
+
+class MeasureIn(BaseModel):
+    indicator_key: Annotated[str, StringConstraints(min_length=1, max_length=100)]
+
+
+class MeasurableOut(BaseModel):
+    indicator_key: str
+    dashboard_key: str

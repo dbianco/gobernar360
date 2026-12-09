@@ -120,6 +120,7 @@ def test_operator_renames_a_municipality_and_changes_its_kind(operator_client):
         "kind": "commune",
         "dashboards": ["demo"],
         "suspension": None,
+        "exported_at": None,
     }
 
 

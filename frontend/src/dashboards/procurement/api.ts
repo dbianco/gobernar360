@@ -2,7 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 
 import { api, type Query } from '../../api/client'
 import { useAction as usePlatformAction } from '../../platform/useAction'
-import type { Page, Party, Settings, Summary, Tender, TenderEvent, TenderRow } from './types'
+import type { Party } from '../../platform/parties/types'
+import type { Page, Settings, Summary, Tender, TenderEvent, TenderRow } from './types'
 
 export const BASE = '/dashboards/procurement'
 export const BASE_PATH = '/d/procurement'

@@ -15,7 +15,7 @@ import { StatusStrip } from '../../platform/status/StatusStrip'
 import { currentYear } from '../../platform/years'
 import { BASE, BASE_PATH, KEY, useSummary } from './api'
 import { closingText } from './format'
-import { PartyName } from './PartyName'
+import { PartyName } from '../../platform/parties/PartyName'
 import { STATUSES, type Summary } from './types'
 
 /** Awards together: how many, how much and what part of the whole. */

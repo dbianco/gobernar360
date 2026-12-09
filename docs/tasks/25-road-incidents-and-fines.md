@@ -1,6 +1,30 @@
-# Task 25: Road incidents and traffic fines register
+# Task 25: Road incidents and traffic fines register - DONE
 
-Priority: **medium**, by demand.
+Built on 2026-12-08 as the dashboard **Tránsito** (`dashboards/traffic`, key `traffic`, migration 0041).
+
+## What was built
+
+- **Incidents:** day, hour if known, kind, people hurt and killed (counts), kinds of vehicle, address, reserved
+  circumstances and a point on the map. The severity (with deaths, with injuries, only damage) is worked out.
+- **Who sees what:** the address, the zone, the point and the circumstances are for editors and above
+  (`access.sees_detail`). Viewers get the day, the hour, the kind and the counts. Searching by place is
+  refused to them, and their CSV has no such columns.
+- **Fines:** a count by kind of infraction and month, typed in a table or loaded from a spreadsheet
+  (`imports.py`, a column per month or a row per month). Other columns of the file are not read.
+- **Summary:** the year against the same days of the one before, by month, kind, vehicle and part of the day;
+  breakdown by zone with a note that "Reservado" is not zero.
+- **Indicators:** incidents, people hurt and people killed in the year, and the fines of the last month loaded.
+  The last one has no better direction.
+- **Also:** two tables in the monthly report, a line in the weekly digest, and two open datasets: incidents by year
+  and kind (by month nearly every count would be hidden), and fines by month and kind.
+
+The IPPL also ask how many vehicles were impounded and how many licences were issued. They are not here: the
+brief did not ask for them. They would be two more monthly counts.
+
+Still to do with a municipality: load a month from its own sheet and ask which fields it already keeps.
+
+The rest of this document is the brief as it was written.
+
 Read first: `docs/tasks/07-geographic-layer.md`, the "Geographic layer" and "Adding a dashboard" parts of
 `CLAUDE.md`, `docs/ippl/analysis.md` (road-safety and urban-mobility questions) and
 `docs/standards/README.md` §5.

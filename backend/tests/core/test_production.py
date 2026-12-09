@@ -72,7 +72,10 @@ def test_production_does_not_start_with_the_fake_cidi(production):
     with pytest.raises(RuntimeError) as raised:
         main.check_production(_settings(**production, cidi_mode="fake"))
 
-    assert str(raised.value) == ("GOBERNAR360_CIDI_MODE is fake: residents would be told nothing.")
+    assert str(raised.value) == (
+        "GOBERNAR360_CIDI_MODE is fake: residents would be told nothing, and anybody could "
+        "sign in as anybody."
+    )
     for mode in ("off", "live"):
         main.check_production(_settings(**production, cidi_mode=mode))
     main.check_production(_settings(cidi_mode="fake"))

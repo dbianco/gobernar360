@@ -1,4 +1,5 @@
-import type { Subject, SubjectRef } from '../../platform/subjects/types'
+import type { Party } from '../../platform/parties/types'
+import type { Subject } from '../../platform/subjects/types'
 
 // The codes of the Open Contracting Data Standard, as the API has them.
 export const STATUSES = [
@@ -19,21 +20,6 @@ export const OFFER_STATUSES = ['valid', 'disqualified', 'withdrawn'] as const
 export type OfferStatus = (typeof OFFER_STATUSES)[number]
 export type AwardStatus = 'pending' | 'active' | 'cancelled' | 'unsuccessful'
 export type ContractStatus = 'pending' | 'active' | 'cancelled' | 'terminated'
-
-/** A supplier or a tenderer, as the API shows it to whoever is signed in. */
-export interface Party {
-  /** `restricted`: a person they may not know. `deleted`: it no longer exists. */
-  access: 'visible' | 'restricted' | 'deleted'
-  dashboard_key: string
-  kind: string
-  ref: string | null
-  name: string | null
-  /** CUIT, digits only; empty when it is not known. */
-  tax_id: string | null
-  is_organisation: boolean | null
-  /** Where it opens, for whoever sees its dashboard. */
-  path: string | null
-}
 
 export interface Payment {
   id: string
@@ -187,10 +173,4 @@ export interface Summary {
 export interface Page<T> {
   items: T[]
   total: number
-}
-
-/** The reference of a party that can be chosen again, or null. */
-export function refOfParty(party: Party | null): SubjectRef | null {
-  if (party?.access !== 'visible' || !party.ref) return null
-  return { dashboard_key: party.dashboard_key, kind: party.kind, ref: party.ref }
 }

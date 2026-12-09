@@ -4,7 +4,6 @@ exports[`goes to another year and another currency, and downloads the year in OC
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -131,7 +130,6 @@ exports[`goes to another year and another currency, and downloads the year in OC
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -163,7 +161,6 @@ exports[`says how much was bought, how, what and from whom > screen at the end 1
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -287,7 +284,6 @@ exports[`says how much was bought, how, what and from whom > screen at the start
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -319,7 +315,6 @@ exports[`says when a year has nothing, without hiding the others > screen at the
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -380,7 +375,6 @@ exports[`says when a year has nothing, without hiding the others > screen at the
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -412,7 +406,6 @@ exports[`says why the summary cannot be shown > screen at the end 1`] = `
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -444,7 +437,6 @@ exports[`says why the summary cannot be shown > screen at the start 1`] = `
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -476,7 +468,6 @@ exports[`shows the calls that are open and leads to the purchases of each state 
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -600,7 +591,6 @@ exports[`shows the calls that are open and leads to the purchases of each state 
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -632,7 +622,6 @@ exports[`tells a editor what to do while there are no purchases > screen at the 
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -665,7 +654,6 @@ exports[`tells a editor what to do while there are no purchases > screen at the 
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -697,7 +685,6 @@ exports[`tells a viewer what to do while there are no purchases > screen at the 
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]
@@ -730,7 +717,6 @@ exports[`tells a viewer what to do while there are no purchases > screen at the 
 "[Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
-[Estado e indicadores de cada mes de 2026]
 [Enero: Sin estado]
 Ene
 [Febrero: Sin estado]

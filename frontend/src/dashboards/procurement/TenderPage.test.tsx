@@ -119,7 +119,7 @@ it('shows whoever only reads what is not reserved, and nothing to change', async
 
   const offers = await region(text('offers.title'))
   expect(offers.getByText(text('offers.reserved'))).toBeInTheDocument()
-  expect(screen.getByText(text('party.restricted'))).toBeInTheDocument()
+  expect(screen.getByText(t('parties.restricted'))).toBeInTheDocument()
   expect(screen.getByText(text('history.hintViewer'))).toBeInTheDocument()
   // Besides the explanations of the columns, there is nothing to press.
   const buttons = (await screen.findAllByRole('button')).map((button) => button.getAttribute('aria-label'))
@@ -830,7 +830,7 @@ it('tells who did what, when and why', async () => {
   )
   expect(offer).toHaveTextContent(`${BUILDER.name}Estado: Válida → Retirada`)
   expect(award).toHaveTextContent(
-    `Se cargó una adjudicación: Renglón 1${text('party.restricted')}Propuesta desde el 12/11/2026`,
+    `Se cargó una adjudicación: Renglón 1${t('parties.restricted')}Propuesta desde el 12/11/2026`,
   )
   expect(moved).toHaveTextContent('—Cambió de estadoEn curso desde el 01/11/2026')
 })

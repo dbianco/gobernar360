@@ -21,9 +21,9 @@ import { fitPage, usePaging } from '../../platform/paging'
 import { BASE_PATH, KEY, useAreas, useComplaints, useTypes, useZones } from './api'
 import { ComplaintForm } from './ComplaintForm'
 import { ComplaintsTable } from './ComplaintsTable'
-import { CLOCK_STATUSES, STATES } from './types'
+import { CLOCK_STATUSES, ORIGINS, STATES } from './types'
 
-const NO_FILTERS = { q: '', state: '', type_id: '', area_id: '', zone_id: '', status: '' }
+const NO_FILTERS = { q: '', state: '', type_id: '', area_id: '', zone_id: '', origin: '', status: '' }
 
 /** Every complaint, newest first, with filters; editors register new ones here. */
 export function ComplaintsPage() {
@@ -91,6 +91,18 @@ export function ComplaintsPage() {
             value={filters.zone_id}
             onChange={filter('zone_id')}
             data={options(zones.data, 'allZones')}
+          />
+          <NativeSelect
+            label={label('origin')}
+            value={filters.origin}
+            onChange={filter('origin')}
+            data={[
+              { value: '', label: label('allOrigins') },
+              ...ORIGINS.map((origin) => ({
+                value: origin,
+                label: t(`complaints.origins.${origin}`),
+              })),
+            ]}
           />
           <NativeSelect
             label={label('status')}

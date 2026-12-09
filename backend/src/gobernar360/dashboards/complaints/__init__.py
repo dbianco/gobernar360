@@ -5,7 +5,10 @@ from fastapi import APIRouter
 
 from gobernar360.dashboards.complaints import (
     complaints_router,
+    digest,
     export,
+    geography,
+    intake,
     parameters_router,
     summary,
 )
@@ -26,4 +29,8 @@ module = DashboardModule(
     get_summary=summary.get_summary,
     indicators=summary.INDICATORS,
     notice_kinds=tuple(NOTICE_KINDS.values()),
+    get_digest=digest.get_digest,
+    located=(geography.complaints,),
+    public_router=intake.router,
+    resident_router=intake.resident_router,
 )

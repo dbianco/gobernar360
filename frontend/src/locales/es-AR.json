@@ -20,6 +20,7 @@
       "searchHint": "Nombre"
     },
     "year": "Año",
+    "month": "Mes",
     "search": "Buscar",
     "view": "Ver",
     "pager": {
@@ -160,7 +161,28 @@
     "not_a_pdf": "El documento tiene que ser un PDF.",
     "document_too_large": "El documento es demasiado grande: hasta 25 MB.",
     "ordinance_needs_document": "Adjuntá la ordenanza o decí dónde está publicada.",
-    "nothing_published": "Todavía no hay nada publicado para entregar."
+    "nothing_published": "Todavía no hay nada publicado para entregar.",
+    "municipality_not_suspended": "Solo se puede eliminar un municipio suspendido.",
+    "municipality_not_exported": "Antes de eliminarlo, descargá una copia completa hecha después de suspenderlo.",
+    "name_mismatch": "El nombre escrito no es el del municipio.",
+    "import_running": "El archivo se está cargando o deshaciendo: esperá a que termine.",
+    "import_interrupted": "Se interrumpió antes de terminar. Podés intentarlo de nuevo.",
+    "too_many_complaints": "Se enviaron muchos reclamos en poco tiempo. Probá de nuevo más tarde o acercate al municipio.",
+    "submission_refused": "No pudimos recibir el reclamo: el formulario no parece completado por una persona. Recargá la página y probá de nuevo.",
+    "photo_invalid": "La foto tiene que ser una imagen JPEG, PNG o WebP.",
+    "photo_too_large": "La foto es demasiado grande: puede pesar hasta 12 MB.",
+    "photos_closed": "Ya no se pueden agregar fotos a este reclamo.",
+    "too_many_answers": "Se enviaron muchas respuestas desde esta conexión. Probá de nuevo mañana o desde otra.",
+    "already_answered": "Esta encuesta ya se contestó desde este dispositivo.",
+    "survey_not_draft": "La encuesta ya se abrió: las preguntas no se pueden cambiar. Para cambiarlas, hacé una copia.",
+    "survey_not_open": "La encuesta no está abierta.",
+    "survey_incomplete": "La encuesta no tiene preguntas.",
+    "offer_not_open": "La oferta ya se cubrió o se cerró. Para sumar a alguien, volvé a abrirla.",
+    "already_applied": "Esta persona ya se postuló a la oferta.",
+    "cidi_level_needed": "Para administrar el municipio con CiDi hace falta una cuenta de nivel 2, con la identidad verificada. También podés ingresar con tu contraseña.",
+    "resident_level_needed": "Para esto hace falta una cuenta de CiDi de nivel 2, con la identidad verificada.",
+    "cidi_sign_in_unavailable": "Todavía no se puede ingresar con CiDi en esta instalación.",
+    "resident_without_name": "CiDi no informó tu nombre. Podés enviar el reclamo sin él: destildá «Enviar a nombre de»."
   },
   "login": {
     "title": "Ingresar a la plataforma",
@@ -178,6 +200,15 @@
       "cancelled": "Se canceló el inicio de sesión único.",
       "disabled": "El inicio de sesión único no está habilitado.",
       "not_allowed": "Tu municipio no permite ingresar con inicio de sesión único. Ingresá con tu email y contraseña."
+    },
+    "cidi": "Ingresar con CiDi",
+    "cidiErrors": {
+      "failed": "No se pudo ingresar con CiDi. Probá de nuevo.",
+      "no_account": "Ninguna cuenta activa tiene vinculado ese CiDi. Ingresá con tu contraseña y vinculalo desde Mi cuenta.",
+      "not_allowed": "Tu municipio no permite ingresar con CiDi. Ingresá con tu contraseña.",
+      "level": "Quien administra un municipio necesita una cuenta de CiDi de nivel 2, con la identidad verificada. Ingresá con tu contraseña.",
+      "cancelled": "Volviste sin ingresar a CiDi.",
+      "disabled": "Ya no se puede ingresar con CiDi."
     }
   },
   "passwordReset": {
@@ -206,13 +237,26 @@
     "overview": "Resumen general",
     "settings": "Configuración",
     "platform": "Plataforma",
-    "dashboards": "Tableros",
     "municipality": "Municipio",
-    "openMenu": "Abrir menú",
     "reports": "Informes",
     "publication": "Página pública",
     "openData": "Datos abiertos",
-    "help": "Ayuda"
+    "help": "Ayuda",
+    "home": "Inicio",
+    "groups": {
+      "management": "Gestión",
+      "finance": "Hacienda",
+      "community": "Comunidad",
+      "territory": "Territorio",
+      "transparency": "Transparencia"
+    },
+    "groupsShort": {
+      "management": "Gestión",
+      "finance": "Hacienda",
+      "community": "Comunidad",
+      "territory": "Territorio",
+      "transparency": "Público"
+    }
   },
   "municipality": {
     "choose": "Elegí el municipio con el que querés trabajar",
@@ -230,7 +274,6 @@
     "emptyTitle": "No tenés tableros habilitados",
     "emptyBody": "Pedile al administrador de tu municipio que te dé acceso a un tablero.",
     "noData": "Este tablero todavía no tiene datos cargados.",
-    "open": "Abrir tablero",
     "indicators": {
       "projects.active": "Proyectos activos",
       "projects.finished": "Proyectos finalizados",
@@ -275,7 +318,24 @@
       "budget.exceeded_lines": "Partidas excedidas",
       "procurement.open_tenders": "Procesos en curso",
       "procurement.awarded_year": "Adjudicado en el año",
-      "procurement.open_share": "Adjudicado por licitación pública"
+      "procurement.open_share": "Adjudicado por licitación pública",
+      "surveys.satisfied_general": "Conformes con la gestión en general",
+      "surveys.satisfied_cleaning": "Conformes con la limpieza y la recolección",
+      "surveys.satisfied_lighting": "Conformes con el alumbrado",
+      "surveys.satisfied_streets": "Conformes con las calles",
+      "surveys.satisfied_parks": "Conformes con plazas y espacios verdes",
+      "surveys.satisfied_safety": "Conformes con la seguridad",
+      "surveys.satisfied_health": "Conformes con la salud municipal",
+      "surveys.satisfied_attention": "Conformes con la atención al vecino",
+      "surveys.responses": "Encuestas contestadas",
+      "projects.plan_progress": "Avance del plan de gobierno",
+      "traffic.incidents_year": "Siniestros viales del año",
+      "traffic.injured_year": "Personas heridas en siniestros del año",
+      "traffic.killed_year": "Personas fallecidas en siniestros del año",
+      "traffic.fines_month": "Multas del último mes cargado",
+      "jobs.open_offers": "Ofertas de empleo abiertas",
+      "jobs.applications_year": "Postulaciones del año",
+      "jobs.hired_year": "Personas contratadas en el año"
     },
     "descriptions": {
       "projects.active": "Proyectos de la gestión más reciente que no están finalizados: sin iniciar, en implementación o retrasados.",
@@ -321,17 +381,42 @@
       "budget.exceeded_lines": "Partidas de gastos que comprometieron más de lo que tienen.",
       "procurement.open_tenders": "Compras con el llamado abierto o en evaluación: ya empezaron y todavía no se adjudicaron del todo, ni se cancelaron ni quedaron desiertas.",
       "procurement.awarded_year": "Suma de las adjudicaciones vigentes de lo que va del año, en pesos. Las hechas en otra moneda no se suman.",
-      "procurement.open_share": "Qué parte de lo adjudicado en el año, en pesos, se compró por licitación pública, donde cualquiera puede ofertar. El resto se compró por invitación, por concurso de precios o en forma directa. Más alto es mejor."
+      "procurement.open_share": "Qué parte de lo adjudicado en el año, en pesos, se compró por licitación pública, donde cualquiera puede ofertar. El resto se compró por invitación, por concurso de precios o en forma directa. Más alto es mejor.",
+      "surveys.satisfied_general": "Parte de las respuestas del último año que dijeron bien o muy bien cuando una encuesta preguntó por la gestión en general.",
+      "surveys.satisfied_cleaning": "Parte de las respuestas del último año que dijeron bien o muy bien cuando una encuesta preguntó por la limpieza y la recolección.",
+      "surveys.satisfied_lighting": "Parte de las respuestas del último año que dijeron bien o muy bien cuando una encuesta preguntó por el alumbrado.",
+      "surveys.satisfied_streets": "Parte de las respuestas del último año que dijeron bien o muy bien cuando una encuesta preguntó por las calles.",
+      "surveys.satisfied_parks": "Parte de las respuestas del último año que dijeron bien o muy bien cuando una encuesta preguntó por las plazas y los espacios verdes.",
+      "surveys.satisfied_safety": "Parte de las respuestas del último año que dijeron bien o muy bien cuando una encuesta preguntó por la seguridad.",
+      "surveys.satisfied_health": "Parte de las respuestas del último año que dijeron bien o muy bien cuando una encuesta preguntó por la salud municipal.",
+      "surveys.satisfied_attention": "Parte de las respuestas del último año que dijeron bien o muy bien cuando una encuesta preguntó por la atención en el municipio.",
+      "surveys.responses": "Cuántas veces se contestó una encuesta del municipio en el último año.",
+      "projects.plan_progress": "Cuánto se avanzó en el plan de la gestión: el promedio de sus objetivos. Cada objetivo es el promedio de sus proyectos y de los indicadores que lo miden.",
+      "traffic.incidents_year": "Choques, atropellos, caídas y otros siniestros en la vía pública desde el 1 de enero.",
+      "traffic.injured_year": "Cuántas personas resultaron heridas en los siniestros viales desde el 1 de enero.",
+      "traffic.killed_year": "Cuántas personas fallecieron en los siniestros viales desde el 1 de enero.",
+      "traffic.fines_month": "Multas de tránsito de todos los tipos en el último mes que se cargó. Más multas no es mejor ni peor: puede haber más controles o más infracciones.",
+      "jobs.open_offers": "Ofertas de la bolsa de empleo a las que hoy alguien se puede postular.",
+      "jobs.applications_year": "Cuántas veces alguien se postuló a una oferta desde el 1 de enero. Más no es mejor ni peor: puede haber más ofertas o más gente que busca trabajo.",
+      "jobs.hired_year": "Cuántas personas fueron contratadas por medio de la bolsa de empleo desde el 1 de enero."
     },
     "lights": "Estado de los tableros",
     "combined": {
       "title": "Indicadores combinados",
       "hint": "Relacionan datos de dos tableros. Los ves porque tenés acceso a los dos."
     },
-    "toggles": "Tableros que se muestran",
-    "hide": "Ocultar {{name}}",
-    "show": "Mostrar {{name}}",
-    "noneShown": "Elegí al menos un tablero para ver su resumen."
+    "stateOf": "{{state}} en {{month}} de {{year}}",
+    "missed_zero": "Todas las metas al día",
+    "missed_one": "{{count}} indicador fuera de meta",
+    "missed_other": "{{count}} indicadores fuera de meta",
+    "overdue": {
+      "title": "Tus compromisos vencidos",
+      "since": "Es un compromiso tuyo y venció el {{date}}.",
+      "more_one": "Tenés {{count}} más vencido.",
+      "more_other": "Tenés {{count}} más vencidos.",
+      "open": "Ver compromiso",
+      "openAll": "Ver compromisos"
+    }
   },
   "dashboards": {
     "forbiddenTitle": "No tenés acceso a este tablero",
@@ -348,6 +433,7 @@
     },
     "tabs": {
       "summary": "Resumen",
+      "plan": "Plan de gobierno",
       "projects": "Proyectos",
       "indicators": "Indicadores",
       "parameters": "Parámetros"
@@ -519,7 +605,59 @@
         "priority": "Importancia que la gestión le dio al proyecto: A+, A, B o C.",
         "status": "Sin iniciar, en implementación o finalizado. Se marca retrasado si venció su fecha de fin o tiene algún hito vencido.",
         "progress": "Porcentaje de hitos finalizados. Si el proyecto no tiene hitos, es el avance cargado a mano."
+      },
+      "plan": {
+        "project": "Proyecto que apunta a este objetivo.",
+        "status": "En qué está el proyecto. «Avance cargado a mano»: no tiene hitos, así que su avance es el que alguien escribió.",
+        "projectProgress": "Hitos cumplidos sobre el total; 100 % si está finalizado.",
+        "indicator": "Indicador estratégico de Proyectos, o uno que calcula otro tablero.",
+        "baseline": "Valor del que se partió. Los indicadores de otros tableros no tienen.",
+        "value": "Último valor cargado, o el de hoy si lo calcula otro tablero.",
+        "target": "Valor al que se quiere llegar. En los indicadores de otros tableros, la meta de este año.",
+        "indicatorProgress": "Cuánto se avanzó desde la línea de base hasta la meta. Sin línea de base, cuánto de la meta se alcanzó."
       }
+    },
+    "plan": {
+      "total": "Avance del plan",
+      "how": "Se calcula solo: es el promedio de los objetivos, y cada objetivo es el promedio de sus proyectos y sus indicadores.",
+      "missing_one": "Hay {{count}} objetivo sin nada que lo mida, que no cuenta.",
+      "missing_other": "Hay {{count}} objetivos sin nada que los mida, que no cuentan.",
+      "unmeasured": "Sin medir todavía",
+      "empty": "El plan todavía no tiene ejes. Se cargan en Parámetros.",
+      "noObjectives": "Este eje todavía no tiene objetivos.",
+      "projects_zero": "Sin proyectos",
+      "projects_one": "{{count}} proyecto",
+      "projects_other": "{{count}} proyectos",
+      "finished_one": "{{count}} finalizado",
+      "finished_other": "{{count}} finalizados",
+      "delayed_one": "{{count}} retrasado",
+      "delayed_other": "{{count}} retrasados",
+      "indicators_zero": "sin indicadores",
+      "indicators_one": "{{count}} indicador",
+      "indicators_other": "{{count}} indicadores",
+      "edit": "Cambiar los ejes y objetivos",
+      "publish": "Mostrar el plan en la página pública",
+      "back": "Volver al plan",
+      "name": "Objetivo",
+      "commitment": "Compromiso con los vecinos",
+      "commitmentHint": "Qué se compromete a lograr el municipio, en palabras que cualquiera entienda. Se muestra en la página pública si el plan se publica.",
+      "noCommitment": "Todavía no dice a qué se compromete el municipio.",
+      "editTitle": "Editar objetivo",
+      "objectiveHow": "Es el promedio de la columna «Avance» de las dos tablas. Lo que no tiene avance no cuenta.",
+      "projectsTitle": "Proyectos",
+      "noProjects": "Ningún proyecto apunta a este objetivo. Se elige en cada proyecto, al editarlo.",
+      "status": "Estado",
+      "byHand": "avance cargado a mano",
+      "indicatorsTitle": "Indicadores",
+      "noIndicators": "Ningún indicador mide este objetivo.",
+      "indicator": "Indicador",
+      "indicatorHint": "De los tableros que ves. Se compara con la meta del año que ese tablero tenga cargada en sus Parámetros.",
+      "addMeasure": "Agregar indicador de un tablero",
+      "removeMeasure": "Quitar",
+      "removeMeasureNamed": "Quitar: {{name}}",
+      "restricted": "Un indicador de un tablero al que no tenés acceso",
+      "title": "Plan de gobierno",
+      "see": "Ver el plan"
     }
   },
   "environment": {
@@ -764,6 +902,7 @@
     "tabs": {
       "emails": "Correos",
       "access": "Acceso",
+      "cidi": "CiDi",
       "users": "Usuarios",
       "maps": "Mapas y zonas",
       "layers": "Capas"
@@ -801,16 +940,42 @@
     "recipients": {
       "title": "Avisos por email",
       "label": "Destinatarios de los avisos",
-      "hint": "Direcciones separadas por comas. Reciben todos los avisos del municipio: hitos vencidos y tableros sin el estado del mes anterior. Si la dejás vacía, cada aviso le llega a quien administra su tablero.",
+      "hint": "Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.",
       "invalid": "Estas direcciones no son válidas: {{emails}}",
       "save": "Guardar destinatarios",
       "placeholder": "intendencia@municipio.gob.ar, prensa@municipio.gob.ar"
+    },
+    "digest": {
+      "title": "Resumen semanal",
+      "label": "Destinatarios del resumen semanal",
+      "hint": "Direcciones separadas por comas, por ejemplo la de la intendencia. Una vez por semana reciben un correo con lo que cambió: semáforos, indicadores fuera de su meta, hitos, reclamos y compromisos. Si la dejás vacía, no se envía.",
+      "save": "Guardar resumen semanal"
     },
     "sso": {
       "title": "Inicio de sesión único",
       "label": "Permitir ingresar con inicio de sesión único",
       "hint": "Los usuarios del municipio pueden ingresar con la cuenta del proveedor de identidad de la plataforma, si su email coincide y el proveedor lo verificó. Esa sesión solo da acceso a los municipios que lo permiten.",
       "unavailable": "La plataforma no tiene un proveedor de identidad configurado. Pedíselo a quien opera la plataforma."
+    },
+    "cidi": {
+      "title": "CiDi (Ciudadano Digital)",
+      "enabled": "Usar CiDi en este municipio",
+      "enabledHint": "CiDi es la cuenta de la Provincia. Con ella el municipio puede avisar a los vecinos, dejar que ingresen desde la página pública y que el equipo ingrese sin contraseña. Apagado, nada de eso funciona y los avisos salen por correo.",
+      "off": "Dejar de usar CiDi",
+      "offConfirm": "¿Dejar de usar CiDi? Quienes ingresaron con CiDi quedan afuera y los avisos que esperaban salir por CiDi se envían por correo a quienes tengan uno. Lo que está cargado acá se conserva para cuando lo vuelvas a prender.",
+      "signIn": {
+        "title": "Ingresar con CiDi",
+        "hint": "Para permitirlo, la adhesión del municipio tiene que estar aprobada.",
+        "unavailable": "Esta instalación todavía no puede usar CiDi para ingresar.",
+        "cidi_staff_enabled": {
+          "label": "Permitir que el equipo ingrese con CiDi",
+          "hint": "Cada persona vincula su cuenta de CiDi desde Mi cuenta. Quienes administran necesitan nivel 2, con la identidad verificada. La contraseña sigue funcionando."
+        },
+        "cidi_residents_enabled": {
+          "label": "Permitir que los vecinos ingresen con CiDi en la página pública",
+          "hint": "Si su identidad está verificada (nivel 2), sus reclamos toman su nombre. Nunca es obligatorio: reclamos y encuestas siguen sin necesitar cuenta."
+        }
+      }
     },
     "map": {
       "title": "Tipo de mapa",
@@ -916,6 +1081,22 @@
           "label": "Aviso: falta el estado mensual",
           "description": "Lo reciben los destinatarios de los avisos cuando termina un mes y un tablero no tiene su estado mensual."
         },
+        "status_light_red": {
+          "label": "Aviso: un tablero pasó a crítico",
+          "description": "Lo reciben los destinatarios de los avisos cuando el estado mensual de un tablero pasa a crítico. Si sigue así el mes siguiente, no se repite."
+        },
+        "indicator_off_target": {
+          "label": "Aviso: indicadores que se alejan de su meta",
+          "description": "Lo reciben los destinatarios de los avisos cuando un indicador está fuera de su meta y empeoró dos meses seguidos. Llega una sola vez mientras dura."
+        },
+        "commitment_overdue": {
+          "label": "Aviso: compromisos vencidos",
+          "description": "Le llega a la persona a cargo al día siguiente del vencimiento. Si el compromiso es del gabinete, también a los destinatarios de los avisos."
+        },
+        "weekly_digest": {
+          "label": "Resumen semanal",
+          "description": "Lo reciben los destinatarios del resumen semanal, con lo que cambió en la última semana cerrada, de lunes a domingo."
+        },
         "milestone_overdue": {
           "label": "Aviso: hitos vencidos",
           "description": "Lo reciben los destinatarios de los avisos cuando un hito de un proyecto pasa su fecha sin completarse."
@@ -927,11 +1108,11 @@
         "notice": {
           "complaint_resolved": {
             "label": "Aviso al vecino: reclamo resuelto",
-            "description": "Le llega a quien hizo un reclamo cuando se resuelve, por CiDi o por correo según lo que elijas en Avisos a vecinos. A CiDi va solo el texto, sin formato."
+            "description": "Le llega a quien hizo un reclamo cuando se resuelve, por CiDi o por correo según lo que elijas en la pestaña CiDi. A CiDi va solo el texto, sin formato."
           },
           "complaint_rejected": {
             "label": "Aviso al vecino: reclamo rechazado",
-            "description": "Le llega a quien hizo un reclamo cuando se rechaza, por CiDi o por correo según lo que elijas en Avisos a vecinos. A CiDi va solo el texto, sin formato."
+            "description": "Le llega a quien hizo un reclamo cuando se rechaza, por CiDi o por correo según lo que elijas en la pestaña CiDi. A CiDi va solo el texto, sin formato."
           }
         }
       },
@@ -946,6 +1127,8 @@
       "expires": "Vencimiento del enlace",
       "month": "Mes",
       "items": "Lista de avisos",
+      "from": "Desde (fecha)",
+      "to": "Hasta (fecha)",
       "account_link": "Enlace a Mi cuenta",
       "code": "Número de reclamo",
       "type": "Tipo de reclamo",
@@ -1001,7 +1184,7 @@
       },
       "ordinance": "Ordenanza que respalda el uso de CiDi",
       "ordinanceHint": "Opcional, por ejemplo Ordenanza 12.985. Es solo información.",
-      "connection": "Conexión con CiDi",
+      "connection": "Adhesión y conexión",
       "adhesionIntro": "La adhesión a CiDi la hace el municipio ante la Provincia, con este formulario firmado por su máxima autoridad.",
       "adhesionRequest": "Ver e imprimir la solicitud de adhesión",
       "adhesionState": "Estado de la adhesión",
@@ -1032,7 +1215,7 @@
       "secretNameInvalid": "Usá letras minúsculas, números y guiones bajos, empezando con una letra.",
       "secretNamePlain": "Ese dato no es una clave: tiene su propio campo.",
       "secretValue": "Valor de la clave nueva",
-      "save": "Guardar avisos a vecinos",
+      "save": "Guardar conexión y avisos",
       "urlInvalid": "Tiene que empezar con http:// o https://."
     }
   },
@@ -1068,7 +1251,7 @@
       "active": "Activo: sus usuarios pueden trabajar.",
       "suspend": "Suspender municipio",
       "confirmTitle": "Suspender {{name}}",
-      "confirmBody": "Nadie podrá trabajar en {{name}} hasta que lo reanudes, ni siquiera quien esté trabajando ahora: su próxima acción se rechaza. Los datos, los usuarios y sus permisos se conservan.",
+      "confirmBody": "Nadie podrá trabajar en {{name}} hasta que lo reanudes, ni siquiera quien esté trabajando ahora: su próxima acción se rechaza. Su página pública deja de verse. Los datos, los usuarios y sus permisos se conservan.",
       "reason": "Motivo",
       "reasonHint": "Queda registrado y se muestra acá mientras dure la suspensión.",
       "suspendedTitle": "Suspendido",
@@ -1076,6 +1259,21 @@
       "sinceUnknown": "Desde el {{at}}.",
       "reasonShown": "Motivo: {{reason}}",
       "resume": "Reanudar municipio"
+    },
+    "archive": {
+      "title": "Copia completa y eliminación",
+      "body": "La copia completa es un archivo con todo lo que el municipio cargó. Sirve para guardarla, para entregársela o para llevarlo a otra instalación. Tiene datos personales: guardala con el mismo cuidado que los registros del municipio.",
+      "never": "Todavía no se hizo ninguna.",
+      "last": "La última se hizo el {{at}}.",
+      "export": "Descargar copia completa",
+      "delete": "Eliminar municipio",
+      "beforeDeleting": "Para poder eliminarlo:",
+      "suspendFirst": "Suspendé el municipio, en Estado.",
+      "suspendDone": "El municipio ya está suspendido.",
+      "exportAfter": "Descargá una copia completa después de suspenderlo.",
+      "deleteTitle": "Eliminar {{name}}",
+      "deleteBody": "Se borran para siempre todos los datos de {{name}}: sus tableros, sus informes y su página pública. Solo se puede recuperar con la copia completa que descargaste. Las cuentas de sus usuarios quedan, sin este municipio.",
+      "typeName": "Para confirmar, escribí {{name}}"
     }
   },
   "account": {
@@ -1100,11 +1298,27 @@
     "noPassword": "Tu cuenta no tiene contraseña porque ingresás con el inicio de sesión único. Si querés tener una, salí y usá «¿Olvidaste tu contraseña?» en la pantalla de ingreso.",
     "notifications": {
       "title": "Avisos por email",
-      "hint": "Los avisos te llegan a {{email}} si administrás un tablero o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.",
+      "hint": "Los avisos te llegan a {{email}} si administrás un tablero, si tenés un compromiso a tu cargo o si tu municipio te incluyó entre sus destinatarios. Podés apagar cada tipo.",
       "kinds": {
         "status_light_missing": {
           "label": "Falta el estado mensual",
           "description": "Cuando termina un mes y un tablero que administrás no tiene su estado mensual."
+        },
+        "status_light_red": {
+          "label": "Un tablero pasó a crítico",
+          "description": "Cuando el estado mensual de un tablero pasa a crítico."
+        },
+        "indicator_off_target": {
+          "label": "Indicadores que se alejan de su meta",
+          "description": "Cuando un indicador está fuera de su meta y empeoró dos meses seguidos."
+        },
+        "commitment_overdue": {
+          "label": "Compromisos vencidos",
+          "description": "Cuando pasa la fecha de un compromiso a tu cargo o, si administrás el tablero donde se tomó, a cargo de otra persona."
+        },
+        "weekly_digest": {
+          "label": "Resumen semanal",
+          "description": "Una vez por semana, lo que cambió en el municipio, si te incluyeron entre sus destinatarios."
         },
         "milestone_overdue": {
           "label": "Hitos vencidos",
@@ -1114,6 +1328,22 @@
           "label": "Llamados por cerrar",
           "description": "Cuando falta poco para que cierre un llamado a ofertas de Compras."
         }
+      }
+    },
+    "menu": "{{name}}: cuenta y cierre de sesión",
+    "cidi": {
+      "title": "Ingresar con CiDi",
+      "hint": "Vinculá tu cuenta de Ciudadano Digital para ingresar sin contraseña. Vas a ir a CiDi y volver acá. No guardamos tu CUIL ni ningún dato de tu cuenta de CiDi.",
+      "link": "Vincular mi cuenta de CiDi",
+      "linkedSince": "Tu cuenta de CiDi está vinculada desde el {{date}}. Podés usarla para ingresar.",
+      "unlink": "Desvincular",
+      "unlinkConfirm": "¿Desvincular tu cuenta de CiDi? Se cierran las sesiones abiertas con ella y para ingresar vas a necesitar tu contraseña.",
+      "needsPassword": "Para vincularla hace falta una contraseña. Elegí una con «Olvidé mi contraseña», en la pantalla de ingreso.",
+      "results": {
+        "linked": "Listo: ya podés ingresar con CiDi.",
+        "taken": "Esa cuenta de CiDi ya está vinculada a otra cuenta de gobernar360.",
+        "cancelled": "Volviste de CiDi sin vincular la cuenta.",
+        "failed": "No se pudo vincular la cuenta. Probá de nuevo."
       }
     }
   },
@@ -1605,7 +1835,9 @@
     "previousYear": "Año anterior",
     "nextYear": "Año siguiente",
     "numbers": "Indicadores del mes",
-    "tableLabel": "Estado e indicadores de cada mes de {{year}}"
+    "tableLabel": "Estado e indicadores de cada mes de {{year}}",
+    "showNumbers": "Ver valores mes a mes",
+    "hideNumbers": "Ocultar valores mes a mes"
   },
   "help": {
     "about": "Qué significa {{column}}"
@@ -1901,7 +2133,9 @@
         "target": "El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
       }
     },
-    "openHint": "Ver en un gráfico los últimos 12 meses y la meta"
+    "openHint": "Ver en un gráfico los últimos 12 meses y la meta",
+    "samePreviousMonth": "Igual que el mes anterior",
+    "sameLastYear": "Igual que un año atrás"
   },
   "reports": {
     "title": "Informes mensuales",
@@ -1963,7 +2197,8 @@
     "choices": {
       "default": "Se muestra solo lo que elijas.",
       "budget": "Para que se vea algo hay que elegir al menos una opción de cada grupo.",
-      "procurement": "Se muestran solo las compras que elijas, de a una. Las que están en planificación no se pueden publicar."
+      "procurement": "Se muestran solo las compras que elijas, de a una. Las que están en planificación no se pueden publicar.",
+      "projects": "El plan de gobierno se muestra solo si lo activás acá. Nunca se muestran presupuestos, responsables ni hitos."
     },
     "openData": "Datos abiertos",
     "openDataHint": "Los conjuntos de datos que cualquiera puede descargar se administran en su propia pantalla. Los indicadores que publicás acá son los que tiene el historial mensual.",
@@ -2377,6 +2612,21 @@
     "notFoundBody": "Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta.",
     "poweredBy": "Publicado con gobernar360.",
     "contents": {
+      "plan": {
+        "title": "Plan de gobierno",
+        "term": "Gestión",
+        "intro": "A qué se comprometió el municipio entre {{from}} y {{to}}, y cuánto avanzó. El avance se calcula con los proyectos y los indicadores de cada objetivo.",
+        "unmeasured": "Sin medir todavía",
+        "projects_one": "{{count}} proyecto",
+        "projects_other": "{{count}} proyectos",
+        "detail": "Ver con qué se mide",
+        "indicator": "{{name}}: {{current}} de {{target}} {{unit}}",
+        "indicatorNoTarget": "{{name}}: {{current}} {{unit}}",
+        "ofTarget": "alcanza el {{percent}} de la meta",
+        "finished_one": "{{count}} finalizado",
+        "finished_other": "{{count}} finalizados",
+        "total": "Avance de todo el plan"
+      },
       "budget": {
         "title": "Presupuesto",
         "year": "Año",
@@ -2441,12 +2691,157 @@
           "works": "Obras",
           "services": "Servicios"
         }
+      },
+      "jobs": {
+        "title": "Ofertas de empleo",
+        "howToApply": "Cómo postularse",
+        "person": "Empleador particular",
+        "openings_one": "{{count}} puesto",
+        "openings_other": "{{count}} puestos",
+        "until": "Hasta el {{date}}",
+        "noDate": "Sin fecha límite",
+        "requirements": "Se pide:"
       }
     },
     "datasets": "Datos abiertos",
     "datasetsIntro": "Archivos para descargar y reutilizar, en formatos que cualquier programa puede leer.",
     "datasetUpdated": "actualizado el {{date}}",
-    "datasetDownload": "Descargar JSON"
+    "datasetDownload": "Descargar JSON",
+    "complaints": {
+      "sectionTitle": "¿Hay algo para arreglar?",
+      "sectionBody": "Avisale al municipio de un bache, una luz apagada o basura sin recoger. No hace falta registrarse.",
+      "report": "Informar un problema",
+      "followOne": "Seguir un reclamo",
+      "title": "Informar un problema",
+      "intro": "Contale a {{name}} qué pasa y dónde. No hace falta registrarse ni decir quién sos.",
+      "emergency": "Si hay peligro ahora, no uses este formulario: llamá al 911, al 100 (bomberos) o al 107 (emergencias médicas).",
+      "closed": "{{name}} no está recibiendo reclamos por esta página en este momento.",
+      "haveCode": "Ya tengo un código: quiero ver cómo va mi reclamo",
+      "what": "¿Qué pasa?",
+      "type": "Tipo de problema",
+      "chooseType": "Elegí una opción",
+      "description": "Detalles (opcional)",
+      "descriptionHint": "Lo que ayude a encontrarlo y arreglarlo: desde cuándo, qué tan grande es.",
+      "photos": "Fotos (opcional)",
+      "photosHint_one": "Hasta {{count}}. Las ve solo el municipio; tratá de que no se vean personas ni patentes.",
+      "photosHint_other": "Hasta {{count}}. Las ve solo el municipio; tratá de que no se vean personas ni patentes.",
+      "addPhoto": "Agregar fotos",
+      "photo": "Foto {{number}}",
+      "removePhoto": "Quitar la foto {{number}}",
+      "where": "¿Dónde?",
+      "address": "Dirección o referencia",
+      "addressHint": "Calle y número, o algo cercano: «frente a la escuela».",
+      "openMap": "Marcar en el mapa",
+      "locate": "Usar mi ubicación",
+      "locateFailed": "No pudimos saber dónde estás. Marcá el lugar en el mapa o dejá solo la dirección.",
+      "removeMark": "Quitar la marca",
+      "touchMap": "Tocá el mapa para marcar el lugar.",
+      "marked": "Lugar marcado. Si no es ahí, tocá otro punto del mapa.",
+      "map": "Mapa para marcar el lugar",
+      "mark": "Lugar del problema",
+      "mapFailed": "No se pudo cargar el mapa. No hace falta: con la dirección alcanza.",
+      "contact": "¿Querés que te avisemos?",
+      "contactName": "Nombre (opcional)",
+      "contactEmail": "Correo (opcional)",
+      "contactPhone": "Teléfono (opcional)",
+      "contactPhoneHint": "Solo números, espacios y los signos + - ( ) .",
+      "submit": "Enviar",
+      "sending": "Enviando…",
+      "sendingPhoto": "Enviando la foto {{number}} de {{total}}…",
+      "received": "Recibimos tu reclamo N.º {{number}}",
+      "receivedBody": "{{name}} ya lo tiene y lo deriva al área que lo resuelve.",
+      "code": "Código de seguimiento",
+      "codeHint": "Guardalo: es la única forma de ver cómo va, y no lo podemos volver a mostrar.",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "share": "Compartir",
+      "shareTitle": "Reclamo N.º {{number}}",
+      "photosMissing_one": "No se pudo enviar {{count}} foto",
+      "photosMissing_other": "No se pudieron enviar {{count}} fotos",
+      "photosMissingBody": "El reclamo ya está recibido. Podés probar de nuevo ahora o dejarlo así.",
+      "retryPhotos": "Enviar las fotos de nuevo",
+      "follow": "Ver cómo va",
+      "another": "Informar otro problema",
+      "trackingTitle": "Seguir un reclamo",
+      "codeExample": "El que te dimos al enviarlo, por ejemplo K7M4P-2QX9R.",
+      "look": "Ver",
+      "unknownCode": "No encontramos un reclamo con ese código. Fijate que esté bien escrito.",
+      "progress": "Cómo va el reclamo",
+      "number": "Reclamo N.º {{number}}",
+      "sentOn": "{{type}}, enviado el {{date}}",
+      "photosReceived_one": "Con {{count}} foto.",
+      "photosReceived_other": "Con {{count}} fotos.",
+      "states": {
+        "received": "Recibido",
+        "assigned": "Derivado al área",
+        "in_progress": "En curso",
+        "waiting": "Necesitamos más datos",
+        "resolved": "Resuelto",
+        "closed": "Cerrado",
+        "rejected": "No se le da curso",
+        "reopened": "Abierto de nuevo"
+      },
+      "stateHelp": {
+        "received": "El municipio lo recibió y lo tiene que derivar.",
+        "assigned": "Ya está en el área que lo resuelve.",
+        "in_progress": "El área está trabajando en esto.",
+        "waiting": "El municipio necesita algo de tu parte para seguir. Fijate si te dejó un mensaje abajo.",
+        "resolved": "El municipio lo dio por resuelto.",
+        "closed": "El reclamo está terminado.",
+        "rejected": "El municipio lo revisó y no le va a dar curso.",
+        "reopened": "Se volvió a abrir porque no quedó resuelto."
+      },
+      "contactHint_one": "Es opcional. Si nos dejás un correo, te escribimos cuando se resuelva. Estos datos los ve solo el municipio, los usa solo para este reclamo y los borra {{count}} día después de terminarlo.",
+      "contactHint_other": "Es opcional. Si nos dejás un correo, te escribimos cuando se resuelva. Estos datos los ve solo el municipio, los usa solo para este reclamo y los borra {{count}} días después de terminarlo.",
+      "cidi": {
+        "offer": "No hace falta, pero si ingresás con CiDi el reclamo toma tu nombre.",
+        "signIn": "Ingresar con CiDi",
+        "withName": "Enviar a nombre de {{name}}",
+        "withNameHint": "Ingresaste con CiDi. Tu nombre lo ve solo el municipio. Si lo destildás, el reclamo va sin él.",
+        "notVerified": "Ingresaste con CiDi, pero tu identidad no está verificada (nivel 2): el reclamo no toma tu nombre.",
+        "name": "Nombre",
+        "nameHint": "Verificado por CiDi.",
+        "ended": "Tu sesión de CiDi se cerró. Lo que escribiste sigue acá: podés enviarlo sin tu nombre o ingresar de nuevo, y empezar otra vez."
+      }
+    },
+    "surveys": {
+      "sectionTitle": "Tu opinión",
+      "sectionBody": "El municipio quiere saber qué pensás. Son encuestas cortas y anónimas.",
+      "until": "Hasta el {{date}}.",
+      "anonymous": "Es anónima: no se guarda quién sos ni desde dónde contestás. Podés dejar preguntas sin contestar.",
+      "zone": "¿En qué zona vivís? (opcional)",
+      "zoneHint": "Ayuda a saber dónde hace falta mejorar.",
+      "noZone": "Prefiero no decirlo",
+      "clear": "Borrar respuesta",
+      "clearNamed": "Borrar la respuesta {{number}}",
+      "send": "Enviar respuestas",
+      "progress_one": "Contestaste {{count}} de {{total}}.",
+      "progress_other": "Contestaste {{count}} de {{total}}.",
+      "thanks": "¡Gracias por contestar!",
+      "already": "Ya contestaste esta encuesta",
+      "thanksBody": "{{name}} recibió tus respuestas y las va a sumar a las de los demás vecinos.",
+      "closedTitle": "Esta encuesta no está abierta",
+      "closedBody": "Puede que ya haya cerrado o que la dirección no sea correcta."
+    },
+    "cidi": {
+      "title": "Ingresar con CiDi",
+      "link": "Ingresar con CiDi",
+      "intro": "Con tu cuenta de Ciudadano Digital, la de los trámites de la Provincia.",
+      "signIn": "Ingresar con CiDi",
+      "signedIn": "Ingresaste con CiDi",
+      "verified": "Tu identidad está verificada (nivel {{level}}).",
+      "confirmed": "CiDi confirmó tu correo, pero no tu identidad (nivel {{level}}).",
+      "howToVerify": "Algunos servicios piden nivel 2. Se obtiene en la aplicación de CiDi, con la clave fiscal o en un Centro de Constatación de Identidad.",
+      "kept": "No guardamos tu CUIL. Tu nombre, solo mientras dure la sesión, que se cierra sola a las dos horas; si enviás un reclamo a tu nombre, queda en ese reclamo.",
+      "signOut": "Cerrar sesión",
+      "errors": {
+        "cancelled": "Volviste sin ingresar a CiDi.",
+        "failed": "No se pudo ingresar con CiDi. Probá de nuevo."
+      },
+      "signedInAs": "Ingresaste con CiDi como {{name}}",
+      "complainAsMe": "Hacer un reclamo a mi nombre",
+      "complain": "Hacer un reclamo"
+    }
   },
   "complaints": {
     "title": "Reclamos",
@@ -2512,7 +2907,9 @@
       "createTitle": "Nuevo reclamo",
       "empty": "No hay reclamos que coincidan.",
       "needsParameters": "Para registrar reclamos primero hay que cargar tipos y zonas en Parámetros.",
-      "tableLabel": "Reclamos"
+      "tableLabel": "Reclamos",
+      "origin": "Origen",
+      "allOrigins": "Todos"
     },
     "table": {
       "number": "N.º",
@@ -2543,7 +2940,8 @@
       "found": "Se registra a nombre de {{name}} (DNI {{dni}}).",
       "notFound": "No está en el padrón: completá sus datos y se lo agrega con el reclamo.",
       "dniInvalid": "El DNI tiene que tener entre 6 y 9 dígitos; el CUIL, 11 y ser válido.",
-      "foundByCuil": "Se registra a nombre de {{name}} (CUIL {{cuil}})."
+      "foundByCuil": "Se registra a nombre de {{name}} (CUIL {{cuil}}).",
+      "noZone": "Sin definir"
     },
     "detail": {
       "back": "Volver a reclamos",
@@ -2568,7 +2966,11 @@
       "days_one": "{{count}} día hábil",
       "days_other": "{{count}} días hábiles",
       "pausedHint": "El reloj está detenido mientras se espera al vecino: esos días no se cuentan y el vencimiento se corre.",
-      "timeline": "Historial"
+      "timeline": "Historial",
+      "noZone": "Sin definir: elegila en «Corregir datos»",
+      "contactHint": "Datos que dejó en la página web; nadie los verificó.",
+      "noContact": "Sin datos de contacto",
+      "contactVerified": "CiDi verificó su nombre. El correo y el teléfono los escribió en la página web."
     },
     "actions": {
       "note": "Nota",
@@ -2586,7 +2988,8 @@
       "messageToResident": "Mensaje para el vecino (opcional)",
       "messageHint": "Lo que escribas acá le llega al vecino. La nota interna no.",
       "messageLeft_one": "Queda {{count}} carácter.",
-      "messageLeft_other": "Quedan {{count}} caracteres."
+      "messageLeft_other": "Quedan {{count}} caracteres.",
+      "messageWebHint": "El vecino lo lee con su código de seguimiento y, si dejó un correo, le llega cuando el reclamo se resuelve o se rechaza. La nota interna no."
     },
     "timeline": {
       "created": "Recibido y derivado a {{area}}",
@@ -2595,7 +2998,9 @@
       "retyped": "Tipo cambiado de {{from}} a {{to}}",
       "comment": "Nota",
       "byAt": "{{user}} · {{at}}",
-      "unknownUser": "Usuario eliminado"
+      "unknownUser": "Usuario eliminado",
+      "message": "Al vecino: {{message}}",
+      "resident": "Un vecino, desde la página web"
     },
     "queues": {
       "intro": "Cada área con sus reclamos abiertos. En la bandeja, primero los que están más cerca de vencer.",
@@ -2655,7 +3060,20 @@
       "holidayName": "Motivo",
       "addHoliday": "Agregar feriado",
       "noHolidays": "No hay feriados cargados.",
-      "deleteHoliday": "Eliminar feriado: {{name}}"
+      "deleteHoliday": "Eliminar feriado: {{name}}",
+      "public": "En la web",
+      "isPublic": "Los vecinos lo pueden elegir en la página web",
+      "isPublicHint": "Cuenta solo mientras el tipo esté vigente y el formulario, abierto.",
+      "intake": "Reclamos desde la página web",
+      "intakeHint": "Un formulario en la página pública del municipio: los vecinos informan un problema sin registrarse, con fotos y el lugar en el mapa, y lo siguen con un código. Cada reclamo entra como «Recibido» en la bandeja del área.",
+      "intakeOpen": "Recibir reclamos desde la página web",
+      "intakeNotice": "Aviso para los vecinos (opcional)",
+      "intakeNoticeHint": "Se muestra arriba del formulario. Por ejemplo, el horario de atención o qué reclamos van a otro lado.",
+      "intakeNoPage": "El municipio todavía no tiene su página pública activada. Quien administra la activa en «Página pública»; hasta entonces, el formulario no se ve.",
+      "intakeNoTypes": "No hay ningún tipo de reclamo vigente que los vecinos puedan elegir, así que el formulario no se ve.",
+      "contactDays": "Días que se guardan los datos de contacto",
+      "contactDaysHint": "Entre 30 y 3650, contados desde que termina el reclamo. Después se borran solos el nombre, el correo y el teléfono que dejó el vecino; el reclamo queda.",
+      "qrName": "qr-reclamos"
     },
     "summary": {
       "period": "Período",
@@ -2720,7 +3138,7 @@
     },
     "help": {
       "table": {
-        "number": "Número del reclamo en el municipio, correlativo. Es el que se le da al vecino.",
+        "number": "Número del reclamo en el municipio, correlativo. Es el que se le da al vecino. «Web»: lo envió un vecino desde la página pública.",
         "received": "Día en que se recibió el reclamo.",
         "type": "Qué se reclama. Define el área a la que se deriva y el plazo objetivo.",
         "area": "Área que tiene el reclamo en su bandeja.",
@@ -2741,7 +3159,8 @@
         "name": "Qué se reclama.",
         "area": "Área a la que se derivan los reclamos nuevos de este tipo.",
         "target": "En cuántos días hábiles debería resolverse, sin contar los días de espera al vecino.",
-        "active": "Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números."
+        "active": "Los tipos no vigentes no se ofrecen para reclamos nuevos, pero siguen en los números.",
+        "public": "Si los vecinos pueden elegirlo en el formulario de la página web."
       },
       "holidays": {
         "date": "Día que el reloj de servicio no cuenta.",
@@ -2786,6 +3205,19 @@
       },
       "cidiHelp": "Entregado a CiDi significa que el aviso se envió a la cuenta del vecino; no afirma efectos legales.",
       "noChannelHelp": "El vecino no tiene el CUIL o el correo que hace falta para avisarle por el medio que eligió el municipio."
+    },
+    "origins": {
+      "staff": "Cargado por el municipio",
+      "web": "Página web"
+    },
+    "web": "Web",
+    "webHelp": "Lo envió un vecino desde la página pública",
+    "photos": {
+      "title": "Fotos",
+      "photo": "Foto {{number}}",
+      "open": "Ver {{name}} en grande",
+      "remove": "Eliminar foto",
+      "removeConfirm": "¿Eliminar la foto? No se puede recuperar."
     }
   },
   "subjects": {
@@ -2799,7 +3231,8 @@
       "month": "estado mensual",
       "record": "registro",
       "projects": {
-        "project": "proyecto"
+        "project": "proyecto",
+        "objective": "objetivo del plan"
       },
       "budget": {
         "line": "partida"
@@ -2812,7 +3245,8 @@
       "month": "Un estado mensual de un tablero al que no tenés acceso",
       "record": "Un registro de un tablero al que no tenés acceso",
       "projects": {
-        "project": "Un proyecto al que no tenés acceso"
+        "project": "Un proyecto al que no tenés acceso",
+        "objective": "Un objetivo del plan al que no tenés acceso"
       },
       "budget": {
         "line": "Una partida del presupuesto al que no tenés acceso"
@@ -2825,7 +3259,8 @@
       "month": "Un estado mensual que ya no existe",
       "record": "Un registro que ya no existe",
       "projects": {
-        "project": "Un proyecto que ya no existe"
+        "project": "Un proyecto que ya no existe",
+        "objective": "Un objetivo del plan que ya no existe"
       },
       "budget": {
         "line": "Una partida que ya no existe"
@@ -3236,6 +3671,12 @@
         },
         "social": {
           "households": "Mapa de grupos familiares"
+        },
+        "complaints": {
+          "complaints": "Mapa de reclamos"
+        },
+        "traffic": {
+          "incidents": "Mapa de siniestros"
         }
       },
       "noSatellite": "La imagen satelital cubre solo la localidad: donde no hay imagen, las zonas y los registros se muestran igual."
@@ -3274,6 +3715,12 @@
         },
         "social": {
           "households": "Grupos familiares por zona"
+        },
+        "complaints": {
+          "complaints": "Reclamos por zona"
+        },
+        "traffic": {
+          "incidents": "Siniestros por zona"
         }
       },
       "boundariesToday": "Con los límites actuales de las zonas.",
@@ -3333,6 +3780,30 @@
             "help": "Grupos familiares con al menos una prestación o intervención para alguno de sus miembros en el año."
           }
         }
+      },
+      "complaints": {
+        "complaints": {
+          "open": {
+            "label": "Reclamos abiertos",
+            "help": "Reclamos ubicados en la zona que todavía no se resolvieron."
+          },
+          "complaints": {
+            "label": "Todos los reclamos",
+            "help": "Todos los reclamos ubicados en la zona, también los terminados."
+          }
+        }
+      },
+      "traffic": {
+        "incidents": {
+          "incidents": {
+            "label": "Siniestros en el año",
+            "help": "Siniestros viales del año ubicados en la zona."
+          },
+          "hurt": {
+            "label": "Heridos y fallecidos",
+            "help": "Personas heridas o fallecidas en los siniestros del año ubicados en la zona."
+          }
+        }
       }
     },
     "groupings": {
@@ -3340,6 +3811,11 @@
         "label": "Por sector",
         "none": "Sin sector",
         "help": "Cuántos actores de la zona hay en cada sector."
+      },
+      "type": {
+        "label": "Por tipo",
+        "none": "Sin tipo",
+        "help": "Cuántos reclamos abiertos de la zona hay de cada tipo."
       }
     },
     "unzoned": {
@@ -3352,6 +3828,12 @@
         },
         "social": {
           "households": "Grupos familiares sin zona"
+        },
+        "complaints": {
+          "complaints": "Reclamos sin zona"
+        },
+        "traffic": {
+          "incidents": "Siniestros sin zona"
         }
       },
       "reason": "Qué revisar",
@@ -3475,9 +3957,10 @@
         "title": "Primeros pasos",
         "body": [
           "Ingresás con tu email y tu contraseña. Si todavía no tenés contraseña, pedí que te inviten: te llega un enlace por email para elegirla. Si la olvidaste, usá \"Olvidé mi contraseña\" en la pantalla de ingreso.",
-          "Si trabajás en más de un municipio, elegí el activo arriba, junto al nombre de la plataforma. Cada municipio es independiente: nunca ves datos de otro.",
-          "El menú de la izquierda muestra solo lo que podés usar. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.",
-          "Tu nombre, arriba a la derecha, abre \"Mi cuenta\": ahí cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir."
+          "Si trabajás en más de un municipio, elegí el activo arriba a la izquierda. Cada municipio es independiente: nunca ves datos de otro.",
+          "El menú muestra solo lo que podés usar, en grupos: Gestión, Hacienda, Comunidad, Territorio y Transparencia. Tocá un grupo para ver lo que tiene. En el teléfono los grupos están abajo, y Compromisos, Configuración y Ayuda, en el menú de tu nombre. Si falta un tablero que necesitás, pedile acceso a quien administra tu municipio.",
+          "Tu nombre, arriba a la derecha, abre un menú con \"Mi cuenta\", donde cambiás tu teléfono, tu contraseña y qué avisos por email querés recibir, y con \"Cerrar sesión\".",
+          "También arriba, \"AaBbCc\" cambia el tamaño de la letra y la lámpara pasa del tema claro al oscuro. Lo que elijas queda guardado en ese navegador."
         ]
       },
       "levels": {
@@ -3491,22 +3974,28 @@
       "overview": {
         "title": "Resumen general",
         "body": [
-          "Es la pantalla de inicio. Junta los indicadores principales de cada tablero que podés ver, con su evolución mes a mes y la meta si tiene una.",
-          "El semáforo de cada tablero dice cómo viene el mes. Si el mes está sin estado, quien administra el tablero tiene que cargarlo."
+          "Es la pantalla de inicio. Muestra cada tablero que podés ver en los mismos grupos del menú: cómo viene el mes, su número principal con los últimos doce meses y cuántos de sus indicadores están fuera de meta. Tocá un tablero para abrirlo: ahí están todos sus indicadores.",
+          "El círculo verde, el triángulo amarillo o el cuadrado rojo dicen cómo viene el mes según quien administra el tablero. Si el mes está sin estado, tiene que cargarlo esa persona.",
+          "Si tenés un compromiso vencido, aparece arriba de todo.",
+          "Si la gestión tiene su plan cargado en Proyectos, arriba se ve cuánto se avanzó en total, mes a mes, y en cada eje. La evolución se guarda desde que el plan tiene algo que lo mida: los meses anteriores no se pueden reconstruir."
         ]
       },
       "dashboards": {
         "title": "Los tableros",
         "body": [
           "Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.",
+          "Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».",
           "Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.",
           "Económico: actores económicos, personas y las asignaciones que reciben.",
           "Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.",
           "Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.",
           "Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.",
+          "Los vecinos también pueden reclamar desde la página pública, sin registrarse: el administrador del tablero lo activa en Reclamos > Parámetros. Esos reclamos entran como «Recibido» con la marca «Web», y el vecino los sigue con un código. Lee los estados y el «Mensaje para el vecino»; nunca las notas internas.",
+          "Encuestas: qué piensan los vecinos de los servicios, con encuestas cortas y anónimas que se contestan desde un enlace o un QR.",
           "Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.",
           "Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.",
           "Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.",
+          "Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en \"Cargar archivos\": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.",
           "En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna."
         ]
       },
@@ -3558,7 +4047,10 @@
       "notifications": {
         "title": "Avisos y correos",
         "body": [
-          "Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: hitos vencidos, tableros sin el estado del mes y compromisos.",
+          "Los avisos dentro de la plataforma aparecen en la campana. Además se mandan correos: tableros sin el estado del mes o que pasaron a crítico, hitos vencidos, llamados por cerrar, indicadores que se alejan de su meta y compromisos vencidos.",
+          "Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.",
+          "Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.",
+          "El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.",
           "En \"Mi cuenta\" podés apagar cada tipo de aviso por email."
         ]
       },
@@ -3566,11 +4058,12 @@
         "title": "Configuración",
         "body": [
           "Está en el menú y se ordena en pestañas:",
-          "Correos: a quién llegan los avisos, los textos de los correos que manda la plataforma y los avisos a vecinos. Los textos se pueden editar; las palabras entre llaves dobles las completa la plataforma.",
-          "Acceso: si el municipio permite ingresar con el ingreso único con un proveedor de identidad. Solo entran cuentas que ya existen.",
+          "Correos: a quién llegan los avisos y el resumen semanal, y los textos de los correos que manda la plataforma. Los textos se pueden editar; las palabras entre llaves dobles las completa la plataforma.",
           "Usuarios: agregar personas, darles un nivel por tablero, hacer administrador a alguien, reenviar una invitación o quitar a alguien. También se puede cargar una lista desde un archivo CSV: se revisan todas las filas antes de aplicar ninguna, y tiene que quedar al menos un administrador. Al quitar a una persona se te muestran los compromisos que deja, para reasignarlos.",
           "Mapas y zonas: arriba, el tipo de mapa de fondo y el umbral de cantidades chicas que se ocultan; abajo, las zonas: dibujarlas, importarlas desde un archivo GeoJSON, editarlas (queda una versión nueva) y ver su historia.",
-          "Capas, si el municipio tiene el tablero Mapas: las capas de IDECOR guardadas, con el espacio que ocupa cada una, cuándo se bajó, cuándo vence y cuándo se usó por última vez. Se puede borrar una o todas; se vuelven a bajar cuando alguien las pide. También se fija un límite de espacio en MB: si una capa nueva no entra, se borran primero las que hace más tiempo que no se usan, y una capa más grande que el límite no se guarda. Con 0 no se guarda ninguna capa; con el campo vacío no hay límite."
+          "Capas, si el municipio tiene el tablero Mapas: las capas de IDECOR guardadas, con el espacio que ocupa cada una, cuándo se bajó, cuándo vence y cuándo se usó por última vez. Se puede borrar una o todas; se vuelven a bajar cuando alguien las pide. También se fija un límite de espacio en MB: si una capa nueva no entra, se borran primero las que hace más tiempo que no se usan, y una capa más grande que el límite no se guarda. Con 0 no se guarda ninguna capa; con el campo vacío no hay límite.",
+          "Acceso: si el municipio permite ingresar con el inicio de sesión único. Solo entran cuentas que ya existen.",
+          "CiDi: si el municipio usa la cuenta de la Provincia. Al prenderlo se cargan ahí la adhesión y la conexión, cómo se avisa a los vecinos y quiénes pueden ingresar con CiDi. Cada persona del equipo vincula su cuenta desde \"Mi cuenta\"; quienes administran necesitan nivel 2. Los vecinos ingresan desde la página pública: con la identidad verificada, sus reclamos toman su nombre, y quien los atiende ve que lo verificó CiDi. Reclamar sin decir quién se es sigue siendo posible. Al apagarlo, nada de eso funciona y los avisos salen por correo."
         ],
         "audience": "admin"
       },
@@ -3610,7 +4103,8 @@
         "title": "Avisos a vecinos",
         "body": [
           "Cuando un reclamo se resuelve o se rechaza, el vecino recibe un aviso. Por defecto es un correo, si tiene email en el registro de personas.",
-          "Si el municipio adhirió a CiDi y su conexión está completa, el aviso se entrega a CiDi. La plataforma solo dice \"Entregado a CiDi\" y cuándo; no afirma que tenga efecto legal.",
+          "A quien reclamó desde la página web y dejó un correo se le escribe a ese correo, salvo que el municipio avise solo por CiDi.",
+          "Si el municipio usa CiDi, su adhesión está aprobada y la conexión completa, el aviso puede entregarse a CiDi. Se elige en Configuración > CiDi. La plataforma solo dice \"Entregado a CiDi\" y cuándo; no afirma que tenga efecto legal.",
           "Cada aviso tiene un texto editable en Configuración > Correos."
         ],
         "audience": "admin"
@@ -3618,7 +4112,8 @@
       "operator": {
         "title": "Plataforma",
         "body": [
-          "El operador crea municipios, habilita los tableros de cada uno, suspende o reanuda un municipio y configura sus fuentes oficiales de geografía. No ve los datos de los tableros."
+          "El operador crea municipios, habilita los tableros de cada uno, suspende o reanuda un municipio y configura sus fuentes oficiales de geografía. No ve los datos de los tableros en la pantalla, pero la copia completa de un municipio los tiene todos: queda registrado quién la descargó.",
+          "\"Copia completa y eliminación\", en la pantalla de cada municipio, descarga un archivo con todo lo que cargó. Para eliminar un municipio hay que suspenderlo, descargar la copia después de eso y escribir su nombre."
         ],
         "audience": "operator"
       },
@@ -3635,6 +4130,36 @@
           "En \"Página pública\" quien administra el municipio elige qué compras se publican. De cada una se muestra qué se compró, cómo, las fechas, cuánto se adjudicó y a qué organización. Aparte se puede ofrecer el archivo de datos abiertos con esas mismas compras.",
           "Cuando un llamado está por cerrar, la plataforma avisa por correo. Cuántos días antes se elige en \"Parámetros\"."
         ]
+      },
+      "surveys": {
+        "title": "Encuestas",
+        "body": [
+          "Para saber qué piensan los vecinos de los servicios. Una encuesta tiene hasta 10 preguntas, que se contestan con un puntaje de muy mal a muy bien o eligiendo una opción.",
+          "Quien tiene nivel de carga la escribe como borrador. Quien administra el tablero la abre, y desde ese momento las preguntas no cambian. Se comparte con una dirección o un código QR y, si se quiere, aparece en la página pública.",
+          "Las respuestas son anónimas: se guarda solo el día y, si la persona quiso decirla, la zona. Nadie ve una respuesta suelta, y los resultados aparecen recién cuando hay suficientes; las zonas con pocas respuestas no se muestran.",
+          "Cada dispositivo contesta una vez, pero no hay forma segura de impedir que alguien conteste dos. Además, son respuestas de quienes quisieron contestar, no una muestra de la población: sirven para ver tendencias y comparar, no para afirmar qué piensa toda la localidad.",
+          "Una pregunta de puntaje puede medir un servicio (limpieza, alumbrado, calles…). Su indicador «Conformes» junta todas las encuestas del último año que preguntaron por lo mismo, con su historia y su meta. Para repetir una encuesta, usá «Hacer una copia»."
+        ]
+      },
+      "traffic": {
+        "title": "Tránsito",
+        "body": [
+          "Para saber dónde y cuándo hay siniestros viales y si bajan. Cada siniestro dice el día, la hora, qué pasó, cuántas personas resultaron heridas o fallecidas y qué tipos de vehículo participaron. No se guardan nombres, documentos ni patentes de nadie.",
+          "Después de cargar un siniestro se marca el lugar en el mapa. Dónde fue y sus circunstancias los ve solo quien tiene nivel de carga: en una localidad chica, la esquina y el día alcanzan para saber de quién se trata.",
+          "Quien tiene nivel de lectura ve las cantidades por zona. Las zonas con pocos siniestros dicen «Reservado», y eso no quiere decir que no hubo ninguno. Con pocos siniestros en el año es normal que casi todas digan eso.",
+          "Las multas se cuentan por tipo de infracción y por mes, en la pestaña Multas o cargando la planilla de la oficina de multas. Los tipos los define quien administra el tablero en Parámetros.",
+          "Para datos abiertos se ofrecen dos conjuntos: siniestros por año y tipo, y multas por mes y tipo de infracción. Son solo cantidades y las chicas quedan vacías."
+        ]
+      },
+      "jobs": {
+        "title": "Empleo",
+        "body": [
+          "Es la bolsa de empleo: qué ofrecen los comercios y empresas, quiénes se postulan y cómo les va.",
+          "Quien ofrece el puesto tiene que estar en el tablero Económico. Si es una empresa, su nombre lo ve cualquiera que vea la oferta; si es una persona, solo quien tiene acceso a Económico.",
+          "Las personas las carga el municipio, con nivel de carga, y solo ese nivel las ve. Quien tiene nivel de lectura ve cuántas son. Si alguien ya está en el registro del municipio, se encuentra por su DNI y no se carga dos veces.",
+          "Cada postulación puede quedar como convocada, contratada o descartada. Las contrataciones cuentan en el mes en que se marcan.",
+          "Una oferta con fecha deja de estar abierta al día siguiente. Para que la lean los vecinos, elegila en «Página pública»: se muestra el puesto, lo que se pide, hasta cuándo hay tiempo y cómo postularse. Nunca se publica nada de las personas que se postulan."
+        ]
       }
     }
   },
@@ -3643,7 +4168,6 @@
     "tabs": {
       "summary": "Resumen",
       "lines": "Partidas",
-      "load": "Cargar archivos",
       "parameters": "Parámetros"
     },
     "kinds": {
@@ -4012,7 +4536,33 @@
     "outcome": "Filas",
     "otherKind": "Este archivo parece ser de «{{kind}}»",
     "otherKindHint": "Lo subiste como «{{kind}}», y por eso no se reconocen sus datos.",
-    "readAs": "Revisarlo como {{kind}}"
+    "readAs": "Revisarlo como {{kind}}",
+    "tab": "Cargar archivos",
+    "job": {
+      "apply": "Cargando {{file}}…",
+      "undo": "Deshaciendo {{file}}…",
+      "checking": "Revisando el archivo una última vez.",
+      "done": "{{done}} de {{total}} registros.",
+      "leave": "Podés seguir con otra cosa: continúa aunque cierres esta pantalla.",
+      "applyFailed": "No se cargó nada. {{reason}}",
+      "undoFailed": "No se deshizo nada. {{reason}}"
+    },
+    "conflicts": {
+      "title": "Lo que el archivo dice distinto",
+      "intro": "Estas personas ya están cargadas y el archivo trae otros datos. Elegí cuál vale en cada una, o una regla para todas más arriba, en «Cómo leer el archivo».",
+      "who": "Persona",
+      "difference": "Diferencia",
+      "choice": "Qué vale",
+      "is": "{{field}}: está cargado «{{current}}» y el archivo dice «{{given}}»",
+      "of": "Qué vale en la fila {{line}}",
+      "keep": "Lo cargado",
+      "replace": "El archivo",
+      "help": {
+        "who": "Como la nombra el archivo.",
+        "difference": "Solo los datos que no coinciden. Los que faltaban se completan siempre.",
+        "choice": "Tocá de nuevo lo elegido para volver a la regla de todo el archivo."
+      }
+    }
   },
   "procurement": {
     "title": "Compras",
@@ -4067,10 +4617,6 @@
       "services": "Servicios"
     },
     "party": {
-      "restricted": "Una persona: su nombre lo ve quien tiene acceso a Económico",
-      "deleted": "Ya no está en el registro",
-      "taxId": "CUIT {{number}}",
-      "placeholder": "Escribí el nombre o el CUIT",
       "searchHint": "Se busca entre los actores del tablero Económico. Si no aparece, agregalo ahí con su CUIT."
     },
     "reason": {
@@ -4431,6 +4977,514 @@
         "when": "Cuándo se cargó.",
         "who": "Quién lo cargó.",
         "what": "Qué hizo y, si lo escribió, por qué."
+      }
+    }
+  },
+  "display": {
+    "textSize": "Tamaño de letra",
+    "sizes": {
+      "small": "Chica",
+      "normal": "Normal",
+      "large": "Grande",
+      "larger": "Muy grande"
+    },
+    "lightTheme": "Pasar al tema claro",
+    "darkTheme": "Pasar al tema oscuro"
+  },
+  "share": {
+    "address": "Dirección para compartir. El código QR sirve para un afiche: al leerlo con el teléfono se abre esta página.",
+    "copy": "Copiar la dirección",
+    "copied": "Copiada",
+    "downloadQr": "Descargar el QR",
+    "qr": "Código QR de la dirección"
+  },
+  "surveys": {
+    "title": "Encuestas",
+    "tabs": {
+      "summary": "Resumen",
+      "surveys": "Encuestas",
+      "parameters": "Parámetros"
+    },
+    "states": {
+      "draft": "Borrador",
+      "open": "Abierta",
+      "closed": "Cerrada"
+    },
+    "kinds": {
+      "rating": "Puntaje (de muy mal a muy bien)",
+      "choice": "Elegir una opción"
+    },
+    "ratings": {
+      "1": "Muy mal",
+      "2": "Mal",
+      "3": "Regular",
+      "4": "Bien",
+      "5": "Muy bien"
+    },
+    "topics": {
+      "general": "Gestión en general",
+      "cleaning": "Limpieza y recolección",
+      "lighting": "Alumbrado",
+      "streets": "Calles",
+      "parks": "Plazas y espacios verdes",
+      "safety": "Seguridad",
+      "health": "Salud municipal",
+      "attention": "Atención al vecino"
+    },
+    "summary": {
+      "topics": "Qué piensan los vecinos",
+      "topicsHint": "De las respuestas entre el {{from}} y el {{to}}, en todas las encuestas. Son de quienes quisieron contestar: no es una muestra de toda la población.",
+      "topic": "Servicio",
+      "satisfied": "Conformes",
+      "average": "Promedio",
+      "answers": "Respuestas",
+      "few": "Pocas respuestas",
+      "open": "Encuestas abiertas",
+      "empty": "Todavía no hay respuestas. Creá una encuesta en «Encuestas» y compartila."
+    },
+    "list": {
+      "searchHint": "Título",
+      "state": "Estado",
+      "allStates": "Todas",
+      "create": "Nueva encuesta",
+      "empty": "Todavía no hay encuestas.",
+      "noMatches": "No hay encuestas que coincidan.",
+      "tableLabel": "Encuestas"
+    },
+    "table": {
+      "title": "Encuesta",
+      "state": "Estado",
+      "opened": "Abierta desde",
+      "until": "Hasta",
+      "responses": "Respuestas"
+    },
+    "form": {
+      "title": "Título",
+      "intro": "Presentación (opcional)",
+      "introHint": "Para qué es y cuánto lleva. Se lee arriba de las preguntas.",
+      "closesOn": "Último día para contestar (opcional)",
+      "listed": "Mostrarla en la página pública",
+      "listedHint": "Si no, la contesta solo quien tenga la dirección o el QR.",
+      "asksZone": "Preguntar en qué zona viven",
+      "asksZoneHint": "Con las zonas del mapa. Contestar es opcional, y los resultados de las zonas con pocas respuestas no se muestran.",
+      "questions": "Preguntas",
+      "questionsHint_one": "Hasta {{count}}. Con pocas, más vecinos la terminan.",
+      "questionsHint_other": "Hasta {{count}}. Con pocas, más vecinos la terminan.",
+      "question": "Pregunta {{number}}",
+      "text": "Qué se pregunta",
+      "textExample": "Por ejemplo: ¿Cómo está el alumbrado de tu cuadra?",
+      "kind": "Cómo se contesta",
+      "topic": "Qué servicio mide",
+      "topicHint": "Se junta con las otras encuestas que preguntan por el mismo servicio y se sigue como indicador.",
+      "noTopic": "Ninguno: solo para esta encuesta",
+      "options": "Opciones",
+      "option": "Opción {{number}}",
+      "addOption": "Agregar opción",
+      "removeOption": "Quitar la opción {{number}}",
+      "moveUp": "Subir la pregunta {{number}}",
+      "moveDown": "Bajar la pregunta {{number}}",
+      "removeQuestion": "Eliminar la pregunta {{number}}",
+      "addQuestion": "Agregar pregunta",
+      "save": "Guardar borrador"
+    },
+    "detail": {
+      "back": "Volver a encuestas",
+      "actions": "Acciones",
+      "open": "Abrir la encuesta",
+      "openConfirm": "¿Abrir la encuesta? Los vecinos la van a poder contestar y las preguntas ya no se podrán cambiar.",
+      "close": "Cerrar la encuesta",
+      "closeConfirm": "¿Cerrar la encuesta? Nadie más la podrá contestar y no se puede volver a abrir. Para repetirla, hacé una copia.",
+      "settings": "Cambiar el plazo",
+      "copy": "Hacer una copia",
+      "remove": "Eliminar",
+      "removeConfirm_zero": "¿Eliminar la encuesta? No se puede recuperar.",
+      "removeConfirm_one": "¿Eliminar la encuesta con su única respuesta? No se puede recuperar y deja de contar en los indicadores.",
+      "removeConfirm_other": "¿Eliminar la encuesta con sus {{count}} respuestas? No se pueden recuperar y dejan de contar en los indicadores.",
+      "adminOpens": "Cuando esté lista, la abre quien administra el tablero.",
+      "intro": "Presentación",
+      "opened": "Abierta desde",
+      "until": "Hasta",
+      "noEnd": "Hasta que se cierre",
+      "listed": "En la página pública",
+      "asksZone": "Pregunta la zona",
+      "noPage": "El municipio todavía no tiene su página pública activada, así que nadie puede contestar. Quien administra la activa en «Página pública».",
+      "noQuestions": "Todavía no tiene preguntas: agregalas para poder abrirla.",
+      "rating": "Puntaje de muy mal a muy bien",
+      "ratingAbout": "Puntaje de muy mal a muy bien · mide: {{topic}}",
+      "qrName": "qr-encuesta"
+    },
+    "results": {
+      "title": "Resultados",
+      "download": "Descargar",
+      "count_one": "La contestó {{count}} persona.",
+      "count_other": "La contestaron {{count}} personas.",
+      "notSample": "Son quienes quisieron contestar: no es una muestra de toda la población.",
+      "tooFew_one": "Los resultados se muestran cuando haya por lo menos {{count}} respuesta, para que no se sepa quién contestó qué.",
+      "tooFew_other": "Los resultados se muestran cuando haya por lo menos {{count}} respuestas, para que no se sepa quién contestó qué.",
+      "answers": "Respuestas",
+      "satisfied": "Conformes",
+      "satisfiedHint_one": "Bien o muy bien, de {{count}} respuesta",
+      "satisfiedHint_other": "Bien o muy bien, de {{count}} respuestas",
+      "average": "Promedio",
+      "averageHint": "De 1 (muy mal) a 5 (muy bien)",
+      "byZone": "Conformes por zona",
+      "responses": "Respuestas",
+      "question": "Pregunta {{number}}",
+      "noZone": "No lo dijeron",
+      "hiddenNote_one": "Las zonas con menos de {{count}} respuesta no se muestran, ni las que permitirían deducirlas.",
+      "hiddenNote_other": "Las zonas con menos de {{count}} respuestas no se muestran, ni las que permitirían deducirlas."
+    },
+    "help": {
+      "table": {
+        "title": "Nombre con el que la ven los vecinos.",
+        "state": "Borrador: todavía no la ve nadie de afuera. Abierta: se puede contestar. Cerrada: ya no.",
+        "opened": "Día desde el que se puede contestar.",
+        "until": "Último día para contestar, o el día en que se cerró.",
+        "responses": "Cuántas veces se contestó."
+      },
+      "topics": {
+        "topic": "Servicio por el que se preguntó en alguna encuesta.",
+        "satisfied": "Parte de las respuestas que dijeron bien o muy bien.",
+        "average": "De 1 (muy mal) a 5 (muy bien).",
+        "answers": "Respuestas a las preguntas sobre ese servicio."
+      },
+      "zones": {
+        "zone": "Zona del mapa en la que dijeron que viven.",
+        "responses": "Cuántos de la zona contestaron la encuesta.",
+        "satisfied": "Parte de la zona que contestó bien o muy bien a: {{question}}"
+      }
+    }
+  },
+  "traffic": {
+    "title": "Tránsito",
+    "tabs": {
+      "summary": "Resumen",
+      "incidents": "Siniestros",
+      "fines": "Multas",
+      "parameters": "Parámetros"
+    },
+    "kinds": {
+      "collision": "Choque",
+      "run_over": "Atropello",
+      "fall": "Caída",
+      "other": "Otro"
+    },
+    "severities": {
+      "fatal": "Con fallecidos",
+      "injured": "Con heridos",
+      "damage": "Solo daños"
+    },
+    "vehicles": {
+      "car": "Auto",
+      "motorcycle": "Moto",
+      "bicycle": "Bicicleta",
+      "pickup": "Camioneta",
+      "truck": "Camión",
+      "bus": "Colectivo",
+      "farm": "Maquinaria agrícola",
+      "other": "Otro"
+    },
+    "bands": {
+      "dawn": "Madrugada (0 a 6)",
+      "morning": "Mañana (6 a 12)",
+      "afternoon": "Tarde (12 a 19)",
+      "night": "Noche (19 a 24)",
+      "unknown": "Sin hora"
+    },
+    "reservedHint": "Dónde fue cada siniestro y cómo ocurrió son datos reservados: los ve quien carga.",
+    "mapRestricted": "Dónde fue cada siniestro es un dato reservado: acá se ven las cantidades por zona. «Reservado» quiere decir que hubo pocos, no que no hubo ninguno.",
+    "summary": {
+      "incidentsTitle": "Siniestros viales",
+      "incidents": "Siniestros",
+      "injured": "Personas heridas",
+      "killed": "Personas fallecidas",
+      "beforeYear_one": "{{count}} en {{year}}",
+      "beforeYear_other": "{{count}} en {{year}}",
+      "beforeToDate_one": "{{count}} al {{date}} de {{year}}",
+      "beforeToDate_other": "{{count}} al {{date}} de {{year}}",
+      "monthly": "Siniestros por mes",
+      "byKind": "Qué pasó",
+      "byVehicle": "Vehículos",
+      "byBand": "A qué hora",
+      "finesTitle": "Multas",
+      "fines": "Multas",
+      "finesMonthly": "Multas por mes",
+      "finesTotal_one": "Una multa en el año.",
+      "finesTotal_other": "{{total}} multas en el año.",
+      "byInfraction": "Multas por tipo de infracción",
+      "empty": "Todavía no hay siniestros ni multas de este año ni del anterior.",
+      "goToIncidents": "Cargar un siniestro"
+    },
+    "list": {
+      "searchHint": "Lugar",
+      "kind": "Tipo",
+      "severity": "Gravedad",
+      "allSeverities": "Todas",
+      "download": "Descargar siniestros",
+      "create": "Nuevo siniestro",
+      "empty": "No hay siniestros cargados en este año.",
+      "tableLabel": "Siniestros",
+      "date": "Fecha",
+      "time": "Hora",
+      "injured": "Heridos",
+      "killed": "Fallecidos",
+      "vehicles": "Vehículos",
+      "address": "Lugar"
+    },
+    "form": {
+      "date": "Fecha",
+      "time": "Hora (opcional)",
+      "kind": "Qué pasó",
+      "injured": "Personas heridas",
+      "killed": "Personas fallecidas",
+      "vehicles": "Vehículos que participaron",
+      "address": "Lugar",
+      "addressHint": "La esquina o el tramo. El punto en el mapa se marca después de guardar.",
+      "circumstances": "Circunstancias",
+      "circumstancesHint": "Reservado: lo lee solo quien carga. No escribas nombres, documentos ni patentes."
+    },
+    "detail": {
+      "back": "Volver a siniestros",
+      "time": "Hora",
+      "injured": "Heridos",
+      "killed": "Fallecidos",
+      "vehicles": "Vehículos",
+      "address": "Lugar",
+      "circumstances": "Circunstancias (reservado)",
+      "editTitle": "Editar siniestro",
+      "deleteConfirm": "¿Eliminar este siniestro? Deja de contar en las cifras del año."
+    },
+    "fines": {
+      "infraction": "Tipo de infracción",
+      "total": "Total",
+      "tableLabel": "Multas por tipo de infracción y mes",
+      "cell": "{{infraction}}, {{month}}",
+      "download": "Descargar multas",
+      "hint": "Cuántas multas se hicieron por mes. Un guion quiere decir que ese mes no se cargó.",
+      "editHint": "Escribí cuántas multas se hicieron en el mes; se guarda al salir de la celda. Dejala vacía si todavía no se sabe. También podés cargar una planilla en «Cargar archivos».",
+      "noInfractions": "Todavía no hay tipos de infracción.",
+      "goToParameters": "Agregarlos en Parámetros"
+    },
+    "parameters": {
+      "infractions": "Tipos de infracción",
+      "infractionsHint": "Como los nombra la oficina de multas. Las multas se cuentan por tipo y por mes: no se guarda a quién se le hizo cada una.",
+      "addInfraction": "Nuevo tipo de infracción"
+    },
+    "help": {
+      "incidents": {
+        "date": "Día en que ocurrió.",
+        "time": "Hora en que ocurrió, de 0 a 24. Puede no saberse.",
+        "kind": "Choque, atropello, caída u otro.",
+        "severity": "Lo más grave que le pasó a alguien: con fallecidos, con heridos o solo daños.",
+        "injured": "Cuántas personas resultaron heridas. No se guarda quiénes.",
+        "killed": "Cuántas personas fallecieron. No se guarda quiénes.",
+        "vehicles": "Tipos de vehículo que participaron, una vez cada uno.",
+        "address": "Esquina o tramo donde fue.",
+        "zones": "Zonas donde está el punto marcado en el mapa."
+      },
+      "monthly": {
+        "month": "Mes del año elegido.",
+        "incidents": "Siniestros ocurridos en cada mes de {{year}}.",
+        "fines": "Multas hechas en el mes, de todos los tipos. Un guion: ese mes no se cargó."
+      },
+      "fines": {
+        "infraction": "Tipo de infracción, como lo nombra el municipio.",
+        "total": "Suma de los meses cargados."
+      }
+    }
+  },
+  "parties": {
+    "restricted": "Una persona: su nombre lo ve quien tiene acceso a Económico",
+    "deleted": "Ya no está en el registro",
+    "taxId": "CUIT {{number}}",
+    "placeholder": "Escribí el nombre o el CUIT"
+  },
+  "jobs": {
+    "title": "Empleo",
+    "tabs": {
+      "summary": "Resumen",
+      "offers": "Ofertas",
+      "applicants": "Personas",
+      "parameters": "Parámetros"
+    },
+    "offerStates": {
+      "open": "Abierta",
+      "expired": "Vencida",
+      "filled": "Cubierta",
+      "closed": "Cerrada"
+    },
+    "applicationStates": {
+      "applied": "Se postuló",
+      "called": "Convocada",
+      "hired": "Contratada",
+      "discarded": "Descartada"
+    },
+    "summary": {
+      "download": "Descargar ofertas",
+      "empty": "Todavía no hay ofertas de empleo.",
+      "goToOffers": "Cargar una oferta",
+      "openNow": "Ofertas abiertas hoy",
+      "openings_one": "{{count}} puesto",
+      "openings_other": "{{count}} puestos",
+      "expired_one": "{{count}} vencida sin cerrar",
+      "expired_other": "{{count}} vencidas sin cerrar",
+      "offers": "Ofertas del año",
+      "applicants": "Personas que se postularon",
+      "applications_one": "{{count}} postulación",
+      "applications_other": "{{count}} postulaciones",
+      "hired": "Personas contratadas",
+      "monthly": {
+        "offers": "Ofertas por mes",
+        "applications": "Postulaciones por mes",
+        "hired": "Contrataciones por mes"
+      },
+      "series": {
+        "offers": "Ofertas",
+        "applications": "Postulaciones",
+        "hired": "Contrataciones"
+      },
+      "employers": "Quiénes ofrecieron empleo",
+      "employer": "Empleador",
+      "employerOffers": "Ofertas",
+      "employerOpenings": "Puestos",
+      "employerHired": "Contratadas"
+    },
+    "offers": {
+      "searchHint": "Puesto o requisito",
+      "state": "Estado",
+      "allStates": "Todas",
+      "create": "Nueva oferta",
+      "empty": "No hay ofertas abiertas.",
+      "noMatches": "Ninguna oferta coincide.",
+      "tableLabel": "Ofertas de empleo",
+      "title": "Puesto",
+      "employer": "Empleador",
+      "closesOn": "Hasta",
+      "openings": "Puestos",
+      "applications": "Postulaciones",
+      "hired": "Contratadas"
+    },
+    "offerForm": {
+      "employer": "Empleador",
+      "anotherEmployer": "Cambiar de empleador (opcional)",
+      "employerNow": "Hoy es:",
+      "employerHint": "Se busca entre los actores del tablero Económico. Si no aparece, agregalo ahí.",
+      "title": "Puesto",
+      "titleHint": "Ayudante de panadería",
+      "requirements": "Qué se pide",
+      "description": "Más información",
+      "publicHint": "Se lee en la página pública si se publica la oferta. No escribas nombres ni teléfonos de personas.",
+      "openings": "Cantidad de puestos",
+      "openedOn": "Desde",
+      "closesOn": "Hasta (opcional)"
+    },
+    "offer": {
+      "back": "Volver a ofertas",
+      "fill": "Marcar como cubierta",
+      "close": "Cerrar sin cubrir",
+      "reopen": "Volver a abrir",
+      "deleteConfirm": "¿Eliminar esta oferta? Sirve para una cargada por error: las demás se cierran.",
+      "expired": "Pasó su último día y sigue sin cerrarse: no cuenta como abierta ni se muestra en la página pública. Marcala como cubierta, cerrala o cambiale la fecha.",
+      "employer": "Empleador",
+      "openings": "Puestos",
+      "hiredOf_one": "{{hired}} de {{count}} cubierto",
+      "hiredOf_other": "{{hired}} de {{count}} cubiertos",
+      "openedOn": "Desde",
+      "closesOn": "Hasta",
+      "endedOn": "Terminó",
+      "requirements": "Qué se pide",
+      "description": "Más información",
+      "applications": "Quiénes se postularon",
+      "addApplicant": "Sumar una persona",
+      "nobody": "Todavía no se postuló nadie.",
+      "counts_one": "Se postuló {{count}} persona. Convocadas: {{called}}. Contratadas: {{hired}}.",
+      "counts_other": "Se postularon {{count}} personas. Convocadas: {{called}}. Contratadas: {{hired}}.",
+      "editTitle": "Editar oferta"
+    },
+    "add": {
+      "title": "Sumar una persona a la oferta",
+      "searchHint": "Nombre, DNI u oficio",
+      "new": "Cargar persona nueva",
+      "close": "Listo",
+      "nobody": "Todavía no hay personas cargadas.",
+      "already": "Ya se postuló",
+      "apply": "Postular",
+      "applyNamed": "Postular a {{name}}",
+      "more_one": "Y {{count}} persona más: escribí para encontrarla.",
+      "more_other": "Y {{count}} personas más: escribí para encontrarlas."
+    },
+    "applications": {
+      "ofOffer": "Quiénes se postularon",
+      "ofApplicant": "A qué se postuló",
+      "person": "Persona",
+      "offer": "Oferta",
+      "profile": "Perfil",
+      "appliedOn": "Se postuló el",
+      "state": "Estado",
+      "stateOf": "Estado de {{name}}",
+      "since": "Desde el {{date}}",
+      "deleteNamed": "Eliminar la postulación: {{name}}",
+      "deleteConfirm": "¿Eliminar la postulación de {{name}}? Sirve para una cargada por error. Si no se la eligió, marcala como descartada."
+    },
+    "applicants": {
+      "searchHint": "Nombre, DNI u oficio",
+      "download": "Descargar postulaciones de {{year}}",
+      "create": "Nueva persona",
+      "empty": "Todavía no hay personas cargadas.",
+      "tableLabel": "Personas que buscan empleo",
+      "profile": "Perfil",
+      "profileHint": "Qué sabe hacer, su experiencia y qué busca, en pocas palabras.",
+      "applications": "Postulaciones",
+      "hired": "Contrataciones"
+    },
+    "applicant": {
+      "back": "Volver a personas",
+      "editTitle": "Editar persona",
+      "applications": "A qué se postuló",
+      "none": "Todavía no se postuló a ninguna oferta.",
+      "deleteConfirm": "¿Quitar a {{name}} de la bolsa de empleo? Se borran sus postulaciones, también de las cifras. Si ningún otro tablero la usa, se borran sus datos."
+    },
+    "parameters": {
+      "title": "Página pública",
+      "howToApply": "Cómo postularse",
+      "howToApplyHint": "Lo lee cualquiera arriba de las ofertas publicadas: dónde ir, en qué horario, qué llevar. Todavía no es posible postularse por la web. Las ofertas que se muestran se eligen en «Página pública»."
+    },
+    "help": {
+      "offers": {
+        "title": "Puesto de trabajo que se ofrece.",
+        "employer": "Quién lo ofrece. Es un actor del tablero Económico.",
+        "state": "Abierta, vencida (pasó su último día y nadie la cerró), cubierta o cerrada sin cubrir.",
+        "closesOn": "Último día para postularse. Un guion: no tiene fecha.",
+        "openings": "Cuántas personas se buscan.",
+        "applications": "Cuántas personas se postularon.",
+        "hired": "Cuántas de ellas fueron contratadas."
+      },
+      "applications": {
+        "person": "Quién se postuló. Abrila para ver sus datos.",
+        "offer": "Oferta a la que se postuló.",
+        "profile": "Qué sabe hacer y qué busca.",
+        "appliedOn": "Día en que se postuló.",
+        "state": "Cómo le fue: convocada, contratada o descartada. Cambialo acá mismo."
+      },
+      "applicants": {
+        "fullName": "Apellido y nombre.",
+        "dni": "Documento.",
+        "phone": "Teléfono para convocarla.",
+        "profile": "Qué sabe hacer y qué busca.",
+        "applications": "A cuántas ofertas se postuló.",
+        "hired": "En cuántas fue contratada."
+      },
+      "employers": {
+        "employer": "Quién ofreció empleo en el año.",
+        "offers": "Ofertas que abrió en el año.",
+        "openings": "Puestos que ofreció en esas ofertas.",
+        "hired": "Personas contratadas hasta hoy en esas ofertas."
+      },
+      "monthly": {
+        "month": "Mes del año elegido.",
+        "offers": "Ofertas abiertas en el mes.",
+        "applications": "Postulaciones del mes, una por persona y oferta.",
+        "hired": "Personas contratadas en el mes."
       }
     }
   }

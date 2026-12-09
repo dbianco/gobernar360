@@ -1,13 +1,15 @@
+import path from 'node:path'
+
 import { expect, type Page, test } from '@playwright/test'
 
-import { login, sidebar, statValue } from './helpers.ts'
+import { goTo, login, statValue, tile } from './helpers.ts'
 
 const API = '/api/dashboards/social'
 // Part of a description seeded for an intervention; reserved text.
 const SEEDED_DESCRIPTION = 'Vivienda con filtraciones'
 
 async function openDashboard(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Social' }).click()
+  await goTo(page, 'Social')
   await expect(page.getByRole('heading', { name: 'Social', level: 2 })).toBeVisible()
 }
 
@@ -163,13 +165,14 @@ test('dashboard admin adds a benefit and it can then be delivered', async ({ pag
   )
 })
 
-test('overview shows the social indicators', async ({ page }) => {
+test('overview shows the main social indicator and opens the dashboard', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
 
   await expect(page.getByRole('heading', { name: 'Resumen general' })).toBeVisible()
-  expect(await statValue(page, 'Personas asistidas')).toBeGreaterThan(0)
-  expect(await statValue(page, 'Grupos familiares')).toBeGreaterThan(0)
-  expect(await statValue(page, 'Intervenciones del año')).toBeGreaterThan(0)
+  await expect(tile(page, 'Social')).toContainText(/\d/)
+  await expect(tile(page, 'Social')).toContainText('Prestaciones del año')
+  await tile(page, 'Social').click()
+  await expect(page.getByRole('heading', { name: 'Social', level: 2 })).toBeVisible()
 })
 
 test("the second municipality sees none of the first municipality's social records", async ({
@@ -198,4 +201,36 @@ test('people csv download is offered from the summary', async ({ page }) => {
   await page.getByRole('link', { name: 'Descargar personas' }).click()
   const download = await downloadPromise
   expect(download.suggestedFilename()).toBe('social-people.csv')
+})
+
+test('people come from a spreadsheet, deciding what it says otherwise, and can be undone', async ({
+  page,
+}) => {
+  const files = path.resolve(import.meta.dirname, '../../backend/tests/imports/files')
+  const total = async () =>
+    (await (await page.request.get(`${API}/people`)).json()).total as number
+  await login(page, 'carga@noetinger.test')
+  await openDashboard(page)
+  const before = await total()
+  await page.getByRole('tab', { name: 'Cargar archivos' }).click()
+  const card = page.getByRole('region', { name: 'Personas' })
+  await card.locator('input[type=file]').setInputFiles(path.join(files, 'people_with_errors.csv'))
+  await card.getByRole('button', { name: 'Revisar archivo de Personas' }).click()
+
+  // What each row that cannot be loaded has wrong.
+  const reasons = page.getByRole('region', { name: 'Qué pasaría al cargarlo' })
+  await expect(reasons.getByText('DNI: «1234» no es válido.')).toBeVisible()
+  // Somebody already loaded has another name in the file: the one loaded is right.
+  const conflicts = page.getByRole('region', { name: 'Lo que el archivo dice distinto' })
+  await expect(conflicts).toContainText('está cargado «Hugo» y el archivo dice «Ugo»')
+  await conflicts.getByRole('button', { name: 'Lo cargado' }).click()
+  await page.getByRole('button', { name: 'Cargar 5 filas' }).click()
+
+  await expect(page.getByText('Listo: se cargó people_with_errors.csv.')).toBeVisible()
+  expect(await total()).toBe(before + 5)
+
+  await page.getByRole('button', { name: 'Deshacer people_with_errors.csv' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Deshacer' }).click()
+  await expect(page.getByText('Deshecho', { exact: true })).toBeVisible()
+  expect(await total()).toBe(before)
 })

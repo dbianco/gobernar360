@@ -71,9 +71,10 @@ def make_social_person(
     last_name="Pérez",
     household=None,
     relationship=None,
+    person=None,
     **fields,
 ) -> SocialPerson:
-    person = make_person(municipality, first_name, last_name, **fields)
+    person = person or make_person(municipality, first_name, last_name, **fields)
     if household is not None and relationship is None:
         relationship = "other_relative"
     return _add(

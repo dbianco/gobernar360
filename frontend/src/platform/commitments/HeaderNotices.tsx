@@ -37,12 +37,13 @@ function HeaderIcon(props: {
           <ActionIcon
             component={Link}
             to={props.to}
-            variant="subtle"
-            color="gray"
-            size="lg"
+            variant="default"
+            bd="none"
+            radius="xl"
+            size="2.75rem"
             aria-label={props.label}
           >
-            <props.icon size={20} stroke={1.5} aria-hidden />
+            <props.icon size={22} stroke={1.5} aria-hidden />
           </ActionIcon>
         </Indicator>
       </HoverCard.Target>
@@ -93,7 +94,7 @@ export function HeaderNotices() {
   const label = (key: string, options = {}) => t(`notices.${key}`, options)
 
   return (
-    <Group gap={4} wrap="nowrap">
+    <Group gap="xs" wrap="nowrap">
       <HeaderIcon
         icon={IconChecklist}
         to={NOTIFICATIONS_PATH}

@@ -1,0 +1,98 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`an account without a password is told to choose one > screen at the end 1`] = `
+"[Ingresar con CiDi]
+Ingresar con CiDi
+Vinculá tu cuenta de Ciudadano Digital para ingresar sin contraseña. Vas a ir a CiDi y volver acá. No guardamos tu CUIL ni ningún dato de tu cuenta de CiDi.
+Para vincularla hace falta una contraseña. Elegí una con «Olvidé mi contraseña», en la pantalla de ingreso."
+`;
+
+exports[`can be undone where it no longer works > screen at the end 1`] = `
+"[Ingresar con CiDi]
+Ingresar con CiDi
+Tu cuenta de CiDi está vinculada desde el 20/11/2026. Podés usarla para ingresar.
+Desvincular"
+`;
+
+exports[`goes to CiDi to link the account once the password is given > screen at the end 1`] = `
+"[Ingresar con CiDi]
+Ingresar con CiDi
+Vinculá tu cuenta de Ciudadano Digital para ingresar sin contraseña. Vas a ir a CiDi y volver acá. No guardamos tu CUIL ni ningún dato de tu cuenta de CiDi.
+Contraseña actual
+*
+[Toggle password visibility]
+Vincular mi cuenta de CiDi"
+`;
+
+exports[`says that it came back with cancelled > screen at the end 1`] = `
+"[Ingresar con CiDi]
+Ingresar con CiDi
+Volviste de CiDi sin vincular la cuenta.
+Vinculá tu cuenta de Ciudadano Digital para ingresar sin contraseña. Vas a ir a CiDi y volver acá. No guardamos tu CUIL ni ningún dato de tu cuenta de CiDi.
+Contraseña actual
+*
+[Toggle password visibility]
+Vincular mi cuenta de CiDi"
+`;
+
+exports[`says that it came back with taken > screen at the end 1`] = `
+"[Ingresar con CiDi]
+Ingresar con CiDi
+Esa cuenta de CiDi ya está vinculada a otra cuenta de gobernar360.
+Vinculá tu cuenta de Ciudadano Digital para ingresar sin contraseña. Vas a ir a CiDi y volver acá. No guardamos tu CUIL ni ningún dato de tu cuenta de CiDi.
+Contraseña actual
+*
+[Toggle password visibility]
+Vincular mi cuenta de CiDi"
+`;
+
+exports[`says that it came back with whatever > screen at the end 1`] = `
+"[Ingresar con CiDi]
+Ingresar con CiDi
+No se pudo vincular la cuenta. Probá de nuevo.
+Vinculá tu cuenta de Ciudadano Digital para ingresar sin contraseña. Vas a ir a CiDi y volver acá. No guardamos tu CUIL ni ningún dato de tu cuenta de CiDi.
+Contraseña actual
+*
+[Toggle password visibility]
+Vincular mi cuenta de CiDi"
+`;
+
+exports[`says that it is linked and since when, and unlinks it after confirming > screen at the end 1`] = `
+"[Ingresar con CiDi]
+Ingresar con CiDi
+Vinculá tu cuenta de Ciudadano Digital para ingresar sin contraseña. Vas a ir a CiDi y volver acá. No guardamos tu CUIL ni ningún dato de tu cuenta de CiDi.
+Contraseña actual
+*
+[Toggle password visibility]
+Vincular mi cuenta de CiDi"
+`;
+
+exports[`says why it could not be unlinked > screen at the end 1`] = `
+"[Ingresar con CiDi]
+Ingresar con CiDi
+Ocurrió un error. Intentá de nuevo.
+Tu cuenta de CiDi está vinculada desde el 20/11/2026. Podés usarla para ingresar.
+Desvincular"
+`;
+
+exports[`stays when the answer is cidi_sign_in_unavailable > screen at the end 1`] = `
+"[Ingresar con CiDi]
+Ingresar con CiDi
+Vinculá tu cuenta de Ciudadano Digital para ingresar sin contraseña. Vas a ir a CiDi y volver acá. No guardamos tu CUIL ni ningún dato de tu cuenta de CiDi.
+Todavía no se puede ingresar con CiDi en esta instalación.
+Contraseña actual
+*
+[Toggle password visibility]
+Vincular mi cuenta de CiDi"
+`;
+
+exports[`stays when the answer is invalid_credentials > screen at the end 1`] = `
+"[Ingresar con CiDi]
+Ingresar con CiDi
+Vinculá tu cuenta de Ciudadano Digital para ingresar sin contraseña. Vas a ir a CiDi y volver acá. No guardamos tu CUIL ni ningún dato de tu cuenta de CiDi.
+La contraseña actual no es correcta. No se guardó ningún cambio.
+Contraseña actual
+*
+[Toggle password visibility]
+Vincular mi cuenta de CiDi"
+`;

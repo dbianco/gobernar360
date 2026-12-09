@@ -1,4 +1,53 @@
-# Task 22: Verified resident identity with CiDi (levels 1 and 2)
+# Task 22: Verified resident identity with CiDi (levels 1 and 2) - BUILT WITH A FAKE CIDI
+
+Built on 2026-12-08 against a CiDi of our own (migration 0043). **No real CiDi account can sign in yet**: that
+needs the Province's technical specification and one adapter more (below).
+
+## What was built
+
+- **The way to CiDi** is a port, `cidi.ports.IdentityPort`: an address to send the browser to, and who it says
+  somebody is from what the browser comes back with. That is all that is assumed of CiDi's protocol.
+- **The fake** (`cidi/fake_identity.py`) is a page of ours, "CiDi simulado", where whoever tries the platform
+  chooses who to be and with which level. Production refuses to start with it.
+- **Each municipality uses CiDi or not**, with a switch in its own tab, *Configuración > CiDi* (asked for by the
+  project's owner; `cidi_enabled`, off at first). The tab has everything about CiDi: the adhesion and connection
+  and how residents are told things (task 19), and who may sign in. Off, none of it works: notices go by email,
+  those waiting for CiDi are emailed, and whoever signed in with it is out. What was chosen is kept.
+- **Residents sign in** at `/p/<municipality>/cidi`, linked from the public page and from the complaint form, when the
+  municipality also lets them (off at first; it asks for an approved adhesion).
+- **Their complaints take their name** (asked for by the project's owner). With level 2 the complaint form says "Enviar
+  a nombre de ...", ticked; unticked, it goes as anybody's. The name is the one CiDi gives, put by the server, and
+  employees read that CiDi verified it. With level 1 it is not taken. Nobody has to sign in to complain, and the
+  name is forgotten with the rest of the contact (task 14).
+- **A resident is not a member** (`platform/residents.py`): another table (`resident_sessions`, with row-level
+  security), another cookie, sent only to `/api/resident/<municipality>`, and two hours. A test calls every
+  staff route with it.
+- **A person is a fingerprint** of their CUIL (HMAC with the installation's key), different in each municipality.
+  The CUIL is not kept, and a test looks for it in every table. The name is in the session while it lasts (2 hours;
+  `purge-resident-sessions` deletes them every ten minutes) and only with level 2. The fingerprint is `resident.person`:
+  a feature puts a unique index on it to take one answer from each person.
+- **Levels** are asked for by the route (`Resident`, `VerifiedResident`) and checked on every request with what CiDi
+  said, kept on the server.
+
+## Decided on the way
+
+- A staff route answers a resident **401 and not 403**: it does not know them, which is stronger than knowing and
+  refusing them.
+- A plain salted hash was not enough: there are so few CUIL that whoever reads the database could try them all. So
+  it takes `GOBERNAR360_SECRETS_KEY`, and without it nobody can sign in. **With another key everybody is somebody
+  else**: change it only knowing that.
+- The brief left the features out. Complaints were added at once; surveys still take answers of nobody.
+- A feature for residents who signed in is a `resident_router` of its dashboard, at `/api/resident/<municipality>/<key>`.
+
+## What the real one needs
+
+The answers to questions 6 to 9 of `docs/cidi/questions-for-province.md`. Then a class with the two methods of
+`IdentityPort`, set as `cidi.live_identity` (given the municipality's connection if each has its own), and
+`GOBERNAR360_CIDI_MODE=live`. Nothing else should change. If the Province says that an adhesion for notices does not
+cover signing in, `cidi.sign_in.check_ready` is where that is asked.
+
+The rest of this document is the brief as it was written.
+
 
 Priority: **medium** (unlocks 13 surveys, 14 service requests and 18 participatory voting).
 Read first: `docs/cidi/README.md` and `docs/cidi/reference.md` (§2 levels), `docs/cidi/questions-for-province.md`

@@ -1,12 +1,12 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { login, sidebar, statValue } from './helpers.ts'
+import { goTo, login, statValue, tile } from './helpers.ts'
 
 const API = '/api/dashboards/economic'
 const SEEDED_ACTOR = 'Panadería La Espiga'
 
 async function openDashboard(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Económico' }).click()
+  await goTo(page, 'Económico')
   await expect(page.getByRole('heading', { name: 'Económico', level: 2 })).toBeVisible()
 }
 
@@ -130,13 +130,14 @@ test('dashboard admin adds a tool and it can then be assigned', async ({ page })
   ).toHaveCount(0)
 })
 
-test('overview shows the economic indicators', async ({ page }) => {
+test('overview shows the main economic indicator and opens the dashboard', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
 
   await expect(page.getByRole('heading', { name: 'Resumen general' })).toBeVisible()
-  expect(await statValue(page, 'Actores económicos')).toBeGreaterThan(0)
-  expect(await statValue(page, 'Personas registradas')).toBeGreaterThan(0)
-  expect(await statValue(page, 'Herramientas de apoyo')).toBeGreaterThan(0)
+  await expect(tile(page, 'Económico')).toContainText(/\d/)
+  await expect(tile(page, 'Económico')).toContainText('Actores económicos')
+  await tile(page, 'Económico').click()
+  await expect(page.getByRole('heading', { name: 'Económico', level: 2 })).toBeVisible()
 })
 
 test("the second municipality sees none of the first municipality's records", async ({ page }) => {

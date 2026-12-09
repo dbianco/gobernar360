@@ -38,6 +38,7 @@ it('saves the changes of a type and closes', async () => {
     area_id: WORKS.id,
     target_days: 3,
     is_active: true,
+    is_public: true,
   })
 })
 

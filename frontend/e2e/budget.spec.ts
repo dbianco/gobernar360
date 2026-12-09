@@ -2,7 +2,7 @@ import path from 'node:path'
 
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
-import { login, logout, sidebar } from './helpers.ts'
+import { goTo, login, logout } from './helpers.ts'
 
 // Comuna Demo has the dashboard and no budget: what is loaded there are the sample files the
 // API's tests use, with the figures each one must give.
@@ -10,7 +10,7 @@ const FILES = path.resolve(import.meta.dirname, '../../backend/tests/imports/fil
 const year = new Date().getFullYear()
 
 async function openBudget(page: Page, tab?: string) {
-  await sidebar(page).getByRole('link', { name: 'Presupuesto' }).click()
+  await goTo(page, 'Presupuesto')
   await expect(page.getByRole('heading', { name: 'Presupuesto', level: 2 })).toBeVisible()
   if (tab) await page.getByRole('tab', { name: tab }).click()
 }
@@ -104,7 +104,7 @@ test('residents see only the area that was published, with the figures of the bu
   const approved = '1.160.000.000'
   await expect(row(areas, 'Salud y Medioambiente')).toContainText(approved)
 
-  await sidebar(page).getByRole('link', { name: 'Página pública' }).click()
+  await goTo(page, 'Página pública')
   await page.getByRole('switch', { name: /^Publicar Presupuesto/ }).click()
   await expect(page.getByRole('checkbox', { name: `Publicar ${year}`, exact: true })).toBeEnabled()
   await publish(page, String(year))
@@ -139,7 +139,7 @@ test('a project is charged to a line, which only whoever sees the budget can ope
   page,
 }) => {
   await login(page, 'carga@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Proyectos' }).click()
+  await goTo(page, 'Proyectos')
   await page.getByRole('tab', { name: 'Proyectos' }).click()
   await page.getByRole('link', { name: 'Pavimentación de la calle San Martín' }).click()
   const link = page.getByRole('link', { name: `01.20.03 · Pavimentación de calles (${year})` })

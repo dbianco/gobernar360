@@ -13,13 +13,13 @@ export function HeadlineIndicators(props: { dashboardKey: string }) {
   const { t } = useTranslation()
   const evolution = useEvolution(props.dashboardKey)
   if (evolution.isError) return <Alert color="red">{errorMessage(evolution.error)}</Alert>
-  const indicators = evolution.data ?? []
-  const hasData = indicators.some(
+  // Those that never had a value say nothing: a service no survey asked about, for example.
+  const indicators = (evolution.data ?? []).filter(
     (indicator) =>
       indicator.value !== null || indicator.series.some((point) => point.value !== null),
   )
   // Nothing while loading or before the dashboard has any data: its own page says so.
-  if (!hasData) return null
+  if (indicators.length === 0) return null
 
   return (
     <Stack gap="xs" component="section" aria-label={t('indicators.title')}>

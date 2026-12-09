@@ -1,0 +1,96 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a code typed by hand works however it is written > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Seguir un reclamo
+Código de seguimiento
+El que te dimos al enviarlo, por ejemplo K7M4P-2QX9R.
+Ver
+[Cómo va el reclamo]
+Reclamo N.º 12
+Luminaria apagada, enviado el 02/03/2026
+Necesitamos más datos
+El municipio necesita algo de tu parte para seguir. Fijate si te dejó un mensaje abajo.
+Recibido
+02/03/2026
+Derivado al área
+03/03/2026
+Necesitamos más datos
+04/03/2026
+¿De qué lado de la calle está?
+Informar un problema
+Publicado con gobernar360."
+`;
+
+exports[`a code typed by hand works however it is written > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says that a code is not of any complaint > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Seguir un reclamo
+Código de seguimiento
+El que te dimos al enviarlo, por ejemplo K7M4P-2QX9R.
+Ver
+No encontramos un reclamo con ese código. Fijate que esté bien escrito.
+Informar un problema
+Publicado con gobernar360."
+`;
+
+exports[`says that a code is not of any complaint > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says that it could not be asked > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Seguir un reclamo
+Código de seguimiento
+El que te dimos al enviarlo, por ejemplo K7M4P-2QX9R.
+Ver
+Demasiados pedidos seguidos. Esperá un momento y volvé a intentar.
+Informar un problema
+Publicado con gobernar360."
+`;
+
+exports[`says that it could not be asked > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`the link of the confirmation shows how it is going > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Volver a la página de Noetinger
+Seguir un reclamo
+Código de seguimiento
+El que te dimos al enviarlo, por ejemplo K7M4P-2QX9R.
+Ver
+[Cómo va el reclamo]
+Reclamo N.º 12
+Luminaria apagada, enviado el 02/03/2026
+Con 1 foto.
+Necesitamos más datos
+El municipio necesita algo de tu parte para seguir. Fijate si te dejó un mensaje abajo.
+Recibido
+02/03/2026
+Derivado al área
+03/03/2026
+Necesitamos más datos
+04/03/2026
+¿De qué lado de la calle está?
+Informar un problema
+Publicado con gobernar360."
+`;
+
+exports[`the link of the confirmation shows how it is going > screen at the start 1`] = `"[Cargando…]"`;

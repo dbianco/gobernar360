@@ -216,6 +216,10 @@ def test_each_kind_can_be_turned_off_in_the_account(client):
     assert emails_to("admin@noetinger.test") == []
     assert client.get("/api/auth/notifications").json() == [
         {"kind": "status_light_missing", "enabled": False},
+        {"kind": "status_light_red", "enabled": True},
+        {"kind": "indicator_off_target", "enabled": True},
+        {"kind": "commitment_overdue", "enabled": True},
+        {"kind": "weekly_digest", "enabled": True},
         {"kind": "milestone_overdue", "enabled": True},
         {"kind": "tender_closing", "enabled": True},
     ]
@@ -255,7 +259,9 @@ def test_every_kind_of_notification_has_its_email_texts(client):
 
 def test_notify_command_run_twice_queues_the_email_once(client):
     noetinger = _municipality()
-    _light(noetinger)
+    # The command goes by the calendar, not by the tests' day.
+    last_month = date.today().replace(day=1) - timedelta(days=1)
+    _light(noetinger, year_month=(last_month.year, last_month.month))
     _project(noetinger, _overdue(days=40))
     runner = CliRunner()
 
@@ -405,7 +411,7 @@ def test_turning_a_kind_on_or_off_is_one_s_own_and_only_of_that_kind(client):
     def settings():
         return {s["kind"]: s["enabled"] for s in client.get("/api/auth/notifications").json()}
 
-    others = {"status_light_missing": False, "tender_closing": True}
+    others = dict.fromkeys(settings(), True) | {"status_light_missing": False}
     assert settings() == others | {"milestone_overdue": True}
     client.cookies.clear()
     login(client, "otra@noetinger.test")

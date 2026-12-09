@@ -140,10 +140,6 @@ export function IndicatorsPage() {
     const text = indicator.target === null ? current : `${current} / ${formatNumber(indicator.target, 2)}`
     return indicator.unit ? `${text} ${indicator.unit}` : text
   }
-  const achievement = (indicator: Indicator) =>
-    indicator.target && indicator.current_value !== null
-      ? formatPercent(Math.round((indicator.current_value / indicator.target) * 100))
-      : t('app.none')
 
   return (
     <Stack>
@@ -196,7 +192,7 @@ export function IndicatorsPage() {
                   <Table.Td>{indicator.axis.name}</Table.Td>
                   <Table.Td>{indicator.objective.name}</Table.Td>
                   <Table.Td>{valueText(indicator)}</Table.Td>
-                  <Table.Td>{achievement(indicator)}</Table.Td>
+                  <Table.Td>{formatPercent(indicator.progress)}</Table.Td>
                   {canEdit && (
                     <Table.Td>
                       <Group gap="xs" justify="flex-end" wrap="nowrap">

@@ -1,7 +1,12 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`does not mention a catalogue without datasets > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -38,7 +43,12 @@ Publicado con gobernar360."
 exports[`does not mention a catalogue without datasets > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`leads to the open-data catalogue when it has something > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -79,7 +89,12 @@ Publicado con gobernar360."
 exports[`leads to the open-data catalogue when it has something > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`lets a reader choose among the published years > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -134,8 +149,56 @@ Publicado con gobernar360."
 
 exports[`lets a reader choose among the published years > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`lets residents sign in with CiDi where the municipality does > screen at the end 1`] = `
+"Ingresar con CiDi
+[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Proyectos retrasados
+[Qué significa Proyectos retrasados]
+Menos de 5
+[Proyectos retrasados en los últimos 12 meses]
+Meta: 4
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+−0,8 p.p. respecto del mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`lets residents sign in with CiDi where the municipality does > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`lists the published reports to download > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -172,7 +235,12 @@ Publicado con gobernar360."
 exports[`lists the published reports to download > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says in plain words where the money goes > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -266,7 +334,12 @@ Publicado con gobernar360."
 exports[`says in plain words where the money goes > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says so while no report has been published, and shows no empty section > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Informes mensuales]
@@ -277,15 +350,62 @@ Publicado con gobernar360."
 
 exports[`says so while no report has been published, and shows no empty section > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`says that an indicator is as it was the month before > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+Igual que el mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`says that an indicator is as it was the month before > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`says the page does not exist for an unknown or unpublished address > screen at the end 1`] = `
-"Esta página no existe
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Esta página no existe
 Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta."
 `;
 
 exports[`says the page does not exist for an unknown or unpublished address > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says when a target is met > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -317,7 +437,12 @@ Publicado con gobernar360."
 exports[`says when a target is met > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says when some areas are missing, and does not pretend to be the whole > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -374,12 +499,24 @@ Publicado con gobernar360."
 
 exports[`says when some areas are missing, and does not pretend to be the whole > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`says why the page cannot be shown when it fails > screen at the end 1`] = `"No tenés permiso para realizar esta acción."`;
+exports[`says why the page cannot be shown when it fails > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+No tenés permiso para realizar esta acción."
+`;
 
 exports[`says why the page cannot be shown when it fails > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows a small count as fewer than the threshold, never the number > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -416,7 +553,12 @@ Publicado con gobernar360."
 exports[`shows a small count as fewer than the threshold, never the number > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows by its published name a dashboard this version does not have > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -453,7 +595,12 @@ Publicado con gobernar360."
 exports[`shows by its published name a dashboard this version does not have > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows ratios with their change and target > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -490,7 +637,12 @@ Publicado con gobernar360."
 exports[`shows ratios with their change and target > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows the approved budget and its execution by quarter and by area > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -583,8 +735,61 @@ Publicado con gobernar360."
 
 exports[`shows the approved budget and its execution by quarter and by area > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`shows the jobs that are offered > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
+Noetinger
+Transparencia de la gestión
+[Estado de los tableros]
+Estado de los tableros
+[Proyectos]
+Proyectos
+Con atención
+Noviembre 2026
+[Octubre: En orden]
+Oct
+[Indicadores]
+Indicadores
+Proyectos retrasados
+[Qué significa Proyectos retrasados]
+Menos de 5
+[Proyectos retrasados en los últimos 12 meses]
+Meta: 4
+Presupuesto ejecutado
+[Qué significa Presupuesto ejecutado]
+46,5 %
+−0,8 p.p. respecto del mes anterior
+[Presupuesto ejecutado en los últimos 12 meses]
+Fuera de meta
+Meta: 50 %
+[Ofertas de empleo]
+Ofertas de empleo
+[Panadero]
+Panadero
+La Espiga
+1 puesto · Sin fecha límite
+[Informes mensuales]
+Informes mensuales
+Informe de octubre 2026
+versión 2, cerrado el 03/11/2026
+Descargar PDF
+Los datos son agregados. Las cantidades de 1 a 4 se muestran como «menos de 5».
+Publicado con gobernar360."
+`;
+
+exports[`shows the jobs that are offered > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`shows the purchases that were published and the files of open data > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]
@@ -637,7 +842,12 @@ Publicado con gobernar360."
 exports[`shows the purchases that were published and the files of open data > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows what the municipality published to anyone > screen at the end 1`] = `
-"Municipio
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
 Noetinger
 Transparencia de la gestión
 [Estado de los tableros]

@@ -6,6 +6,11 @@ Read first: `docs/cidi/README.md`, `docs/cidi/reference.md` (sections 4, 5, 7) a
 task is split so that everything that can be built and proven offline is built now, and the real
 connection is a last step that must wait for the province's documents.
 
+**Since 2026-12-08** everything about CiDi is in *Configuración > CiDi* and not in the `emails` tab, as this brief says below:
+the adhesion, the connection, how residents are told things and who may sign in (tasks 22 and 24). A switch over all
+of it, `municipality_settings.cidi_enabled`, says whether the municipality uses CiDi at all. Off, notices go by email
+whatever was chosen, and those waiting for CiDi are emailed (`resident_notices.give_up_on_cidi`).
+
 ## Task description
 
 gobernar360 tells nobody who is not a member: the complaints dashboard (task 03) resolves a

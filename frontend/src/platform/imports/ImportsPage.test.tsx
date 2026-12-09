@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import { answerConfirm } from '../../test/confirm'
 import { makeMe } from '../../test/fixtures'
@@ -9,14 +9,14 @@ import { renderApp, t } from '../../test/render'
 import { mockApi, mockApiError, server } from '../../test/server'
 import { ImportsPage } from './ImportsPage'
 import { CREATED, EXECUTION, LINES, makeDraft, makeRecord, REJECTED } from './testData'
-import type { ImportDraft, ImportRecord } from './types'
+import type { ImportDraft, ImportJob, ImportRecord, ImportRow } from './types'
 
 const API = '/imports'
 const label = (key: string, options = {}) => t(`imports.${key}`, options)
 const button = (name: string) => screen.getByRole('button', { name })
 
 /** The screen of a dashboard with these files loaded before, and where each request goes. */
-function renderImports(history: ImportRecord[] = []) {
+function renderImports(history: ImportRecord[] = [], conflicts: () => ImportRow[] = () => []) {
   const requests = {
     kinds: mockApi('get', `${API}/dashboards/demo/kinds`, [LINES, EXECUTION] as never),
     history: mockApi('get', `${API}/dashboards/demo`, {
@@ -25,7 +25,10 @@ function renderImports(history: ImportRecord[] = []) {
     } as never),
     rows: mockApi('get', `${API}/i-1/rows`, ({ url }) => {
       const action = url.searchParams.get('action')
-      const items = [REJECTED, CREATED].filter((row) => !action || row.action === action)
+      const items =
+        url.searchParams.get('conflicts') === 'true'
+          ? conflicts()
+          : [REJECTED, CREATED].filter((row) => !action || row.action === action)
       return { items, total: items.length } as never
     }),
   }
@@ -56,8 +59,8 @@ async function chooseFile(user: ReturnType<typeof userEvent.setup>, name = 'part
   return within(card)
 }
 
-async function openDraft(draft: ImportDraft = makeDraft()) {
-  const requests = renderImports()
+async function openDraft(draft: ImportDraft = makeDraft(), conflicts?: () => ImportRow[]) {
+  const requests = renderImports([], conflicts)
   mockUpload(draft)
   const user = userEvent.setup()
   await chooseFile(user)
@@ -171,10 +174,11 @@ it('checks the file again with every choice', async () => {
   await user.type(header, '5')
   await user.tab()
   expect(await last(7)).toEqual({ ...settings, header_row: 5, columns: null })
-  await user.click(header)
+  // The year was given back as it was: leaving its field sends what it shows.
+  await user.tab()
+  await last(8)
   await user.selectOptions(reading.getByLabelText(label('sheet')), '1')
-  const sent = await last(puts.length)
-  expect(sent).toEqual({ ...settings, sheet: 1, header_row: null, columns: null })
+  expect(await last(9)).toEqual({ ...settings, sheet: 1, header_row: null, columns: null })
   // The rows shown are those of the last check.
   await waitFor(() => expect(requests.rows.length).toBeGreaterThan(1))
 })
@@ -243,7 +247,7 @@ it('shows the file again when the data changed since it was checked', async () =
   const checks = mockApi(
     'put',
     `${API}/i-1`,
-    makeDraft({ preview: { counts, totals: [], notes: [] } }) as never,
+    makeDraft({ preview: { counts, totals: [], notes: [], conflicts: 0 } }) as never,
   )
 
   await user.click(button(label('apply', { count: 7 })))
@@ -267,7 +271,7 @@ it('says why a file was not loaded', async () => {
 
 it('has nothing to load of a file that was already loaded', async () => {
   const counts = { created: 0, updated: 0, skipped: 8, rejected: 0 }
-  await openDraft(makeDraft({ preview: { counts, totals: [], notes: [] } }))
+  await openDraft(makeDraft({ preview: { counts, totals: [], notes: [], conflicts: 0 } }))
 
   expect(screen.getByText(label('nothing'))).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /^Cargar/ })).not.toBeInTheDocument()
@@ -414,4 +418,151 @@ it('says why the kinds of file or the rows cannot be shown', async () => {
   )
 
   expect(await screen.findByText(t('errors.not_found'))).toBeInTheDocument()
+})
+
+describe('what the file says otherwise', () => {
+  const conflict = (key: string, options = {}) => label(`conflicts.${key}`, options)
+  const ROW: ImportRow = {
+    line: 4,
+    action: 'rejected',
+    label: 'Pérez, Juan',
+    problems: [],
+    conflicts: [{ field: 'Nombre', current: 'Juana', given: 'Juan' }],
+    decision: null,
+  }
+  const draft = makeDraft({ preview: { ...makeDraft().preview!, conflicts: 1 } })
+  const panel = async () => within(await screen.findByRole('region', { name: conflict('title') }))
+
+  it('is decided row by row, and can be left to the rule again', async () => {
+    let decision: ImportRow['decision'] = null
+    const { user } = await openDraft(draft, () => [{ ...ROW, decision }])
+    const puts = mockApi('put', `${API}/i-1/rows/4/decision`, ({ body }) => {
+      decision = (body as { decision: ImportRow['decision'] }).decision
+      return draft as never
+    })
+    const shown = await panel()
+
+    await user.click(await shown.findByRole('button', { name: conflict('replace') }))
+
+    await waitFor(() =>
+      expect(shown.getByRole('button', { name: conflict('replace') })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      ),
+    )
+    expect(shown.getByText(conflict('is', ROW.conflicts[0]))).toBeInTheDocument()
+    await user.click(shown.getByRole('button', { name: conflict('replace') }))
+    await waitFor(() =>
+      expect(puts.map(({ body }) => body)).toEqual([{ decision: 'replace' }, { decision: null }]),
+    )
+  })
+
+  it('says why the rows cannot be read', async () => {
+    const { user } = await openDraft(draft)
+    mockApiError('get', `${API}/i-1/rows`, 500, 'boom')
+    mockApi('put', `${API}/i-1`, draft as never)
+
+    await user.click(screen.getByRole('switch'))
+
+    expect(await (await panel()).findByText(t('errors.generic'))).toBeInTheDocument()
+  })
+
+  it('is not asked when there is none', async () => {
+    await openDraft()
+
+    expect(screen.queryByRole('region', { name: conflict('title') })).toBeNull()
+  })
+})
+
+describe('a large file', () => {
+  const job = (changes: Partial<ImportJob> = {}): ImportJob => ({
+    step: 'apply',
+    state: 'running',
+    done: 0,
+    total: 20000,
+    error: null,
+    ...changes,
+  })
+
+  async function startLoading(answers: ImportJob[]) {
+    const { user, requests } = await openDraft()
+    mockApi('post', `${API}/i-1/apply`, makeRecord({ status: 'draft', job: job() }) as never)
+    const asked = mockApi(
+      'get',
+      `${API}/i-1/progress`,
+      () => (answers.length > 1 ? answers.shift()! : answers[0]) as never,
+    )
+    await user.click(button(label('apply', { count: 7 })))
+    await screen.findByRole('status')
+    return { user, requests, asked }
+  }
+
+  it('tells how far it got until it is loaded', async () => {
+    await startLoading([job(), job({ done: 5000 }), job({ done: 20000, state: 'done' })])
+
+    expect(button(label('discard'))).toBeDisabled()
+    expect(screen.getByText(label('job.apply', { file: 'partidas.csv' }))).toBeInTheDocument()
+    expect(await screen.findByText(new RegExp(label('job.checking')))).toBeInTheDocument()
+    expect(
+      await screen.findByText(new RegExp(label('job.done', { done: '5.000', total: '20.000' }))),
+    ).toBeInTheDocument()
+    expect(
+      await screen.findByText(label('applied', { file: 'partidas.csv' })),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+
+  it('says why it could not be loaded and shows what it would do now', async () => {
+    const { user } = await openDraft()
+    mockApi('post', `${API}/i-1/apply`, makeRecord({ status: 'draft', job: job() }) as never)
+    mockApi(
+      'get',
+      `${API}/i-1/progress`,
+      job({ state: 'failed', error: 'import_outdated' }) as never,
+    )
+    const puts = mockApi('put', `${API}/i-1`, makeDraft() as never)
+
+    await user.click(button(label('apply', { count: 7 })))
+
+    expect(await screen.findByText(t('errors.import_outdated'))).toBeInTheDocument()
+    await waitFor(() => expect(puts).toHaveLength(1))
+    expect(button(label('apply', { count: 7 }))).toBeVisible()
+  })
+
+  it('is left as it was when its progress cannot be read', async () => {
+    const { user } = await openDraft()
+    mockApi('post', `${API}/i-1/apply`, makeRecord({ status: 'draft', job: job() }) as never)
+    mockApiError('get', `${API}/i-1/progress`, 500, 'boom')
+
+    await user.click(button(label('apply', { count: 7 })))
+
+    expect(await screen.findByText(t('errors.generic'))).toBeInTheDocument()
+  })
+
+  it('shows in the history while it goes on, and why it failed', async () => {
+    const undoing = job({ step: 'undo', done: 10 })
+    const requests = renderImports([
+      makeRecord({ job: undoing }),
+      makeRecord({
+        id: 'i-2',
+        file_name: 'otra.csv',
+        status: 'draft',
+        job: job({ state: 'failed', error: 'import_interrupted' }),
+      }),
+    ])
+    mockApi('get', `${API}/i-1/progress`, { ...undoing, state: 'done' } as never)
+
+    expect(
+      await screen.findByText(
+        label('job.applyFailed', { reason: t('errors.import_interrupted') }),
+      ),
+    ).toBeInTheDocument()
+    // Nothing else can be done with it meanwhile; the one that failed can be tried again.
+    expect(
+      screen.queryByRole('button', { name: label('undoNamed', { file: 'partidas.csv' }) }),
+    ).toBeNull()
+    expect(button(label('resumeNamed', { file: 'otra.csv' }))).toBeInTheDocument()
+    // When it ends, what it changed is asked for again.
+    await waitFor(() => expect(requests.history.length).toBeGreaterThan(1))
+  })
 })

@@ -1,4 +1,4 @@
-import { createTheme, MantineProvider, Popover, Tooltip } from '@mantine/core'
+import { MantineProvider, mergeThemeOverrides, Popover, Tooltip } from '@mantine/core'
 import { Notifications } from '@mantine/notifications'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render } from '@testing-library/react'
@@ -9,13 +9,14 @@ import i18n from '../i18n'
 import { AuthProvider } from '../platform/AuthProvider'
 import { ConfirmProvider } from '../platform/ConfirmProvider'
 import type { Me } from '../platform/types'
+import { theme as appTheme } from '../theme'
 import { screenText } from './screen'
 import { mockApi, mockApiError } from './server'
 
 // jsdom lays nothing out, so every element has an empty box. Popovers and tooltips would
 // then hide themselves as soon as their position is computed, as if their target had
 // scrolled out of view, and a test could find a menu open or hidden depending on timing.
-const theme = createTheme({
+const theme = mergeThemeOverrides(appTheme, {
   components: {
     Popover: Popover.extend({ defaultProps: { hideDetached: false } }),
     Tooltip: Tooltip.extend({ defaultProps: { hideDetached: false } }),

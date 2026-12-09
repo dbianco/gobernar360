@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from gobernar360.core.errors import invalid_reference, validation_error
+from gobernar360.dashboards.projects import publishing
 from gobernar360.dashboards.projects.access import Editor, Viewer
 from gobernar360.dashboards.projects.models import (
     Axis,
@@ -28,6 +29,7 @@ from gobernar360.dashboards.projects.models import (
 from gobernar360.dashboards.projects.rules import (
     FINISHED,
     MilestoneState,
+    advance,
     effective_status,
     milestone_in_alert,
     progress_percent,
@@ -241,6 +243,7 @@ def create_project(payload: ProjectIn, ctx: Editor, today: Today) -> ProjectOut:
     _set_sdgs(ctx, project, payload.sdgs)
     create_entity(ctx, project, payload.model_dump())
     ctx.db.refresh(project)
+    publishing.refresh(ctx)
     return project_out(ctx, project, today)
 
 
@@ -266,12 +269,20 @@ def update_project(
         _set_sdgs(ctx, project, sdgs)
     update_entity(ctx, project, changes)
     ctx.db.refresh(project)
+    publishing.refresh(ctx)
     return project_out(ctx, project, today)
 
 
 @router.delete("/projects/{project_id}", status_code=204)
 def delete_project(project_id: uuid.UUID, ctx: Editor) -> None:
     delete_entity(ctx, get_or_404(ctx, Project, project_id))
+    publishing.refresh(ctx)
+
+
+def _refresh_milestones(ctx: RequestContext, project: Project) -> None:
+    """The project was read before its milestones changed, and its progress comes from them."""
+    ctx.db.expire(project, ["milestones"])
+    publishing.refresh(ctx)
 
 
 @router.post("/projects/{project_id}/milestones", status_code=201)
@@ -280,7 +291,9 @@ def create_milestone(
 ) -> MilestoneOut:
     project = get_or_404(ctx, Project, project_id)
     milestone = Milestone(project_id=project_id, **payload.model_dump())
-    return _milestone_out(create_entity(ctx, milestone, payload.model_dump()), project, today)
+    create_entity(ctx, milestone, payload.model_dump())
+    _refresh_milestones(ctx, project)
+    return _milestone_out(milestone, project, today)
 
 
 @router.patch("/milestones/{milestone_id}")
@@ -290,12 +303,17 @@ def update_milestone(
     milestone = get_or_404(ctx, Milestone, milestone_id)
     changes = payload.model_dump(exclude_unset=True)
     project = get_or_404(ctx, Project, milestone.project_id)
-    return _milestone_out(update_entity(ctx, milestone, changes), project, today)
+    update_entity(ctx, milestone, changes)
+    _refresh_milestones(ctx, project)
+    return _milestone_out(milestone, project, today)
 
 
 @router.delete("/milestones/{milestone_id}", status_code=204)
 def delete_milestone(milestone_id: uuid.UUID, ctx: Editor) -> None:
-    delete_entity(ctx, get_or_404(ctx, Milestone, milestone_id))
+    milestone = get_or_404(ctx, Milestone, milestone_id)
+    project = get_or_404(ctx, Project, milestone.project_id)
+    delete_entity(ctx, milestone)
+    _refresh_milestones(ctx, project)
 
 
 def query_indicators(
@@ -322,6 +340,7 @@ def _indicator_out(indicator: Indicator) -> IndicatorOut:
         baseline=indicator.baseline,
         target=indicator.target,
         current_value=indicator.current_value,
+        progress=advance(indicator.baseline, indicator.current_value, indicator.target),
         objective=_ref(indicator.objective),
         axis=_ref(indicator.objective.axis),
     )
@@ -339,6 +358,7 @@ def create_indicator(payload: IndicatorIn, ctx: Editor) -> IndicatorOut:
     resolve(ctx, Objective, payload.objective_id, "objective_id")
     indicator = create_entity(ctx, Indicator(**payload.model_dump()), payload.model_dump())
     ctx.db.refresh(indicator)
+    publishing.refresh(ctx)
     return _indicator_out(indicator)
 
 
@@ -350,9 +370,11 @@ def update_indicator(indicator_id: uuid.UUID, payload: IndicatorPatch, ctx: Edit
         resolve(ctx, Objective, changes["objective_id"], "objective_id")
     update_entity(ctx, indicator, changes)
     ctx.db.refresh(indicator)
+    publishing.refresh(ctx)
     return _indicator_out(indicator)
 
 
 @router.delete("/indicators/{indicator_id}", status_code=204)
 def delete_indicator(indicator_id: uuid.UUID, ctx: Editor) -> None:
     delete_entity(ctx, get_or_404(ctx, Indicator, indicator_id))
+    publishing.refresh(ctx)

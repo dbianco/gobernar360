@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { login, sidebar } from './helpers.ts'
+import { goTo, login, tile } from './helpers.ts'
 
 const MONTHS = [
   'Enero',
@@ -19,41 +19,33 @@ const MONTHS = [
 const THIS_MONTH = MONTHS[new Date().getMonth()]
 
 const strip = (page: Page) => page.getByRole('region', { name: 'Estado mensual' })
-const lightCard = (page: Page, dashboard: string) =>
-  page.getByRole('region', { name: 'Estado de los tableros' }).getByRole('group', {
-    name: dashboard,
-  })
-
 async function openEnvironment(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Ambiental' }).click()
+  await goTo(page, 'Ambiental')
   await expect(strip(page)).toBeVisible()
 }
 
 test('admin changes this month and the overview shows it', async ({ page }) => {
   await login(page, 'admin@noetinger.test')
   // The demo leaves the current month of Ambiental in order.
-  await expect(lightCard(page, 'Ambiental')).toContainText('En orden')
+  await expect(tile(page, 'Ambiental')).toContainText('En orden')
   await openEnvironment(page)
 
   await strip(page).getByRole('button', { name: `${THIS_MONTH}: En orden` }).click()
   await page.getByRole('menuitem', { name: 'Crítico' }).click()
   await expect(strip(page).getByRole('button', { name: `${THIS_MONTH}: Crítico` })).toBeVisible()
 
-  await sidebar(page).getByRole('link', { name: 'Resumen general' }).click()
-  const card = lightCard(page, 'Ambiental')
-  await expect(card).toContainText('Crítico')
-  await expect(card).toContainText(`${THIS_MONTH} ${new Date().getFullYear()}`)
-  // The five months before it are shown small.
-  await expect(card.getByRole('img')).toHaveCount(5)
+  await goTo(page, 'Resumen general')
+  await expect(tile(page, 'Ambiental')).toContainText('Crítico')
 })
 
 test('viewer sees the lights but cannot change them', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
-  await expect(lightCard(page, 'Proyectos')).toBeVisible()
+  await expect(tile(page, 'Proyectos')).toBeVisible()
   await openEnvironment(page)
 
   await expect(strip(page).getByRole('img', { name: `${THIS_MONTH}: Crítico` })).toBeVisible()
-  await expect(strip(page).getByRole('button')).toHaveCount(0)
+  // Nothing but the button of the month's numbers.
+  await expect(strip(page).getByRole('button')).toHaveCount(1)
 })
 
 test('a member only sees the lights of the dashboards granted to them', async ({ page }) => {
@@ -61,8 +53,8 @@ test('a member only sees the lights of the dashboards granted to them', async ({
   await login(page, 'sinacceso@noetinger.test')
 
   const lights = page.getByRole('region', { name: 'Estado de los tableros' })
-  await expect(lights.getByRole('group', { name: 'Proyectos' })).toBeVisible()
-  await expect(lights.getByRole('group')).toHaveCount(1)
+  await expect(tile(page, 'Proyectos')).toBeVisible()
+  await expect(lights.getByRole('link')).toHaveCount(1)
   const response = await page.request.get('/api/dashboards/environment/status?year=2025')
   expect(response.status()).toBe(403)
 })
@@ -70,7 +62,7 @@ test('a member only sees the lights of the dashboards granted to them', async ({
 test('another municipality does not see these lights', async ({ page }) => {
   await login(page, 'admin@comuna-demo.test')
 
-  await expect(lightCard(page, 'Ambiental')).toContainText('Sin estado')
+  await expect(tile(page, 'Ambiental')).toContainText('Sin estado')
 })
 
 test('a column header explains itself', async ({ page }) => {
@@ -82,19 +74,20 @@ test('a column header explains itself', async ({ page }) => {
   await expect(page.getByRole('tooltip')).toContainText('División de la categoría')
 })
 
-test('a collapsed overview section stays collapsed after reloading', async ({ page }) => {
+test('the theme and the size of the letters stay after reloading', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
-  const toggle = page.getByRole('button', { name: 'Económico', exact: true })
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByText('Actores económicos')).toBeVisible()
+  const root = page.locator('html')
+  const heading = page.getByRole('heading', { name: 'Resumen general' })
+  const height = async () => (await heading.boundingBox())!.height
+  const before = await height()
 
-  await toggle.click()
+  await page.getByRole('button', { name: 'Tamaño de letra' }).click()
+  await page.getByRole('menuitemradio', { name: 'Muy grande' }).click()
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Pasar al tema oscuro' }).click()
   await page.reload()
 
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.getByText('Actores económicos')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Social', exact: true })).toHaveAttribute(
-    'aria-expanded',
-    'true',
-  )
+  await expect.poll(height).toBeGreaterThan(before)
+  await expect(root).toHaveAttribute('data-mantine-color-scheme', 'dark')
+  await expect(page.getByRole('button', { name: 'Pasar al tema claro' })).toBeVisible()
 })

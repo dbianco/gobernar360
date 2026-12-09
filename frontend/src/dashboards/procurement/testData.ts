@@ -1,8 +1,8 @@
+import type { Party } from '../../platform/parties/types'
 import type {
   Award,
   Contract,
   Offer,
-  Party,
   Summary,
   Tender,
   TenderEvent,

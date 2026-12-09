@@ -413,7 +413,7 @@ it('says when the file as a whole is not right, or the import fails', async () =
 })
 
 it('is reached from Configuración by administrators only', async () => {
-  mockApi('get', '/admin/settings', { notification_emails: [], sso_enabled: false, sso_available: false, ...MAP_SETTINGS } as never)
+  mockApi('get', '/admin/settings', { notification_emails: [], digest_emails: [], sso_enabled: false, sso_available: false, ...MAP_SETTINGS } as never)
   mockApi('get', '/admin/email-templates', [])
   mockApi('get', '/zones', [CENTRO])
   mockApi('get', '/admin/zones/overlaps', [])

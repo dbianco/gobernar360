@@ -1,0 +1,63 @@
+# One origin for the web application and the API, with HTTPS. The certificate is asked for and
+# renewed by itself for a domain; for localhost Caddy signs its own.
+{
+	email {$ACME_EMAIL:avisos@localhost}
+	admin off
+	http_port {$CADDY_HTTP_PORT:80}
+	https_port {$CADDY_HTTPS_PORT:443}
+	servers {
+		timeouts {
+			read_body 120s
+			read_header 10s
+			idle 2m
+		}
+	}
+}
+
+# Only inside the container, to know that it is up.
+http://localhost:8081 {
+	bind 127.0.0.1
+	respond "ok"
+}
+
+https://{$SITE_ADDRESS:localhost} {
+	encode gzip zstd
+
+	# An ordinance is up to 25 MB and a spreadsheet up to 15.
+	request_body {
+		max_size 32MB
+	}
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# Where the phone is, only to mark the place of a problem in the residents' form.
+		Permissions-Policy "camera=(), microphone=(), geolocation=(self), payment=()"
+		# What the browser may fetch. The hosts are those of the map backgrounds
+		# (platform/geo/backgrounds.py): tests/operations/test_deploy.py checks that they are the
+		# same ones. The capture of a map asks for its images again, hence connect-src.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://*.tile-cyclosm.openstreetmap.fr https://tile.openstreetmap.de https://*.tile.opentopomap.org https://tileserver.memomaps.de https://api.thunderforest.com https://tile.tracestrack.com https://api.maptiler.com https://geotematico01.conae.gov.ar; connect-src 'self' https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://*.tile-cyclosm.openstreetmap.fr https://tile.openstreetmap.de https://*.tile.opentopomap.org https://tileserver.memomaps.de https://api.thunderforest.com https://tile.tracestrack.com https://api.maptiler.com https://geotematico01.conae.gov.ar; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+	}
+
+	handle /api/* {
+		# Whoever says beforehand that it is too large is told so; the limit above is for who
+		# does not.
+		@oversized header_regexp Content-Length ^(3[2-9]\d{6}|[4-9]\d{7}|\d{9,})$
+		respond @oversized 413
+		reverse_proxy {$API_ADDRESS:api:8000}
+	}
+
+	handle {
+		root * {$WEB_ROOT:/srv}
+		# Their names change with their content.
+		@named path /assets/*
+		header @named Cache-Control "public, max-age=31536000, immutable"
+		@page not path /assets/*
+		header @page Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

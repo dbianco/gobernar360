@@ -1,0 +1,2548 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a admin has its sections and no others > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Siniestros viales]
+Siniestros viales
+Siniestros
+21
+30 al 20/11 de 2025
+Personas heridas
+14
+1 al 20/11 de 2025
+Personas fallecidas
+1
+0 al 20/11 de 2025
+[Siniestros por mes]
+Siniestros por mes
+Ver como tabla
+Qué pasó
+Ver como tabla
+Vehículos
+Ver como tabla
+A qué hora
+Ver como tabla
+[Multas]
+Multas
+[Multas por mes]
+Multas por mes
+Ver como tabla
+1.245 multas en el año.
+Multas por tipo de infracción
+Ver como tabla"
+`;
+
+exports[`a admin has its sections and no others > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a editor has its sections and no others > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Siniestros viales]
+Siniestros viales
+Siniestros
+21
+30 al 20/11 de 2025
+Personas heridas
+14
+1 al 20/11 de 2025
+Personas fallecidas
+1
+0 al 20/11 de 2025
+[Siniestros por mes]
+Siniestros por mes
+Ver como tabla
+Qué pasó
+Ver como tabla
+Vehículos
+Ver como tabla
+A qué hora
+Ver como tabla
+[Multas]
+Multas
+[Multas por mes]
+Multas por mes
+Ver como tabla
+1.245 multas en el año.
+Multas por tipo de infracción
+Ver como tabla"
+`;
+
+exports[`a editor has its sections and no others > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a past year is compared whole > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+[Estado mensual]
+Estado mensual 2025
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Siniestros viales]
+Siniestros viales
+Siniestros
+21
+30 en 2025
+Personas heridas
+14
+1 en 2025
+Personas fallecidas
+1
+0 en 2025
+[Siniestros por mes]
+Siniestros por mes
+Ver como tabla
+Qué pasó
+Ver como tabla
+Vehículos
+Ver como tabla
+A qué hora
+Ver como tabla
+[Multas]
+Multas
+[Multas por mes]
+Multas por mes
+Ver como tabla
+1.245 multas en el año.
+Multas por tipo de infracción
+Ver como tabla"
+`;
+
+exports[`a past year is compared whole > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a viewer has its sections and no others > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Siniestros viales]
+Siniestros viales
+Siniestros
+21
+30 al 20/11 de 2025
+Personas heridas
+14
+1 al 20/11 de 2025
+Personas fallecidas
+1
+0 al 20/11 de 2025
+[Siniestros por mes]
+Siniestros por mes
+Ver como tabla
+Qué pasó
+Ver como tabla
+Vehículos
+Ver como tabla
+A qué hora
+Ver como tabla
+Dónde fue cada siniestro es un dato reservado: acá se ven las cantidades por zona. «Reservado» quiere decir que hubo pocos, no que no hubo ninguno.
+[Multas]
+Multas
+[Multas por mes]
+Multas por mes
+Ver como tabla
+1.245 multas en el año.
+Multas por tipo de infracción
+Ver como tabla"
+`;
+
+exports[`a viewer has its sections and no others > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a year with fines and no incidents has charts that say there is nothing > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Siniestros viales]
+Siniestros viales
+Siniestros
+0
+0 al 20/11 de 2025
+Personas heridas
+0
+0 al 20/11 de 2025
+Personas fallecidas
+0
+0 al 20/11 de 2025
+[Siniestros por mes]
+Siniestros por mes
+Sin datos para mostrar.
+Qué pasó
+Ver como tabla
+Vehículos
+Ver como tabla
+A qué hora
+Ver como tabla
+[Multas]
+Multas
+[Multas por mes]
+Multas por mes
+Ver como tabla
+1.245 multas en el año.
+Multas por tipo de infracción
+Ver como tabla"
+`;
+
+exports[`a year with fines and no incidents has charts that say there is nothing > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`administrators name the kinds of infraction > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Parámetros
+Tipos de infracción
+Como los nombra la oficina de multas. Las multas se cuentan por tipo y por mes: no se guarda a quién se le hizo cada una.
+No se puede eliminar porque está siendo usado por otros registros.
+Exceso de velocidad
+[Renombrar Exceso de velocidad]
+Editar
+[Eliminar Exceso de velocidad]
+Eliminar
+[Nuevo tipo de infracción]
+(Nuevo tipo de infracción)
+Agregar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`administrators name the kinds of infraction > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`goes from one section to another > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Siniestros viales]
+Siniestros viales
+Siniestros
+21
+30 al 20/11 de 2025
+Personas heridas
+14
+1 al 20/11 de 2025
+Personas fallecidas
+1
+0 al 20/11 de 2025
+[Siniestros por mes]
+Siniestros por mes
+Ver como tabla
+Qué pasó
+Ver como tabla
+Vehículos
+Ver como tabla
+A qué hora
+Ver como tabla
+[Multas]
+Multas
+[Multas por mes]
+Multas por mes
+Ver como tabla
+1.245 multas en el año.
+Multas por tipo de infracción
+Ver como tabla"
+`;
+
+exports[`goes from one section to another > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`is deleted only after confirming, and a failure is told > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Buscar
+(Lugar)
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+Descargar siniestros
+Nuevo siniestro
+No hay siniestros cargados en este año."
+`;
+
+exports[`is deleted only after confirming, and a failure is told > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`keeps what could not be saved, and says why > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar multas
+Escribí cuántas multas se hicieron en el mes; se guarda al salir de la celda. Dejala vacía si todavía no se sabe. También podés cargar una planilla en «Cargar archivos».
+Ocurrió un error. Intentá de nuevo.
+[Multas por tipo de infracción y mes]
+Tipo de infracción
+[Qué significa Tipo de infracción]
+Tipo de infracción, como lo nombra el municipio.
+Ene
+Feb
+Mar
+Abr
+May
+Jun
+Jul
+Ago
+Sep
+Oct
+Nov
+Dic
+Total
+[Qué significa Total]
+Suma de los meses cargados.
+Falta de casco
+[Falta de casco, Enero]
+[Falta de casco, Febrero]
+[Falta de casco, Marzo]
+[Falta de casco, Abril]
+[Falta de casco, Mayo]
+[Falta de casco, Junio]
+[Falta de casco, Julio]
+[Falta de casco, Agosto]
+[Falta de casco, Septiembre]
+[Falta de casco, Octubre]
+[Falta de casco, Noviembre]
+[Falta de casco, Diciembre]
+—
+Total
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—"
+`;
+
+exports[`keeps what could not be saved, and says why > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar multas
+Cuántas multas se hicieron por mes. Un guion quiere decir que ese mes no se cargó.
+[Cargando…]"
+`;
+
+exports[`lists the incidents of the year, and narrows them > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Buscar
+(Lugar)
+[Borrar la búsqueda]
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+Descargar siniestros
+Nuevo siniestro
+[Siniestros]
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Hora
+[Qué significa Hora]
+Hora en que ocurrió, de 0 a 24. Puede no saberse.
+Tipo
+[Qué significa Tipo]
+Choque, atropello, caída u otro.
+Gravedad
+[Qué significa Gravedad]
+Lo más grave que le pasó a alguien: con fallecidos, con heridos o solo daños.
+Heridos
+[Qué significa Heridos]
+Cuántas personas resultaron heridas. No se guarda quiénes.
+Fallecidos
+[Qué significa Fallecidos]
+Cuántas personas fallecieron. No se guarda quiénes.
+Vehículos
+[Qué significa Vehículos]
+Tipos de vehículo que participaron, una vez cada uno.
+Lugar
+[Qué significa Lugar]
+Esquina o tramo donde fue.
+Zona
+[Qué significa Zona]
+Zonas donde está el punto marcado en el mapa.
+14/11/2026
+21:05
+Choque
+Con heridos
+2
+0
+Auto, Moto
+San Martín y Belgrano
+Centro
+14/11/2026
+—
+Choque
+Con heridos
+2
+0
+—
+—
+Centro"
+`;
+
+exports[`lists the incidents of the year, and narrows them > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+Descargar siniestros
+Dónde fue cada siniestro y cómo ocurrió son datos reservados: los ve quien carga.
+[Cargando…]"
+`;
+
+exports[`records an incident and goes on to mark its place > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Volver a siniestros
+Choque
+·
+14/11/2026
+Con heridos
+Editar
+Eliminar
+Hora
+21:05
+Heridos
+2
+Fallecidos
+0
+Vehículos
+Auto, Moto
+Lugar
+San Martín y Belgrano
+Circunstancias (reservado)
+La moto circulaba por la derecha.
+[Ubicación]
+Ubicación
+Ubicar en el mapa
+Todavía no tiene ubicación en el mapa."
+`;
+
+exports[`records an incident and goes on to mark its place > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+Descargar siniestros
+Dónde fue cada siniestro y cómo ocurrió son datos reservados: los ve quien carga.
+[Cargando…]"
+`;
+
+exports[`reports a summary that cannot be loaded > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`reports a summary that cannot be loaded > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`reports fines that cannot be loaded > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`reports fines that cannot be loaded > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar multas
+Cuántas multas se hicieron por mes. Un guion quiere decir que ese mes no se cargó.
+[Cargando…]"
+`;
+
+exports[`reports kinds that cannot be loaded > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Parámetros
+Tipos de infracción
+Como los nombra la oficina de multas. Las multas se cuentan por tipo y por mes: no se guarda a quién se le hizo cada una.
+Ocurrió un error. Intentá de nuevo.
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero.
+Sentido
+[Qué significa Sentido]
+Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+`;
+
+exports[`reports kinds that cannot be loaded > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`reports one that does not exist > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Volver a siniestros
+No se encontró el registro."
+`;
+
+exports[`reports one that does not exist > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`says why an incident was refused, and can be given up > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Buscar
+(Lugar)
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+Descargar siniestros
+Nuevo siniestro
+No hay siniestros cargados en este año."
+`;
+
+exports[`says why an incident was refused, and can be given up > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+Descargar siniestros
+Dónde fue cada siniestro y cómo ocurrió son datos reservados: los ve quien carga.
+[Cargando…]"
+`;
+
+exports[`shows one with what is reserved, and corrects it > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Volver a siniestros
+Choque
+·
+14/11/2026
+Con heridos
+Editar
+Eliminar
+Hora
+21:05
+Heridos
+2
+Fallecidos
+0
+Vehículos
+Auto, Moto
+Lugar
+San Martín y Belgrano
+Circunstancias (reservado)
+La moto circulaba por la derecha.
+[Ubicación]
+Ubicación
+Ubicar en el mapa
+Todavía no tiene ubicación en el mapa."
+`;
+
+exports[`shows one with what is reserved, and corrects it > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`tells an empty year from a search that finds nothing, and reports a failure > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Buscar
+(Lugar)
+[Borrar la búsqueda]
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+Descargar siniestros
+Nuevo siniestro
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`tells an empty year from a search that finds nothing, and reports a failure > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+Descargar siniestros
+Dónde fue cada siniestro y cómo ocurrió son datos reservados: los ve quien carga.
+[Cargando…]"
+`;
+
+exports[`the map has the filters of the list > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Buscar
+(Lugar)
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+[Mapa de siniestros]
+[Acercar]
++
+[Alejar]
+−
+500 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors
+0 registros en el área visible.
+[Siniestros sin zona]
+Siniestros sin zona
+[Qué revisar]
+Fuera de las zonas
+Sin ubicación
+Buscar
+(Buscar por nombre)
+Todo lo ubicado está dentro de alguna zona."
+`;
+
+exports[`the map has the filters of the list > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Dónde fue cada siniestro es un dato reservado: acá se ven las cantidades por zona. «Reservado» quiere decir que hubo pocos, no que no hubo ninguno.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`the months can be read as a table, and one without fines loaded is not zero > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Siniestros viales]
+Siniestros viales
+Siniestros
+21
+30 al 20/11 de 2025
+Personas heridas
+14
+1 al 20/11 de 2025
+Personas fallecidas
+1
+0 al 20/11 de 2025
+[Siniestros por mes]
+Siniestros por mes
+Ver como gráfico
+[Siniestros por mes]
+Mes
+[Qué significa Mes]
+Mes del año elegido.
+2026
+[Qué significa 2026]
+Siniestros ocurridos en cada mes de 2026.
+2025
+[Qué significa 2025]
+Siniestros ocurridos en cada mes de 2025.
+Enero
+2
+3
+Febrero
+2
+3
+Marzo
+2
+3
+Abril
+2
+3
+Mayo
+2
+3
+Junio
+2
+3
+Julio
+2
+3
+Agosto
+2
+3
+Septiembre
+2
+3
+Octubre
+2
+3
+Noviembre
+0
+3
+Diciembre
+0
+3
+Qué pasó
+Ver como tabla
+Vehículos
+Ver como tabla
+A qué hora
+Ver como tabla
+[Multas]
+Multas
+[Multas por mes]
+Multas por mes
+Ver como tabla
+1.245 multas en el año.
+Multas por tipo de infracción
+Ver como tabla"
+`;
+
+exports[`the months can be read as a table, and one without fines loaded is not zero > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`the summary compares the year with the same days of the one before > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Siniestros viales]
+Siniestros viales
+Siniestros
+21
+30 al 20/11 de 2025
+Personas heridas
+14
+1 al 20/11 de 2025
+Personas fallecidas
+1
+0 al 20/11 de 2025
+[Siniestros por mes]
+Siniestros por mes
+Ver como tabla
+Qué pasó
+Ver como tabla
+Vehículos
+Ver como tabla
+A qué hora
+Ver como tabla
+[Multas]
+Multas
+[Multas por mes]
+Multas por mes
+Ver como tabla
+1.245 multas en el año.
+Multas por tipo de infracción
+Ver como tabla"
+`;
+
+exports[`the summary compares the year with the same days of the one before > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`those who load them type the fines of each month > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar multas
+Escribí cuántas multas se hicieron en el mes; se guarda al salir de la celda. Dejala vacía si todavía no se sabe. También podés cargar una planilla en «Cargar archivos».
+[Multas por tipo de infracción y mes]
+Tipo de infracción
+[Qué significa Tipo de infracción]
+Tipo de infracción, como lo nombra el municipio.
+Ene
+Feb
+Mar
+Abr
+May
+Jun
+Jul
+Ago
+Sep
+Oct
+Nov
+Dic
+Total
+[Qué significa Total]
+Suma de los meses cargados.
+Exceso de velocidad
+[Exceso de velocidad, Enero]
+[Exceso de velocidad, Febrero]
+[Exceso de velocidad, Marzo]
+[Exceso de velocidad, Abril]
+[Exceso de velocidad, Mayo]
+[Exceso de velocidad, Junio]
+[Exceso de velocidad, Julio]
+[Exceso de velocidad, Agosto]
+[Exceso de velocidad, Septiembre]
+[Exceso de velocidad, Octubre]
+[Exceso de velocidad, Noviembre]
+[Exceso de velocidad, Diciembre]
+1.200
+Falta de casco
+[Falta de casco, Enero]
+[Falta de casco, Febrero]
+[Falta de casco, Marzo]
+[Falta de casco, Abril]
+[Falta de casco, Mayo]
+[Falta de casco, Junio]
+[Falta de casco, Julio]
+[Falta de casco, Agosto]
+[Falta de casco, Septiembre]
+[Falta de casco, Octubre]
+[Falta de casco, Noviembre]
+[Falta de casco, Diciembre]
+30
+Total
+1.230
+0
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+1.230"
+`;
+
+exports[`those who load them type the fines of each month > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar multas
+Cuántas multas se hicieron por mes. Un guion quiere decir que ese mes no se cargó.
+[Cargando…]"
+`;
+
+exports[`viewers are told what a hidden count means > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Siniestros viales]
+Siniestros viales
+Siniestros
+21
+30 al 20/11 de 2025
+Personas heridas
+14
+1 al 20/11 de 2025
+Personas fallecidas
+1
+0 al 20/11 de 2025
+[Siniestros por mes]
+Siniestros por mes
+Ver como tabla
+Qué pasó
+Ver como tabla
+Vehículos
+Ver como tabla
+A qué hora
+Ver como tabla
+Dónde fue cada siniestro es un dato reservado: acá se ven las cantidades por zona. «Reservado» quiere decir que hubo pocos, no que no hubo ninguno.
+[Multas]
+Multas
+[Multas por mes]
+Multas por mes
+Ver como tabla
+1.245 multas en el año.
+Multas por tipo de infracción
+Ver como tabla"
+`;
+
+exports[`viewers are told what a hidden count means > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`viewers do not see where it was, nor can they search it or load one > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+Descargar siniestros
+Dónde fue cada siniestro y cómo ocurrió son datos reservados: los ve quien carga.
+[Siniestros]
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Hora
+[Qué significa Hora]
+Hora en que ocurrió, de 0 a 24. Puede no saberse.
+Tipo
+[Qué significa Tipo]
+Choque, atropello, caída u otro.
+Gravedad
+[Qué significa Gravedad]
+Lo más grave que le pasó a alguien: con fallecidos, con heridos o solo daños.
+Heridos
+[Qué significa Heridos]
+Cuántas personas resultaron heridas. No se guarda quiénes.
+Fallecidos
+[Qué significa Fallecidos]
+Cuántas personas fallecieron. No se guarda quiénes.
+Vehículos
+[Qué significa Vehículos]
+Tipos de vehículo que participaron, una vez cada uno.
+14/11/2026
+21:05
+Choque
+Con heridos
+2
+0
+Auto, Moto"
+`;
+
+exports[`viewers do not see where it was, nor can they search it or load one > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Tipo
+Todos
+Choque
+Atropello
+Caída
+Otro
+Gravedad
+Todas
+Con fallecidos
+Con heridos
+Solo daños
+Descargar siniestros
+Dónde fue cada siniestro y cómo ocurrió son datos reservados: los ve quien carga.
+[Cargando…]"
+`;
+
+exports[`viewers get counts by zone of the year they choose, and no map of incidents > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Dónde fue cada siniestro es un dato reservado: acá se ven las cantidades por zona. «Reservado» quiere decir que hubo pocos, no que no hubo ninguno.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016"
+`;
+
+exports[`viewers get counts by zone of the year they choose, and no map of incidents > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Dónde fue cada siniestro es un dato reservado: acá se ven las cantidades por zona. «Reservado» quiere decir que hubo pocos, no que no hubo ninguno.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`viewers read them, with totals that leave out what nobody loaded > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar multas
+Cuántas multas se hicieron por mes. Un guion quiere decir que ese mes no se cargó.
+[Multas por tipo de infracción y mes]
+Tipo de infracción
+[Qué significa Tipo de infracción]
+Tipo de infracción, como lo nombra el municipio.
+Ene
+Feb
+Mar
+Abr
+May
+Jun
+Jul
+Ago
+Sep
+Oct
+Nov
+Dic
+Total
+[Qué significa Total]
+Suma de los meses cargados.
+Exceso de velocidad
+1.200
+0
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+1.200
+Falta de casco
+30
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+30
+Total
+1.230
+0
+—
+—
+—
+—
+—
+—
+—
+—
+—
+—
+1.230"
+`;
+
+exports[`viewers read them, with totals that leave out what nobody loaded > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar multas
+Cuántas multas se hicieron por mes. Un guion quiere decir que ese mes no se cargó.
+[Cargando…]"
+`;
+
+exports[`with nothing loaded it says so, and where to start to who can > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Todavía no hay siniestros ni multas de este año ni del anterior.
+Cargar un siniestro"
+`;
+
+exports[`with nothing loaded it says so, and where to start to who can > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`without kinds of infraction it says who can add them > screen at the end 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Cargar archivos
+Parámetros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar multas
+Escribí cuántas multas se hicieron en el mes; se guarda al salir de la celda. Dejala vacía si todavía no se sabe. También podés cargar una planilla en «Cargar archivos».
+Todavía no hay tipos de infracción.
+Agregarlos en Parámetros"
+`;
+
+exports[`without kinds of infraction it says who can add them > screen at the start 1`] = `
+"Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar multas
+Cuántas multas se hicieron por mes. Un guion quiere decir que ese mes no se cargó.
+[Cargando…]"
+`;

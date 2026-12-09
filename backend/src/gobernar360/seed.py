@@ -23,7 +23,7 @@ from gobernar360.dashboards.cabinet.models import (
     Meeting,
     Taken,
 )
-from gobernar360.dashboards.complaints.models import ComplaintType
+from gobernar360.dashboards.complaints.models import Complaint, ComplaintType, Intake
 from gobernar360.dashboards.economic.models import (
     Actor,
     ActorPerson,
@@ -50,6 +50,7 @@ from gobernar360.dashboards.projects.models import (
     Indicator,
     Milestone,
     Objective,
+    ObjectiveMeasure,
     Owner,
     Program,
     Project,
@@ -105,8 +106,11 @@ from gobernar360.platform.subjects import Subject, month_ref
 from gobernar360.platform.tenant_crud import create_entity
 from gobernar360.platform.transparency.models import Official, SalaryScale
 from gobernar360.seed_budget import CHARGED_PROJECT, seed_budget
-from gobernar360.seed_complaints import seed_commune_complaints, seed_complaints
+from gobernar360.seed_complaints import seed_commune_complaints, seed_complaints, seed_intake
+from gobernar360.seed_jobs import seed_jobs
 from gobernar360.seed_procurement import seed_procurement
+from gobernar360.seed_surveys import seed_surveys
+from gobernar360.seed_traffic import seed_traffic
 from gobernar360.seed_transparency import seed_transparency
 
 DEMO_PASSWORD = "gobernar360-demo"
@@ -120,6 +124,9 @@ CABINET = "cabinet"
 MAPS = "maps"
 BUDGET = "budget"
 PROCUREMENT = "procurement"
+SURVEYS = "surveys"
+TRAFFIC = "traffic"
+JOBS = "jobs"
 
 # Status lights of the current month and the five before it, newest first.
 STATUS_LIGHTS = {
@@ -132,6 +139,9 @@ STATUS_LIGHTS = {
     CABINET: ("green", "green", "yellow", "green", "yellow", "green"),
     BUDGET: ("green", "yellow", "green", "green", "yellow", "green"),
     PROCUREMENT: ("green", "yellow", "green", "green", "yellow", "green"),
+    SURVEYS: ("green", "green", "yellow", "yellow", "green", "yellow"),
+    TRAFFIC: ("green", "green", "yellow", "green", "yellow", "yellow"),
+    JOBS: ("green", "green", "green", "yellow", "yellow", "green"),
 }
 # Dashboards whose lights were added to existing demo databases in one go.
 FIRST_LIT_DASHBOARDS = (PROJECTS, ENVIRONMENT, ECONOMIC, SOCIAL)
@@ -147,6 +157,7 @@ DEMO_TARGETS: dict[str, Callable[[Number], Number]] = {
     "projects.finished": lambda value: value + 2,
     "projects.average_progress": lambda value: 60,
     "projects.budget_executed_ratio": lambda value: 0.5,
+    "projects.plan_progress": lambda value: 60,
     "environment.load_completion": lambda value: 0.9,
     "environment.targets_missed": lambda value: 1,
     "economic.actors": lambda value: value + 3,
@@ -159,6 +170,12 @@ DEMO_TARGETS: dict[str, Callable[[Number], Number]] = {
     "budget.collected_ratio": lambda value: 0.95,
     "budget.exceeded_lines": lambda value: 0,
     "procurement.open_share": lambda value: 0.8,
+    "surveys.satisfied_general": lambda value: 0.6,
+    "traffic.incidents_year": lambda value: value + 4,
+    "traffic.killed_year": lambda value: 0,
+    "jobs.hired_year": lambda value: value + 2,
+    "surveys.satisfied_cleaning": lambda value: 0.6,
+    "surveys.satisfied_streets": lambda value: 0.4,
 }
 
 PROCEDURE_AREAS = (
@@ -954,6 +971,30 @@ AXES = {
     "Ciudad segura": ["Mejorar la iluminación y el monitoreo"],
     "Modernización del Estado": ["Digitalizar los trámites municipales"],
 }
+# What each objective commits to, and the indicators of other dashboards that measure it.
+PLAN = {
+    "Mejorar el espacio público": (
+        "Calles pavimentadas en los barrios que más las esperan, y una plaza central renovada.",
+        ("surveys.satisfied_streets",),
+    ),
+    "Ampliar los servicios básicos": (
+        "Que 85 de cada 100 hogares tengan cloacas al terminar la gestión.",
+        (),
+    ),
+    "Reducir el déficit habitacional": (
+        "Ciento veinte familias con su vivienda regularizada.",
+        (),
+    ),
+    "Acompañar a las familias vulnerables": (
+        "Un lugar donde cada familia encuentre a quién acudir.",
+        ("social.interventions_year",),
+    ),
+    "Mejorar la iluminación y el monitoreo": ("Toda la localidad con luces LED.", ()),
+    "Digitalizar los trámites municipales": (
+        "Que los trámites más pedidos se puedan hacer sin ir al municipio.",
+        ("procedures.online_ratio",),
+    ),
+}
 DEPARTMENTS = [
     "Secretaría de Hacienda",
     "Obras Públicas",
@@ -1694,6 +1735,27 @@ def _seed_noetinger_procurement(municipality_id, today: date) -> None:
         _add_lights(db, municipality_id, PROCUREMENT, today)
 
 
+def _seed_noetinger_surveys(municipality_id, today: date) -> None:
+    """Surveys in every state, with their answers."""
+    with tenant_session(municipality_id) as db:
+        seed_surveys(db, municipality_id, today)
+        _add_lights(db, municipality_id, SURVEYS, today)
+
+
+def _seed_noetinger_traffic(municipality_id, today: date) -> None:
+    """Two years of road incidents and fines."""
+    with tenant_session(municipality_id) as db:
+        seed_traffic(db, municipality_id, today)
+        _add_lights(db, municipality_id, TRAFFIC, today)
+
+
+def _seed_noetinger_jobs(municipality_id, today: date) -> None:
+    """A year of job offers of the actors, and who applied."""
+    with tenant_session(municipality_id) as db:
+        seed_jobs(db, municipality_id, today)
+        _add_lights(db, municipality_id, JOBS, today)
+
+
 def _past_value(definition: IndicatorDefinition, today_value: Number | None, months_ago: int):
     """A plausible value for a past month: a slow improvement up to today, with some wobble."""
     if today_value is None:
@@ -2035,6 +2097,41 @@ def _box(west: float, south: float, east: float, north: float) -> dict:
     return {"type": "MultiPolygon", "coordinates": [[ring]]}
 
 
+def _seed_noetinger_intake(today: date) -> bool:
+    """Residents complain from the public page, once the operator enables the dashboard, and the
+    complaints are on the map. Returns False when the municipality already decided on its form,
+    or has no complaints."""
+    with platform_session() as db:
+        noetinger_id = db.scalar(select(Municipality.id).where(Municipality.slug == "noetinger"))
+    with tenant_session(noetinger_id) as db:
+        if db.scalar(select(Intake.id)) or not db.scalar(select(Complaint.id).limit(1)):
+            return False
+        seed_intake(db, noetinger_id, ZONES)
+    return True
+
+
+def _seed_noetinger_plan() -> bool:
+    """What the objectives of the plan commit to and what measures them besides their projects.
+
+    Returns False when somebody already wrote any of it, or the objectives are others.
+    """
+    with platform_session() as db:
+        noetinger_id = db.scalar(select(Municipality.id).where(Municipality.slug == "noetinger"))
+    with tenant_session(noetinger_id) as db:
+        objectives = db.scalars(select(Objective).where(Objective.name.in_(PLAN))).all()
+        if not objectives or any(objective.description for objective in objectives):
+            return False
+        for objective in objectives:
+            objective.description, keys = PLAN[objective.name]
+            for key in keys:
+                db.add(
+                    ObjectiveMeasure(
+                        municipality_id=noetinger_id, objective_id=objective.id, indicator_key=key
+                    )
+                )
+    return True
+
+
 def _point(location: tuple[float, float]) -> dict:
     return {"type": "Point", "coordinates": list(location)}
 
@@ -2145,6 +2242,7 @@ def _seed_resident_notices(today: date) -> bool:
         if row.cidi_ordinance:
             return False
         row.resident_notice_channel, row.cidi_ordinance = CIDI_THEN_EMAIL, DEMO_ORDINANCE
+        row.cidi_enabled = True
     with tenant_session(commune_id) as db:
         db.add(
             CidiConnection(
@@ -2215,6 +2313,8 @@ def _seed_newer_dashboards(today: date) -> bool:
         _seed_complaints(today),
         # After the dashboards whose records it locates, and before their history is taken.
         _seed_noetinger_geography(today),
+        # After the zones the complaints are in.
+        _seed_noetinger_intake(today),
         _seed_noetinger_official_sources(),
         # After the complaints, whose residents it is about.
         _seed_resident_notices(today),
@@ -2226,6 +2326,14 @@ def _seed_newer_dashboards(today: date) -> bool:
         _seed_newer_dashboard(BUDGET, _seed_noetinger_budget, today),
         # After the economic one, whose actors sell, and the project and the line it is for.
         _seed_newer_dashboard(PROCUREMENT, _seed_noetinger_procurement, today),
+        # After the zones, which it asks about.
+        _seed_newer_dashboard(SURVEYS, _seed_noetinger_surveys, today),
+        # After the zones, where the incidents are.
+        _seed_newer_dashboard(TRAFFIC, _seed_noetinger_traffic, today),
+        # After the economic one, whose actors employ.
+        _seed_newer_dashboard(JOBS, _seed_noetinger_jobs, today),
+        # After the dashboards whose indicators measure it.
+        _seed_noetinger_plan(),
         # Last: it records what every dashboard above holds.
         _seed_noetinger_history(today),
         # From that history.

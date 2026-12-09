@@ -1,13 +1,13 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { login, logout, openUsers, sidebar } from './helpers.ts'
+import { goTo, login, logout, openUsers } from './helpers.ts'
 
 const API = '/api/dashboards/complaints'
 const ADDRESS = 'Belgrano 999'
 const CSRF = { 'X-Requested-With': 'gobernar360' }
 
 async function openDashboard(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Reclamos' }).click()
+  await goTo(page, 'Reclamos')
   await expect(page.getByRole('heading', { name: 'Reclamos', level: 2 })).toBeVisible()
 }
 

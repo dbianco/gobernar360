@@ -5,6 +5,10 @@ Read first: `docs/cidi/reference.md` §2 (level 3), `docs/tasks/04-cabinet-commi
 `docs/tasks/05-monthly-report-and-public-page.md` and the "Monthly reports" and "Cabinet" parts of
 `CLAUDE.md`.
 
+**State on 2026-12-08: not started.** Signing in with CiDi is built with a fake (tasks 22 and 24) and gives the level of whoever
+signed in, so "level 3" can already be asked for. What is not known is whether CiDi signs a document for another system.
+If it does not, this becomes signing a PDF with the person's own certificate, which does not need CiDi.
+
 ## Task description
 
 Closing the cabinet's minutes (task 04) and closing a monthly report (task 05) freeze their content

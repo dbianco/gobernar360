@@ -1,25 +1,31 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`asks for the key of the provider, and tries the map with it > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Usuarios
 Mapas y zonas
 Tipo de mapa
@@ -72,25 +78,31 @@ Todavía no hay zonas. Dibujá la primera o importá un archivo GeoJSON."
 exports[`asks for the key of the provider, and tries the map with it > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`keeps a key for other maps of its provider, and no other > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Usuarios
 Mapas y zonas
 Tipo de mapa
@@ -197,25 +209,31 @@ Guardar mapas y zonas"
 `;
 
 exports[`offers every background of the list, with and without key > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Usuarios
 Mapas y zonas
 Tipo de mapa
@@ -265,25 +283,31 @@ Todavía no hay zonas. Dibujá la primera o importá un archivo GeoJSON."
 exports[`offers every background of the list, with and without key > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`offers the satellite image where there is one, and says whose servers it uses > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Usuarios
 Mapas y zonas
 Tipo de mapa
@@ -334,25 +358,31 @@ Todavía no hay zonas. Dibujá la primera o importá un archivo GeoJSON."
 exports[`offers the satellite image where there is one, and says whose servers it uses > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says when the background being tried does not load > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Usuarios
 Mapas y zonas
 Tipo de mapa
@@ -403,25 +433,31 @@ Todavía no hay zonas. Dibujá la primera o importá un archivo GeoJSON."
 exports[`says when the background being tried does not load > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says why it was not saved > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Usuarios
 Mapas y zonas
 Tipo de mapa
@@ -472,25 +508,31 @@ Todavía no hay zonas. Dibujá la primera o importá un archivo GeoJSON."
 exports[`says why it was not saved > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`sends no key with a background that needs none > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Usuarios
 Mapas y zonas
 Tipo de mapa
@@ -541,25 +583,31 @@ Todavía no hay zonas. Dibujá la primera o importá un archivo GeoJSON."
 exports[`sends no key with a background that needs none > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`sets from how many a zone is shown, within its limits > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Usuarios
 Mapas y zonas
 Tipo de mapa
@@ -610,25 +658,31 @@ Todavía no hay zonas. Dibujá la primera o importá un archivo GeoJSON."
 exports[`sets from how many a zone is shown, within its limits > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows how the map looks before saving it, and saves it > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
-Configuración
+Transparencia
 Informes
 Página pública
 Datos abiertos
+Configuración
 Ayuda
 Configuración
 Lo que elijas acá vale para todo el municipio.
 [Configuración]
 Correos
 Acceso
+CiDi
 Usuarios
 Mapas y zonas
 Tipo de mapa

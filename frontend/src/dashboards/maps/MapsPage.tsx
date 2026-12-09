@@ -1,4 +1,4 @@
-import { Alert, Group, Stack, Text } from '@mantine/core'
+import { Alert, Box, Group, Stack, Text } from '@mantine/core'
 import type { Map as LeafletMap } from 'leaflet'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -152,17 +152,17 @@ export function MapsPage(props: { view?: ViewOut }) {
     <Stack>
       {opened && <Text fw={500}>{opened.name}</Text>}
       {opened && <SkippedNotice skipped={opened.skipped} />}
-      <Group align="flex-end" wrap="nowrap">
-        <div style={{ flex: 1 }}>
-      <MapPicker
-        backgrounds={backgrounds.data}
-        zones={zones.data}
-        layers={states.data}
-        value={{ ...selection, background: backgroundKey }}
-        onChange={change}
-        colours={Object.fromEntries(layers.map(({ layer, colour }) => [layer.key, colour]))}
-      />
-        </div>
+      <Group align="flex-end">
+        <Box flex="1 1 20rem" miw={0}>
+          <MapPicker
+            backgrounds={backgrounds.data}
+            zones={zones.data}
+            layers={states.data}
+            value={{ ...selection, background: backgroundKey }}
+            onChange={change}
+            colours={Object.fromEntries(layers.map(({ layer, colour }) => [layer.key, colour]))}
+          />
+        </Box>
         <CaptureButton map={leaflet} title={opened?.name ?? ''} municipality={municipalityName} />
         <ViewsMenu capture={capture} />
       </Group>

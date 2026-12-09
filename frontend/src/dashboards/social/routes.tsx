@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../../platform/authContext'
+import { ImportsPage } from '../../platform/imports/ImportsPage'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { hasLevel } from '../../platform/access'
 import { BASE_PATH } from './api'
@@ -47,6 +48,9 @@ export default function SocialRoutes() {
               {key === 'map' ? t('geo.tab') : t(`social.tabs.${key}`)}
             </Tabs.Tab>
           ))}
+          {hasLevel(me, 'social', 'editor') && (
+            <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
+          )}
           {hasLevel(me, 'social', 'admin') && (
             <Tabs.Tab value="parameters">{t('social.tabs.parameters')}</Tabs.Tab>
           )}
@@ -62,6 +66,14 @@ export default function SocialRoutes() {
         <Route path="deliveries" element={<DeliveriesPage />} />
         <Route path="interventions" element={<InterventionsPage />} />
         <Route path="reports" element={<ReportsPage />} />
+        <Route
+          path="load"
+          element={
+            <RequireDashboard dashboardKey="social" min="editor">
+              <ImportsPage dashboardKey="social" refresh={['social', 'overview', 'imports']} />
+            </RequireDashboard>
+          }
+        />
         <Route
           path="parameters"
           element={

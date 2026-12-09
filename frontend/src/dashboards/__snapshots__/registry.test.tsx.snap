@@ -1,0 +1,220 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`opens the jobs dashboard at its address > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Empleo
+Ayuda
+Empleo
+Resumen
+Ofertas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Descargar ofertas
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`opens the jobs dashboard at its address > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`opens the maps dashboard at its address > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Mapas
+Ayuda
+Mapas
+Qué mostrar en el mapa
+(Buscá un mapa de fondo, una zona o una capa)
+Nada coincide con lo que escribiste.
+Descargar imagen
+Vistas guardadas
+[Mapa del municipio con las zonas y capas elegidas]
+[Acercar]
++
+[Alejar]
+−
+500 km
+Leaflet
+|
+©
+OpenStreetMap
+contributors"
+`;
+
+exports[`opens the maps dashboard at its address > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`opens the surveys dashboard at its address > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Encuestas
+Ayuda
+Encuestas
+Resumen
+Encuestas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`opens the surveys dashboard at its address > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`opens the traffic dashboard at its address > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Tránsito
+Ayuda
+Tránsito
+Resumen
+Siniestros
+Mapa
+Multas
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`opens the traffic dashboard at its address > screen at the start 1`] = `"[Cargando…]"`;

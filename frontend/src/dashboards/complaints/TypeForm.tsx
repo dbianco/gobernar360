@@ -14,11 +14,18 @@ export function TypeForm(props: { areas: Named[]; type?: ComplaintType; onDone: 
   const [areaId, setAreaId] = useState(editing?.area.id ?? props.areas[0]?.id ?? '')
   const [target, setTarget] = useState(String(editing?.target_days ?? ''))
   const [isActive, setIsActive] = useState(editing?.is_active ?? true)
+  const [isPublic, setIsPublic] = useState(editing?.is_public ?? true)
   const label = (key: string) => t(`complaints.parameters.${key}`)
 
   async function submit(event: FormEvent) {
     event.preventDefault()
-    const body = { name, area_id: areaId, target_days: Number(target), is_active: isActive }
+    const body = {
+      name,
+      area_id: areaId,
+      target_days: Number(target),
+      is_active: isActive,
+      is_public: isPublic,
+    }
     const saved = await action.run(() =>
       editing ? send('PATCH', `/types/${editing.id}`, body) : send('POST', '/types', body),
     )
@@ -59,6 +66,12 @@ export function TypeForm(props: { areas: Named[]; type?: ComplaintType; onDone: 
           label={label('isActive')}
           checked={isActive}
           onChange={(event) => setIsActive(event.currentTarget.checked)}
+        />
+        <Checkbox
+          label={label('isPublic')}
+          description={label('isPublicHint')}
+          checked={isPublic}
+          onChange={(event) => setIsPublic(event.currentTarget.checked)}
         />
         <Group justify="flex-end">
           <Button variant="default" onClick={props.onDone}>

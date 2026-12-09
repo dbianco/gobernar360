@@ -1,13 +1,17 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`corrects the definition, the themes and how often it is updated > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -105,13 +109,17 @@ Eliminar el conjunto de datos"
 exports[`corrects the definition, the themes and how often it is updated > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`corrects what the dataset says of itself > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -209,13 +217,17 @@ Eliminar el conjunto de datos"
 exports[`corrects what the dataset says of itself > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`deletes a dataset of the municipality, once confirmed, and goes back to the others > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -259,13 +271,17 @@ Mostrar en el portal público"
 exports[`deletes a dataset of the municipality, once confirmed, and goes back to the others > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`goes back to what the platform brings, once confirmed > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -362,13 +378,17 @@ Archivos quitados"
 exports[`goes back to what the platform brings, once confirmed > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`has nothing to upload of what comes out of the dashboards > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -439,13 +459,17 @@ Todavía no tiene versiones publicadas."
 exports[`has nothing to upload of what comes out of the dashboards > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`leads to the screen where the data of transparencia activa is kept > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -540,13 +564,17 @@ Archivos quitados"
 exports[`leads to the screen where the data of transparencia activa is kept > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`leaves the day of the data alone when nobody changed it, and says why it did not save > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -643,13 +671,17 @@ Eliminar el conjunto de datos"
 exports[`leaves the day of the data alone when nobody changed it, and says why it did not save > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`opens the upload of a new version, which can be left or published > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -746,13 +778,17 @@ Eliminar el conjunto de datos"
 exports[`opens the upload of a new version, which can be left or published > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says that nobody sees it while the page is off > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -849,13 +885,17 @@ Eliminar el conjunto de datos"
 exports[`says that nobody sees it while the page is off > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says when the dataset does not exist > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -867,13 +907,17 @@ No se encontró el registro."
 exports[`says when the dataset does not exist > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says where the data of the platform comes from > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -969,13 +1013,17 @@ Archivos quitados"
 exports[`says where the data of the platform comes from > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows the dataset and hides it > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -1072,13 +1120,17 @@ Eliminar el conjunto de datos"
 exports[`shows the dataset and hides it > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows the log of changes as the public reads it > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -1175,13 +1227,17 @@ Eliminar el conjunto de datos"
 exports[`shows the log of changes as the public reads it > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`shows what the dataset is, what it has and the version the public sees > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -1278,13 +1334,17 @@ Eliminar el conjunto de datos"
 exports[`shows what the dataset is, what it has and the version the public sees > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`stays on the dataset when it could not be deleted > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos
@@ -1382,13 +1442,17 @@ Eliminar el conjunto de datos"
 exports[`stays on the dataset when it could not be deleted > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`takes out the files of an old version, once confirmed > screen at the end 1`] = `
-"[Abrir menú]
-gobernar360
-Noetinger
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
-[Cerrar sesión]
+gobernar360
+Noetinger
 Resumen general
 Compromisos
 Datos abiertos

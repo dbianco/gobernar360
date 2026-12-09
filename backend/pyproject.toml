@@ -15,6 +15,7 @@ dependencies = [
     "nh3>=0.3",
     "openpyxl>=3.1.5",
     "fpdf2>=2.8.9",
+    "pillow>=12",
     "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
     "pyjwt[crypto]>=2.10",

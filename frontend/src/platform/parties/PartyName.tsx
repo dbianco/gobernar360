@@ -3,11 +3,10 @@ import { IconLock } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import { formatTaxId } from './format'
-import type { Party } from './types'
+import { formatTaxId, type Party } from './types'
 
 /**
- * Who sells or offers. A company is named to everybody here; a person, only to whoever may open
+ * Who sells, offers or employs. A company is named to everybody here; a person, only to whoever may open
  * the registry they are in. Anyone else reads that it was a person, and nothing more.
  */
 export function PartyName({ party, withTaxId = false }: { party: Party; withTaxId?: boolean }) {
@@ -19,7 +18,7 @@ export function PartyName({ party, withTaxId = false }: { party: Party; withTaxI
           <IconLock size={14} aria-hidden style={{ flexShrink: 0 }} />
         )}
         <Text size="sm" fs="italic" component="span">
-          {t(`procurement.party.${party.access}`)}
+          {t(`parties.${party.access}`)}
         </Text>
       </Group>
     )
@@ -35,7 +34,7 @@ export function PartyName({ party, withTaxId = false }: { party: Party; withTaxI
       )}
       {withTaxId && party.tax_id && (
         <Text size="xs" c="dimmed" component="span" display="block">
-          {t('procurement.party.taxId', { number: formatTaxId(party.tax_id) })}
+          {t('parties.taxId', { number: formatTaxId(party.tax_id) })}
         </Text>
       )}
     </span>

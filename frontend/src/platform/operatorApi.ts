@@ -16,6 +16,8 @@ export interface MunicipalityDetail extends Municipality {
   dashboards: string[]
   /** Set while the municipality is suspended. */
   suspension: Suspension | null
+  /** ISO moment its last archive was made. */
+  exported_at: string | null
 }
 
 export const KINDS = ['municipality', 'commune'] as const

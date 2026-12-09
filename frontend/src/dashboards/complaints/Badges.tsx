@@ -1,5 +1,5 @@
 import { Badge, Group } from '@mantine/core'
-import { IconPlayerPause } from '@tabler/icons-react'
+import { IconPlayerPause, IconWorld } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 
 import type { Clock, ClockStatus, State } from './types'
@@ -26,6 +26,22 @@ export function StateBadge({ state }: { state: State }) {
   return (
     <Badge variant="light" color={STATE_COLORS[state]} style={{ textTransform: 'none' }}>
       {t(`complaints.states.${state}`)}
+    </Badge>
+  )
+}
+
+/** That a resident sent it from the public page. */
+export function WebBadge() {
+  const { t } = useTranslation()
+  return (
+    <Badge
+      variant="outline"
+      color="blue"
+      leftSection={<IconWorld size={12} aria-hidden />}
+      title={t('complaints.webHelp')}
+      style={{ textTransform: 'none' }}
+    >
+      {t('complaints.web')}
     </Badge>
   )
 }

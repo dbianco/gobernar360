@@ -17,6 +17,16 @@ export function formatIndicator(value: number | null | undefined, unit: Indicato
   return formatNumber(value, 2)
 }
 
+const MILLION = 1_000_000
+
+/** An indicator's value where there is little room: money in millions, "$ 134,2 M". */
+export function formatHeadline(value: number | null, unit: IndicatorUnit): string {
+  if (unit !== 'money' || value === null || Math.abs(value) < MILLION) {
+    return formatIndicator(value, unit)
+  }
+  return `${value < 0 ? MINUS : ''}$ ${formatNumber(Math.abs(value) / MILLION)} M`
+}
+
 /**
  * A difference between two values of an indicator, without its sign. Percentages and
  * ratios differ in percentage points: 0,25 -> 0,30 is "5 p.p.", not "5 %".

@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { choosePerson, login, logout, sidebar } from './helpers.ts'
+import { accountMenu, choosePerson, goTo, login, logout } from './helpers.ts'
 
 const TASK = 'Llamar al contratista de la plaza'
 const OWN = 'Ordenar el archivo'
@@ -28,7 +28,7 @@ async function openNotifications(page: Page) {
 }
 
 async function signInAs(page: Page, name: string) {
-  if (await page.getByRole('button', { name: 'Cerrar sesión' }).isVisible()) await logout(page)
+  if (await accountMenu(page).isVisible()) await logout(page)
   await login(page, `${name}@noetinger.test`)
 }
 
@@ -39,7 +39,7 @@ interface Task {
 }
 
 async function give(page: Page, { what, owner, attached = [] }: Task) {
-  await sidebar(page).getByRole('link', { name: 'Compromisos' }).click()
+  await goTo(page, 'Compromisos')
   await page.getByRole('button', { name: 'Nuevo compromiso' }).click()
   const form = page.getByRole('dialog')
   await form.getByLabel('Qué hay que hacer').fill(what)
@@ -57,7 +57,7 @@ test.describe.configure({ mode: 'serial' })
 
 test('anyone gives anyone a commitment, finding the names by typing', async ({ page }) => {
   await login(page, 'carga@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Compromisos' }).click()
+  await goTo(page, 'Compromisos')
   await page.getByRole('button', { name: 'Nuevo compromiso' }).click()
   const form = page.getByRole('dialog')
   const owner = form.getByRole('combobox', { name: 'Responsable' })
@@ -110,7 +110,7 @@ test('those attached follow it and are told when it is done', async ({ page }) =
   }
 
   await signInAs(page, 'sinacceso')
-  await sidebar(page).getByRole('link', { name: 'Compromisos' }).click()
+  await goTo(page, 'Compromisos')
   await page.getByRole('link', { name: TASK }).click()
   await page.getByRole('button', { name: 'Marcar cumplido' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Guardar' }).click()
@@ -138,7 +138,7 @@ test('nobody else sees it, not even the administrator or the cabinet', async ({ 
   await signInAs(page, 'admin')
   await page.goto(url)
   await expect(page.getByText('No se encontró el registro.')).toBeVisible()
-  await sidebar(page).getByRole('link', { name: 'Gabinete' }).click()
+  await goTo(page, 'Gabinete')
   await page.getByRole('tab', { name: 'Compromisos' }).click()
   await expect(page.getByRole('table', { name: 'Compromisos' })).toBeVisible()
   await page.getByRole('searchbox').fill('feria')
@@ -147,7 +147,7 @@ test('nobody else sees it, not even the administrator or the cabinet', async ({ 
 
 test('whoever owes one changes its date and passes it on', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
-  await sidebar(page).getByRole('link', { name: 'Compromisos' }).click()
+  await goTo(page, 'Compromisos')
   await page.getByRole('link', { name: PASSED_ON }).click()
   await page.getByRole('button', { name: 'Editar' }).click()
   const form = page.getByRole('dialog')
@@ -202,7 +202,7 @@ test('the other municipality sees none of it', async ({ page }) => {
   await expect(
     page.getByText('No seguís compromisos pendientes de otras personas.'),
   ).toBeVisible()
-  await sidebar(page).getByRole('link', { name: 'Compromisos' }).click()
+  await goTo(page, 'Compromisos')
   await page.getByRole('button', { name: 'Nuevo compromiso' }).click()
   await page.getByRole('dialog').getByRole('combobox', { name: 'Responsable' }).click()
   await expect(people(page)).toHaveText(['Andrés Administrador'])

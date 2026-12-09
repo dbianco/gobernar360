@@ -78,6 +78,28 @@ def cidi_not_ready(missing: list[str]) -> ApiError:
     )
 
 
+def cidi_level_needed() -> ApiError:
+    return ApiError(
+        403, "cidi_level_needed", "This needs a CiDi account whose identity is verified (level 2)."
+    )
+
+
+def resident_level_needed() -> ApiError:
+    return ApiError(
+        403, "resident_level_needed", "This needs a CiDi account whose identity is verified."
+    )
+
+
+def resident_without_name() -> ApiError:
+    return ApiError(409, "resident_without_name", "CiDi did not say the person's name.")
+
+
+def cidi_sign_in_unavailable() -> ApiError:
+    return ApiError(
+        409, "cidi_sign_in_unavailable", "This installation cannot sign people in with CiDi."
+    )
+
+
 def secrets_key_missing() -> ApiError:
     return ApiError(
         409, "secrets_key_missing", "This installation has no key to keep secrets with."
@@ -122,6 +144,24 @@ def case_not_open() -> ApiError:
 
 def municipality_suspended() -> ApiError:
     return ApiError(403, "municipality_suspended", "This municipality is suspended.")
+
+
+def municipality_not_suspended() -> ApiError:
+    return ApiError(
+        409, "municipality_not_suspended", "Only a suspended municipality can be deleted."
+    )
+
+
+def municipality_not_exported() -> ApiError:
+    return ApiError(
+        409,
+        "municipality_not_exported",
+        "Export the municipality after suspending it: it cannot be recovered otherwise.",
+    )
+
+
+def name_mismatch() -> ApiError:
+    return ApiError(422, "name_mismatch", "The name typed is not the municipality's.")
 
 
 def future_month() -> ApiError:
@@ -291,6 +331,66 @@ def rate_limited(retry_after: int) -> ApiError:
     )
 
 
+def too_many_complaints(retry_after: int) -> ApiError:
+    return ApiError(
+        429,
+        "too_many_complaints",
+        "Too many complaints were sent; try again later.",
+        headers={"Retry-After": str(retry_after)},
+    )
+
+
+def too_many_answers(retry_after: int) -> ApiError:
+    return ApiError(
+        429,
+        "too_many_answers",
+        "Too many answers were sent; try again later.",
+        headers={"Retry-After": str(retry_after)},
+    )
+
+
+def already_answered() -> ApiError:
+    return ApiError(409, "already_answered", "This survey was already answered from here.")
+
+
+def survey_not_draft() -> ApiError:
+    return ApiError(409, "survey_not_draft", "What a survey asks cannot change once it is open.")
+
+
+def survey_not_open() -> ApiError:
+    return ApiError(409, "survey_not_open", "The survey is not open.")
+
+
+def offer_not_open() -> ApiError:
+    return ApiError(409, "offer_not_open", "The offer is filled or closed.")
+
+
+def already_applied() -> ApiError:
+    return ApiError(409, "already_applied", "This person already applied to the offer.")
+
+
+def survey_incomplete() -> ApiError:
+    return ApiError(422, "survey_incomplete", "The survey has no questions.")
+
+
+def submission_refused() -> ApiError:
+    return ApiError(422, "submission_refused", "It does not look like a person filled in the form.")
+
+
+def photo_invalid() -> ApiError:
+    return ApiError(422, "photo_invalid", "The photo has to be a JPEG, PNG or WebP image.")
+
+
+def photo_too_large(limit: int) -> ApiError:
+    return ApiError(
+        413, "photo_too_large", f"The photo is larger than {limit // (1024 * 1024)} MB."
+    )
+
+
+def photos_closed() -> ApiError:
+    return ApiError(409, "photos_closed", "No more photos can be added to this complaint.")
+
+
 def invalid_location(message: str) -> ApiError:
     return ApiError(422, "invalid_location", message)
 
@@ -382,6 +482,10 @@ _IMPORT_FILE_REASONS = {
 def import_file_invalid(reason: str, **params: int) -> ApiError:
     message = _IMPORT_FILE_REASONS[reason].format(**params)
     return ApiError(413 if reason == "too_large" else 422, f"import_file_{reason}", message)
+
+
+def import_running() -> ApiError:
+    return ApiError(409, "import_running", "The file is being loaded or undone: wait for it.")
 
 
 def import_finished() -> ApiError:

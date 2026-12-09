@@ -1,13 +1,18 @@
 """Platform operator: municipalities, their enabled dashboards and their users."""
 
 import uuid
+from dataclasses import asdict
 from datetime import UTC, date, datetime
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
+from starlette.background import BackgroundTask
 
 from gobernar360.core.db import set_tenant
 from gobernar360.core.errors import conflict, not_found, validation_error
@@ -21,7 +26,11 @@ from gobernar360.platform.access import (
     system_context,
 )
 from gobernar360.platform.audit import record_change
-from gobernar360.platform.clock import Today
+from gobernar360.platform.clock import Now, Today
+from gobernar360.platform.lifecycle import events
+from gobernar360.platform.lifecycle.export import write_archive
+from gobernar360.platform.lifecycle.models import DELETED, EXPORTED
+from gobernar360.platform.lifecycle.remove import delete_municipality, last_export
 from gobernar360.platform.models import Municipality, MunicipalityDashboard, User
 from gobernar360.platform.schemas import MunicipalityOut, Password
 from gobernar360.platform.settings_router import SettingsOut
@@ -49,12 +58,21 @@ class MunicipalityDetail(MunicipalityOut):
     dashboards: list[str]
     # Set while the municipality is suspended.
     suspension: SuspensionOut | None
+    # When its last archive was made; one after suspending it is needed to delete it.
+    exported_at: datetime | None
 
 
 class SuspensionIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+
+
+class DeletionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    # Its name, typed by the operator.
+    name: Annotated[str, Field(max_length=200)]
 
 
 class DashboardKeysIn(BaseModel):
@@ -111,6 +129,7 @@ def _detail(db: Session, municipality: Municipality) -> MunicipalityDetail:
         **MunicipalityOut.model_validate(municipality).model_dump(),
         dashboards=_enabled_keys(db, municipality.id),
         suspension=_suspension(db, municipality),
+        exported_at=last_export(db, municipality),
     )
 
 
@@ -227,10 +246,13 @@ def set_member_password(
 
 
 @router.post("/municipalities/{municipality_id}/suspension", status_code=201)
-def suspend_municipality(payload: SuspensionIn, ctx: OperatorContext) -> MunicipalityDetail:
+def suspend_municipality(
+    payload: SuspensionIn, ctx: OperatorContext, today: Today
+) -> MunicipalityDetail:
     """Stop everyone from working in the municipality, keeping all its data.
 
-    Members already signed in are refused from their next request on.
+    Members already signed in are refused from their next request on, and its public page
+    goes dark.
     """
     municipality = _get_municipality(ctx.db, ctx.municipality_id)
     if municipality.is_suspended:
@@ -240,11 +262,12 @@ def suspend_municipality(payload: SuspensionIn, ctx: OperatorContext) -> Municip
     municipality.suspended_by = ctx.user.id
     ctx.db.flush()
     record_change(ctx, "update", municipality, {"suspended": True, "reason": payload.reason})
+    publication.refresh_site(ctx, today)
     return _detail(ctx.db, municipality)
 
 
 @router.delete("/municipalities/{municipality_id}/suspension")
-def resume_municipality(ctx: OperatorContext) -> MunicipalityDetail:
+def resume_municipality(ctx: OperatorContext, today: Today) -> MunicipalityDetail:
     """Let the municipality's members work again, exactly as before the suspension."""
     municipality = _get_municipality(ctx.db, ctx.municipality_id)
     if not municipality.is_suspended:
@@ -254,4 +277,33 @@ def resume_municipality(ctx: OperatorContext) -> MunicipalityDetail:
     municipality.suspended_by = None
     ctx.db.flush()
     record_change(ctx, "update", municipality, {"suspended": False})
+    publication.refresh_site(ctx, today)
     return _detail(ctx.db, municipality)
+
+
+@router.post("/municipalities/{municipality_id}/export", response_class=FileResponse)
+def export_municipality(ctx: OperatorContext, now: Now) -> FileResponse:
+    """Everything the municipality has, in one file (docs/municipality-archive.md). It holds
+    personal data: whoever makes it answers for it, and it is recorded."""
+    municipality = _get_municipality(ctx.db, ctx.municipality_id)
+    with NamedTemporaryFile(suffix=".zip", delete=False) as file:
+        try:
+            report = write_archive(municipality.id, file, now)
+        except BaseException:
+            Path(file.name).unlink()
+            raise
+    events.record(ctx.db, EXPORTED, municipality, ctx.user, asdict(report))
+    return FileResponse(
+        file.name,
+        media_type="application/zip",
+        filename=f"{municipality.slug}-{now:%Y-%m-%d}.zip",
+        background=BackgroundTask(Path(file.name).unlink),
+    )
+
+
+@router.delete("/municipalities/{municipality_id}", status_code=204)
+def remove_municipality(payload: DeletionIn, ctx: OperatorContext) -> None:
+    """Delete it and everything it has. There is no way back but its archive."""
+    municipality = _get_municipality(ctx.db, ctx.municipality_id)
+    rows = delete_municipality(ctx.db, municipality, payload.name)
+    events.record(ctx.db, DELETED, municipality, ctx.user, {"rows": rows})

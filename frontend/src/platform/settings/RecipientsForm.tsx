@@ -1,26 +1,27 @@
 import { Alert, Button, Group, Stack, Textarea, Title } from '@mantine/core'
+import { useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { api } from '../../api/client'
 import { errorMessage } from '../errorMessage'
+import { malformed, parseEmails } from './emails'
+import { useSettingsScope } from './scope'
 import type { MunicipalitySettings } from './types'
 import { useSaveSettings } from './useSaveSettings'
 
-const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
-
-/** Addresses typed in a list separated by commas (or semicolons, spaces, new lines). */
-function parseEmails(text: string): string[] {
-  return text
-    .split(/[\s,;]+/)
-    .map((email) => email.trim())
-    .filter(Boolean)
+interface AddressesProps {
+  /** Where its texts are. */
+  texts: 'settings.recipients' | 'settings.digest'
+  addresses: string[]
+  /** Saves them and answers the ones that were kept. */
+  save: (emails: string[]) => Promise<string[]>
 }
 
-/** Who receives the notification emails. */
-export function RecipientsForm({ settings }: { settings: MunicipalitySettings }) {
+/** A list of email addresses that is saved by itself. */
+function AddressesForm({ texts, addresses, save }: AddressesProps) {
   const { t } = useTranslation()
-  const save = useSaveSettings()
-  const [text, setText] = useState(settings.notification_emails.join(', '))
+  const [text, setText] = useState(addresses.join(', '))
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const [pending, setPending] = useState(false)
@@ -29,7 +30,7 @@ export function RecipientsForm({ settings }: { settings: MunicipalitySettings })
     event.preventDefault()
     setSaved(false)
     const emails = parseEmails(text)
-    const invalid = emails.filter((email) => !EMAIL.test(email))
+    const invalid = malformed(emails)
     if (invalid.length > 0) {
       setError(t('settings.recipients.invalid', { emails: invalid.join(', ') }))
       return
@@ -37,8 +38,7 @@ export function RecipientsForm({ settings }: { settings: MunicipalitySettings })
     setPending(true)
     setError(null)
     try {
-      const result = await save({ notification_emails: emails, sso_enabled: settings.sso_enabled })
-      setText(result.notification_emails.join(', '))
+      setText((await save(emails)).join(', '))
       setSaved(true)
     } catch (caught) {
       setError(errorMessage(caught))
@@ -50,12 +50,12 @@ export function RecipientsForm({ settings }: { settings: MunicipalitySettings })
   return (
     <form onSubmit={(event) => void submit(event)}>
       <Stack>
-        <Title order={3}>{t('settings.recipients.title')}</Title>
+        <Title order={3}>{t(`${texts}.title`)}</Title>
         {saved && <Alert color="green">{t('settings.saved')}</Alert>}
         {error && <Alert color="red">{error}</Alert>}
         <Textarea
-          label={t('settings.recipients.label')}
-          description={t('settings.recipients.hint')}
+          label={t(`${texts}.label`)}
+          description={t(`${texts}.hint`)}
           placeholder={t('settings.recipients.placeholder')}
           autosize
           minRows={2}
@@ -67,10 +67,45 @@ export function RecipientsForm({ settings }: { settings: MunicipalitySettings })
         />
         <Group justify="flex-end">
           <Button type="submit" loading={pending}>
-            {t('settings.recipients.save')}
+            {t(`${texts}.save`)}
           </Button>
         </Group>
       </Stack>
     </form>
+  )
+}
+
+/** Who receives the notification emails. */
+export function RecipientsForm({ settings }: { settings: MunicipalitySettings }) {
+  const save = useSaveSettings()
+  return (
+    <AddressesForm
+      texts="settings.recipients"
+      addresses={settings.notification_emails}
+      save={async (emails) => {
+        const saved = await save({ notification_emails: emails, sso_enabled: settings.sso_enabled })
+        return saved.notification_emails
+      }}
+    />
+  )
+}
+
+/** Who receives the weekly digest. */
+export function DigestForm({ settings }: { settings: MunicipalitySettings }) {
+  const queryClient = useQueryClient()
+  const { base, settingsKey } = useSettingsScope()
+  return (
+    <AddressesForm
+      texts="settings.digest"
+      addresses={settings.digest_emails}
+      save={async (emails) => {
+        const saved = await api<MunicipalitySettings>(`${base}/settings/digest`, {
+          method: 'PUT',
+          body: { digest_emails: emails },
+        })
+        queryClient.setQueryData(settingsKey, saved)
+        return saved.digest_emails
+      }}
+    />
   )
 }

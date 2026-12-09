@@ -2,7 +2,7 @@ import path from 'node:path'
 
 import { expect, type Page, test } from '@playwright/test'
 
-import { backendCommand, login, logout, sidebar } from './helpers.ts'
+import { backendCommand, goTo, login, logout, sidebar } from './helpers.ts'
 
 const SAMPLES = path.resolve(import.meta.dirname, '../../docs/idecor/samples')
 const HISTORY = 'Indicadores de gestión por mes'
@@ -12,7 +12,7 @@ const dataset = (page: Page, title: string) =>
   page.getByRole('switch', { name: `Mostrar ${title} en el portal público` })
 
 const openData = (page: Page) =>
-  sidebar(page).getByRole('link', { name: 'Datos abiertos' }).click()
+  goTo(page, 'Datos abiertos')
 
 const upload = (page: Page, name: string, text: string) =>
   page.locator('input[type="file"]').setInputFiles({
@@ -29,7 +29,7 @@ async function choose(page: Page, title: string, published: boolean) {
 }
 
 async function chooseIndicator(page: Page, name: string, published: boolean) {
-  await sidebar(page).getByRole('link', { name: 'Página pública' }).click()
+  await goTo(page, 'Página pública')
   const box = page.getByRole('checkbox', { name: `Publicar ${name}` })
   await box.click()
   await expect(box).toBeChecked({ checked: published })
@@ -121,7 +121,7 @@ test('somebody with the permission uploads data, and the public sees every chang
   await logout(page)
 
   await login(page, 'carga@noetinger.test')
-  await expect(sidebar(page).getByRole('link', { name: 'Página pública' })).toHaveCount(0)
+  await expect(sidebar(page).getByRole('link', { name: 'Página pública', includeHidden: true })).toHaveCount(0)
   await openData(page)
   await page.getByRole('button', { name: 'Nuevo conjunto de datos' }).click()
   const dialog = page.getByRole('dialog')

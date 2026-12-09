@@ -1,16 +1,41 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import App from '../App'
+import { AccountMenu } from './AccountMenu'
 import { AppShell } from './AppShell'
 import { MunicipalitySwitcher } from './MunicipalitySwitcher'
 import { makeOpenData } from './openData/testData'
+import { MAP_SETTINGS } from './settings/testData'
 import { makeMe, NOETINGER, SAIRA } from '../test/fixtures'
 import { renderApp, t } from '../test/render'
 import { mockApi, mockApiError } from '../test/server'
 
 const navigation = async () => within(await screen.findByRole('navigation'))
+
+/** Sign out from the menu of the user's name. */
+async function signOut() {
+  const user = userEvent.setup()
+  await user.click(await screen.findByRole('button', { name: t('account.menu', { name: 'Ana Gómez' }) }))
+  await user.click(await screen.findByRole('menuitem', { name: t('app.logout') }))
+}
+
+/** Pretend the screen is as narrow as a phone's. */
+function onAPhone() {
+  vi.spyOn(window, 'matchMedia').mockImplementation(
+    (query) =>
+      ({
+        matches: query.includes('max-width'),
+        media: query,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }) as unknown as MediaQueryList,
+  )
+}
+afterEach(() => vi.restoreAllMocks())
 
 it('lists only the dashboards granted to the user', async () => {
   mockApi('get', '/overview', [])
@@ -24,8 +49,9 @@ it('lists only the dashboards granted to the user', async () => {
     'href',
     '/commitments',
   )
-  // Only the overview, the commitments, the one dashboard this build knows about, and help.
-  expect(nav.getAllByRole('link')).toHaveLength(4)
+  // Only the name, the overview, the commitments, the one dashboard this build knows about,
+  // and help.
+  expect(nav.getAllByRole('link')).toHaveLength(5)
 })
 
 it('does not list dashboards the user has no access to', async () => {
@@ -108,7 +134,7 @@ it('signs the user out', async () => {
   const requests = mockApi('post', '/auth/logout', null, 204)
   renderApp(<App />, { me: makeMe() })
 
-  await userEvent.setup().click(await screen.findByRole('button', { name: t('app.logout') }))
+  await signOut()
 
   expect(await screen.findByRole('heading', { name: t('login.title') })).toBeInTheDocument()
   expect(requests).toHaveLength(1)
@@ -126,7 +152,7 @@ it('signs out locally even when the request fails', async () => {
   mockApiError('post', '/auth/logout', 500, 'generic')
   renderApp(<App />, { me: makeMe() })
 
-  await userEvent.setup().click(await screen.findByRole('button', { name: t('app.logout') }))
+  await signOut()
 
   expect(await screen.findByRole('heading', { name: t('login.title') })).toBeInTheDocument()
 })
@@ -141,23 +167,12 @@ it('gives every navigation link an icon', async () => {
     }),
   })
 
-  const links = (await navigation()).getAllByRole('link')
+  const menu = (await navigation()).getAllByRole('link', { hidden: true })
 
-  // Overview, commitments, four dashboards, settings, reports, public page, open data, platform
-  // and help.
-  expect(links).toHaveLength(12)
-  for (const link of links) expect(link.querySelector('svg')).not.toBeNull()
-})
-
-it('signs out from an icon that says what it does on hover', async () => {
-  mockApi('get', '/overview', [])
-  renderApp(<App />, { me: makeMe() })
-
-  const logout = await screen.findByRole('button', { name: t('app.logout') })
-  expect(logout).not.toHaveTextContent(t('app.logout'))
-  await userEvent.hover(logout)
-
-  expect(await screen.findByRole('tooltip')).toHaveTextContent(t('app.logout'))
+  // The name, overview, commitments, four dashboards, reports, public page, open data,
+  // settings, platform and help.
+  expect(menu).toHaveLength(13)
+  for (const link of menu.slice(1)) expect(link.querySelector('svg')).not.toBeNull()
 })
 
 it('offers reports and the public page to municipality admins only', async () => {
@@ -230,7 +245,7 @@ it('changes the municipality from the switcher', async () => {
 })
 
 it('opens the configuration at /admin, and the old addresses of users and zones in it', async () => {
-  mockApi('get', '/admin/settings', {} as never)
+  mockApi('get', '/admin/settings', { ...MAP_SETTINGS, sso_enabled: false } as never)
   mockApi('get', '/admin/email-templates', [])
   mockApi('get', '/admin/users', { items: [], total: 0 })
   mockApi('get', '/admin/dashboards', [])
@@ -292,6 +307,7 @@ it('shows nothing of the frame to whoever is signed out', async () => {
     <>
       <AppShell />
       <MunicipalitySwitcher />
+      <AccountMenu more={[]} />
       <p>signed out</p>
     </>,
     { me: null },
@@ -299,6 +315,129 @@ it('shows nothing of the frame to whoever is signed out', async () => {
 
   expect(await screen.findByText('signed out')).toBeInTheDocument()
   expect(screen.queryByRole('navigation')).toBeNull()
-  expect(screen.queryByRole('button', { name: t('app.logout') })).toBeNull()
+  // The menu alone has nobody's name.
+  expect(
+    screen.getByRole('button', { name: t('account.menu', { name: '' }).trim() }),
+  ).toBeInTheDocument()
   expect(screen.queryByRole('combobox')).toBeNull()
+})
+
+describe('the groups of the menu', () => {
+  const me = makeMe({
+    isAdmin: true,
+    dashboards: { projects: 'viewer', cabinet: 'viewer', budget: 'viewer', social: 'viewer' },
+  })
+  const group = async (key: string) =>
+    (await navigation()).getByRole('button', { name: t(`nav.groups.${key}`) })
+  const open = async () =>
+    (await navigation())
+      .getAllByRole('button')
+      .filter((button) => button.getAttribute('aria-expanded') === 'true')
+      .map((button) => button.textContent)
+
+  it('are closed on the overview and open one at a time', async () => {
+    mockApi('get', '/overview', [])
+    renderApp(<App />, { me })
+    const user = userEvent.setup()
+    const nav = await navigation()
+    expect(await open()).toEqual([])
+    expect(nav.queryByRole('link', { name: t('projects.title') })).toBeNull()
+
+    await user.click(await group('management'))
+
+    expect(nav.getByRole('link', { name: t('projects.title') })).toHaveAttribute(
+      'href',
+      '/d/projects',
+    )
+    expect(nav.getByRole('link', { name: t('cabinet.title') })).toBeInTheDocument()
+
+    await user.click(await group('transparency'))
+
+    expect(await open()).toEqual([t('nav.groups.transparency')])
+    await user.click(await group('transparency'))
+    expect(await open()).toEqual([])
+  })
+
+  it('start with the one of the page open, and mark the page', async () => {
+    mockApi('get', '/reports', [])
+    renderApp(<App />, { me, route: '/admin/reports' })
+
+    expect(await open()).toEqual([t('nav.groups.transparency')])
+    expect(
+      (await navigation()).getByRole('link', { name: t('nav.reports') }),
+    ).toHaveAttribute('aria-current', 'page')
+    expect(
+      (await navigation()).getByRole('link', { name: t('nav.overview') }),
+    ).not.toHaveAttribute('aria-current')
+  })
+
+  it('are not there for a single thing: it is in the menu by itself', async () => {
+    mockApi('get', '/overview', [])
+    renderApp(<App />, { me })
+
+    const nav = await navigation()
+    expect(nav.getByRole('link', { name: t('budget.title') })).toBeInTheDocument()
+    expect(nav.queryByRole('button', { name: t('nav.groups.finance') })).toBeNull()
+    // Nothing of it can be seen: neither the group nor an empty place.
+    expect(nav.queryByRole('button', { name: t('nav.groups.territory') })).toBeNull()
+  })
+
+  it('are at the bottom on a phone, with the rest in the menu of the name', async () => {
+    onAPhone()
+    mockApi('get', '/overview', [])
+    mockApi('get', '/commitments', { items: [], total: 0 })
+    renderApp(<App />, { me })
+    const user = userEvent.setup()
+    const nav = await navigation()
+    expect(nav.getByRole('link', { name: t('nav.home') })).toHaveAttribute('aria-current', 'page')
+    expect(nav.queryByRole('link', { name: t('nav.help') })).toBeNull()
+
+    await user.click(nav.getByRole('button', { name: t('nav.groupsShort.transparency') }))
+    expect(await screen.findByRole('menuitem', { name: t('nav.publication') })).toHaveAttribute(
+      'href',
+      '/admin/publication',
+    )
+    await user.keyboard('{Escape}')
+
+    await user.click(
+      screen.getByRole('button', { name: t('account.menu', { name: 'Ana Gómez' }) }),
+    )
+    for (const name of [t('nav.settings'), t('nav.help'), t('account.link')]) {
+      expect(await screen.findByRole('menuitem', { name })).toBeInTheDocument()
+    }
+    await user.click(screen.getByRole('menuitem', { name: t('commitments.section') }))
+    expect(
+      await screen.findByRole('heading', { name: t('commitments.section') }),
+    ).toBeInTheDocument()
+    expect(nav.getByRole('link', { name: t('nav.home') })).not.toHaveAttribute('aria-current')
+  })
+
+  it('mark on a phone the page that is open', async () => {
+    onAPhone()
+    mockApi('get', '/reports', [])
+    renderApp(<App />, { me, route: '/admin/reports' })
+    const button = (await navigation()).getByRole('button', {
+      name: t('nav.groupsShort.transparency'),
+    })
+    expect(button).toHaveAttribute('data-active', 'true')
+
+    await userEvent.click(button)
+
+    expect(await screen.findByRole('menuitem', { name: t('nav.reports') })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+  })
+
+  it('leave the municipality over the page on a phone, to be read or changed', async () => {
+    onAPhone()
+    mockApi('get', '/overview', [])
+    const one = renderApp(<App />, { me })
+    await navigation()
+    expect(screen.getByText(NOETINGER.name)).toBeInTheDocument()
+    one.unmount()
+
+    renderApp(<App />, { me: makeMe({ municipalities: [NOETINGER, SAIRA] }) })
+    expect(await screen.findByDisplayValue(NOETINGER.name)).toBeInTheDocument()
+  })
 })

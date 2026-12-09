@@ -27,11 +27,19 @@ from gobernar360.platform.models import (
     EmailOutbox,
     EmailTemplate,
     Municipality,
+    MunicipalitySettings,
     Person,
 )
 from gobernar360.platform.resident_notice_models import CidiConnectionValue, ResidentNotice
 from gobernar360.platform.subjects import Subject
-from tests.factories import admin_session, emails_to, make_municipality, make_user
+from tests.factories import (
+    admin_session,
+    emails_to,
+    login,
+    make_membership,
+    make_municipality,
+    make_user,
+)
 from tests.platform.notices import (  # noqa: F401
     CUIL,
     OTHER_CUIL,
@@ -162,6 +170,35 @@ def test_an_installation_that_does_not_reach_cidi_queues_nothing_for_it(
     _queue(municipality, make_resident(municipality, CUIL, email))
 
     assert outcomes() == [expected]
+
+
+@pytest.mark.parametrize("policy", ["cidi_then_email", "cidi"])
+def test_a_municipality_that_does_not_use_cidi_writes_emails_whatever_it_chose(fake, policy):
+    municipality = _municipality(policy)
+    with admin_session() as session, session.begin():
+        session.execute(update(MunicipalitySettings).values(cidi_enabled=False))
+
+    _queue(municipality, make_resident(municipality, CUIL, ADDRESS))
+
+    assert outcomes() == [("email", "handed_over")]
+
+
+def test_what_was_waiting_for_cidi_is_emailed_when_the_municipality_turns_it_off(client, fake):
+    municipality = _municipality("cidi")
+    make_membership(make_user("ana@noetinger.test"), municipality, admin=True)
+    _queue(municipality, make_resident(municipality, CUIL, ADDRESS), message="Listo")
+    _queue(municipality, make_resident(municipality, OTHER_CUIL), event="demo:2")
+    login(client, "ana@noetinger.test")
+    choices = {"cidi_staff_enabled": False, "cidi_residents_enabled": False}
+
+    for enabled in (True, False, False):
+        saved = client.put("/api/admin/settings/cidi", json=choices | {"cidi_enabled": enabled})
+        assert saved.status_code == 200, saved.text
+
+    assert sorted(outcomes()) == [("cidi", "failed"), ("cidi", "failed"), ("email", "handed_over")]
+    [email] = emails_to(ADDRESS)
+    assert "Listo" in email.body
+    assert _counts(_deliver(due_only=False)) == (0, 0, 0, 0) and fake.sent == []
 
 
 def test_a_municipality_that_chose_nothing_writes_emails(fake):

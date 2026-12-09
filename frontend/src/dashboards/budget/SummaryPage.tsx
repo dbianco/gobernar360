@@ -24,7 +24,7 @@ import {
 } from './types'
 import { useShownBudget } from './useShownBudget'
 
-const MAIN = 'var(--mantine-primary-color-filled)'
+const MAIN = 'var(--g360-series)'
 const SECOND = 'var(--mantine-color-orange-5)'
 
 /** The whole year in four numbers for expenses and three for resources. */

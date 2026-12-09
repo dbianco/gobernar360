@@ -1,0 +1,115 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a page that does not publish it does not mention it > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
+Noetinger
+Transparencia de la gestión
+[Informes mensuales]
+Informes mensuales
+Todavía no hay informes publicados.
+Publicado con gobernar360."
+`;
+
+exports[`a page that does not publish it does not mention it > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`goes from one term to another when both are published > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
+Noetinger
+Transparencia de la gestión
+[Plan de gobierno]
+Plan de gobierno
+[Gestión]
+Gestión 2025-2029
+Gestión 2021-2025
+A qué se comprometió el municipio entre 2021 y 2025, y cuánto avanzó. El avance se calcula con los proyectos y los indicadores de cada objetivo.
+Avance de todo el plan
+91 %
+[Ciudad inclusiva]
+Ciudad inclusiva
+[Más viviendas]
+Más viviendas
+120 casas.
+54 %
+2 proyectos
+, 1 finalizado
+Ver con qué se mide
+Lotes
+:
+retrasado
+,
+50 %
+Familias: 40 de 120 familias
+Escrituras: 3
+Trámites en línea
+:
+alcanza el 80 % de la meta
+Vecinos conformes
+:
+sin medir todavía
+[Zanjas]
+Zanjas
+Sin medir todavía
+[Informes mensuales]
+Informes mensuales
+Todavía no hay informes publicados.
+Publicado con gobernar360."
+`;
+
+exports[`goes from one term to another when both are published > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`says what was committed, how it is going and what it is measured with > screen at the end 1`] = `
+"[Tamaño de letra]
+Aa
+Bb
+Cc
+[Pasar al tema oscuro]
+Municipio
+Noetinger
+Transparencia de la gestión
+[Plan de gobierno]
+Plan de gobierno
+A qué se comprometió el municipio entre 2025 y 2029, y cuánto avanzó. El avance se calcula con los proyectos y los indicadores de cada objetivo.
+Avance de todo el plan
+52 %
+[Ciudad inclusiva]
+Ciudad inclusiva
+[Más viviendas]
+Más viviendas
+120 casas.
+54 %
+2 proyectos
+, 1 finalizado
+Ver con qué se mide
+Lotes
+:
+retrasado
+,
+50 %
+Familias: 40 de 120 familias
+Escrituras: 3
+Trámites en línea
+:
+alcanza el 80 % de la meta
+Vecinos conformes
+:
+sin medir todavía
+[Zanjas]
+Zanjas
+Sin medir todavía
+[Informes mensuales]
+Informes mensuales
+Todavía no hay informes publicados.
+Publicado con gobernar360."
+`;
+
+exports[`says what was committed, how it is going and what it is measured with > screen at the start 1`] = `"[Cargando…]"`;

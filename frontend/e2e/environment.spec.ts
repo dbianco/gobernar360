@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { login, sidebar, statValue } from './helpers.ts'
+import { goTo, login, tile } from './helpers.ts'
 
 const API = '/api/dashboards/environment'
 const SOLAR = 'Energía solar generada'
@@ -20,7 +20,7 @@ const MONTHS = [
 ]
 
 async function openDashboard(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Ambiental' }).click()
+  await goTo(page, 'Ambiental')
   await expect(page.getByRole('heading', { name: 'Ambiental', level: 2 })).toBeVisible()
 }
 
@@ -40,7 +40,7 @@ test('editor loads a value in the grid and the summary counts it', async ({ page
 
   // The demo leaves the current month empty.
   const month = MONTHS[new Date().getMonth()]
-  await page.getByRole('tab', { name: 'Carga' }).click()
+  await page.getByRole('tab', { name: 'Carga', exact: true }).click()
   const cell = page.getByRole('textbox', { name: `${SOLAR} — ${month}` })
   await expect(cell).toHaveValue('')
   await cell.fill('4321,5')
@@ -63,7 +63,7 @@ test('viewer reads the dashboard but cannot load values or change parameters', a
 
   await expect(page.getByRole('row', { name: new RegExp(SOLAR) })).toBeVisible()
   await expect(page.getByText('Categorías sin variables: Aire.')).toBeVisible()
-  await expect(page.getByRole('tab', { name: 'Carga' })).toHaveCount(0)
+  await expect(page.getByRole('tab', { name: 'Carga', exact: true })).toHaveCount(0)
   await expect(page.getByRole('tab', { name: 'Parámetros' })).toHaveCount(0)
 
   const variables = await (await page.request.get(`${API}/variables`)).json()
@@ -90,19 +90,20 @@ test('dashboard admin defines a new variable and it appears in the entry grid', 
   await expect(form).toBeHidden()
   await expect(page.getByRole('row', { name: /Material particulado E2E/ })).toBeVisible()
 
-  await page.getByRole('tab', { name: 'Carga' }).click()
+  await page.getByRole('tab', { name: 'Carga', exact: true }).click()
   await expect(
     page.getByRole('textbox', { name: 'Material particulado E2E — Enero' }),
   ).toBeVisible()
 })
 
-test('overview shows the environment indicators', async ({ page }) => {
+test('overview shows the main environment indicator and opens the dashboard', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
 
   await expect(page.getByRole('heading', { name: 'Resumen general' })).toBeVisible()
-  expect(await statValue(page, 'Variables ambientales')).toBeGreaterThan(0)
-  expect(await statValue(page, 'Metas ambientales cumplidas')).toBeGreaterThan(0)
-  await expect(page.getByText('Cargas del año realizadas')).toBeVisible()
+  await expect(tile(page, 'Ambiental')).toContainText(/\d/)
+  await expect(tile(page, 'Ambiental')).toContainText('Cargas del año realizadas')
+  await tile(page, 'Ambiental').click()
+  await expect(page.getByRole('heading', { name: 'Ambiental', level: 2 })).toBeVisible()
 })
 
 test("the second municipality sees none of the first municipality's variables", async ({

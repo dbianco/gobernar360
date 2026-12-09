@@ -1,11 +1,11 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { login, sidebar, statValue } from './helpers.ts'
+import { goTo, login, statValue } from './helpers.ts'
 
 const NEW_PROCEDURE = 'Permiso de poda'
 
 async function openDashboard(page: Page) {
-  await sidebar(page).getByRole('link', { name: 'Trámites' }).click()
+  await goTo(page, 'Trámites')
   await expect(page.getByRole('heading', { name: 'Trámites', level: 2 })).toBeVisible()
 }
 

@@ -22,6 +22,7 @@ import { Link, useParams } from 'react-router-dom'
 
 import { api } from '../api/client'
 import { dashboardLabelKey } from '../dashboards/registry'
+import { ArchivePanel } from './ArchivePanel'
 import { errorMessage } from './errorMessage'
 import { formatDateTime } from './format'
 import { MembersPanel } from './MembersPanel'
@@ -237,7 +238,7 @@ export function MunicipalityPage() {
             <Group gap="sm">
               <Title order={2}>{municipality.name}</Title>
               {municipality.suspension && (
-                <Badge color="red" variant="light" style={{ textTransform: 'none' }}>
+                <Badge color="red" variant="light">
                   {t('platform.suspension.badge')}
                 </Badge>
               )}
@@ -277,6 +278,12 @@ export function MunicipalityPage() {
               title={t('platform.users')}
               canSetPassword
             />
+          </Paper>
+          <Paper withBorder p="md">
+            <Title order={3} mb="sm">
+              {t('platform.archive.title')}
+            </Title>
+            <ArchivePanel municipality={municipality} />
           </Paper>
         </>
       )}
