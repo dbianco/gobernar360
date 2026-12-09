@@ -32,6 +32,7 @@ from gobernar360.platform import (
     cidi_router,
     commitments_router,
     directory,
+    field_router,
     indicators_router,
     notifications_router,
     operator_router,
@@ -199,6 +200,7 @@ def create_app() -> FastAPI:
     api.include_router(subjects_router.router)
     api.include_router(directory.router)
     api.include_router(commitments_router.router)
+    api.include_router(field_router.router)
     api.include_router(imports_router.router)
     api.include_router(zones_router.router)
     api.include_router(background_router.router)

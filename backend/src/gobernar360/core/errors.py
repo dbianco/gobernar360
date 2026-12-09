@@ -391,6 +391,10 @@ def photos_closed() -> ApiError:
     return ApiError(409, "photos_closed", "No more photos can be added to this complaint.")
 
 
+def visit_closed() -> ApiError:
+    return ApiError(409, "visit_closed", "A visit that was made cannot be dropped.")
+
+
 def invalid_location(message: str) -> ApiError:
     return ApiError(422, "invalid_location", message)
 

@@ -30,7 +30,7 @@ from gobernar360.dashboards import registry
 from gobernar360.dashboards.registry import MONTH, LinkableRecord, SubjectRecord
 from gobernar360.platform import status
 from gobernar360.platform.access import AccessLevel, RequestContext, effective_levels
-from gobernar360.platform.models import DashboardStatus
+from gobernar360.platform.models import DashboardStatus, Membership
 from gobernar360.platform.texts import dashboard_name, has_text, month_name, text
 
 MONTH_REF = re.compile(r"((?:19|2[01])[0-9]{2})-(0[1-9]|1[0-2])")
@@ -151,9 +151,11 @@ def _levels(ctx: RequestContext) -> dict[str, AccessLevel]:
     return effective_levels(ctx.db, ctx.membership)
 
 
-def knows(ctx: RequestContext, subject: Subject) -> bool:
-    """Whether the member may know what the subject is."""
-    return _sees(_levels(ctx), subject.dashboard_key, subject.kind)
+def knows(ctx: RequestContext, subject: Subject, membership: Membership | None = None) -> bool:
+    """Whether the member (the caller, or the one whose `membership` is given) may know what the
+    subject is."""
+    levels = _levels(ctx) if membership is None else effective_levels(ctx.db, membership)
+    return _sees(levels, subject.dashboard_key, subject.kind)
 
 
 def can_edit(ctx: RequestContext, subject: Subject) -> bool:
