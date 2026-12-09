@@ -1,10 +1,10 @@
-# Task 09: Production deployment, backups and verified restore - BUILT (its test with Docker is pending)
+# Task 09: Production deployment, backups and verified restore - BUILT (the workflow and a clean machine are pending)
 
 Built on 2026-12-07: `docker-compose.prod.yml`, `deploy/`, `backend/Dockerfile`,
 `backend/src/gobernar360/operations`, `.github/workflows/ci.yml` and `docs/instalacion.md`.
 
-**Not run yet: `./deploy/test-stack.sh` and the workflow.** The session that built it had no Docker.
-What it did instead, with the same commands and the same `Caddyfile` but without containers: an
+**`./deploy/test-stack.sh` was run with Docker on 2026-12-08 and ended with "All is well". Not run yet: the GitHub workflow, and the installation guide followed on a machine that never ran the project (step 5 of how to judge it).**
+The session that built it had no Docker; what it did then, with the same commands and the same `Caddyfile` but without containers: an
 installation with its own PostgreSQL 16, HTTPS and `ENVIRONMENT=production`; the six specs of
 `frontend/e2e-stack` (every screen under the security policy); a backup, the loss of the database
 and of its roles, and its restore with the same counts; and an upgrade from the previous migration.
