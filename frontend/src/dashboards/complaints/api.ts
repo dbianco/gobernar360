@@ -1,8 +1,6 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
-
 import { api, downloadUrl, type Query } from '../../api/client'
 import type { DocumentQuery, Lookup } from '../../platform/people/types'
-import { useAction as usePlatformAction } from '../../platform/useAction'
+import { dashboardApi } from '../../platform/dashboardApi'
 import type {
   Calendar,
   Complaint,
@@ -15,25 +13,11 @@ import type {
   Summary,
 } from './types'
 
-export const BASE = '/dashboards/complaints'
-export const BASE_PATH = '/d/complaints'
 export const KEY = 'complaints'
 
-function useGet<T>(
-  name: string,
-  path: string,
-  query?: Query,
-  options: { enabled?: boolean; keepPrevious?: boolean } = {},
-) {
-  const { enabled = true, keepPrevious = true } = options
-  return useQuery({
-    queryKey: [KEY, name, path, query ?? null],
-    queryFn: () => api<T>(`${BASE}${path}`, { query }),
-    // Keep the rows on screen while the next page or search loads.
-    placeholderData: keepPrevious ? keepPreviousData : undefined,
-    enabled,
-  })
-}
+const shared = dashboardApi(KEY, { placeholder: 'query' })
+export const { BASE, BASE_PATH, send, useAction } = shared
+const { useGet } = shared
 
 export const useAreas = () => useGet<Named[]>('areas', '/areas')
 export const useZones = () => useGet<Named[]>('zones', '/zones')
@@ -59,11 +43,3 @@ export const lookupPerson = (document: DocumentQuery) =>
 export const photoUrl = (complaintId: string, photoId: string) =>
   downloadUrl(`${BASE}/complaints/${complaintId}/photos/${photoId}`)
 
-/** Changes refresh every complaints query and the general overview. */
-export const useAction = () => usePlatformAction([KEY, 'overview'])
-
-export const send = <T = unknown>(
-  method: 'POST' | 'PATCH' | 'PUT' | 'DELETE',
-  path: string,
-  body?: unknown,
-) => api<T>(`${BASE}${path}`, { method, body })

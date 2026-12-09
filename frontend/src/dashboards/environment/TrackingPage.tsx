@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next'
 
 import { errorMessage } from '../../platform/errorMessage'
 import { formatNumber } from '../../platform/format'
+import { YearSelect } from '../../platform/YearSelect'
 import { useSeries, useSubcategories, useVariables } from './api'
 import { SeriesChart, type SeriesPoint } from './SeriesChart'
 import { CATEGORIES, type Category, type Series } from './types'
 import { currentYear } from './years'
-import { YearSelect } from './YearSelect'
 
 type View = 'monthly' | 'annual'
 

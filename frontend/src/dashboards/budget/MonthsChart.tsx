@@ -13,10 +13,9 @@ import {
 } from 'recharts'
 
 import { formatMoney } from '../../platform/format'
+import { INK, MUTED } from '../../platform/chartInk'
 import { HelpTh } from '../../platform/HelpTh'
 
-const MUTED = 'var(--mantine-color-dimmed)'
-const INK = 'var(--mantine-color-text)'
 const GRID = 'var(--mantine-color-default-border)'
 
 export interface MonthsSeries {

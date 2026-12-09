@@ -2,6 +2,7 @@ import { Badge, Group } from '@mantine/core'
 import { IconPlayerPause, IconWorld } from '@tabler/icons-react'
 import { useTranslation } from 'react-i18next'
 
+import { LabelledBadge } from '../../platform/LabelledBadge'
 import type { Clock, ClockStatus, State } from './types'
 
 const STATE_COLORS: Record<State, string> = {
@@ -22,12 +23,7 @@ const STATUS_COLORS: Record<ClockStatus, string> = {
 }
 
 export function StateBadge({ state }: { state: State }) {
-  const { t } = useTranslation()
-  return (
-    <Badge variant="light" color={STATE_COLORS[state]} style={{ textTransform: 'none' }}>
-      {t(`complaints.states.${state}`)}
-    </Badge>
-  )
+  return <LabelledBadge value={state} colors={STATE_COLORS} labels="complaints.states" />
 }
 
 /** That a resident sent it from the public page. */
@@ -58,13 +54,12 @@ export function ClockBadge({ clock, state }: { clock: Clock; state: State }) {
   const group = SOLVED.includes(state) ? 'outcomes' : 'statuses'
   return (
     <Group gap={4} wrap="nowrap">
-      <Badge
+      <LabelledBadge
+        value={clock.status}
+        colors={STATUS_COLORS}
+        labels={`complaints.${group}`}
         variant={clock.status === 'overdue' ? 'filled' : 'light'}
-        color={STATUS_COLORS[clock.status]}
-        style={{ textTransform: 'none' }}
-      >
-        {t(`complaints.${group}.${clock.status}`)}
-      </Badge>
+      />
       {clock.paused && (
         <Badge
           variant="outline"

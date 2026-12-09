@@ -1,7 +1,5 @@
-import { useQuery } from '@tanstack/react-query'
-
-import { api, type Query } from '../../api/client'
-import { useAction as usePlatformAction } from '../../platform/useAction'
+import { type Query } from '../../api/client'
+import { dashboardApi } from '../../platform/dashboardApi'
 import type {
   Budget,
   Category,
@@ -14,8 +12,6 @@ import type {
   Summary,
 } from './types'
 
-export const BASE = '/dashboards/budget'
-export const BASE_PATH = '/d/budget'
 export const KEY = 'budget'
 /**
  * What a change to the budget refreshes: it, the general overview, the kinds of file (their
@@ -23,15 +19,9 @@ export const KEY = 'budget'
  */
 export const REFRESH = [KEY, 'overview', 'imports', 'subjects', 'projects']
 
-function useGet<T>(name: string, path: string, query?: Query, enabled = true) {
-  return useQuery({
-    queryKey: [KEY, name, path, query ?? null],
-    queryFn: () => api<T>(`${BASE}${path}`, { query }),
-    enabled,
-    // Keep what is on screen while the next year, page or search loads.
-    placeholderData: (previous) => previous,
-  })
-}
+const shared = dashboardApi(KEY, { refresh: REFRESH, answerless: true })
+export const { BASE, BASE_PATH, send, useAction } = shared
+const { useGet } = shared
 
 export const useBudgets = () => useGet<Budget[]>('budgets', '/budgets')
 export const useClassifications = () => useGet<Classification[]>('classifications', '/classifications')
@@ -48,11 +38,3 @@ export const useLine = (id: string) => useGet<LineDetail>('line', `/lines/${id}`
 export const useLineHistory = (id: string, query: Query) =>
   useGet<Page<LineEvent>>('history', `/lines/${id}/history`, query)
 
-export const useAction = () => usePlatformAction(REFRESH)
-
-/** A change; deletions, which answer nothing, give true. */
-export const send = <T = unknown>(
-  method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-  path: string,
-  body?: unknown,
-) => api<T>(`${BASE}${path}`, { method, body }).then((answer) => answer ?? (true as T))

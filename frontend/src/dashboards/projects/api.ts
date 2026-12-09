@@ -1,7 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
-
-import { api, type Query } from '../../api/client'
-import { useAction as usePlatformAction } from '../../platform/useAction'
+import { dashboardApi } from '../../platform/dashboardApi'
 import type {
   AnnualBudget,
   Axis,
@@ -18,16 +15,11 @@ import type {
   Term,
 } from './types'
 
-export const BASE = '/dashboards/projects'
 const KEY = 'projects'
 
-function useGet<T>(name: string, path: string, query?: Query, enabled = true) {
-  return useQuery({
-    queryKey: [KEY, name, path, query ?? null],
-    queryFn: () => api<T>(`${BASE}${path}`, { query }),
-    enabled,
-  })
-}
+const shared = dashboardApi(KEY, { placeholder: 'never' })
+export const { BASE, send, useAction } = shared
+const { useGet } = shared
 
 export const useTerms = () => useGet<Term[]>('terms', '/terms')
 export const useAxes = (termId?: string) =>
@@ -56,11 +48,3 @@ export const useObjective = (id: string) =>
 export const useMeasurable = () =>
   useGet<Measurable[]>('measurable', '/measurable-indicators')
 
-/** Changes to projects data refresh every projects query and the general overview. */
-export const useAction = () => usePlatformAction([KEY, 'overview'])
-
-export const send = <T = unknown>(
-  method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-  path: string,
-  body?: unknown,
-) => api<T>(`${BASE}${path}`, { method, body })

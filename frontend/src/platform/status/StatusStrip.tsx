@@ -24,12 +24,11 @@ import { errorMessage } from '../errorMessage'
 import { hasLevel } from '../access'
 import { useYearValues } from '../indicators/api'
 import { formatIndicator, indicatorLabelKey } from '../indicators/format'
-import { currentYear } from '../years'
+import { MONTHS, currentYear } from '../years'
 import { useDashboardStatus, useSetStatus } from './api'
 import { StatusLight } from './StatusLight'
 import { STATUS_COLORS, type StatusColor } from './types'
 
-const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
 const LIGHT_SIZE = 36
 
 function hasStarted(year: number, month: number): boolean {

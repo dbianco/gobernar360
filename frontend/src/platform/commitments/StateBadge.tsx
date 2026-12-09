@@ -1,6 +1,4 @@
-import { Badge } from '@mantine/core'
-import { useTranslation } from 'react-i18next'
-
+import { LabelledBadge } from '../LabelledBadge'
 import type { State } from './types'
 
 const COLORS: Record<State, string> = {
@@ -11,10 +9,5 @@ const COLORS: Record<State, string> = {
 }
 
 export function StateBadge({ state }: { state: State }) {
-  const { t } = useTranslation()
-  return (
-    <Badge color={COLORS[state]} variant="light" tt="none" miw="max-content">
-      {t(`commitments.states.${state}`)}
-    </Badge>
-  )
+  return <LabelledBadge value={state} colors={COLORS} labels="commitments.states" miw="max-content" />
 }

@@ -1,15 +1,13 @@
 import { NativeSelect } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 
-import { currentYear } from './years'
+import { selectableYears } from './years'
 
-const YEARS_BACK = 10
 
 /** Chooses the year being looked at: next year down to ten years ago. */
 export function YearSelect(props: { value: number; onChange: (year: number) => void }) {
   const { t } = useTranslation()
-  const newest = currentYear() + 1
-  const years = Array.from({ length: YEARS_BACK + 2 }, (_, index) => String(newest - index))
+  const years = selectableYears().map(String)
 
   return (
     <NativeSelect

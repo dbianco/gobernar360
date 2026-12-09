@@ -1,0 +1,5 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`writes the label of the value, in the color of the value > screen at the end 1`] = `"Abierta"`;
+
+exports[`writes the label of the value, in the color of the value > screen at the start 1`] = `"Abierta"`;

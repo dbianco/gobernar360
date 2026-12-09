@@ -132,7 +132,7 @@ it('loads the values of the chosen year', async () => {
   renderEnvironment(<EntryPage />)
   const user = userEvent.setup()
 
-  await user.selectOptions(await screen.findByLabelText(t('environment.year')), `${THIS_YEAR - 1}`)
+  await user.selectOptions(await screen.findByLabelText(t('app.year')), `${THIS_YEAR - 1}`)
 
   await waitFor(() =>
     expect(requests.at(-1)?.url.searchParams.get('year')).toBe(String(THIS_YEAR - 1)),

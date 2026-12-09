@@ -1,9 +1,7 @@
-import { useQuery } from '@tanstack/react-query'
-
-import { api, type Query } from '../../api/client'
+import type { Query } from '../../api/client'
 import { COMMITMENTS, NOTICES } from '../../platform/commitments/api'
 import type { Page } from '../../platform/types'
-import { useAction as usePlatformAction } from '../../platform/useAction'
+import { dashboardApi } from '../../platform/dashboardApi'
 import type {
   AgendaProposal,
   Commitment,
@@ -12,19 +10,11 @@ import type {
   Summary,
 } from './types'
 
-export const BASE = '/dashboards/cabinet'
-export const BASE_PATH = '/d/cabinet'
 export const KEY = 'cabinet'
 
-function useGet<T>(name: string, path: string, query?: Query, enabled = true) {
-  return useQuery({
-    queryKey: [KEY, name, path, query ?? null],
-    queryFn: () => api<T>(`${BASE}${path}`, { query }),
-    enabled,
-    // Keep the rows on screen while the next page or search loads.
-    placeholderData: (previous) => previous,
-  })
-}
+const shared = dashboardApi(KEY, { refresh: [KEY, COMMITMENTS, NOTICES, 'overview'] })
+export const { BASE, BASE_PATH, send, useAction } = shared
+const { useGet } = shared
 
 export const useSummary = () => useGet<Summary>('summary', '/summary')
 export const useMeetings = (query: Query) => useGet<Page<MeetingRow>>('meetings', '/meetings', query)
@@ -39,15 +29,6 @@ export function useOpenMeeting() {
   const latest = useMeetings({ limit: 1, offset: 0 })
   return { ...latest, open: latest.data?.items.find((meeting) => !meeting.closed) ?? null }
 }
-
-/** Changes refresh every cabinet query, what other pages show of them and the overview. */
-export const useAction = () => usePlatformAction([KEY, COMMITMENTS, NOTICES, 'overview'])
-
-export const send = <T = unknown>(
-  method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-  path: string,
-  body?: unknown,
-) => api<T>(`${BASE}${path}`, { method, body })
 
 /** For answers without a body, so that a success can be told from a failure. */
 export async function done(request: Promise<unknown>): Promise<true> {

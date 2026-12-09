@@ -23,10 +23,10 @@ import { HeadlineIndicators } from '../../platform/indicators/HeadlineIndicators
 import { StatCard } from '../../platform/StatCard'
 import { StatusStrip } from '../../platform/status/StatusStrip'
 import { hasLevel } from '../../platform/access'
+import { YearSelect } from '../../platform/YearSelect'
 import { BASE, BASE_PATH, useSummary } from './api'
 import type { CategorySummary, VariableSummary } from './types'
 import { currentYear } from './years'
-import { YearSelect } from './YearSelect'
 
 /** "2.500 / 12.000 kWh": the year's figure, its target when there is one, and the unit. */
 function valueText(row: VariableSummary): string {
