@@ -21,7 +21,7 @@ APP_ROLE = "gobernar360_app"
 PUBLIC_ROLE = "gobernar360_public"
 TENANT_SETTING = "app.municipality_id"
 # The migration this code needs; tests/test_health.py checks that it is the last one.
-SCHEMA_REVISION = "0044"
+SCHEMA_REVISION = "0045"
 
 
 class Base(DeclarativeBase):
