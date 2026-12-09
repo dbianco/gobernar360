@@ -24,7 +24,7 @@ from sqlalchemy import func, select
 
 from gobernar360.core.errors import conflict, not_found, validation_error
 from gobernar360.dashboards import registry
-from gobernar360.platform import accounts, commitments, members_csv
+from gobernar360.platform import accounts, commitments, field, members_csv
 from gobernar360.platform.access import RequestContext, enabled_dashboard_keys
 from gobernar360.platform.audit import record_change
 from gobernar360.platform.commitment_schemas import LeftCommitmentsOut
@@ -332,6 +332,7 @@ def build_router(context: Callable[..., RequestContext]) -> APIRouter:
         ctx.db.delete(membership)
         ctx.db.flush()
         commitments.tell_owner_left(ctx, user_id)
+        field.drop_visits_of(ctx, user_id)
         return left_out(ctx, commitments.left_behind(ctx, user_id))
 
     return router

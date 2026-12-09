@@ -325,3 +325,12 @@ def photo_of(ctx: RequestContext, inspection_id: uuid.UUID, photo_id: uuid.UUID)
     ):
         raise not_found()
     return photo
+
+
+def drop_visits_of(ctx: RequestContext, user_id: uuid.UUID) -> None:
+    """Whoever leaves the municipality has no list: what they were to visit is dropped.
+    What they saw stays, as it does for every other record they wrote."""
+    for visit in ctx.db.scalars(
+        select(FieldVisit).where(FieldVisit.assignee_id == user_id, FieldVisit.state == "open")
+    ):
+        update_entity(ctx, visit, {"state": "dropped"})
