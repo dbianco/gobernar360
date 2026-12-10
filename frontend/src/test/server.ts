@@ -57,6 +57,8 @@ export const server = setupServer(
   http.get('*/api/admin/left-commitments', () =>
     HttpResponse.json({ commitments: [], hidden: 0 }),
   ),
+  // A record's page shows what was seen there.
+  http.get('*/api/field/inspections', () => HttpResponse.json([])),
   // The sign-in page asks whether to offer single sign-on.
   http.get('*/api/auth/sso', () => HttpResponse.json({ enabled: false })),
   // ...or CiDi, which an account can be linked to.

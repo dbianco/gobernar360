@@ -8,16 +8,31 @@ Plaza central
 [Bajar]
 Qué mirar: Mirar el cordón
 La dio Leo Paz
+Inspeccionar
 Cómo llegar
 Descartar
 Cordón cuneta
 [Subir]
 [Bajar]
 La dio Leo Paz
+Inspeccionar
 Descartar"
 `;
 
 exports[`a list that cannot be read shows the error > screen at the end 1`] = `"Ocurrió un error. Intentá de nuevo."`;
+
+exports[`a record the member may no longer know cannot be inspected from the list > screen at the end 1`] = `
+"[autosize measurement]
+Visitas pendientes
+Un registro de un tablero al que no tenés acceso
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Descartar"
+`;
+
+exports[`a record the member may no longer know cannot be inspected from the list > screen at the start 1`] = `"[autosize measurement]"`;
 
 exports[`dropping one asks first, and does nothing when the answer is no > screen at the end 1`] = `
 "Visitas pendientes
@@ -26,6 +41,7 @@ Plaza central
 [Bajar]
 Qué mirar: Mirar el cordón
 La dio Leo Paz
+Inspeccionar
 Cómo llegar
 Descartar"
 `;
@@ -35,6 +51,12 @@ exports[`dropping one takes it off the list > screen at the end 1`] = `
 No tenés visitas pendientes."
 `;
 
+exports[`inspecting a visit opens the form for its record and answers that visit > screen at the end 1`] = `
+"Visitas pendientes
+No tenés visitas pendientes.
+[autosize measurement]"
+`;
+
 exports[`moving one down sends the new order too > screen at the end 1`] = `
 "Visitas pendientes
 Plaza central
@@ -42,12 +64,14 @@ Plaza central
 [Bajar]
 Qué mirar: Mirar el cordón
 La dio Leo Paz
+Inspeccionar
 Cómo llegar
 Descartar
 Cordón cuneta
 [Subir]
 [Bajar]
 La dio Leo Paz
+Inspeccionar
 Descartar"
 `;
 
@@ -58,12 +82,14 @@ Plaza central
 [Bajar]
 Qué mirar: Mirar el cordón
 La dio Leo Paz
+Inspeccionar
 Cómo llegar
 Descartar
 Cordón cuneta
 [Subir]
 [Bajar]
 La dio Leo Paz
+Inspeccionar
 Descartar"
 `;
 
@@ -74,12 +100,14 @@ Plaza central
 [Bajar]
 Qué mirar: Mirar el cordón
 La dio Leo Paz
+Inspeccionar
 Cómo llegar
 Descartar
 Cordón cuneta
 [Subir]
 [Bajar]
 La dio Leo Paz
+Inspeccionar
 Descartar"
 `;
 
@@ -90,14 +118,31 @@ Plaza central
 [Bajar]
 Qué mirar: Mirar el cordón
 La dio Leo Paz
+Inspeccionar
 Cómo llegar
 Descartar
 Cordón cuneta
 [Subir]
 [Bajar]
 La dio Leo Paz
+Inspeccionar
 Descartar"
 `;
+
+exports[`the form can be closed without sending anything > screen at the end 1`] = `
+"[autosize measurement]
+Visitas pendientes
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Inspeccionar
+Cómo llegar
+Descartar"
+`;
+
+exports[`the form can be closed without sending anything > screen at the start 1`] = `"[autosize measurement]"`;
 
 exports[`what was made is listed apart, without buttons > screen at the end 1`] = `
 "Visitas pendientes
@@ -106,6 +151,7 @@ Plaza central
 [Bajar]
 Qué mirar: Mirar el cordón
 La dio Leo Paz
+Inspeccionar
 Cómo llegar
 Descartar
 Hechas

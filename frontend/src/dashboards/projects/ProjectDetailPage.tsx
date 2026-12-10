@@ -19,6 +19,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import { useAuth } from '../../platform/authContext'
 import { SubjectCommitments } from '../../platform/commitments/SubjectCommitments'
+import { InspectionPanel } from '../../platform/field/InspectionPanel'
 import { errorMessage } from '../../platform/errorMessage'
 import { formatDate, formatMoney, formatPercent } from '../../platform/format'
 import { hasLevel } from '../../platform/access'
@@ -152,6 +153,10 @@ export function ProjectDetailPage() {
           <LocationPanel key={data.id} kind={PROJECTS} recordId={data.id} canEdit={canEdit} />
 
           <MilestonesPanel project={data} canEdit={canEdit} />
+
+          <InspectionPanel
+            subject={{ dashboard_key: 'projects', kind: 'project', ref: data.id }}
+          />
 
           <SubjectCommitments
             subject={{ dashboard_key: 'projects', kind: 'project', ref: data.id }}

@@ -49,7 +49,12 @@ Este proyecto todavía no tiene hitos.
 [Fecha comprometida]
 (dd/mm/aaaa)
 [Abrir calendario]
-Agregar hito"
+Agregar hito
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó."
 `;
 
 exports[`keeps the project when the deletion is cancelled > screen at the start 1`] = `"[Cargando…]"`;
@@ -101,7 +106,12 @@ Este proyecto todavía no tiene hitos.
 [Fecha comprometida]
 (dd/mm/aaaa)
 [Abrir calendario]
-Agregar hito"
+Agregar hito
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó."
 `;
 
 exports[`names the budget line a project is charged to, with the way there > screen at the start 1`] = `"[Cargando…]"`;
@@ -142,7 +152,11 @@ Objetivos de Desarrollo Sostenible
 Ubicación
 Todavía no tiene ubicación en el mapa.
 Hitos
-Este proyecto todavía no tiene hitos."
+Este proyecto todavía no tiene hitos.
+[Inspecciones]
+Inspecciones
+Inspeccionar
+Todavía no se inspeccionó."
 `;
 
 exports[`offers editing and deleting only to those who load data > screen at the start 1`] = `"[Cargando…]"`;
@@ -192,7 +206,12 @@ Este proyecto todavía no tiene hitos.
 [Fecha comprometida]
 (dd/mm/aaaa)
 [Abrir calendario]
-Agregar hito"
+Agregar hito
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó."
 `;
 
 exports[`opens the project form to edit it, and closes it on cancel > screen at the start 1`] = `"[Cargando…]"`;
@@ -242,7 +261,12 @@ Este proyecto todavía no tiene hitos.
 [Fecha comprometida]
 (dd/mm/aaaa)
 [Abrir calendario]
-Agregar hito"
+Agregar hito
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó."
 `;
 
 exports[`saves the edited project and closes the form, which Escape also closes > screen at the start 1`] = `"[Cargando…]"`;
@@ -292,7 +316,12 @@ Este proyecto todavía no tiene hitos.
 [Fecha comprometida]
 (dd/mm/aaaa)
 [Abrir calendario]
-Agregar hito"
+Agregar hito
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó."
 `;
 
 exports[`says what the project lacks > screen at the start 1`] = `"[Cargando…]"`;
@@ -343,7 +372,12 @@ Este proyecto todavía no tiene hitos.
 [Fecha comprometida]
 (dd/mm/aaaa)
 [Abrir calendario]
-Agregar hito"
+Agregar hito
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó."
 `;
 
 exports[`says why a deletion failed and stays on the project > screen at the start 1`] = `"[Cargando…]"`;
@@ -400,7 +434,12 @@ Este proyecto todavía no tiene hitos.
 [Fecha comprometida]
 (dd/mm/aaaa)
 [Abrir calendario]
-Agregar hito"
+Agregar hito
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó."
 `;
 
 exports[`shows everything about the project > screen at the start 1`] = `"[Cargando…]"`;
@@ -456,7 +495,12 @@ Eliminar
 [Fecha comprometida]
 (dd/mm/aaaa)
 [Abrir calendario]
-Agregar hito"
+Agregar hito
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó."
 `;
 
 exports[`shows its milestones > screen at the start 1`] = `"[Cargando…]"`;
@@ -507,6 +551,11 @@ Este proyecto todavía no tiene hitos.
 (dd/mm/aaaa)
 [Abrir calendario]
 Agregar hito
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó.
 [Compromisos pendientes]
 Compromisos pendientes
 Certificar la obra
@@ -562,7 +611,12 @@ Este proyecto todavía no tiene hitos.
 [Fecha comprometida]
 (dd/mm/aaaa)
 [Abrir calendario]
-Agregar hito"
+Agregar hito
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó."
 `;
 
 exports[`tells whoever cannot see the budget only that there is a line > screen at the start 1`] = `"[Cargando…]"`;

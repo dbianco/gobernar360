@@ -18,6 +18,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../../platform/authContext'
 import { errorMessage } from '../../platform/errorMessage'
 import { Field } from '../../platform/Field'
+import { InspectionPanel } from '../../platform/field/InspectionPanel'
 import { formatDate, formatDni } from '../../platform/format'
 import { hasLevel } from '../../platform/access'
 import { LocationPanel } from '../../platform/geo/LocationPanel'
@@ -170,6 +171,9 @@ export function ComplaintDetailPage() {
       <ClockPanel complaint={data} />
       <LocationPanel kind={COMPLAINTS} recordId={data.id} canEdit={canAct} />
       {data.notices !== null && data.person !== null && <NoticesPanel notices={data.notices} />}
+      {canAct && (
+        <InspectionPanel subject={{ dashboard_key: 'complaints', kind: 'complaint', ref: data.id }} />
+      )}
       <Stack gap="xs" component="section" aria-label={label('timeline')}>
         <Title order={4}>{label('timeline')}</Title>
         <Timeline events={data.timeline} fromWeb={data.origin === 'web'} />

@@ -1,11 +1,13 @@
-import { Alert, Loader, Stack, Text, Title } from '@mantine/core'
+import { Alert, Loader, Modal, Stack, Text, Title } from '@mantine/core'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useConfirm } from '../confirmContext'
 import { errorMessage } from '../errorMessage'
 import { dropVisit, orderVisits, useFieldAction, useVisits } from './api'
-import { VisitCard } from './VisitCard'
+import { InspectionForm } from './InspectionForm'
 import type { Visit } from './types'
+import { VisitCard } from './VisitCard'
 
 /** The day's list: what the signed-in member was given to visit, in the order they chose. */
 export function VisitsPage() {
@@ -13,6 +15,7 @@ export function VisitsPage() {
   const visits = useVisits()
   const action = useFieldAction()
   const confirm = useConfirm()
+  const [inspecting, setInspecting] = useState<Visit | null>(null)
 
   if (visits.isPending) return <Loader />
   if (visits.isError) return <Alert color="red">{errorMessage(visits.error)}</Alert>
@@ -51,6 +54,8 @@ export function VisitsPage() {
           visit={visit}
           onUp={index > 0 ? () => move(visit, -1) : undefined}
           onDown={index < open.length - 1 ? () => move(visit, 1) : undefined}
+          // Of a record they may no longer know there is nothing to say.
+          onInspect={visit.subject.access === 'visible' ? () => setInspecting(visit) : undefined}
           onDrop={() => drop(visit)}
         />
       ))}
@@ -62,6 +67,23 @@ export function VisitsPage() {
           ))}
         </Stack>
       )}
+      <Modal
+        opened={inspecting !== null}
+        onClose={() => setInspecting(null)}
+        title={t('field.form.title')}
+      >
+        {inspecting && (
+          <InspectionForm
+            subject={{
+              dashboard_key: inspecting.subject.dashboard_key!,
+              kind: inspecting.subject.kind,
+              ref: inspecting.subject.ref!,
+            }}
+            visitId={inspecting.id}
+            onDone={() => setInspecting(null)}
+          />
+        )}
+      </Modal>
     </Stack>
   )
 }

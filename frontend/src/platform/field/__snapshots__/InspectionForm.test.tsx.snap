@@ -1,0 +1,225 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a browser without positions says so the same way > screen at the end 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+No se pudo tomar la posición. Podés guardar la inspección igual.
+Guardar inspección"
+`;
+
+exports[`a browser without positions says so the same way > screen at the start 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`a correction says which inspection it corrects > screen at the end 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+Era el otro cordón
+Reintentar"
+`;
+
+exports[`a correction says which inspection it corrects > screen at the start 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`a phone that does not say where it is does not stop the inspection > screen at the end 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+No se pudo tomar la posición. Podés guardar la inspección igual.
+Guardar inspección"
+`;
+
+exports[`a phone that does not say where it is does not stop the inspection > screen at the start 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`a photo can be taken out before sending, and no more than six are kept > screen at the end 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+[Quitar la foto 1]
+[Quitar la foto 2]
+[Quitar la foto 3]
+[Quitar la foto 4]
+[Quitar la foto 5]
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`a photo can be taken out before sending, and no more than six are kept > screen at the start 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`an inspection that is refused shows why and can be sent again > screen at the end 1`] = `
+"[autosize measurement]
+[Inspección]
+Alguno de los datos seleccionados ya no existe.
+Qué se vio
+x
+Reintentar"
+`;
+
+exports[`an inspection that is refused shows why and can be sent again > screen at the start 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`the photos go one by one after the inspection, each with an id of its own > screen at the end 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+Reintentar"
+`;
+
+exports[`the photos go one by one after the inspection, each with an id of its own > screen at the start 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`the position the phone says goes with the inspection, and can be taken back > screen at the end 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+x
+Posición tomada, con una precisión de 12 m.
+Reintentar"
+`;
+
+exports[`the position the phone says goes with the inspection, and can be taken back > screen at the start 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`there is nothing to save without a note or a photo > screen at the end 1`] = `
+"[autosize measurement]
+[Inspección]
+Escribí qué se vio o agregá una foto.
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`there is nothing to save without a note or a photo > screen at the start 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`trying again after a photo failed sends the same ids and only what is missing > screen at the end 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+Reintentar"
+`;
+
+exports[`trying again after a photo failed sends the same ids and only what is missing > screen at the start 1`] = `
+"[autosize measurement]
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`what was seen goes with an id of its own, and the form closes > screen at the end 1`] = `
+"[Inspección]
+Qué se vio
+Cordón roto
+Reintentar
+[autosize measurement]"
+`;
+
+exports[`what was seen goes with an id of its own, and the form closes > screen at the start 1`] = `
+"[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección
+[autosize measurement]"
+`;

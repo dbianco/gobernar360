@@ -5,8 +5,9 @@ import { expect, test } from 'vitest'
 import { makeMe } from '../../test/fixtures'
 import { answerConfirm } from '../../test/confirm'
 import { renderApp, t } from '../../test/render'
-import { mockApi, mockApiError } from '../../test/server'
-import { FIRST, MADE, SECOND } from './testData'
+import { http, HttpResponse } from 'msw'
+import { mockApi, mockApiError, server } from '../../test/server'
+import { FIRST, HIDDEN, MADE, SECOND } from './testData'
 import { VisitsPage } from './VisitsPage'
 
 const show = () => renderApp(<VisitsPage />, { me: makeMe(), route: '/visits' })
@@ -123,4 +124,50 @@ test('a list that cannot be read shows the error', async () => {
   show()
 
   expect(await screen.findByRole('alert')).toBeInTheDocument()
+})
+
+test('inspecting a visit opens the form for its record and answers that visit', async () => {
+  mockApi('get', '/field/visits', [FIRST])
+  const requests: unknown[] = []
+  server.use(
+    http.put('*/api/field/inspections/:id', async ({ request, params }) => {
+      requests.push(await request.json())
+      return HttpResponse.json({ id: params.id }, { status: 201 })
+    }),
+  )
+  const user = userEvent.setup()
+  show()
+
+  await user.click(await screen.findByRole('button', { name: t('field.inspect') }))
+  const dialog = await screen.findByRole('dialog', { name: t('field.form.title') })
+  await user.type(within(dialog).getByLabelText(t('field.form.note')), 'Visto')
+  mockApi('get', '/field/visits', [])
+  await user.click(within(dialog).getByRole('button', { name: t('field.form.save') }))
+
+  await waitFor(() => expect(requests).toHaveLength(1))
+  expect(requests[0]).toMatchObject({
+    visit_id: 'v-1',
+    subject: { dashboard_key: 'projects', kind: 'project', ref: 'pr-1' },
+  })
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+test('a record the member may no longer know cannot be inspected from the list', async () => {
+  mockApi('get', '/field/visits', [{ ...FIRST, subject: HIDDEN, place: null }])
+  show()
+
+  await screen.findByRole('article')
+  expect(screen.queryByRole('button', { name: t('field.inspect') })).toBeNull()
+})
+
+test('the form can be closed without sending anything', async () => {
+  mockApi('get', '/field/visits', [FIRST])
+  const user = userEvent.setup()
+  show()
+
+  await user.click(await screen.findByRole('button', { name: t('field.inspect') }))
+  await screen.findByRole('dialog', { name: t('field.form.title') })
+  await user.keyboard('{Escape}')
+
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 })
