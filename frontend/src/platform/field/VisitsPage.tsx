@@ -1,0 +1,89 @@
+import { Alert, Loader, Modal, Stack, Text, Title } from '@mantine/core'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { useConfirm } from '../confirmContext'
+import { errorMessage } from '../errorMessage'
+import { dropVisit, orderVisits, useFieldAction, useVisits } from './api'
+import { InspectionForm } from './InspectionForm'
+import type { Visit } from './types'
+import { VisitCard } from './VisitCard'
+
+/** The day's list: what the signed-in member was given to visit, in the order they chose. */
+export function VisitsPage() {
+  const { t } = useTranslation()
+  const visits = useVisits()
+  const action = useFieldAction()
+  const confirm = useConfirm()
+  const [inspecting, setInspecting] = useState<Visit | null>(null)
+
+  if (visits.isPending) return <Loader />
+  if (visits.isError) return <Alert color="red">{errorMessage(visits.error)}</Alert>
+
+  const open = visits.data.filter((visit) => visit.state === 'open')
+  const done = visits.data.filter((visit) => visit.state === 'done')
+
+  const move = (visit: Visit, by: -1 | 1) => {
+    const ids = open.map((one) => one.id)
+    const at = ids.indexOf(visit.id)
+    ;[ids[at], ids[at + by]] = [ids[at + by], ids[at]]
+    void action.run(() => orderVisits(ids))
+  }
+  const drop = async (visit: Visit) => {
+    const accepted = await confirm({
+      title: t('field.dropTitle'),
+      message: t('field.dropMessage'),
+      confirmLabel: t('field.dropConfirm'),
+      danger: true,
+    })
+    if (accepted) void action.run(() => dropVisit(visit.id))
+  }
+
+  return (
+    <Stack gap="md">
+      <Title order={2}>{t('field.title')}</Title>
+      {action.error && (
+        <Alert color="red" withCloseButton onClose={action.clearError}>
+          {action.error}
+        </Alert>
+      )}
+      {open.length === 0 && <Text c="dimmed">{t('field.empty')}</Text>}
+      {open.map((visit, index) => (
+        <VisitCard
+          key={visit.id}
+          visit={visit}
+          onUp={index > 0 ? () => move(visit, -1) : undefined}
+          onDown={index < open.length - 1 ? () => move(visit, 1) : undefined}
+          // Of a record they may no longer know there is nothing to say.
+          onInspect={visit.subject.access === 'visible' ? () => setInspecting(visit) : undefined}
+          onDrop={() => drop(visit)}
+        />
+      ))}
+      {done.length > 0 && (
+        <Stack gap="xs">
+          <Title order={3}>{t('field.doneTitle')}</Title>
+          {done.map((visit) => (
+            <VisitCard key={visit.id} visit={visit} />
+          ))}
+        </Stack>
+      )}
+      <Modal
+        opened={inspecting !== null}
+        onClose={() => setInspecting(null)}
+        title={t('field.form.title')}
+      >
+        {inspecting && (
+          <InspectionForm
+            subject={{
+              dashboard_key: inspecting.subject.dashboard_key!,
+              kind: inspecting.subject.kind,
+              ref: inspecting.subject.ref!,
+            }}
+            visitId={inspecting.id}
+            onDone={() => setInspecting(null)}
+          />
+        )}
+      </Modal>
+    </Stack>
+  )
+}

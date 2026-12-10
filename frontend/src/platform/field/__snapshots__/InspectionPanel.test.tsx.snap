@@ -1,0 +1,104 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a clock that is wrong shows, and so does a correction > screen at the end 1`] = `
+"[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Ana Gómez, 10/03/2026 11:00
+El reloj del teléfono no coincide con el del servidor: hora del teléfono 10/03/2026 11:00, llegó 10/03/2026 11:01.
+Corrige una inspección anterior.
+Posición marcada.
+Corregir"
+`;
+
+exports[`a new inspection opens the form without a correction > screen at the end 1`] = `
+"[autosize measurement]
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó.
+Inspección
+[Inspección]
+Qué se vio
+[Fotos]
+Fotos
+Hasta 6 fotos.
+Sacar o elegir fotos
+Usar mi posición
+Guardar inspección"
+`;
+
+exports[`a new inspection opens the form without a correction > screen at the start 1`] = `"[autosize measurement]"`;
+
+exports[`a visit is given to somebody with a note > screen at the end 1`] = `
+"[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó.
+[autosize measurement]"
+`;
+
+exports[`a visit that is refused shows why and keeps the form > screen at the end 1`] = `
+"[autosize measurement]
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó.
+Dar una visita
+[Dar una visita]
+Alguno de los datos seleccionados ya no existe.
+A quién
+(Escribí un nombre)
+Ana Gómez
+Leo Paz
+Qué mirar
+Dar visita"
+`;
+
+exports[`a visit that is refused shows why and keeps the form > screen at the start 1`] = `"[autosize measurement]"`;
+
+exports[`another failure is shown > screen at the end 1`] = `"Ocurrió un error. Intentá de nuevo."`;
+
+exports[`inspecting opens the form, and a correction starts from the one corrected > screen at the end 1`] = `
+"[autosize measurement]
+[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Ana Gómez, 10/03/2026 11:00
+Cordón roto
+Posición marcada, con una precisión de 12 m.
+Corregir"
+`;
+
+exports[`inspecting opens the form, and a correction starts from the one corrected > screen at the start 1`] = `"[autosize measurement]"`;
+
+exports[`only whoever edits the dashboard gives visits > screen at the end 1`] = `
+"[Inspecciones]
+Inspecciones
+Inspeccionar
+Todavía no se inspeccionó."
+`;
+
+exports[`the history shows who saw it and when, with its photos > screen at the end 1`] = `
+"[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Ana Gómez, 10/03/2026 11:00
+Cordón roto
+Posición marcada, con una precisión de 12 m.
+Corregir"
+`;
+
+exports[`with nothing seen yet it says so > screen at the end 1`] = `
+"[Inspecciones]
+Inspecciones
+Dar visita
+Inspeccionar
+Todavía no se inspeccionó."
+`;

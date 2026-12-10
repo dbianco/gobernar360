@@ -33,6 +33,7 @@ import gobernar360.dashboards.social.models  # noqa: E402, F401
 import gobernar360.dashboards.surveys.models  # noqa: E402, F401
 import gobernar360.dashboards.traffic.models  # noqa: E402, F401
 import gobernar360.platform.commitment_models  # noqa: E402, F401
+import gobernar360.platform.field_models  # noqa: E402, F401
 import gobernar360.platform.geo.models  # noqa: E402, F401
 import gobernar360.platform.imports.models  # noqa: E402, F401
 import gobernar360.platform.lifecycle.models  # noqa: E402, F401

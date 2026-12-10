@@ -171,7 +171,8 @@
     "submission_refused": "No pudimos recibir el reclamo: el formulario no parece completado por una persona. Recargá la página y probá de nuevo.",
     "photo_invalid": "La foto tiene que ser una imagen JPEG, PNG o WebP.",
     "photo_too_large": "La foto es demasiado grande: puede pesar hasta 12 MB.",
-    "photos_closed": "Ya no se pueden agregar fotos a este reclamo.",
+    "photos_closed": "Ya no se pueden agregar más fotos.",
+    "visit_closed": "Una visita que ya se hizo no se puede descartar.",
     "too_many_answers": "Se enviaron muchas respuestas desde esta conexión. Probá de nuevo mañana o desde otra.",
     "already_answered": "Esta encuesta ya se contestó desde este dispositivo.",
     "survey_not_draft": "La encuesta ya se abrió: las preguntas no se pueden cambiar. Para cambiarlas, hacé una copia.",
@@ -235,6 +236,7 @@
   },
   "nav": {
     "overview": "Resumen general",
+    "visits": "Visitas",
     "settings": "Configuración",
     "platform": "Plataforma",
     "municipality": "Municipio",
@@ -3269,6 +3271,59 @@
       }
     }
   },
+  "field": {
+    "section": "Visitas",
+    "title": "Visitas pendientes",
+    "empty": "No tenés visitas pendientes.",
+    "doneTitle": "Hechas",
+    "givenBy": "La dio {{name}}",
+    "directions": "Cómo llegar",
+    "up": "Subir",
+    "down": "Bajar",
+    "inspect": "Inspeccionar",
+    "drop": "Descartar",
+    "dropTitle": "Descartar la visita",
+    "dropMessage": "La visita sale de tu lista. Lo que ya se inspeccionó no se borra.",
+    "dropConfirm": "Descartar",
+    "doneOn": "Hecha el {{date}}",
+    "visitNote": "Qué mirar: {{note}}",
+    "panel": {
+      "title": "Inspecciones",
+      "empty": "Todavía no se inspeccionó.",
+      "inspect": "Inspeccionar",
+      "giveVisit": "Dar visita",
+      "by": "{{name}}, {{date}}",
+      "clockOff": "El reloj del teléfono no coincide con el del servidor: hora del teléfono {{recorded}}, llegó {{received}}.",
+      "corrects": "Corrige una inspección anterior.",
+      "correct": "Corregir",
+      "photo": "Foto {{number}} de la inspección de {{name}}",
+      "accuracy": "Posición marcada, con una precisión de {{meters}} m.",
+      "position": "Posición marcada."
+    },
+    "form": {
+      "title": "Inspección",
+      "note": "Qué se vio",
+      "photos": "Fotos",
+      "addPhotos": "Sacar o elegir fotos",
+      "tooMany": "Hasta {{max}} fotos.",
+      "removePhoto": "Quitar la foto {{number}}",
+      "photoPreview": "Foto {{number}}",
+      "usePosition": "Usar mi posición",
+      "positionTaken": "Posición tomada, con una precisión de {{meters}} m.",
+      "removePosition": "Quitar la posición",
+      "positionDenied": "No se pudo tomar la posición. Podés guardar la inspección igual.",
+      "save": "Guardar inspección",
+      "retry": "Reintentar",
+      "photoFailed": "La inspección se guardó, pero no llegaron todas las fotos. Reintentá: no se duplica nada.",
+      "needsSomething": "Escribí qué se vio o agregá una foto."
+    },
+    "give": {
+      "title": "Dar una visita",
+      "assignee": "A quién",
+      "note": "Qué mirar",
+      "save": "Dar visita"
+    }
+  },
   "commitments": {
     "title": "Compromisos pendientes",
     "owed": "{{owner}}, para el {{date}}",
@@ -4005,6 +4060,15 @@
           "Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.",
           "Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.",
           "La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina."
+        ]
+      },
+      "visits": {
+        "title": "Visitas e inspecciones",
+        "body": [
+          "Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón \"Dar visita\" de su pantalla. \"Visitas\" en el menú muestra las que te dieron, en el orden que elijas.",
+          "Al visitar el lugar, tocá \"Inspeccionar\": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.",
+          "Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.",
+          "Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican."
         ]
       },
       "zones": {

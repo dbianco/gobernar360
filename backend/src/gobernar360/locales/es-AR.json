@@ -29,6 +29,7 @@
     "12": "diciembre"
   },
   "subjects": {
+    "complaint": "Reclamo N.º {{number}} · {{type}}",
     "month": "{{dashboard}}, {{month}} de {{year}}",
     "withState": "{{label}} ({{state}})",
     "states": {

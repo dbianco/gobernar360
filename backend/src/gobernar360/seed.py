@@ -3,6 +3,7 @@
 For local development, demos and end-to-end tests only: every account shares a known password.
 """
 
+import io
 import uuid
 from collections.abc import Callable
 from datetime import UTC, date, datetime, time, timedelta
@@ -77,6 +78,7 @@ from gobernar360.platform.commitment_models import (
     CommitmentFollower,
     CommitmentNotice,
 )
+from gobernar360.platform.field_models import FieldInspection, FieldPhoto, FieldVisit
 from gobernar360.platform.geo.models import Zone, ZoneVersion
 from gobernar360.platform.indicators import Number, month_of, months_between, shift
 from gobernar360.platform.models import (
@@ -2302,6 +2304,64 @@ def _seed_more_households(db: Session, add, today: date) -> None:
             add(Delivery(benefit_id=benefit.id, person_id=head.id, quantity=1, date=helped_on))
 
 
+FIELD_PROJECT = "Pavimentación de la calle San Martín"
+
+
+def _a_photo() -> bytes:
+    """A small JPEG, as `platform.photos` would keep it."""
+    from PIL import Image
+
+    out = io.BytesIO()
+    Image.new("RGB", (96, 64), (190, 170, 140)).save(out, "JPEG", quality=80)
+    return out.getvalue()
+
+
+def _seed_noetinger_field_work(today: date) -> bool:
+    """A visit given to the viewer and an inspection the editor made. Returns False when there
+    is something of the kind already, or the demo no longer has the project or its people."""
+    with platform_session() as db:
+        noetinger_id = db.scalar(select(Municipality.id).where(Municipality.slug == "noetinger"))
+    with tenant_session(noetinger_id) as db:
+        people = {
+            user.email: user.id
+            for user in db.scalars(select(User).where(User.email.in_([EDITOR, VIEWER])))
+        }
+        project = db.scalar(select(Project.id).where(Project.name == FIELD_PROJECT))
+        if db.scalar(select(FieldVisit.id).limit(1)) or project is None or len(people) < 2:
+            return False
+        subject = Subject(PROJECTS, "project", str(project))
+        moment = datetime.now(UTC)
+
+        def add(entity, author: str):
+            entity.municipality_id = noetinger_id
+            entity.created_by = entity.updated_by = people[author]
+            db.add(entity)
+            db.flush()
+            return entity
+
+        visit = FieldVisit(
+            assignee_id=people[VIEWER], position=0, note="Mirar el estado del cordón.", state="open"
+        )
+        visit.subject = subject
+        add(visit, EDITOR)
+        inspection = FieldInspection(
+            id=uuid.uuid4(),
+            inspector_id=people[EDITOR],
+            note="La calzada está terminada; falta pintar la señalización.",
+            recorded_at=moment - timedelta(days=2),
+            received_at=moment - timedelta(days=2),
+            location={"type": "Point", "coordinates": [-62.3125, -31.5125]},
+            accuracy_m=15.0,
+        )
+        inspection.subject = subject
+        add(inspection, EDITOR)
+        add(
+            FieldPhoto(id=uuid.uuid4(), inspection_id=inspection.id, position=0, body=_a_photo()),
+            EDITOR,
+        )
+    return True
+
+
 def _seed_newer_dashboards(today: date) -> bool:
     added = [
         _seed_newer_dashboard(ENVIRONMENT, _seed_noetinger_environment, today),
@@ -2321,6 +2381,8 @@ def _seed_newer_dashboards(today: date) -> bool:
         # After the dashboards: its commitments point at projects and at the lights of the rest.
         _seed_newer_dashboard(CABINET, _seed_noetinger_cabinet, today),
         _seed_noetinger_commitments(today),
+        # After the projects it is about and the people it is given to.
+        _seed_noetinger_field_work(today),
         _enable_noetinger_maps(),
         # After the projects: one of them is charged to one of its lines.
         _seed_newer_dashboard(BUDGET, _seed_noetinger_budget, today),

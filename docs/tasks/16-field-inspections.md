@@ -1,6 +1,15 @@
-# Task 16: Field inspections with photos (installable web app)
+# Task 16: Field inspections with photos (installable web app) - DELIVERY 1 BUILT (installable and without signal pending)
 
-Priority: **medium**. Nothing blocks it: of what is left, it is the one to build next.
+Priority: **medium**. Design: `docs/superpowers/specs/2026-12-09-field-inspections-design.md`; plan of delivery 1:
+`docs/superpowers/plans/2026-12-09-field-inspections.md`.
+
+**Delivery 1 (built, online):** the day's list (*Visitas*), giving a visit from a record, an inspection with a
+note, up to 6 photos and the phone's position, its history in the record (projects and complaints, which are now
+linkable). Ids of inspections and photos are made by the client, so sending twice is harmless. **Delivery 2
+(pending):** the web manifest, a service worker for the app's own files, the queue in IndexedDB (one user, one
+municipality, emptied on signing out, asking first when something is unsent), `worker-src 'self'` in the Caddyfile,
+and the e2e with the browser offline. The check by hand on a real phone (last part of *How to judge completion*)
+is still to do.
 Read first: `docs/tasks/14-public-complaints.md` and `docs/tasks/07-geographic-layer.md`; in `CLAUDE.md`, the
 "Geographic layer", "Complaints" and "Commitments" parts; in the code, `platform/photos.py`,
 `dashboards/complaints/intake.py` (photos sent one by one) and `frontend/src/public/complaints/`.
