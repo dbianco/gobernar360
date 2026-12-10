@@ -1,6 +1,7 @@
 """What field work needs to know of the records it points at: who may know them, who may
 edit them and where they are."""
 
+import uuid
 from contextlib import contextmanager
 
 from sqlalchemy import select
@@ -145,3 +146,24 @@ def test_a_place_is_not_given_for_what_the_member_may_not_know(client):
     locate(Complaint, complaint.id, POINT)
     with context(user, municipality) as ctx:
         assert subjects.place_of(ctx, [Subject("complaints", "complaint", str(complaint.id))]) == {}
+
+
+def test_a_complaint_is_found_by_its_number_or_by_its_type(client):
+    municipality, _ = a_municipality()
+    a_complaint(municipality, number=7)
+    login(client, "ana@noetinger.test")
+    search = {"dashboard_key": "complaints", "kind": "complaint"}
+
+    by_number = client.get("/api/subjects/search", params=search | {"q": "#7"}).json()
+    by_type = client.get("/api/subjects/search", params=search | {"q": "luminaria"}).json()
+    other = client.get("/api/subjects/search", params=search | {"q": "8"}).json()
+
+    assert [item["label"] for item in by_number] == [item["label"] for item in by_type]
+    assert len(by_number) == 1 and other == []
+
+
+def test_a_kind_that_cannot_say_where_it_is_has_no_place(client):
+    municipality, user = a_municipality()
+    budget_like = Subject("projects", "objective", str(uuid.uuid4()))
+    with context(user, municipality) as ctx:
+        assert subjects.place_of(ctx, [budget_like]) == {}

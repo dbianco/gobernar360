@@ -9,7 +9,7 @@ file keeps how each thing was decided and judged, by number.
 
 | # | Task | Size | Notes |
 |---|---|---|---|
-| 16 | [Field inspections with photos](16-field-inspections.md) | medium | nothing blocks it: the one to build next |
+| 16 | [Field inspections with photos](16-field-inspections.md) | medium | delivery 1 built; delivery 2 (installable, without signal) is next |
 | 18 | [Participatory budget voting](18-participatory-budget.md) | large | only if a municipality asks; with the fake CiDi it can be built, but no real vote may be held |
 
 ### Waits for an answer
@@ -370,8 +370,8 @@ Managing the data was added the same day: uploads, versions with a public log an
 ### 15. Government plan and objectives tracker - DONE
 - **Brief:** `15-government-plan.md`, with how the progress is worked out and what is published.
 
-### 16. Field inspections with photos (installable web app)
-- **Brief:** `16-field-inspections.md`.
+### 16. Field inspections with photos (installable web app) - DELIVERY 1 BUILT
+- **Brief:** `16-field-inspections.md`; design and plan under `docs/superpowers/`. Online part built; the installable app and the queue without signal are delivery 2.
 - **What:** an inspector opens the app on a phone, sees the day's list (works to inspect, complaints to
   visit), takes a photo, marks the location and a short note, and it is saved to the record, even with
   a poor connection (queue and retry). Make the front end installable (PWA) and add attachments to
@@ -480,7 +480,7 @@ two things: whether it takes the staff list without names, and how it wants to g
 ## Suggested sequence
 
 1. Send the questions to the Province, and run `deploy/test-stack.sh`: neither takes code, and both hold up the rest.
-2. 16, or 10 first if its two questions are answered.
+2. 16 delivery 2 (installable and without signal), or 10 first if its two questions are answered.
 3. 19B, then the real side of 24 and 22, and 23, when the Province's specification arrives: 19B proves the connection.
 4. 28, after the answer about the rights. 18 only on request. 27 not.
 
