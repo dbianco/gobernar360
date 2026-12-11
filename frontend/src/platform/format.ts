@@ -34,6 +34,24 @@ export function formatMoney(
   }).format(Number(value))
 }
 
+const MILLION = 1_000_000
+
+/**
+ * An amount for a headline, where people read its size and not its last digit: from a
+ * million up, in millions ("$ 4.779 M", "$ 3.839,9 M"); below it, in full like `formatMoney`.
+ */
+export function formatMillions(value: string | number | null | undefined, currency = 'ARS'): string {
+  if (value === null || value === undefined) return EMPTY
+  const amount = Number(value)
+  if (Math.abs(amount) < MILLION) return formatMoney(amount, currency)
+  return `${new Intl.NumberFormat(LOCALE, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 1,
+  }).format(amount / MILLION)} M`
+}
+
 /** The size of a file: 440 B, 2,1 kB, 3 MB. */
 export function formatBytes(bytes: number): string {
   if (bytes < 1000) return `${bytes} B`

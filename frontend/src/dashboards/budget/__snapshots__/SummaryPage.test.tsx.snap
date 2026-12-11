@@ -2603,3 +2603,192 @@ Nov
 Dic
 [Cargando…]"
 `;
+
+exports[`writes the headline amounts in millions and keeps the full figure under the pointer > screen at the end 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Presupuesto
+2026
+2025
+Hasta
+Enero
+Febrero
+Marzo
+Abril
+Mayo
+Junio
+Julio
+Agosto
+Septiembre
+Octubre
+Noviembre
+Diciembre
+Descargar partidas (CSV)
+Descargar como paquete de datos (ZIP)
+[Gastos]
+Gastos
+Presupuesto vigente
+$ 4.779 M
+$ 4.744 M aprobado, $ 35 M en modificaciones
+Comprometido
+$ 3.839,9 M
+50 % del vigente
+Pagado
+$ 3.519,7 M
+25 % del vigente
+Queda por comprometer
+$ 939,1 M
+1 partida se pasó de lo que tiene
+[Recursos]
+Recursos
+Estimado para el año
+$ 1.000
+Recaudado
+$ 400
+40 % de lo estimado
+Queda por recaudar
+$ 600
+[Gastos por área]
+Gastos por área
+Área
+[Qué significa Área]
+Entrada de la clasificación. Las áreas abren sus partidas.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido
+[Qué significa Comprometido]
+Lo que ya se decidió gastar y se comprometió con alguien, acumulado del año.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Pagado
+[Qué significa Pagado]
+Lo que efectivamente se pagó, acumulado del año.
+Pagado (%)
+[Qué significa Pagado (%)]
+Lo pagado sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+Obras
+2 partidas
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600
+Sin área
+1 partida
+$ 1.200
+$ 1.300
+108,3 %
+$ 300
+25 %
+-$ 100
+Total
+$ 4.779.000.000
+$ 3.839.909.615
+50 %
+$ 3.519.671.407
+25 %
+$ 939.090.385
+[Gastos por mes]
+Gastos por mes
+Ver como tabla
+[Recursos por mes]
+Recursos por mes
+Ver como tabla
+[Otras formas de verlo]
+Otras formas de verlo
+Clasificación
+Función
+Fuente
+Rubro
+Función
+[Qué significa Función]
+Entrada de la clasificación. Las áreas abren sus partidas.
+Vigente
+[Qué significa Vigente]
+Lo aprobado más las modificaciones hasta el mes elegido.
+Comprometido
+[Qué significa Comprometido]
+Lo que ya se decidió gastar y se comprometió con alguien, acumulado del año.
+Comprometido (%)
+[Qué significa Comprometido (%)]
+Lo comprometido sobre el presupuesto vigente.
+Pagado
+[Qué significa Pagado]
+Lo que efectivamente se pagó, acumulado del año.
+Pagado (%)
+[Qué significa Pagado (%)]
+Lo pagado sobre el presupuesto vigente.
+Queda
+[Qué significa Queda]
+Lo que falta comprometer o recaudar. En rojo si ya se pasó.
+01 Obras
+2 partidas
+$ 1.200
+$ 600
+50 %
+$ 300
+25 %
+$ 600"
+`;
+
+exports[`writes the headline amounts in millions and keeps the full figure under the pointer > screen at the start 1`] = `
+"[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+[Cargando…]"
+`;

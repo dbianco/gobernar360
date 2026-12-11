@@ -22,7 +22,7 @@ function renderSummary(summary: Partial<Summary> = {}, level: AccessLevel = 'edi
 it('says how much was bought, how, what and from whom', async () => {
   renderSummary()
 
-  expect(await screen.findByText(/^\$\s1\.000\.000$/, { selector: 'p' })).toBeInTheDocument()
+  expect(await screen.findByText(/^\$\s1 M$/, { selector: 'p' })).toBeInTheDocument()
   expect(screen.getByText(label('awardsCount', { count: 3 }))).toBeInTheDocument()
   const methods = await region('byMethod')
   expect(

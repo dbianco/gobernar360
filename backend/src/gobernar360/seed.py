@@ -9,7 +9,7 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 
-from sqlalchemy import select, text, update
+from sqlalchemy import select, text, tuple_, update
 from sqlalchemy.orm import Session
 
 from gobernar360.core.config import get_settings
@@ -1786,23 +1786,40 @@ def _seed_noetinger_history(today: date) -> bool:
 
     Indicators that can be rebuilt get their real past from the data; the rest get a
     plausible one, standing for the snapshots a running installation would have taken.
-    Returns False when Noetinger already has history.
+    Each indicator is filled on its own, so a dashboard enabled after the first seed, or an
+    indicator added to a catalogue later, gets its history too. Returns False when every
+    indicator of every enabled dashboard already has it.
     """
     with platform_session() as db:
         noetinger_id = db.scalar(select(Municipality.id).where(Municipality.slug == "noetinger"))
-    with tenant_session(noetinger_id) as db:
-        if db.scalar(select(IndicatorSnapshot.id).limit(1)):
-            return False
     closed = months_between(shift(month_of(today), -HISTORY_MONTHS), shift(month_of(today), -1))
-    snapshot_municipality(noetinger_id, today, closed)
+    with tenant_session(noetinger_id) as db:
+        with_history = set(
+            db.scalars(
+                select(IndicatorSnapshot.indicator_key)
+                .where(tuple_(IndicatorSnapshot.year, IndicatorSnapshot.month).in_(closed))
+                .distinct()
+            )
+        )
+        missing = {
+            key: {d.key for d in registry.get_module(key).indicators if d.key not in with_history}
+            for key in enabled_dashboard_keys(db, noetinger_id)
+        }
+    missing = {key: keys for key, keys in missing.items() if keys}
+    if not missing:
+        return False
+    # Some indicators report nothing for a past month, so what was written decides the answer.
+    written = snapshot_municipality(noetinger_id, today, closed, only=set(missing))
     with tenant_session(noetinger_id) as db:
         ctx = system_context(db, noetinger_id)
-        for key in sorted(enabled_dashboard_keys(db, noetinger_id)):
+        for key in sorted(missing):
             module = registry.get_module(key)
             values = {
                 indicator.key: indicator.value for indicator in module.get_summary(ctx, today)
             }
             for definition in module.indicators:
+                if definition.key not in missing[key]:
+                    continue
                 value = values.get(definition.key)
                 common = {
                     "municipality_id": noetinger_id,
@@ -1813,6 +1830,7 @@ def _seed_noetinger_history(today: date) -> bool:
                     for months_ago, (year, month) in enumerate(reversed(closed), start=1):
                         past = _past_value(definition, value, months_ago)
                         db.add(IndicatorSnapshot(**common, year=year, month=month, value=past))
+                        written += 1
                 target = DEMO_TARGETS.get(definition.key)
                 if target is None or value is None:
                     continue
@@ -1820,7 +1838,8 @@ def _seed_noetinger_history(today: date) -> bool:
                 db.add(IndicatorTarget(**common, year=today.year, value=goal))
                 last_year = _last_year_target(definition, goal)
                 db.add(IndicatorTarget(**common, year=today.year - 1, value=last_year))
-    return True
+                written += 2
+    return written > 0
 
 
 # Closed reports of these months back; last month is left open to be closed by hand.

@@ -10,7 +10,7 @@ Proyectos
 Sin estado
 3
 Proyectos finalizados
-[Proyectos finalizados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 2 indicadores fuera de meta"
 `;
 
@@ -30,7 +30,7 @@ Proyectos
 Sin estado
 3
 Proyectos finalizados
-[Proyectos finalizados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 1 indicador fuera de meta"
 `;
 
@@ -50,7 +50,7 @@ Proyectos
 Sin estado
 3
 Proyectos finalizados
-[Proyectos finalizados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Todas las metas al día"
 `;
 
@@ -87,7 +87,7 @@ Proyectos
 Sin estado
 7
 Proyectos activos
-[Proyectos activos en los últimos 12 meses]"
+El gráfico aparece con el próximo cierre de mes"
 `;
 
 exports[`says nothing of targets when a dashboard has none > screen at the start 1`] = `
@@ -216,7 +216,7 @@ Trámites en línea por actor económico
 0,5
 Sin dato del mes anterior
 Sin dato de un año atrás
-[Trámites en línea por actor económico en los últimos 12 meses]"
+El gráfico aparece con el próximo cierre de mes"
 `;
 
 exports[`the indicators that combine dashboards > come after the dashboards, without targets and saying what they measure > screen at the start 1`] = `
@@ -252,7 +252,7 @@ Proyectos
 Sin estado
 7
 Proyectos activos
-[Proyectos activos en los últimos 12 meses]"
+El gráfico aparece con el próximo cierre de mes"
 `;
 
 exports[`the main number of a dashboard > is the first one with a value when the chosen one has none > screen at the start 1`] = `
@@ -271,14 +271,14 @@ Proyectos
 Sin estado
 42 %
 Avance promedio
-[Avance promedio en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 [Hacienda]
 Hacienda
 Compras
 Sin estado
 $ 134,2 M
 Adjudicado en el año
-[Adjudicado en el año en los últimos 12 meses]"
+El gráfico aparece con el próximo cierre de mes"
 `;
 
 exports[`the main number of a dashboard > is the one chosen for it, in its unit > screen at the start 1`] = `
