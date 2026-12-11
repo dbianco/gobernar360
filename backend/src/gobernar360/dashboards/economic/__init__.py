@@ -26,7 +26,7 @@ router.include_router(export.router)
 
 module = DashboardModule(
     key=KEY,
-    name="Desarrollo productivo",
+    name="Producción",
     router=router,
     get_summary=summary.get_summary,
     indicators=summary.INDICATORS,

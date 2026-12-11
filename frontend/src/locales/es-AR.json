@@ -363,7 +363,7 @@
       "environment.targets_met": "Variables con meta anual cuyo valor del año la alcanza, según si conviene que suba o que baje.",
       "environment.targets_missed": "Variables con meta anual cuyo valor del año todavía no la alcanza. Más bajo es mejor.",
       "economic.actors": "Empresas, comercios, emprendimientos y organizaciones de la economía local registrados en el tablero.",
-      "economic.people": "Personas incorporadas al tablero Desarrollo productivo.",
+      "economic.people": "Personas incorporadas al tablero Producción.",
       "economic.tools": "Herramientas de apoyo que ofrece el municipio, como créditos, cursos o programas.",
       "economic.assignments_year": "Herramientas asignadas a actores o personas desde el 1 de enero hasta hoy.",
       "social.people": "Personas incorporadas al tablero social.",
@@ -375,7 +375,7 @@
       "procedures.requirements": "Requisitos distintos de la lista única del municipio. Más bajo es mejor: cada requisito es algo que la persona tiene que traer o el municipio conseguir.",
       "procedures.sources": "Fuentes cargadas: quién emite o guarda cada dato o documento que se pide.",
       "procedures.online": "Trámites vigentes que se pueden hacer en línea, ya sea solo en línea o también en forma presencial.",
-      "combined.online_procedures_per_actor": "Trámites vigentes que se pueden hacer en línea, divididos por los actores económicos registrados. Combina los tableros Trámites y Desarrollo productivo.",
+      "combined.online_procedures_per_actor": "Trámites vigentes que se pueden hacer en línea, divididos por los actores económicos registrados. Combina los tableros Trámites y Producción.",
       "combined.deliveries_per_active_project": "Prestaciones sociales entregadas en lo que va del año, divididas por los proyectos activos de la gestión más reciente. Combina los tableros Social y Proyectos.",
       "complaints.open": "Reclamos que todavía no están resueltos, cerrados ni rechazados. Más bajo es mejor.",
       "complaints.overdue": "Reclamos abiertos que ya pasaron su plazo de atención, contado en días hábiles del municipio. Más bajo es mejor.",
@@ -1370,7 +1370,7 @@
     }
   },
   "economic": {
-    "title": "Desarrollo productivo",
+    "title": "Producción",
     "tabs": {
       "summary": "Resumen",
       "actors": "Actores",
@@ -4098,7 +4098,7 @@
           "Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.",
           "Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».",
           "Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.",
-          "Desarrollo productivo: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.",
+          "Producción: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.",
           "Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.",
           "Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.",
           "Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.",
@@ -4107,7 +4107,7 @@
           "Gabinete: reuniones de gabinete con su temario, sus actas y los compromisos que salen de ellas.",
           "Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.",
           "Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.",
-          "Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en \"Cargar archivos\": proyectos con sus hitos, valores ambientales de un año, personas de Desarrollo productivo y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.",
+          "Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en \"Cargar archivos\": proyectos con sus hitos, valores ambientales de un año, personas de Producción y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.",
           "En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.",
         "En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.",
         "Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo."
@@ -4246,7 +4246,7 @@
           "Sigue cada compra del municipio desde que hace falta hasta el último pago: licitaciones, concursos de precios y contrataciones directas. Los nombres de los estados y las modalidades siguen el estándar internacional de contrataciones abiertas (OCDS), así que lo que cargás ya queda listo para publicarse como datos abiertos.",
           "Una compra empieza \"En planificación\", que es interna. Después se programa o se abre el llamado, se cargan las ofertas, se adjudica y, de cada adjudicación, se cargan el contrato u orden de compra, los pagos y las entregas. El estado se cambia con \"Cambiar estado\", con la fecha en que pasó: sirve también para cargar una compra vieja.",
           "Si la compra directa ya está hecha, usá \"Cargar compra directa\": con un solo formulario queda la compra y a quién se le compró.",
-          "Los proveedores y los oferentes son los actores del tablero Desarrollo productivo: si falta uno, agregalo ahí con su CUIT. Con el CUIT se sabe si es una organización o una persona. El nombre de una organización lo ve cualquiera que vea Compras; el de una persona, solo quien tiene acceso a Desarrollo productivo, y nunca se publica.",
+          "Los proveedores y los oferentes son los actores del tablero Producción: si falta uno, agregalo ahí con su CUIT. Con el CUIT se sabe si es una organización o una persona. El nombre de una organización lo ve cualquiera que vea Compras; el de una persona, solo quien tiene acceso a Producción, y nunca se publica.",
           "Mientras no haya una adjudicación, quiénes ofertaron, cuánto y la propuesta de adjudicación los ven solo quienes tienen nivel de carga o administración. Las notas internas, siempre.",
           "Una compra puede decir de qué partida del Presupuesto sale la plata y de qué proyecto es parte, si tenés acceso a esos tableros.",
           "La ficha de cada compra tiene su historial: quién hizo qué, cuándo y por qué.",
@@ -4278,7 +4278,7 @@
         "title": "Empleo",
         "body": [
           "Es la bolsa de empleo: qué ofrecen los comercios y empresas, quiénes se postulan y cómo les va.",
-          "Quien ofrece el puesto tiene que estar en el tablero Desarrollo productivo. Si es una empresa, su nombre lo ve cualquiera que vea la oferta; si es una persona, solo quien tiene acceso a Desarrollo productivo.",
+          "Quien ofrece el puesto tiene que estar en el tablero Producción. Si es una empresa, su nombre lo ve cualquiera que vea la oferta; si es una persona, solo quien tiene acceso a Producción.",
           "Las personas las carga el municipio, con nivel de carga, y solo ese nivel las ve. Quien tiene nivel de lectura ve cuántas son. Si alguien ya está en el registro del municipio, se encuentra por su DNI y no se carga dos veces.",
           "Cada postulación puede quedar como convocada, contratada o descartada. Las contrataciones cuentan en el mes en que se marcan.",
           "Una oferta con fecha deja de estar abierta al día siguiente. Para que la lean los vecinos, elegila en «Página pública»: se muestra el puesto, lo que se pide, hasta cuándo hay tiempo y cómo postularse. Nunca se publica nada de las personas que se postulan."
@@ -4740,7 +4740,7 @@
       "services": "Servicios"
     },
     "party": {
-      "searchHint": "Se busca entre los actores del tablero Desarrollo productivo. Si no aparece, agregalo ahí con su CUIT."
+      "searchHint": "Se busca entre los actores del tablero Producción. Si no aparece, agregalo ahí con su CUIT."
     },
     "reason": {
       "label": "Motivo",
@@ -5417,7 +5417,7 @@
     }
   },
   "parties": {
-    "restricted": "Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo",
+    "restricted": "Una persona: su nombre lo ve quien tiene acceso a Producción",
     "deleted": "Ya no está en el registro",
     "taxId": "CUIT {{number}}",
     "placeholder": "Escribí el nombre o el CUIT"
@@ -5491,7 +5491,7 @@
       "employer": "Empleador",
       "anotherEmployer": "Cambiar de empleador (opcional)",
       "employerNow": "Hoy es:",
-      "employerHint": "Se busca entre los actores del tablero Desarrollo productivo. Si no aparece, agregalo ahí.",
+      "employerHint": "Se busca entre los actores del tablero Producción. Si no aparece, agregalo ahí.",
       "title": "Puesto",
       "titleHint": "Ayudante de panadería",
       "requirements": "Qué se pide",
@@ -5575,7 +5575,7 @@
     "help": {
       "offers": {
         "title": "Puesto de trabajo que se ofrece.",
-        "employer": "Quién lo ofrece. Es un actor del tablero Desarrollo productivo.",
+        "employer": "Quién lo ofrece. Es un actor del tablero Producción.",
         "state": "Abierta, vencida (pasó su último día y nadie la cerró), cubierta o cerrada sin cubrir.",
         "closesOn": "Último día para postularse. Un guion: no tiene fecha.",
         "openings": "Cuántas personas se buscan.",

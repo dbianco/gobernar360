@@ -85,7 +85,7 @@ Panadería La Espiga
 2
 3
 1
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 1
 1
 0"
@@ -223,7 +223,7 @@ Panadería La Espiga
 2
 3
 1
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 1
 1
 0"
@@ -360,7 +360,7 @@ Panadería La Espiga
 2
 3
 1
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 1
 1
 0"
@@ -721,7 +721,7 @@ Panadería La Espiga
 2
 3
 1
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 1
 1
 0"
@@ -923,7 +923,7 @@ Puesto
 Puesto de trabajo que se ofrece.
 Empleador
 [Qué significa Empleador]
-Quién lo ofrece. Es un actor del tablero Desarrollo productivo.
+Quién lo ofrece. Es un actor del tablero Producción.
 Estado
 [Qué significa Estado]
 Abierta, vencida (pasó su último día y nadie la cerró), cubierta o cerrada sin cubrir.
@@ -947,7 +947,7 @@ Abierta
 3
 1
 Costurera
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 Abierta
 —
 2
@@ -1854,7 +1854,7 @@ Marcar como cubierta
 Cerrar sin cubrir
 Editar
 Empleador
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 Puestos
 1 de 2 cubiertos
 Desde
@@ -2127,7 +2127,7 @@ Panadería La Espiga
 2
 3
 1
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 1
 1
 0"

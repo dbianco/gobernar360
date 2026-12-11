@@ -6,8 +6,8 @@ const API = '/api/dashboards/economic'
 const SEEDED_ACTOR = 'Panadería La Espiga'
 
 async function openDashboard(page: Page) {
-  await goTo(page, 'Desarrollo productivo')
-  await expect(page.getByRole('heading', { name: 'Desarrollo productivo', level: 2 })).toBeVisible()
+  await goTo(page, 'Producción')
+  await expect(page.getByRole('heading', { name: 'Producción', level: 2 })).toBeVisible()
 }
 
 const tab = (page: Page, name: string) => page.getByRole('tab', { name, exact: true })
@@ -135,10 +135,10 @@ test('overview shows the main economic indicator and opens the dashboard', async
   await login(page, 'lectura@noetinger.test')
 
   await expect(page.getByRole('heading', { name: 'Resumen general' })).toBeVisible()
-  await expect(tile(page, 'Desarrollo productivo')).toContainText(/\d/)
-  await expect(tile(page, 'Desarrollo productivo')).toContainText('Actores económicos')
-  await tile(page, 'Desarrollo productivo').click()
-  await expect(page.getByRole('heading', { name: 'Desarrollo productivo', level: 2 })).toBeVisible()
+  await expect(tile(page, 'Producción')).toContainText(/\d/)
+  await expect(tile(page, 'Producción')).toContainText('Actores económicos')
+  await tile(page, 'Producción').click()
+  await expect(page.getByRole('heading', { name: 'Producción', level: 2 })).toBeVisible()
 })
 
 test("the second municipality sees none of the first municipality's records", async ({ page }) => {

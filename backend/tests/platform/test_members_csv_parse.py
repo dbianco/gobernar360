@@ -75,10 +75,11 @@ def test_a_dashboard_column_may_be_named_by_its_key():
 
 def test_a_column_still_has_its_former_name_of_a_dashboard_that_was_renamed():
     enabled = ["projects", "economic"]
-    new = _rows("email,nombre,Desarrollo productivo\nana@x.test,Ana,Lectura\n", enabled)
-    former = _rows("email,nombre,Económico\nana@x.test,Ana,Lectura\n", enabled)
+    new = _rows("email,nombre,Producción\nana@x.test,Ana,Lectura\n", enabled)
+    first = _rows("email,nombre,Económico\nana@x.test,Ana,Lectura\n", enabled)
+    second = _rows("email,nombre,Desarrollo productivo\nana@x.test,Ana,Lectura\n", enabled)
 
-    assert new[0].grants == former[0].grants == {"economic": "viewer"}
+    assert new[0].grants == first[0].grants == second[0].grants == {"economic": "viewer"}
 
 
 def test_semicolons_and_tabs_separate_cells_too():
