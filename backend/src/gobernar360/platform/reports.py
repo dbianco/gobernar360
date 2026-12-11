@@ -21,6 +21,7 @@ from gobernar360.platform.models import DashboardStatus, MonthlyReport, Municipa
 from gobernar360.platform.tenant_crud import create_entity
 
 COMMENT_MAX_LENGTH = 2000
+NOTE_MAX_LENGTH = 5000
 
 
 def has_ended(year: int, month: int, today: date) -> bool:
@@ -144,6 +145,14 @@ def clean_comments(ctx: RequestContext, comments: dict[str, str]) -> dict[str, s
     return cleaned
 
 
+def clean_note(note: str) -> str:
+    """The note of the whole report, trimmed; it may be empty."""
+    note = note.strip()
+    if len(note) > NOTE_MAX_LENGTH:
+        raise validation_error(f"The note can have at most {NOTE_MAX_LENGTH} characters.")
+    return note
+
+
 def enabled_comments(ctx: RequestContext, comments: dict[str, str]) -> dict[str, str]:
     """The comments of the dashboards the municipality still has: one disabled since they
     were written is not in the next report, and its comment could never be saved again."""
@@ -167,36 +176,72 @@ def _now() -> datetime:
     return datetime.now(UTC).replace(microsecond=0)
 
 
+def next_version(ctx: RequestContext, year: int, month: int) -> int:
+    """The number the month's next version takes."""
+    return (
+        ctx.db.scalar(
+            select(func.max(MonthlyReport.version)).where(
+                MonthlyReport.year == year, MonthlyReport.month == month
+            )
+        )
+        or 0
+    ) + 1
+
+
+def draft_document(
+    ctx: RequestContext, year: int, month: int, comments: dict[str, str], note: str, today: date
+) -> bytes:
+    """The document closing the month now would freeze, with what was typed so far. Nothing
+    is saved: whoever reads it decides afterwards."""
+    from gobernar360.platform.report_pdf import ReportDocument, render_report
+
+    if not has_ended(year, month, today):
+        raise month_not_over()
+    current = current_version(ctx, year, month)
+    if current is not None and current.status == "closed":
+        raise conflict("The month is already closed; reopen it to close it again.")
+    return render_report(
+        ReportDocument(
+            content=build_content(ctx, year, month),
+            comments=clean_comments(ctx, comments),
+            note=clean_note(note),
+            version=current.version if current else next_version(ctx, year, month),
+            closed_at=_now(),
+            draft=True,
+        )
+    )
+
+
 def close_month(
-    ctx: RequestContext, year: int, month: int, comments: dict[str, str], today: date
+    ctx: RequestContext,
+    year: int,
+    month: int,
+    comments: dict[str, str],
+    today: date,
+    note: str = "",
 ) -> MonthlyReport:
     """Freeze the month's report: a new version, or the draft left by reopening it."""
     if not has_ended(year, month, today):
         raise month_not_over()
     comments = clean_comments(ctx, comments)
+    note = clean_note(note)
     report = current_version(ctx, year, month)
     if report is not None and report.status == "closed":
         raise conflict("The month is already closed; reopen it to close it again.")
     content = build_content(ctx, year, month)
     if report is None:
-        version = (
-            ctx.db.scalar(
-                select(func.max(MonthlyReport.version)).where(
-                    MonthlyReport.year == year, MonthlyReport.month == month
-                )
-            )
-            or 0
-        ) + 1
+        version = next_version(ctx, year, month)
         report = MonthlyReport(year=year, month=month, version=version, status="draft")
         create_entity(ctx, report, {"year": year, "month": month, "version": version})
     report.status = "closed"
     report.content = content
     report.comments = comments
+    report.note = note
     report.closed_at = _now()
     apply_audit_fields(ctx, report, creating=False)
     ctx.db.flush()
     # The trail keeps what was decided, not the whole frozen content.
-    record_change(ctx, "update", report, {"status": "closed", "comments": comments})
+    record_change(ctx, "update", report, {"status": "closed", "comments": comments, "note": note})
     return report
 
 
@@ -222,6 +267,7 @@ def reopen(ctx: RequestContext, report: MonthlyReport) -> MonthlyReport:
         version=report.version + 1,
         status="draft",
         comments=enabled_comments(ctx, report.comments),
+        note=report.note,
     )
     return create_entity(
         ctx,

@@ -7,6 +7,7 @@ import pypdf
 import pytest
 from sqlalchemy import delete, select
 
+from gobernar360.platform import reports
 from gobernar360.platform.clock import get_today
 from gobernar360.platform.models import (
     AuditLog,
@@ -509,3 +510,118 @@ def test_a_public_rendition_that_masks_nothing_does_not_claim_to(threshold):
     assert "Versión pública." in text
     assert "menos de" not in text
     assert "Proyectos retrasados 3 6" in text
+
+
+# The note of the whole report, and the previews
+
+
+def close_with_note(client, note, comments=None, year=2026, month=10):
+    return client.post(
+        f"{API}/{year}/{month}/close", json={"comments": comments or {}, "note": note}
+    )
+
+
+def test_a_note_for_the_whole_report_is_trimmed_and_frozen_with_it(client):
+    municipality = admin(client)
+    october(municipality)
+
+    response = close_with_note(client, "  Un mes de obras.\nSe terminó la plaza.  ")
+
+    assert response.status_code == 201
+    assert response.json()["note"] == "Un mes de obras.\nSe terminó la plaza."
+    assert close(client, year=2026, month=9).json()["note"] == ""
+    stored = client.get(f"{API}/{response.json()['id']}").json()
+    assert stored["note"] == "Un mes de obras.\nSe terminó la plaza."
+
+
+def test_the_note_has_a_limit_and_a_blank_one_is_no_note(client):
+    admin(client)
+
+    too_long = close_with_note(client, "x" * (reports.NOTE_MAX_LENGTH + 1))
+    exact = close_with_note(client, "x" * reports.NOTE_MAX_LENGTH, month=9)
+    blank = close_with_note(client, "   \n ", month=8)
+
+    assert too_long.status_code == 422
+    assert exact.status_code == 201
+    assert blank.json()["note"] == ""
+
+
+def test_reopening_a_month_keeps_its_note_for_the_next_version(client):
+    municipality = admin(client)
+    october(municipality)
+    first = close_with_note(client, "Primera nota.").json()
+
+    client.post(f"{API}/{first['id']}/reopen")
+
+    assert client.get(f"{API}/preview/2026/10").json()["note"] == "Primera nota."
+    second = close_with_note(client, "Nota corregida.").json()
+    assert second["note"] == "Nota corregida."
+    # The version it supersedes keeps its own.
+    assert client.get(f"{API}/{first['id']}").json()["note"] == "Primera nota."
+
+
+def test_the_preview_has_no_note_before_there_is_a_draft(client):
+    municipality = admin(client)
+    october(municipality)
+
+    assert client.get(f"{API}/preview/2026/10").json()["note"] == ""
+
+
+def test_the_note_is_in_the_document_before_the_summary_and_keeps_its_lines():
+    text = pdf_text(
+        render_report(
+            ReportDocument(**{**FIXED.__dict__, "note": "Primera línea.\nSegunda línea."})
+        )
+    )
+
+    assert text.index("Nota de la gestión") < text.index("Resumen del mes")
+    assert "Primera línea.\nSegunda línea." in text
+    # Without one the document is the same as always.
+    assert "Nota de la gestión" not in pdf_text(render_report(FIXED))
+
+
+def test_the_document_of_a_closed_report_has_its_note(client):
+    municipality = admin(client)
+    october(municipality)
+    report = close_with_note(client, "Mes de obras.").json()
+
+    assert "Mes de obras." in pdf_text(client.get(f"{API}/{report['id']}/pdf").content)
+
+
+def test_the_draft_document_shows_what_is_typed_and_saves_nothing(client):
+    municipality = admin(client)
+    october(municipality)
+
+    response = client.post(
+        f"{API}/preview/2026/10/pdf",
+        json={"comments": {"projects": "Con lluvias."}, "note": "Borrador de nota."},
+    )
+
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/pdf"
+    assert response.headers["content-disposition"].startswith("inline;")
+    text = pdf_text(response.content)
+    assert "Borrador de nota." in text and "Con lluvias." in text
+    assert "Informe de gestión de octubre de 2026" in text
+    assert client.get(API).json() == []
+
+
+def test_the_draft_document_is_for_a_month_that_ended_and_is_not_closed_yet(client):
+    municipality = admin(client)
+    october(municipality)
+
+    assert client.post(f"{API}/preview/2026/11/pdf", json={}).status_code == 422
+    close(client)
+    assert client.post(f"{API}/preview/2026/10/pdf", json={}).status_code == 409
+    assert client.post(f"{API}/preview/2026/10/pdf", json={"note": "x" * 5000}).status_code in (
+        409,
+        422,
+    )
+
+
+def test_only_administrators_see_the_draft_document(client):
+    municipality = make_municipality("Noetinger")
+    make_membership(make_user("ana@noetinger.test"), municipality, grants={"projects": "editor"})
+    login(client, "ana@noetinger.test")
+
+    assert client.post(f"{API}/preview/2026/10/pdf", json={}).status_code == 403

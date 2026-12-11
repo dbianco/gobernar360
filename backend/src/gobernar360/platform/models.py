@@ -586,6 +586,8 @@ class MonthlyReport(TenantMixin, AuditMixin, Base):
     comments: Mapped[dict[str, str]] = mapped_column(
         JSONB, nullable=False, default=dict, server_default=text("'{}'::jsonb")
     )
+    # A note for the whole report, in plain text; it opens the document, public one too.
+    note: Mapped[str] = mapped_column(Text, nullable=False, default="", server_default="")
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     reopened_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     published: Mapped[bool] = mapped_column(

@@ -21,9 +21,12 @@ import { formatTimestampDate } from '../format'
 import { StatusLight } from '../status/StatusLight'
 import {
   closeMonth,
+  openDraftPdf,
+  openPublicPdf,
   reopenReport,
   setReportPublished,
   usePreview,
+  usePublicationCheck,
   useReportAction,
   useReports,
 } from './api'
@@ -79,16 +82,28 @@ function CloseMonthModal(props: {
   const monthName = useMonthName()
   const preview = usePreview(props.year, props.month)
   const [comments, setComments] = useState<Record<string, string> | null>(null)
+  const [typedNote, setNote] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
+  const [viewError, setViewError] = useState<string | null>(null)
   const label = (key: string, options = {}) => t(`reports.${key}`, options)
   const written = comments ?? preview.data?.comments ?? {}
+  const note = typedNote ?? preview.data?.note ?? ''
 
   async function submit(event: FormEvent) {
     event.preventDefault()
     setPending(true)
-    const closed = await props.run(() => closeMonth(props.year, props.month, written))
+    const closed = await props.run(() => closeMonth(props.year, props.month, written, note))
     setPending(false)
     if (closed) props.onClosed()
+  }
+
+  async function view() {
+    setViewError(null)
+    try {
+      await openDraftPdf(props.year, props.month, written, note)
+    } catch (error) {
+      setViewError(errorMessage(error))
+    }
   }
 
   return (
@@ -105,6 +120,15 @@ function CloseMonthModal(props: {
           <Stack>
             <Text size="sm">{label('closeIntro')}</Text>
             {props.error && <Alert color="red">{props.error}</Alert>}
+            {viewError && <Alert color="red">{viewError}</Alert>}
+            <Textarea
+              label={label('note')}
+              description={label('noteHint')}
+              rows={5}
+              maxLength={5000}
+              value={note}
+              onChange={(event) => setNote(event.currentTarget.value)}
+            />
             {preview.data.content.dashboards.map((dashboard) => {
               const withTarget = dashboard.indicators.filter((i) => i.on_track !== null)
               const met = withTarget.filter((i) => i.on_track).length
@@ -133,17 +157,76 @@ function CloseMonthModal(props: {
                 </Stack>
               )
             })}
-            <Group justify="flex-end">
-              <Button variant="default" onClick={props.onCancel}>
-                {t('app.cancel')}
+            <Group justify="space-between">
+              <Button variant="light" onClick={() => void view()}>
+                {label('viewPdf')}
               </Button>
-              <Button type="submit" loading={pending}>
-                {label('confirmClose')}
-              </Button>
+              <Group>
+                <Button variant="default" onClick={props.onCancel}>
+                  {t('app.cancel')}
+                </Button>
+                <Button type="submit" loading={pending}>
+                  {label('confirmClose')}
+                </Button>
+              </Group>
             </Group>
           </Stack>
         </form>
       )}
+    </Modal>
+  )
+}
+
+/** Publishing, after seeing the document the public will get and what could stop it. */
+function PublishModal(props: { report: ReportSummary; run: Run; onDone: () => void }) {
+  const { t } = useTranslation()
+  const monthName = useMonthName()
+  const { report } = props
+  const check = usePublicationCheck(report.id)
+  const [viewError, setViewError] = useState<string | null>(null)
+  const label = (key: string, options = {}) => t(`reports.${key}`, options)
+
+  async function view() {
+    setViewError(null)
+    try {
+      await openPublicPdf(report.id)
+    } catch (error) {
+      setViewError(errorMessage(error))
+    }
+  }
+
+  return (
+    <Modal
+      opened
+      onClose={props.onDone}
+      title={label('publishTitle', { month: monthName(report.year, report.month) })}
+    >
+      <Stack>
+        <Text size="sm">{label('publishBody')}</Text>
+        {check.isError && <Alert color="red">{errorMessage(check.error)}</Alert>}
+        {check.data?.names_a_person && <Alert color="red">{label('namesAPerson')}</Alert>}
+        {check.data && !check.data.page_on && <Alert color="yellow">{label('pageOff')}</Alert>}
+        {viewError && <Alert color="red">{viewError}</Alert>}
+        <Group justify="space-between">
+          <Button variant="light" onClick={() => void view()}>
+            {label('viewPublicPdf')}
+          </Button>
+          <Group>
+            <Button variant="default" onClick={props.onDone}>
+              {t('app.cancel')}
+            </Button>
+            <Button
+              disabled={!check.data || check.data.names_a_person}
+              onClick={async () => {
+                const published = await props.run(() => setReportPublished(report.id, true))
+                if (published) props.onDone()
+              }}
+            >
+              {label('publish')}
+            </Button>
+          </Group>
+        </Group>
+      </Stack>
     </Modal>
   )
 }
@@ -189,6 +272,7 @@ export function ReportsPage() {
   const action = useReportAction()
   const [closing, setClosing] = useState<{ year: number; month: number } | null>(null)
   const [reopening, setReopening] = useState<ReportSummary | null>(null)
+  const [publishing, setPublishing] = useState<ReportSummary | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const label = (key: string, options = {}) => t(`reports.${key}`, options)
   const pdf = (report: ReportSummary) => downloadUrl(`/reports/${report.id}/pdf`)
@@ -291,9 +375,9 @@ export function ReportsPage() {
                               )}
                               disabled={action.pending}
                               onClick={() =>
-                                void action.run(() =>
-                                  setReportPublished(closed.id, !closed.published),
-                                )
+                                closed.published
+                                  ? void action.run(() => setReportPublished(closed.id, false))
+                                  : setPublishing(closed)
                               }
                             >
                               {label(closed.published ? 'unpublish' : 'publish')}
@@ -329,6 +413,9 @@ export function ReportsPage() {
             setClosing(null)
           }}
         />
+      )}
+      {publishing && (
+        <PublishModal report={publishing} run={action.run} onDone={() => setPublishing(null)} />
       )}
       {reopening && (
         <ReopenModal report={reopening} run={action.run} onDone={() => setReopening(null)} />

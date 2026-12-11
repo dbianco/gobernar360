@@ -48,6 +48,10 @@ LIGHT_MONTHS = 12
 logger = logging.getLogger(__name__)
 
 
+# What a municipality masks with before it has set it, as the column does.
+DEFAULT_THRESHOLD = 5
+
+
 def settings_of(ctx: RequestContext) -> PublicSettings | None:
     return ctx.db.scalar(select(PublicSettings))
 
@@ -75,6 +79,7 @@ def public_report(
             comments=document.comments,
             version=document.version,
             closed_at=document.closed_at,
+            note=document.note,
             public_threshold=threshold,
             public_selection=selection,
         )
@@ -398,9 +403,22 @@ def names_a_person(ctx: RequestContext, text: str) -> bool:
     return PersonFinder(ctx)(text)
 
 
+def report_names_a_person(ctx: RequestContext, report: MonthlyReport) -> bool:
+    """Whether a comment or the note of a report names somebody of the registry."""
+    return any(names_a_person(ctx, text) for text in [*report.comments.values(), report.note])
+
+
+def preview_report(ctx: RequestContext, report: MonthlyReport) -> bytes:
+    """The document of a closed report as the public would get it if it were published now:
+    with what the page publishes, its masking and its note. Nothing is saved."""
+    settings = settings_of(ctx)
+    threshold = settings.small_count_threshold if settings is not None else DEFAULT_THRESHOLD
+    return public_report(report, threshold, _selection(ctx))
+
+
 def publish_report(ctx: RequestContext, report: MonthlyReport) -> None:
     """Mark a closed report published and copy its public rendition, if the page is on."""
-    if any(names_a_person(ctx, text) for text in report.comments.values()):
+    if report_names_a_person(ctx, report):
         raise personal_data()
     report.published = True
     ctx.db.flush()

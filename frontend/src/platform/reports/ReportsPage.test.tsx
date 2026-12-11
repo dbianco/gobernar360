@@ -25,6 +25,7 @@ const PREVIEW: ReportPreview = {
   month: 10,
   version: null,
   comments: {},
+  note: '',
   content: {
     dashboards: [
       {
@@ -78,7 +79,7 @@ it('lists the months that ended, last first, with each report version', async ()
   ).toHaveAttribute('href', '/api/reports/r-9-1/pdf')
 })
 
-it('closes a month with a comment per dashboard', async () => {
+it('closes a month with a note and a comment per dashboard', async () => {
   renderReports([])
   mockApi('get', '/reports/preview/2026/10', PREVIEW)
   const closes = mockApi('post', '/reports/2026/10/close', report(10), 201)
@@ -97,22 +98,27 @@ it('closes a month with a comment per dashboard', async () => {
     within(dialog).getByLabelText(t('reports.comment', { dashboard: 'Proyectos' })),
     'Un mes con lluvias.',
   )
+  await user.type(within(dialog).getByLabelText(t('reports.note')), 'Un mes de obras.')
   await user.click(within(dialog).getByRole('button', { name: t('reports.confirmClose') }))
 
   await waitFor(() => expect(closes).toHaveLength(1))
-  expect(closes[0].body).toEqual({ comments: { projects: 'Un mes con lluvias.' } })
+  expect(closes[0].body).toEqual({
+    comments: { projects: 'Un mes con lluvias.' },
+    note: 'Un mes de obras.',
+  })
   expect(
     await screen.findByText(t('reports.closed', { month: monthName(10) })),
   ).toBeInTheDocument()
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })
 
-it('starts a reopened month from its comments', async () => {
+it('starts a reopened month from its note and its comments', async () => {
   renderReports([report(10, { version: 2, status: 'draft', closed_at: null })])
   mockApi('get', '/reports/preview/2026/10', {
     ...PREVIEW,
     version: 2,
     comments: { social: 'Ya escrito.' },
+    note: 'Nota anterior.',
   })
   const user = userEvent.setup()
 
@@ -124,6 +130,54 @@ it('starts a reopened month from its comments', async () => {
   expect(
     await screen.findByLabelText(t('reports.comment', { dashboard: 'Social' })),
   ).toHaveValue('Ya escrito.')
+  expect(screen.getByLabelText(t('reports.note'))).toHaveValue('Nota anterior.')
+})
+
+/** A tab the document opens in, and what the browser needs to make an address for it. */
+function stubTab() {
+  const tab = { location: { href: '' }, close: vi.fn() }
+  vi.spyOn(window, 'open').mockReturnValue(tab as unknown as Window)
+  URL.createObjectURL = vi.fn(() => 'blob:documento')
+  URL.revokeObjectURL = vi.fn()
+  return tab
+}
+
+it('shows the document with what is typed before closing, without closing', async () => {
+  renderReports([])
+  mockApi('get', '/reports/preview/2026/10', PREVIEW)
+  const documents = mockApi('post', '/reports/preview/2026/10/pdf', {})
+  const closes = mockApi('post', '/reports/2026/10/close', report(10), 201)
+  const tab = stubTab()
+  const user = userEvent.setup()
+
+  await user.click(
+    await screen.findByRole('button', { name: t('reports.closeNamed', { month: monthName(10) }) }),
+  )
+  const dialog = await screen.findByRole('dialog')
+  await user.type(within(dialog).getByLabelText(t('reports.note')), 'Borrador.')
+  await user.click(within(dialog).getByRole('button', { name: t('reports.viewPdf') }))
+
+  await waitFor(() => expect(documents).toHaveLength(1))
+  expect(documents[0].body).toEqual({ comments: {}, note: 'Borrador.' })
+  await waitFor(() => expect(tab.location.href).toBe('blob:documento'))
+  expect(closes).toHaveLength(0)
+  expect(screen.getByRole('dialog')).toBeInTheDocument()
+})
+
+it('says why the document cannot be shown and closes the tab it opened', async () => {
+  renderReports([])
+  mockApi('get', '/reports/preview/2026/10', PREVIEW)
+  mockApiError('post', '/reports/preview/2026/10/pdf', 409, 'conflict')
+  const tab = stubTab()
+  const user = userEvent.setup()
+
+  await user.click(
+    await screen.findByRole('button', { name: t('reports.closeNamed', { month: monthName(10) }) }),
+  )
+  await user.click(await screen.findByRole('button', { name: t('reports.viewPdf') }))
+
+  expect(await screen.findByText(t('errors.conflict'))).toBeInTheDocument()
+  expect(tab.close).toHaveBeenCalled()
 })
 
 it('keeps the dialog open and says why when closing fails', async () => {
@@ -157,8 +211,11 @@ it('reopens a month after asking', async () => {
   await waitFor(() => expect(reopens).toHaveLength(1))
 })
 
-it('publishes and unpublishes a closed report', async () => {
+const CHECK = { names_a_person: false, page_on: true }
+
+it('publishes after the dialog, and unpublishes straight away', async () => {
   renderReports([report(9), report(8, { published: true })])
+  mockApi('get', '/reports/r-9-1/publication-check', CHECK)
   const publish = mockApi('put', '/reports/r-9-1/publication', null, 204)
   const unpublish = mockApi('put', '/reports/r-8-1/publication', null, 204)
   const user = userEvent.setup()
@@ -166,6 +223,13 @@ it('publishes and unpublishes a closed report', async () => {
   await user.click(
     await screen.findByRole('button', { name: t('reports.publishNamed', { month: monthName(9) }) }),
   )
+  const dialog = await screen.findByRole('dialog')
+  // Seeing the report is not publishing it.
+  expect(publish).toHaveLength(0)
+  await waitFor(() => expect(within(dialog).getByRole('button', { name: t('reports.publish') })).toBeEnabled())
+  await user.click(within(dialog).getByRole('button', { name: t('reports.publish') }))
+  await waitFor(() => expect(publish).toHaveLength(1))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   await user.click(
     screen.getByRole('button', { name: t('reports.unpublishNamed', { month: monthName(8) }) }),
   )
@@ -175,13 +239,60 @@ it('publishes and unpublishes a closed report', async () => {
   expect(unpublish[0].body).toEqual({ published: false })
 })
 
-it('explains why a report naming a person cannot be published', async () => {
+it('shows the document the public will get before publishing', async () => {
   renderReports([report(9)])
-  mockApiError('put', '/reports/r-9-1/publication', 422, 'personal_data')
+  mockApi('get', '/reports/r-9-1/publication-check', CHECK)
+  const documents = mockApi('get', '/reports/r-9-1/public-preview.pdf', {})
+  const tab = stubTab()
+  const user = userEvent.setup()
+
+  await user.click(
+    await screen.findByRole('button', { name: t('reports.publishNamed', { month: monthName(9) }) }),
+  )
+  await user.click(await screen.findByRole('button', { name: t('reports.viewPublicPdf') }))
+
+  await waitFor(() => expect(documents).toHaveLength(1))
+  await waitFor(() => expect(tab.location.href).toBe('blob:documento'))
+})
+
+it('does not let a report that names a person be published, and says what to do', async () => {
+  renderReports([report(9)])
+  mockApi('get', '/reports/r-9-1/publication-check', { names_a_person: true, page_on: true })
+  const publish = mockApi('put', '/reports/r-9-1/publication', null, 204)
 
   await userEvent.click(
     await screen.findByRole('button', { name: t('reports.publishNamed', { month: monthName(9) }) }),
   )
+
+  expect(await screen.findByText(t('reports.namesAPerson'))).toBeInTheDocument()
+  const dialog = within(screen.getByRole('dialog'))
+  expect(dialog.getByRole('button', { name: t('reports.publish') })).toBeDisabled()
+  expect(publish).toHaveLength(0)
+})
+
+it('warns that nobody can read a report while the public page is off', async () => {
+  renderReports([report(9)])
+  mockApi('get', '/reports/r-9-1/publication-check', { names_a_person: false, page_on: false })
+
+  await userEvent.click(
+    await screen.findByRole('button', { name: t('reports.publishNamed', { month: monthName(9) }) }),
+  )
+
+  expect(await screen.findByText(t('reports.pageOff'))).toBeInTheDocument()
+})
+
+it('explains why a report is refused when the server finds a person in it', async () => {
+  renderReports([report(9)])
+  mockApi('get', '/reports/r-9-1/publication-check', CHECK)
+  mockApiError('put', '/reports/r-9-1/publication', 422, 'personal_data')
+  const user = userEvent.setup()
+
+  await user.click(
+    await screen.findByRole('button', { name: t('reports.publishNamed', { month: monthName(9) }) }),
+  )
+  const dialog = await screen.findByRole('dialog')
+  await waitFor(() => expect(within(dialog).getByRole('button', { name: t('reports.publish') })).toBeEnabled())
+  await user.click(within(dialog).getByRole('button', { name: t('reports.publish') }))
 
   expect(await screen.findByText(t('errors.personal_data'))).toBeInTheDocument()
 })
