@@ -188,6 +188,8 @@ CiDi: si el municipio usa la cuenta de la Provincia. Al prenderlo se cargan ahí
 Informes y página pública
 Para administradores del municipio
 Informes: al terminar un mes se cierra su informe, que queda congelado. Si hay que corregirlo, se reabre y se crea una versión nueva como borrador.
+Al cerrar un mes se puede escribir una nota general, en texto libre y sin formato, que abre el informe (también el que se publica), y un comentario por tablero. Con «Ver el PDF» se mira el documento con lo escrito antes de cerrar; no se guarda nada. La nota queda congelada con la versión: para cambiarla hay que reabrir el mes.
+Antes de publicar, «Publicar» abre un cuadro con «Ver el PDF público», que muestra el informe tal como lo va a leer el público: solo lo que la página publica, con las cantidades chicas tapadas y la nota. No se publica hasta que se confirma. Si un comentario o la nota nombra a una persona del padrón, el cuadro lo avisa y no deja publicar.
 Página pública: el municipio elige qué tableros e indicadores muestra al público. Solo se publica lo que se marca, sin datos de personas y con las cantidades chicas ocultas.
 Datos abiertos: se administran en su propia pantalla (mirá el tema Datos abiertos).
 Datos abiertos

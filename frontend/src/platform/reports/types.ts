@@ -37,4 +37,11 @@ export interface ReportPreview {
   version: number | null
   content: { dashboards: ReportDashboard[] }
   comments: Record<string, string>
+  note: string
+}
+
+/** What to know before publishing a closed report. */
+export interface PublicationCheck {
+  names_a_person: boolean
+  page_on: boolean
 }

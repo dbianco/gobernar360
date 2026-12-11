@@ -40,6 +40,17 @@ test('a closed month gives the same document after its data changes', async ({ p
   await page.getByRole('button', { name: `Cerrar ${LAST}` }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Comentario sobre Proyectos').fill('Un mes con lluvias en las obras.')
+  await dialog.getByLabel('Nota general del informe (opcional)').fill('Un mes de obras.\nSe cerró la plaza.')
+  // The document with what is typed, before closing anything.
+  const [draftPage, draft] = await Promise.all([
+    page.context().waitForEvent('page'),
+    page.waitForResponse((r) => r.url().includes('/reports/preview/') && r.url().endsWith('/pdf')),
+    dialog.getByRole('button', { name: 'Ver el PDF' }).click(),
+  ])
+  // The browser of the tests does not show PDFs: what counts is what the server answered.
+  expect(draft.status()).toBe(200)
+  expect(draft.headers()['content-type']).toBe('application/pdf')
+  await draftPage.close()
   await dialog.getByRole('button', { name: 'Cerrar y congelar' }).click()
   await expect(page.getByText(`Se cerró ${LAST}.`)).toBeVisible()
   const before = await downloadLastMonth(page)
@@ -70,6 +81,17 @@ test('the public page shows exactly what was published, to anyone', async ({ pag
   await expect(page.getByRole('checkbox', { name: 'Publicar Prestaciones del año' })).toBeChecked()
   await openReports(page)
   await page.getByRole('button', { name: `Publicar el informe de ${LAST}` }).click()
+  // Seen first: the document the public will get, in a tab of its own.
+  const publishing = page.getByRole('dialog')
+  const [previewPage, preview] = await Promise.all([
+    page.context().waitForEvent('page'),
+    page.waitForResponse((r) => r.url().endsWith('/public-preview.pdf')),
+    publishing.getByRole('button', { name: 'Ver el PDF público' }).click(),
+  ])
+  expect(preview.status()).toBe(200)
+  expect(preview.headers()['content-type']).toBe('application/pdf')
+  await previewPage.close()
+  await publishing.getByRole('button', { name: 'Publicar', exact: true }).click()
   await expect(page.getByRole('button', { name: `Dejar de publicar el informe de ${LAST}` }))
     .toBeVisible()
 

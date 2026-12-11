@@ -575,3 +575,94 @@ def test_the_rate_limiter_forgets_addresses_that_stopped_asking():
     limiter.check("10.0.0.4", limit=5)
 
     assert limiter.tracked() == 1
+
+
+# The previews of what is about to be published
+
+
+def test_the_public_document_can_be_seen_before_publishing(client, anonymous, demo_dashboard):
+    demo_page(client)
+    report = client.post(
+        "/api/reports/2026/10/close", json={"comments": {}, "note": "Mes de obras."}
+    ).json()
+
+    response = client.get(f"/api/reports/{report['id']}/public-preview.pdf")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/pdf"
+    assert response.headers["content-disposition"].startswith("inline;")
+    text = "\n".join(
+        page.extract_text() for page in pypdf.PdfReader(io.BytesIO(response.content)).pages
+    )
+    assert "Versión pública" in text
+    assert "Mes de obras." in text
+    # Seen is not published.
+    assert site(anonymous).json()["reports"] == []
+    assert client.get("/api/reports").json()[0]["published"] is False
+
+
+def test_the_public_document_of_a_draft_does_not_exist_yet(client, demo_dashboard):
+    demo_page(client)
+    report = client.post("/api/reports/2026/10/close", json={}).json()
+    draft = client.post(f"/api/reports/{report['id']}/reopen").json()
+
+    assert client.get(f"/api/reports/{draft['id']}/public-preview.pdf").status_code == 409
+
+
+def test_the_public_document_is_for_administrators_and_for_their_municipality(
+    client, demo_dashboard
+):
+    demo_page(client)
+    report = client.post("/api/reports/2026/10/close", json={}).json()
+    other = make_municipality("Saira")
+    make_membership(make_user("bea@saira.test"), other, grants={})
+    login(client, "bea@saira.test")
+
+    assert client.get(f"/api/reports/{report['id']}/public-preview.pdf").status_code in (403, 404)
+    assert client.get(f"/api/reports/{report['id']}/publication-check").status_code in (403, 404)
+
+
+def test_the_check_before_publishing_says_whether_a_text_names_a_person(client, demo_dashboard):
+    municipality = demo_page(client)
+    add(Person(municipality_id=municipality.id, first_name="Juana", last_name="Pérez",
+               dni="30222111"))  # fmt: skip
+    clean = client.post("/api/reports/2026/10/close", json={"note": "Un buen mes."}).json()
+
+    ok = client.get(f"/api/reports/{clean['id']}/publication-check").json()
+    client.post(f"/api/reports/{clean['id']}/reopen")
+    named = client.post(
+        "/api/reports/2026/10/close", json={"note": "Se asistió a Juana Pérez."}
+    ).json()
+    bad = client.get(f"/api/reports/{named['id']}/publication-check").json()
+
+    assert ok == {"names_a_person": False, "page_on": True}
+    assert bad == {"names_a_person": True, "page_on": True}
+
+
+def test_a_report_whose_note_names_a_person_cannot_be_published(client, anonymous, demo_dashboard):
+    municipality = demo_page(client)
+    add(Person(municipality_id=municipality.id, first_name="Juana", last_name="Pérez",
+               dni="30222111"))  # fmt: skip
+    report = client.post(
+        "/api/reports/2026/10/close", json={"note": "Se asistió a Juana Pérez."}
+    ).json()
+
+    response = client.put(f"/api/reports/{report['id']}/publication", json={"published": True})
+
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "personal_data"
+    assert site(anonymous).json()["reports"] == []
+
+
+def test_the_note_is_in_the_published_document(client, anonymous, demo_dashboard):
+    demo_page(client)
+    report = client.post("/api/reports/2026/10/close", json={"note": "Mes de obras."}).json()
+    published = client.put(f"/api/reports/{report['id']}/publication", json={"published": True})
+    assert published.status_code == 204
+
+    document = anonymous.get(f"{PUBLIC}/noetinger/reports/2026/10")
+
+    text = "\n".join(
+        page.extract_text() for page in pypdf.PdfReader(io.BytesIO(document.content)).pages
+    )
+    assert "Mes de obras." in text

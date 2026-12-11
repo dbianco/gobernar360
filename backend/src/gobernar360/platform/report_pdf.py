@@ -62,6 +62,10 @@ class ReportDocument:
     comments: dict[str, str]
     version: int
     closed_at: datetime
+    # A document seen before closing the month: it says so instead of when it was closed.
+    draft: bool = False
+    # A note for the whole report, in plain text: it comes before the summary.
+    note: str = ""
     # Set for the public rendition: counts below it are masked, only aggregate indicators
     # are shown, and the dashboards' tables (free text, e.g. milestone names) are left out.
     public_threshold: int | None = None
@@ -247,8 +251,12 @@ class _Renderer:
                  new_y="NEXT")  # fmt: skip
         self._font(9, color=MUTED)
         closed = format_date(self.document.closed_at.astimezone(LOCAL_TIMEZONE).date())
-        pdf.cell(WIDTH, 5, _text(f"Versión {self.document.version}, cerrada el {closed}."),
-                 new_x="LMARGIN", new_y="NEXT")  # fmt: skip
+        stamp = (
+            f"Borrador de la versión {self.document.version}: el mes todavía no se cerró."
+            if self.document.draft
+            else f"Versión {self.document.version}, cerrada el {closed}."
+        )
+        pdf.cell(WIDTH, 5, _text(stamp), new_x="LMARGIN", new_y="NEXT")  # fmt: skip
         if self.threshold is not None:
             pdf.multi_cell(
                 WIDTH,
@@ -267,6 +275,18 @@ class _Renderer:
         pdf.ln(3)
         pdf.set_draw_color(*RULE)
         pdf.line(MARGIN, pdf.get_y(), MARGIN + WIDTH, pdf.get_y())
+        pdf.ln(4)
+
+    def _note(self) -> None:
+        text = self.document.note.strip()
+        if not text:
+            return
+        pdf = self.pdf
+        self._font(13, "B")
+        self._room(14)
+        pdf.cell(WIDTH, 8, _text("Nota de la gestión"), new_x="LMARGIN", new_y="NEXT")
+        self._font(10)
+        pdf.multi_cell(WIDTH, 5, _text(text), new_x="LMARGIN", new_y="NEXT")
         pdf.ln(4)
 
     def _summary(self) -> None:
@@ -436,6 +456,7 @@ class _Renderer:
     def render(self) -> bytes:
         self.pdf.add_page()
         self._title()
+        self._note()
         self._summary()
         for dashboard in self._dashboards():
             self._dashboard(dashboard)

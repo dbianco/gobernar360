@@ -101,6 +101,25 @@ export async function api<T = unknown>(path: string, options: RequestOptions = {
 }
 
 /**
+ * Show what the API answers in a tab of its own, for a document that is made on request and
+ * only to be looked at. The tab opens first, in the click, or the browser takes it for a popup.
+ */
+export async function openFile(path: string, options: RequestOptions = {}): Promise<void> {
+  const tab = window.open('', '_blank')
+  try {
+    const response = await send(path, options)
+    const url = URL.createObjectURL(await response.blob())
+    if (tab) tab.location.href = url
+    else window.location.assign(url)
+    // The tab has read it by then.
+    setTimeout(() => URL.revokeObjectURL(url), 60_000)
+  } catch (error) {
+    tab?.close()
+    throw error
+  }
+}
+
+/**
  * Save what the API answers as a file, under the name it gives. For what is made on request;
  * a file that is just read is a plain link (`downloadUrl`).
  */

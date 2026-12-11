@@ -2218,7 +2218,7 @@
     "reopen": "Reabrir",
     "reopenNamed": "Reabrir {{month}}",
     "reopenTitle": "¿Reabrir {{month}}?",
-    "reopenBody": "La versión {{version}} queda guardada como historia y se empieza la {{next}} con los mismos comentarios. Si estaba publicada, deja de estarlo.",
+    "reopenBody": "La versión {{version}} queda guardada como historia y se empieza la {{next}} con la misma nota y los mismos comentarios. Si estaba publicada, deja de estarlo.",
     "publish": "Publicar",
     "publishNamed": "Publicar el informe de {{month}}",
     "unpublish": "Dejar de publicar",
@@ -2226,14 +2226,22 @@
     "published": "Publicado",
     "notPublished": "No publicado",
     "closeTitle": "Cerrar {{month}}",
-    "closeIntro": "Esto es lo que va a quedar congelado. Agregá un comentario por tablero si querés explicar el mes.",
+    "closeIntro": "Esto es lo que va a quedar congelado. Agregá una nota general y un comentario por tablero si querés explicar el mes. Con «Ver el PDF» lo ves como va a quedar.",
     "comment": "Comentario sobre {{dashboard}}",
     "commentHint": "El informe se puede publicar: no incluyas nombres ni datos de personas.",
     "indicatorsOnTrack": "{{met}} de {{total}} indicadores con meta en meta",
     "noTargets": "Sin metas para este año",
     "confirmClose": "Cerrar y congelar",
     "closed": "Se cerró {{month}}.",
-    "noMonths": "Todavía no hay meses terminados para cerrar."
+    "noMonths": "Todavía no hay meses terminados para cerrar.",
+    "note": "Nota general del informe (opcional)",
+    "noteHint": "Texto libre, sin formato. Va al comienzo del informe, también en el que se publica: no incluyas nombres ni datos de personas.",
+    "viewPdf": "Ver el PDF",
+    "publishTitle": "Publicar {{month}}",
+    "publishBody": "Mirá cómo queda el informe para el público: solo lo que la página pública publica, con las cantidades chicas tapadas y tu nota. Recién se publica cuando apretás «Publicar».",
+    "viewPublicPdf": "Ver el PDF público",
+    "namesAPerson": "Un comentario o la nota nombra a una persona del padrón o un número de documento, y así no se puede publicar. Reabrí el mes, sacá ese dato y volvé a cerrarlo.",
+    "pageOff": "La página pública está apagada: el informe va a quedar marcado como publicado, pero nadie lo puede leer hasta que se encienda."
   },
   "publication": {
     "title": "Página pública",
@@ -4109,8 +4117,8 @@
           "Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.",
           "Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en \"Cargar archivos\": proyectos con sus hitos, valores ambientales de un año, personas de Producción y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.",
           "En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.",
-        "En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.",
-        "Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo."
+          "En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.",
+          "Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo."
         ]
       },
       "commitments": {
@@ -4194,6 +4202,8 @@
         "title": "Informes y página pública",
         "body": [
           "Informes: al terminar un mes se cierra su informe, que queda congelado. Si hay que corregirlo, se reabre y se crea una versión nueva como borrador.",
+          "Al cerrar un mes se puede escribir una nota general, en texto libre y sin formato, que abre el informe (también el que se publica), y un comentario por tablero. Con «Ver el PDF» se mira el documento con lo escrito antes de cerrar; no se guarda nada. La nota queda congelada con la versión: para cambiarla hay que reabrir el mes.",
+          "Antes de publicar, «Publicar» abre un cuadro con «Ver el PDF público», que muestra el informe tal como lo va a leer el público: solo lo que la página publica, con las cantidades chicas tapadas y la nota. No se publica hasta que se confirma. Si un comentario o la nota nombra a una persona del padrón, el cuadro lo avisa y no deja publicar.",
           "Página pública: el municipio elige qué tableros e indicadores muestra al público. Solo se publica lo que se marca, sin datos de personas y con las cantidades chicas ocultas.",
           "Datos abiertos: se administran en su propia pantalla (mirá el tema Datos abiertos)."
         ],
