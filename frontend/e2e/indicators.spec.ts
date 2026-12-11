@@ -61,8 +61,8 @@ test('a target below the current number of delayed projects is missed', async ({
   await row.getByRole('spinbutton', { name: `Meta ${year} de Proyectos retrasados` }).fill(
     String(current - 1),
   )
-  await row.getByRole('button', { name: 'Guardar' }).click()
-  await expect(row.getByRole('button', { name: 'Guardar' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Guardar metas' }).click()
+  await expect(page.getByRole('button', { name: 'Guardar metas' })).toHaveCount(0)
 
   await page.getByRole('tab', { name: 'Resumen' }).click()
   await expect(delayed).toContainText('Fuera de meta')

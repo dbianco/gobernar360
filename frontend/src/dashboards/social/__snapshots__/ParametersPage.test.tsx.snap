@@ -2,6 +2,7 @@
 
 exports[`adds an intervention type > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -12,6 +13,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -22,6 +24,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -82,11 +85,13 @@ exports[`adds an intervention type > screen at the start 1`] = `"[Cargando…]"`
 
 exports[`asks for a category before any benefit > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 Todavía no hay elementos cargados.
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -97,6 +102,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Creá una categoría para poder cargar prestaciones.
 [Metas de los indicadores clave]
 Metas de los indicadores clave
@@ -132,6 +138,7 @@ exports[`asks for a category before any benefit > screen at the start 1`] = `"[C
 
 exports[`closes the form with Escape without saving > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -142,6 +149,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -152,6 +160,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -212,6 +221,7 @@ exports[`closes the form with Escape without saving > screen at the start 1`] = 
 
 exports[`creates a benefit from the form > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -222,6 +232,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -232,6 +243,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -292,6 +304,7 @@ exports[`creates a benefit from the form > screen at the start 1`] = `"[Cargando
 
 exports[`edits a benefit > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -302,6 +315,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -312,6 +326,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -373,6 +388,7 @@ exports[`edits a benefit > screen at the start 1`] = `"[Cargando…]"`;
 exports[`explains that a benefit already delivered cannot be deleted > screen at the end 1`] = `
 "No se puede eliminar porque está siendo usado por otros registros.
 Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -383,6 +399,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -393,6 +410,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -453,6 +471,7 @@ exports[`explains that a benefit already delivered cannot be deleted > screen at
 
 exports[`keeps the benefit form open and says why saving failed > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -463,6 +482,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -473,6 +493,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -542,6 +563,7 @@ exports[`keeps the benefit form open and says why saving failed > screen at the 
 
 exports[`lists the catalogs of the municipality > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -552,6 +574,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -562,6 +585,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -622,6 +646,7 @@ exports[`lists the catalogs of the municipality > screen at the start 1`] = `"[C
 
 exports[`renames and deletes items of /benefit-categories > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -632,6 +657,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -642,6 +668,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -702,6 +729,7 @@ exports[`renames and deletes items of /benefit-categories > screen at the start 
 
 exports[`renames and deletes items of /intervention-types > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -712,6 +740,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -722,6 +751,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -782,6 +812,7 @@ exports[`renames and deletes items of /intervention-types > screen at the start 
 
 exports[`says when the benefit search matches nothing > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -792,6 +823,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -802,6 +834,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -841,6 +874,7 @@ exports[`says when the benefit search matches nothing > screen at the start 1`] 
 
 exports[`says when there are categories but no benefits yet > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
 Alimentos
 [Eliminar Alimentos]
@@ -851,6 +885,7 @@ Hábitat
 (Nueva categoría)
 Agregar
 Tipos de intervención
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
 Entrevista presencial
 [Eliminar Entrevista presencial]
@@ -861,6 +896,7 @@ Visita a domicilio
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Todavía no hay prestaciones cargadas.
 [Metas de los indicadores clave]

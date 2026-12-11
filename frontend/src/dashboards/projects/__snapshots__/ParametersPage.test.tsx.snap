@@ -5,11 +5,41 @@ exports[`adds a department > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Dependencias]
+Dependencias
+Las áreas del municipio a cargo de los proyectos. Se elige una al cargar cada proyecto.
 [Renombrar Obras Públicas]
 Obras Públicas
 [Eliminar Obras Públicas]
@@ -28,29 +58,38 @@ exports[`adds a term > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
 [Renombrar Gestión 2019-2023]
 Gestión 2019-2023
 [Eliminar Gestión 2019-2023]
 [Renombrar Gestión 2023-2027]
 Gestión 2023-2027
 [Eliminar Gestión 2023-2027]
-Nombre
-Año de inicio
-Año de fin
-Agregar gestión
+Nueva gestión
 Presupuesto total por año
 ·
 Gestión 2023-2027
 Presupuesto total 2023
+(Sin cargar)
 Presupuesto total 2024
+(Sin cargar)
 Presupuesto total 2025
+(Sin cargar)
 Presupuesto total 2026
-Presupuesto total 2027"
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)"
 `;
 
 exports[`adds a term > screen at the start 1`] = `"[Cargando…]"`;
@@ -60,30 +99,56 @@ exports[`adds an objective to an axis of the current term > screen at the end 1`
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Ejes y objetivos]
+Ejes y objetivos
+Los ejes son las grandes líneas del plan de gobierno y cada uno tiene sus objetivos. Abrí un eje para ver o agregar sus objetivos.
+[Mostrar u ocultar Ciudad inclusiva]
 Ciudad inclusiva
-[Renombrar Ciudad inclusiva]
-Editar
-[Eliminar Ciudad inclusiva]
-Eliminar
-[Renombrar Reducir el déficit habitacional]
+1 elemento
+[Acciones de Ciudad inclusiva]
 Reducir el déficit habitacional
-[Eliminar Reducir el déficit habitacional]
+[Acciones de Reducir el déficit habitacional]
 [Nuevo objetivo de Ciudad inclusiva]
 (Nuevo objetivo de Ciudad inclusiva)
 Agregar
+[Mostrar u ocultar Ciudad segura]
 Ciudad segura
-[Renombrar Ciudad segura]
-Editar
-[Eliminar Ciudad segura]
-Eliminar
-[Renombrar Más iluminación]
+1 elemento
+[Acciones de Ciudad segura]
 Más iluminación
-[Eliminar Más iluminación]
+[Acciones de Más iluminación]
 [Nuevo objetivo de Ciudad segura]
 (Nuevo objetivo de Ciudad segura)
 Agregar
@@ -99,11 +164,41 @@ exports[`adds an owner using the full name field > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Responsables]
+Responsables
+Las personas responsables de llevar adelante los proyectos.
 [Renombrar María Pérez]
 María Pérez
 [Eliminar María Pérez]
@@ -119,30 +214,56 @@ exports[`adds, renames and deletes the axes and objectives of the selected term 
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Ejes y objetivos]
+Ejes y objetivos
+Los ejes son las grandes líneas del plan de gobierno y cada uno tiene sus objetivos. Abrí un eje para ver o agregar sus objetivos.
+[Mostrar u ocultar Ciudad inclusiva]
 Ciudad inclusiva
-[Renombrar Ciudad inclusiva]
-Editar
-[Eliminar Ciudad inclusiva]
-Eliminar
-[Renombrar Reducir el déficit habitacional]
+1 elemento
+[Acciones de Ciudad inclusiva]
 Reducir el déficit habitacional
-[Eliminar Reducir el déficit habitacional]
+[Acciones de Reducir el déficit habitacional]
 [Nuevo objetivo de Ciudad inclusiva]
 (Nuevo objetivo de Ciudad inclusiva)
 Agregar
+[Mostrar u ocultar Ciudad segura]
 Ciudad segura
-[Renombrar Ciudad segura]
-Editar
-[Eliminar Ciudad segura]
-Eliminar
-[Renombrar Más iluminación]
+1 elemento
+[Acciones de Ciudad segura]
 Más iluminación
-[Eliminar Más iluminación]
+[Acciones de Más iluminación]
 [Nuevo objetivo de Ciudad segura]
 (Nuevo objetivo de Ciudad segura)
 Agregar
@@ -155,11 +276,23 @@ exports[`adds, renames and deletes the axes and objectives of the selected term 
 
 exports[`asks for a term before axes can be defined > screen at the end 1`] = `
 "Gestiones
+0
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+Todavía no hay elementos cargados.
+Nueva gestión
+[Ejes y objetivos]
+Ejes y objetivos
+Los ejes son las grandes líneas del plan de gobierno y cada uno tiene sus objetivos. Abrí un eje para ver o agregar sus objetivos.
 Primero cargá una gestión."
 `;
 
@@ -170,29 +303,38 @@ exports[`does not save a budget that did not change, and shows the saved ones > 
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
 [Renombrar Gestión 2019-2023]
 Gestión 2019-2023
 [Eliminar Gestión 2019-2023]
 [Renombrar Gestión 2023-2027]
 Gestión 2023-2027
 [Eliminar Gestión 2023-2027]
-Nombre
-Año de inicio
-Año de fin
-Agregar gestión
+Nueva gestión
 Presupuesto total por año
 ·
 Gestión 2023-2027
 Presupuesto total 2023
+(Sin cargar)
 Presupuesto total 2024
+(Sin cargar)
 Presupuesto total 2025
+(Sin cargar)
 Presupuesto total 2026
-Presupuesto total 2027"
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)"
 `;
 
 exports[`does not save a budget that did not change, and shows the saved ones > screen at the start 1`] = `"[Cargando…]"`;
@@ -203,11 +345,41 @@ exports[`explains that a parameter in use cannot be deleted > screen at the end 
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Dependencias]
+Dependencias
+Las áreas del municipio a cargo de los proyectos. Se elige una al cargar cada proyecto.
 [Renombrar Obras Públicas]
 Obras Públicas
 [Eliminar Obras Públicas]
@@ -227,17 +399,26 @@ exports[`keeps what was typed for a term the server refused > screen at the end 
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
 [Renombrar Gestión 2019-2023]
 Gestión 2019-2023
 [Eliminar Gestión 2019-2023]
 [Renombrar Gestión 2023-2027]
 Gestión 2023-2027
 [Eliminar Gestión 2023-2027]
+Nueva gestión
+Nueva gestión
 Nombre
 Año de inicio
 Año de fin
@@ -246,10 +427,15 @@ Presupuesto total por año
 ·
 Gestión 2023-2027
 Presupuesto total 2023
+(Sin cargar)
 Presupuesto total 2024
+(Sin cargar)
 Presupuesto total 2025
+(Sin cargar)
 Presupuesto total 2026
-Presupuesto total 2027"
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)"
 `;
 
 exports[`keeps what was typed for a term the server refused > screen at the start 1`] = `"[Cargando…]"`;
@@ -259,11 +445,41 @@ exports[`lets the admin close the error of a change > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Dependencias]
+Dependencias
+Las áreas del municipio a cargo de los proyectos. Se elige una al cargar cada proyecto.
 [Renombrar Obras Públicas]
 Obras Públicas
 [Eliminar Obras Públicas]
@@ -282,29 +498,38 @@ exports[`lets the admin pick which term to configure > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
 [Renombrar Gestión 2019-2023]
 Gestión 2019-2023
 [Eliminar Gestión 2019-2023]
 [Renombrar Gestión 2023-2027]
 Gestión 2023-2027
 [Eliminar Gestión 2023-2027]
-Nombre
-Año de inicio
-Año de fin
-Agregar gestión
+Nueva gestión
 Presupuesto total por año
 ·
 Gestión 2019-2023
 Presupuesto total 2019
+(Sin cargar)
 Presupuesto total 2020
+(Sin cargar)
 Presupuesto total 2021
+(Sin cargar)
 Presupuesto total 2022
-Presupuesto total 2023"
+(Sin cargar)
+Presupuesto total 2023
+(Sin cargar)"
 `;
 
 exports[`lets the admin pick which term to configure > screen at the start 1`] = `"[Cargando…]"`;
@@ -314,11 +539,41 @@ exports[`renames and deletes items of departments > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Dependencias]
+Dependencias
+Las áreas del municipio a cargo de los proyectos. Se elige una al cargar cada proyecto.
 [Renombrar Obras Públicas]
 Obras Públicas
 [Eliminar Obras Públicas]
@@ -337,11 +592,41 @@ exports[`renames and deletes items of owners > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Responsables]
+Responsables
+Las personas responsables de llevar adelante los proyectos.
 [Renombrar María Pérez]
 María Pérez
 [Eliminar María Pérez]
@@ -357,11 +642,41 @@ exports[`renames and deletes items of programs > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Programas]
+Programas
+Los programas de gobierno a los que pertenece un proyecto, si corresponde.
 [Renombrar Plan de bacheo]
 Plan de bacheo
 [Eliminar Plan de bacheo]
@@ -377,29 +692,38 @@ exports[`renames and deletes terms > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
 [Renombrar Gestión 2019-2023]
 Gestión 2019-2023
 [Eliminar Gestión 2019-2023]
 [Renombrar Gestión 2023-2027]
 Gestión 2023-2027
 [Eliminar Gestión 2023-2027]
-Nombre
-Año de inicio
-Año de fin
-Agregar gestión
+Nueva gestión
 Presupuesto total por año
 ·
 Gestión 2023-2027
 Presupuesto total 2023
+(Sin cargar)
 Presupuesto total 2024
+(Sin cargar)
 Presupuesto total 2025
+(Sin cargar)
 Presupuesto total 2026
-Presupuesto total 2027"
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)"
 `;
 
 exports[`renames and deletes terms > screen at the start 1`] = `"[Cargando…]"`;
@@ -409,11 +733,41 @@ exports[`says why axes cannot be loaded > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Ejes y objetivos]
+Ejes y objetivos
+Los ejes son las grandes líneas del plan de gobierno y cada uno tiene sus objetivos. Abrí un eje para ver o agregar sus objetivos.
 Ocurrió un error. Intentá de nuevo."
 `;
 
@@ -428,11 +782,41 @@ exports[`says why objectives cannot be loaded > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Ejes y objetivos]
+Ejes y objetivos
+Los ejes son las grandes líneas del plan de gobierno y cada uno tiene sus objetivos. Abrí un eje para ver o agregar sus objetivos.
 Ocurrió un error. Intentá de nuevo."
 `;
 
@@ -451,29 +835,39 @@ exports[`sets the total budget of a year > screen at the end 1`] = `
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
 [Renombrar Gestión 2019-2023]
 Gestión 2019-2023
 [Eliminar Gestión 2019-2023]
 [Renombrar Gestión 2023-2027]
 Gestión 2023-2027
 [Eliminar Gestión 2023-2027]
-Nombre
-Año de inicio
-Año de fin
-Agregar gestión
+Nueva gestión
 Presupuesto total por año
 ·
 Gestión 2023-2027
 Presupuesto total 2023
+(Sin cargar)
 Presupuesto total 2024
+(Sin cargar)
+Se lee $ 5.000.000,00
 Presupuesto total 2025
+(Sin cargar)
 Presupuesto total 2026
-Presupuesto total 2027"
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)"
 `;
 
 exports[`sets the total budget of a year > screen at the start 1`] = `"[Cargando…]"`;
@@ -487,11 +881,41 @@ exports[`shows the axes tab with nothing in it when there are no axes at all > s
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Ejes y objetivos]
+Ejes y objetivos
+Los ejes son las grandes líneas del plan de gobierno y cada uno tiene sus objetivos. Abrí un eje para ver o agregar sus objetivos.
 Todavía no hay elementos cargados.
 [Nuevo eje]
 (Nuevo eje)
@@ -505,24 +929,52 @@ exports[`shows the axes tab with nothing in it when there are no objectives at a
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Ejes y objetivos]
+Ejes y objetivos
+Los ejes son las grandes líneas del plan de gobierno y cada uno tiene sus objetivos. Abrí un eje para ver o agregar sus objetivos.
+[Mostrar u ocultar Ciudad inclusiva]
 Ciudad inclusiva
-[Renombrar Ciudad inclusiva]
-Editar
-[Eliminar Ciudad inclusiva]
-Eliminar
+0 elementos
+[Acciones de Ciudad inclusiva]
 [Nuevo objetivo de Ciudad inclusiva]
 (Nuevo objetivo de Ciudad inclusiva)
 Agregar
+[Mostrar u ocultar Ciudad segura]
 Ciudad segura
-[Renombrar Ciudad segura]
-Editar
-[Eliminar Ciudad segura]
-Eliminar
+0 elementos
+[Acciones de Ciudad segura]
 [Nuevo objetivo de Ciudad segura]
 (Nuevo objetivo de Ciudad segura)
 Agregar
@@ -538,11 +990,41 @@ exports[`shows the departments tab with nothing in it when there are no departme
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+0
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Dependencias]
+Dependencias
+Las áreas del municipio a cargo de los proyectos. Se elige una al cargar cada proyecto.
 Todavía no hay elementos cargados.
 [Nuevo nombre]
 (Nuevo nombre)
@@ -556,11 +1038,41 @@ exports[`shows the owners tab with nothing in it when there are no owners at all
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+0
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Responsables]
+Responsables
+Las personas responsables de llevar adelante los proyectos.
 Todavía no hay elementos cargados.
 [Nuevo nombre]
 (Nuevo nombre)
@@ -574,11 +1086,41 @@ exports[`shows the programs tab with nothing in it when there are no programs at
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+0
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Presupuesto total por año
+·
+Gestión 2023-2027
+Presupuesto total 2023
+(Sin cargar)
+Presupuesto total 2024
+(Sin cargar)
+Presupuesto total 2025
+(Sin cargar)
+Presupuesto total 2026
+(Sin cargar)
+Presupuesto total 2027
+(Sin cargar)
+[Programas]
+Programas
+Los programas de gobierno a los que pertenece un proyecto, si corresponde.
 Todavía no hay elementos cargados.
 [Nuevo nombre]
 (Nuevo nombre)
@@ -592,11 +1134,29 @@ exports[`shows why the axes or the budgets could not be loaded > screen at the e
 Gestión 2019-2023
 Gestión 2023-2027
 Gestiones
+2
 Ejes y objetivos
 Dependencias
+2
 Programas
+1
 Responsables
+1
 Metas
+[Gestiones]
+Gestiones
+Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.
+[Renombrar Gestión 2019-2023]
+Gestión 2019-2023
+[Eliminar Gestión 2019-2023]
+[Renombrar Gestión 2023-2027]
+Gestión 2023-2027
+[Eliminar Gestión 2023-2027]
+Nueva gestión
+Ocurrió un error. Intentá de nuevo.
+[Ejes y objetivos]
+Ejes y objetivos
+Los ejes son las grandes líneas del plan de gobierno y cada uno tiene sus objetivos. Abrí un eje para ver o agregar sus objetivos.
 Ocurrió un error. Intentá de nuevo."
 `;
 

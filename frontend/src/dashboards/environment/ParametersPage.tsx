@@ -65,6 +65,9 @@ export function ParametersPage() {
       {action.error && <Alert color="red">{action.error}</Alert>}
 
       <Title order={4}>{label('subcategories')}</Title>
+      <Text size="sm" c="dimmed">
+        {label('subcategoriesHint')}
+      </Text>
       <EditableList
         items={ownSubcategories}
         addLabel={label('newSubcategory')}
@@ -75,8 +78,13 @@ export function ParametersPage() {
         onDelete={(item) => action.run(() => send('DELETE', `/subcategories/${item.id}`))}
       />
 
-      <Group justify="space-between" mt="md">
-        <Title order={4}>{label('variables')}</Title>
+      <Group justify="space-between" mt="md" align="flex-start">
+        <div>
+          <Title order={4}>{label('variables')}</Title>
+          <Text size="sm" c="dimmed">
+            {label('variablesHint')}
+          </Text>
+        </div>
         {ownSubcategories.length > 0 && (
           <Button onClick={() => setEditing('new')}>{label('addVariable')}</Button>
         )}

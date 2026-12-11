@@ -101,6 +101,7 @@ test('dashboard admin adds a tool and it can then be assigned', async ({ page })
   await login(page, 'admin@noetinger.test')
   await openDashboard(page)
   await tab(page, 'Parámetros').click()
+  await page.getByRole('tab', { name: /^Herramientas/ }).click()
 
   await page.getByRole('button', { name: 'Agregar herramienta' }).click()
   let form = page.getByRole('dialog')

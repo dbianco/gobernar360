@@ -572,6 +572,13 @@
       "startYear": "Año de inicio",
       "endYear": "Año de fin",
       "addTerm": "Agregar gestión",
+      "newTerm": "Nueva gestión",
+      "notLoaded": "Sin cargar",
+      "termsHint": "Cada gestión agrupa el plan de gobierno y los presupuestos de un período. Los proyectos y el plan se organizan dentro de una gestión.",
+      "axesHint": "Los ejes son las grandes líneas del plan de gobierno y cada uno tiene sus objetivos. Abrí un eje para ver o agregar sus objetivos.",
+      "departmentsHint": "Las áreas del municipio a cargo de los proyectos. Se elige una al cargar cada proyecto.",
+      "programsHint": "Los programas de gobierno a los que pertenece un proyecto, si corresponde.",
+      "ownersHint": "Las personas responsables de llevar adelante los proyectos.",
       "budgets": "Presupuesto total por año",
       "budgetFor": "Presupuesto total {{year}}",
       "addAxis": "Agregar eje",
@@ -749,7 +756,9 @@
       "aggregation": "Valor del año",
       "editNamed": "Editar variable: {{name}}",
       "deleteNamed": "Eliminar variable: {{name}}",
-      "searchHint": "Variable o subcategoría"
+      "searchHint": "Variable o subcategoría",
+      "subcategoriesHint": "Agrupan las variables dentro de la categoría elegida arriba.",
+      "variablesHint": "Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta."
     },
     "monthNames": {
       "1": "Enero",
@@ -1624,7 +1633,10 @@
       "category": "Categoría",
       "editNamed": "Editar {{name}}",
       "deleteNamed": "Eliminar {{name}}",
-      "searchHint": "Prestación o categoría"
+      "searchHint": "Prestación o categoría",
+      "categoriesHint": "Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.",
+      "interventionTypesHint": "Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).",
+      "benefitsHint": "Lo que el municipio entrega o presta. Se elige al registrar una entrega."
     },
     "people": {
       "create": "Cargar nueva persona",
@@ -4082,7 +4094,9 @@
           "Mapas: el territorio del municipio con su mapa de fondo, sus zonas y capas oficiales de IDECOR, para mirarlas juntas y guardar vistas.",
           "Presupuesto: lo aprobado, lo comprometido y lo pagado por área y por mes, cargado desde las planillas del municipio.",
           "Quien tiene nivel de carga puede traer datos desde una planilla (.xlsx o .csv) en \"Cargar archivos\": proyectos con sus hitos, valores ambientales de un año, personas de Económico y de Social, trámites con sus requisitos y el presupuesto. Antes de cargar se ve qué pasaría con cada fila. Si el archivo dice otra cosa de una persona ya cargada, se elige cuál vale. Lo cargado se puede deshacer mientras nadie lo haya cambiado después.",
-          "En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna."
+          "En cada tabla, pasá el cursor por el signo de pregunta del encabezado para saber qué significa esa columna.",
+        "En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.",
+        "Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo."
         ]
       },
       "commitments": {
