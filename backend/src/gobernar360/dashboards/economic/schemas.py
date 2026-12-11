@@ -116,11 +116,21 @@ class ActorIn(BaseModel):
     email: _text(200) = ""
     employee_count: EmployeeCount | None = None
     notes: LongText = ""
+    started_on: dt.date | None = None
+    ended_on: dt.date | None = None
+
+    @model_validator(mode="after")
+    def ends_after_it_starts(self) -> "ActorIn":
+        if self.started_on and self.ended_on and self.ended_on < self.started_on:
+            raise ValueError("ended_on cannot be before started_on")
+        return self
 
 
 class ActorPatch(PatchModel):
     model_config = ConfigDict(extra="forbid")
-    nullable: ClassVar[frozenset[str]] = frozenset({"actor_type_id", "sector_id", "employee_count"})
+    nullable: ClassVar[frozenset[str]] = frozenset(
+        {"actor_type_id", "sector_id", "employee_count", "started_on", "ended_on"}
+    )
 
     name: Name | None = None
     actor_type_id: uuid.UUID | None = None
@@ -131,6 +141,8 @@ class ActorPatch(PatchModel):
     email: _text(200) | None = None
     employee_count: EmployeeCount | None = None
     notes: LongText | None = None
+    started_on: dt.date | None = None
+    ended_on: dt.date | None = None
 
 
 class ActorOut(OrmModel):
@@ -144,6 +156,8 @@ class ActorOut(OrmModel):
     email: str
     employee_count: int | None
     notes: str
+    started_on: dt.date | None
+    ended_on: dt.date | None
     # Worked out from the actor's location.
     zones: list[NamedRef]
 

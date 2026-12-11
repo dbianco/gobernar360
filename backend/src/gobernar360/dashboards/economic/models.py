@@ -113,7 +113,13 @@ class Actor(LocatedMixin, TenantMixin, AuditMixin, Base):
     """A company, shop, entrepreneur or organisation of the local economy."""
 
     __tablename__ = "economic_actors"
-    __table_args__ = (CheckConstraint("employee_count >= 0", name="employee_count_not_negative"),)
+    __table_args__ = (
+        CheckConstraint("employee_count >= 0", name="employee_count_not_negative"),
+        CheckConstraint(
+            "ended_on IS NULL OR started_on IS NULL OR ended_on >= started_on",
+            name="ended_not_before_started",
+        ),
+    )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     name: Mapped[str] = _name()
@@ -126,6 +132,9 @@ class Actor(LocatedMixin, TenantMixin, AuditMixin, Base):
     email: Mapped[str] = _text(200)
     employee_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
     notes: Mapped[str] = _long_text()
+    # When it started and when it stopped; neither is known for the actors loaded without them.
+    started_on: Mapped[date | None] = mapped_column(Date, nullable=True)
+    ended_on: Mapped[date | None] = mapped_column(Date, nullable=True)
 
     actor_type: Mapped[ActorType | None] = relationship(lazy="joined")
     sector: Mapped[Sector | None] = relationship(lazy="joined")

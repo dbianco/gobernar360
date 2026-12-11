@@ -4,6 +4,10 @@ exports[`filters the actors on the map as in their list > screen at the end 1`] 
 "Buscar
 (Nombre o CUIT)
 [Borrar la búsqueda]
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Comercio
@@ -36,6 +40,10 @@ Todo lo ubicado está dentro de alguna zona."
 exports[`filters the actors on the map as in their list > screen at the start 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Sector

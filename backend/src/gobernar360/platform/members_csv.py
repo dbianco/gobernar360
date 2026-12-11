@@ -84,14 +84,22 @@ def _dialect(content: str) -> type[csv.Dialect] | csv.Dialect:
         return csv.excel
 
 
+# What a dashboard used to be called: a file prepared with it still says which column is whose.
+FORMER_NAMES = {"economic": "Económico"}
+
+
 def _columns(
     header: list[str], enabled: list[str], installed: set[str], errors: _Errors
 ) -> dict[int, str]:
     """Which field each column holds: "email", "name", "admin" or a dashboard key."""
     by_name = {fold(key): key for key in enabled}
     by_name.update({fold(dashboard_name(key)): key for key in enabled})
+    by_name.update({fold(old): key for key, old in FORMER_NAMES.items() if key in enabled})
     disabled = {fold(key): key for key in installed - set(enabled)}
     disabled.update({fold(dashboard_name(key)): key for key in installed - set(enabled)})
+    disabled.update(
+        {fold(old): key for key, old in FORMER_NAMES.items() if key in installed - set(enabled)}
+    )
     columns: dict[int, str] = {}
     for index, raw in enumerate(header):
         name = fold(raw)

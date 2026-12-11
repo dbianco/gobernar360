@@ -289,3 +289,30 @@ it('says why the actor could not be loaded', async () => {
   expect(await screen.findByText(t('errors.not_found'))).toBeInTheDocument()
   expect(screen.queryByRole('heading', { level: 3 })).toBeNull()
 })
+
+it('gives the dates of the actor, and says when they are not known or it has not ended', async () => {
+  renderDetail()
+
+  await screen.findByRole('heading', { name: 'Panadería La Espiga' })
+  expect(screen.getByText(label('unknownDate'))).toBeInTheDocument()
+  expect(screen.getByText(label('noEnd'))).toBeInTheDocument()
+})
+
+it('shows when the actor started and ended', async () => {
+  mockApi(
+    'get',
+    `${BASE}/actors/a-1`,
+    makeActorDetail({ started_on: '2014-03-01', ended_on: '2026-01-31' }),
+  )
+  mockApi('get', `${BASE}/assignments`, page([]))
+  renderEconomic(
+    <Routes>
+      <Route path="/d/economic/actors/:id" element={<ActorDetailPage />} />
+    </Routes>,
+    { level: 'viewer', route: '/d/economic/actors/a-1' },
+  )
+
+  await screen.findByRole('heading', { name: 'Panadería La Espiga' })
+  expect(screen.getByText('01/03/2014')).toBeInTheDocument()
+  expect(screen.getByText('31/01/2026')).toBeInTheDocument()
+})

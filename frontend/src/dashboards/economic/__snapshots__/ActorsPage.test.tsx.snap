@@ -3,6 +3,10 @@
 exports[`creates an actor from the form > screen at the end 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Comercio
@@ -17,6 +21,99 @@ No hay actores que coincidan."
 exports[`creates an actor from the form > screen at the start 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
+Tipo
+Todos los tipos
+Sector
+Todos los sectores
+[Cargando…]"
+`;
+
+exports[`does not accept an end before the start > screen at the end 1`] = `
+"Buscar
+(Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
+Tipo
+Todos los tipos
+Comercio
+Industria
+Sector
+Todos los sectores
+Alimentos
+Cargar nuevo actor económico
+No hay actores que coincidan.
+Nuevo actor económico
+Nombre
+Tipo
+Sin tipo
+Comercio
+Industria
+Sector
+Sin sector
+Alimentos
+CUIT
+11 dígitos, con o sin guiones.
+Empleados
+Fecha de alta
+(dd/mm/aaaa)
+[Abrir calendario]
+Fecha de baja
+(dd/mm/aaaa)
+[Abrir calendario]
+La fecha no puede ser anterior al 01/03/2020.
+Teléfono
+Email
+Domicilio
+Notas
+Cancelar
+Guardar"
+`;
+
+exports[`does not accept an end before the start > screen at the start 1`] = `
+"Buscar
+(Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
+Tipo
+Todos los tipos
+Sector
+Todos los sectores
+[Cargando…]"
+`;
+
+exports[`gives the dates of an actor and sends them when saving, or none when they are cleared > screen at the end 1`] = `
+"Buscar
+(Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
+Tipo
+Todos los tipos
+Comercio
+Industria
+Sector
+Todos los sectores
+Alimentos
+Cargar nuevo actor económico
+No hay actores que coincidan."
+`;
+
+exports[`gives the dates of an actor and sends them when saving, or none when they are cleared > screen at the start 1`] = `
+"Buscar
+(Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Sector
@@ -27,6 +124,10 @@ Todos los sectores
 exports[`hides the create button from viewers and says when nothing matches > screen at the end 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Comercio
@@ -40,6 +141,10 @@ No hay actores que coincidan."
 exports[`hides the create button from viewers and says when nothing matches > screen at the start 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Sector
@@ -50,6 +155,10 @@ Todos los sectores
 exports[`keeps the create form open when saving fails, and closes it with Escape > screen at the end 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Comercio
@@ -64,6 +173,10 @@ No hay actores que coincidan."
 exports[`keeps the create form open when saving fails, and closes it with Escape > screen at the start 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Sector
@@ -74,6 +187,10 @@ Todos los sectores
 exports[`lists the actors with their type and sector > screen at the end 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Comercio
@@ -117,6 +234,10 @@ Taller
 exports[`lists the actors with their type and sector > screen at the start 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Sector
@@ -127,6 +248,10 @@ Todos los sectores
 exports[`moves to the next page > screen at the end 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Comercio
@@ -171,6 +296,10 @@ Siguiente"
 exports[`moves to the next page > screen at the start 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Sector
@@ -181,6 +310,10 @@ Todos los sectores
 exports[`rejects a malformed CUIT without calling the server > screen at the end 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Comercio
@@ -203,6 +336,12 @@ CUIT
 11 dígitos, con o sin guiones.
 El CUIT tiene que tener 11 dígitos.
 Empleados
+Fecha de alta
+(dd/mm/aaaa)
+[Abrir calendario]
+Fecha de baja
+(dd/mm/aaaa)
+[Abrir calendario]
 Teléfono
 Email
 Domicilio
@@ -214,6 +353,10 @@ Guardar"
 exports[`rejects a malformed CUIT without calling the server > screen at the start 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Sector
@@ -225,6 +368,10 @@ exports[`searches and filters on the server > screen at the end 1`] = `
 "Buscar
 (Nombre o CUIT)
 [Borrar la búsqueda]
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Comercio
@@ -262,6 +409,10 @@ Alimentos
 exports[`searches and filters on the server > screen at the start 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Sector
@@ -272,6 +423,10 @@ Todos los sectores
 exports[`shows an unknown staff size as none, and says why the list cannot be loaded > screen at the end 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Comercio
@@ -286,6 +441,79 @@ Ocurrió un error. Intentá de nuevo."
 exports[`shows an unknown staff size as none, and says why the list cannot be loaded > screen at the start 1`] = `
 "Buscar
 (Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
+Tipo
+Todos los tipos
+Sector
+Todos los sectores
+[Cargando…]"
+`;
+
+exports[`shows the active ones first and says which are ended or have not started > screen at the end 1`] = `
+"Buscar
+(Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
+Tipo
+Todos los tipos
+Comercio
+Industria
+Sector
+Todos los sectores
+Alimentos
+Cargar nuevo actor económico
+Nombre
+[Qué significa Nombre]
+Nombre o razón social del comercio, industria o emprendimiento.
+Tipo
+[Qué significa Tipo]
+Clase de actor económico, según la lista que define el municipio en Parámetros.
+Sector
+[Qué significa Sector]
+Rubro de actividad del actor, según la lista de sectores del municipio.
+Zona
+[Qué significa Zona]
+Zona donde está el actor, según su ubicación en el mapa.
+CUIT
+[Qué significa CUIT]
+Clave Única de Identificación Tributaria del actor, si está cargada.
+Empleados
+[Qué significa Empleados]
+Cantidad de personas que trabajan en el actor, según el último dato cargado.
+Molino
+Baja el 31/01/2020
+Comercio
+Alimentos
+—
+30-71111111-8
+6
+Vivero
+Empieza el 01/01/2999
+Comercio
+Alimentos
+—
+30-71111111-8
+6
+Taller
+Comercio
+Alimentos
+—
+30-71111111-8
+6"
+`;
+
+exports[`shows the active ones first and says which are ended or have not started > screen at the start 1`] = `
+"Buscar
+(Nombre o CUIT)
+Situación
+En actividad
+Dados de baja
+Todos
 Tipo
 Todos los tipos
 Sector

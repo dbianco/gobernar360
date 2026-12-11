@@ -86,6 +86,8 @@ it('creates an actor from the form', async () => {
     email: '',
     employee_count: 5,
     notes: '',
+    started_on: null,
+    ended_on: null,
   })
 })
 
@@ -136,4 +138,65 @@ it('keeps the create form open when saving fails, and closes it with Escape', as
 
   await user.keyboard('{Escape}')
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+it('shows the active ones first and says which are ended or have not started', async () => {
+  const requests = mockApi(
+    'get',
+    `${BASE}/actors`,
+    page([
+      makeActor({ id: 'a-2', name: 'Molino', ended_on: '2020-01-31' }),
+      makeActor({ id: 'a-3', name: 'Vivero', started_on: '2999-01-01' }),
+      makeActor({ id: 'a-4', name: 'Taller', started_on: '2015-05-01' }),
+    ]),
+  )
+  renderEconomic(<ActorsPage />)
+  const user = userEvent.setup()
+
+  const molino = within(await screen.findByRole('row', { name: /Molino/ }))
+  expect(molino.getByText(t('economic.actors.states.ended', { date: '31/01/2020' }))).toBeInTheDocument()
+  expect(
+    within(screen.getByRole('row', { name: /Vivero/ })).getByText(
+      t('economic.actors.states.notStarted', { date: '01/01/2999' }),
+    ),
+  ).toBeInTheDocument()
+  expect(within(screen.getByRole('row', { name: /Taller/ })).queryByText(/Baja el|Empieza/)).toBeNull()
+  // The server is asked for the ones in activity, until somebody asks for another.
+  expect(requests[0].url.searchParams.get('status')).toBe('active')
+  await user.selectOptions(screen.getByLabelText(label('status')), 'ended')
+  await waitFor(() => expect(last(requests).url.searchParams.get('status')).toBe('ended'))
+})
+
+it('gives the dates of an actor and sends them when saving, or none when they are cleared', async () => {
+  mockApi('get', `${BASE}/actors`, page([]))
+  const requests = mockApi('post', `${BASE}/actors`, makeActor(), 201)
+  renderEconomic(<ActorsPage />)
+  const user = userEvent.setup()
+
+  await user.click(await screen.findByRole('button', { name: label('create') }))
+  const form = within(await screen.findByRole('dialog'))
+  await user.type(form.getByRole('textbox', { name: label('name') }), 'Molino')
+  await user.type(form.getByRole('textbox', { name: label('startedOn') }), '01/03/2020')
+  await user.type(form.getByRole('textbox', { name: label('endedOn') }), '31/01/2026')
+  await user.click(form.getByRole('button', { name: t('app.save') }))
+
+  await waitFor(() => expect(requests).toHaveLength(1))
+  expect(requests[0].body).toMatchObject({ started_on: '2020-03-01', ended_on: '2026-01-31' })
+})
+
+it('does not accept an end before the start', async () => {
+  mockApi('get', `${BASE}/actors`, page([]))
+  const requests = mockApi('post', `${BASE}/actors`, makeActor(), 201)
+  renderEconomic(<ActorsPage />)
+  const user = userEvent.setup()
+
+  await user.click(await screen.findByRole('button', { name: label('create') }))
+  const form = within(await screen.findByRole('dialog'))
+  await user.type(form.getByRole('textbox', { name: label('name') }), 'Molino')
+  await user.type(form.getByRole('textbox', { name: label('startedOn') }), '01/03/2020')
+  await user.type(form.getByRole('textbox', { name: label('endedOn') }), '01/01/2020')
+  await user.click(form.getByRole('button', { name: t('app.save') }))
+
+  expect(await form.findByText(t('app.date.min', { date: '01/03/2020' }))).toBeInTheDocument()
+  expect(requests).toHaveLength(0)
 })

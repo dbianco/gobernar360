@@ -130,8 +130,8 @@ Gestión
 Proyectos
 Sin estado
 Este tablero todavía no tiene datos cargados.
-[Hacienda]
-Hacienda
+[Economía]
+Economía
 Presupuesto
 Sin estado
 Este tablero todavía no tiene datos cargados.
@@ -140,7 +140,7 @@ Territorio
 Ambiental
 Sin estado
 Este tablero todavía no tiene datos cargados.
-Económico
+Desarrollo productivo
 Sin estado
 Este tablero todavía no tiene datos cargados."
 `;
@@ -160,8 +160,8 @@ Gestión
 Proyectos
 Crítico
 Este tablero todavía no tiene datos cargados.
-[Hacienda]
-Hacienda
+[Economía]
+Economía
 Presupuesto
 Sin estado
 Este tablero todavía no tiene datos cargados.
@@ -170,7 +170,7 @@ Territorio
 Ambiental
 Con atención en septiembre de 2026
 Este tablero todavía no tiene datos cargados.
-Económico
+Desarrollo productivo
 En orden en noviembre de 2025
 Este tablero todavía no tiene datos cargados."
 `;
@@ -272,8 +272,8 @@ Sin estado
 42 %
 Avance promedio
 El gráfico aparece con el próximo cierre de mes
-[Hacienda]
-Hacienda
+[Economía]
+Economía
 Compras
 Sin estado
 $ 134,2 M

@@ -2,9 +2,10 @@
 
 import uuid
 from datetime import date
+from typing import Literal
 
 from pydantic import BaseModel
-from sqlalchemy import ColumnElement, func
+from sqlalchemy import ColumnElement, and_, func, or_
 
 from gobernar360.dashboards.economic.models import Actor, Sector
 from gobernar360.platform.access import RequestContext
@@ -18,10 +19,24 @@ class ActorFilters(BaseModel):
     q: SearchText = None
     actor_type_id: uuid.UUID | None = None
     sector_id: uuid.UUID | None = None
+    # None and "all" are the same: no filter. Active and ended are as of today.
+    status: Literal["active", "ended", "all"] | None = None
 
 
-def actor_conditions(filters: ActorFilters) -> list[ColumnElement[bool]]:
+def is_active(day: date) -> ColumnElement[bool]:
+    """Started, if it says when, and not yet ended: the day of its end it no longer is."""
+    return and_(
+        or_(Actor.started_on.is_(None), Actor.started_on <= day),
+        or_(Actor.ended_on.is_(None), Actor.ended_on > day),
+    )
+
+
+def actor_conditions(filters: ActorFilters, today: date) -> list[ColumnElement[bool]]:
     conditions: list[ColumnElement[bool]] = []
+    if filters.status == "active":
+        conditions.append(is_active(today))
+    elif filters.status == "ended":
+        conditions.append(Actor.ended_on <= today)
     if filters.q and filters.q.strip():
         text = filters.q.strip()
         matches = contains(Actor.name, text)
@@ -39,7 +54,7 @@ def actor_conditions(filters: ActorFilters) -> list[ColumnElement[bool]]:
 def _conditions(
     ctx: RequestContext, today: date, filters: ActorFilters
 ) -> list[ColumnElement[bool]]:
-    return actor_conditions(filters)
+    return actor_conditions(filters, today)
 
 
 actors = LocatedRecord(
