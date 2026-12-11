@@ -850,6 +850,15 @@ ECONOMIC_ACTORS = [
     ("Estudio Contable Rivas", "Servicios", None, "", 3, "25 de Mayo 78"),
     ("Vivero El Ceibo", None, "Agro", "", 2, "Camino a Saira"),
 ]
+# When some of those actors started and, as days before today, when one of them stopped; the
+# others say neither, as the ones loaded before the dates existed.
+ECONOMIC_ACTOR_DATES = {
+    "Panadería La Espiga": (date(2014, 3, 1), None),
+    "Metalúrgica Noetinger SRL": (date(2006, 8, 15), None),
+    "Tejidos Doña Rosa": (date(2022, 5, 2), None),
+    "Dulces del Monte": (date(2024, 9, 1), None),
+    "Almacén Don Pepe": (date(2012, 2, 1), 120),
+}
 # (first name, last name, DNI, year of birth, neighborhood, employment status, occupation)
 ECONOMIC_PEOPLE = [
     ("Rosa", "Aguirre", "24444444", 1975, "Centro", "self_employed", "Tejedora"),
@@ -1475,6 +1484,7 @@ def _seed_noetinger_economic(municipality_id, today: date) -> None:
                     )
         actors = {}
         for name, actor_type, sector, cuit, employees, address in ECONOMIC_ACTORS:
+            started, ended_days_ago = ECONOMIC_ACTOR_DATES.get(name, (None, None))
             actors[name] = add(
                 Actor(
                     name=name,
@@ -1483,6 +1493,8 @@ def _seed_noetinger_economic(municipality_id, today: date) -> None:
                     cuit=cuit,
                     employee_count=employees,
                     address=address,
+                    started_on=started,
+                    ended_on=None if ended_days_ago is None else today - timedelta(ended_days_ago),
                 )
             )
         people = {}

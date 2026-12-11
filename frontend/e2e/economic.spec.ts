@@ -163,3 +163,26 @@ test('actors csv download contains the seeded actors', async ({ page }) => {
   const download = await downloadPromise
   expect(download.suggestedFilename()).toBe('economic-actors.csv')
 })
+
+test('an actor with an end date leaves the list of the active ones and shows under the ended', async ({
+  page,
+}) => {
+  await login(page, 'carga@noetinger.test')
+  await openDashboard(page)
+  await tab(page, 'Actores').click()
+
+  await page.getByRole('button', { name: 'Cargar nuevo actor económico' }).click()
+  const form = page.getByRole('dialog')
+  await form.getByRole('textbox', { name: 'Nombre', exact: true }).fill('Imprenta E2E')
+  await form.getByRole('textbox', { name: 'Fecha de alta' }).fill('01/03/2020')
+  await form.getByRole('textbox', { name: 'Fecha de baja' }).fill('31/01/2021')
+  await form.getByRole('button', { name: 'Guardar' }).click()
+  await expect(form).toBeHidden()
+
+  await page.getByRole('searchbox', { name: 'Buscar' }).fill('imprenta')
+  await expect(page.getByRole('row', { name: /Imprenta E2E/ })).toHaveCount(0)
+  await page.getByLabel('Situación').selectOption({ label: 'Dados de baja' })
+  const row = page.getByRole('row', { name: /Imprenta E2E/ })
+  await expect(row).toBeVisible()
+  await expect(row).toContainText('Baja el 31/01/2021')
+})

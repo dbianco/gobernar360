@@ -22,7 +22,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -82,7 +82,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -138,7 +138,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -229,7 +229,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -285,7 +285,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -341,7 +341,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -397,7 +397,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -464,7 +464,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -520,7 +520,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -584,7 +584,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -640,7 +640,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -711,7 +711,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -767,7 +767,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -833,7 +833,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -889,7 +889,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.
@@ -945,7 +945,7 @@ Los tableros
 Proyectos: proyectos con sus hitos, presupuesto, indicadores estratégicos y alertas por hitos vencidos.
 Plan de gobierno (en Proyectos): los ejes y objetivos de la gestión con su avance, que se calcula solo con los proyectos y los indicadores de cada objetivo. Quien administra el tablero escribe el compromiso de cada uno y elige indicadores de otros tableros que lo midan. El municipio decide si se muestra en la página pública, en «Página pública».
 Ambiental: seguimiento de energía, residuos y otros datos ambientales, que se cargan por período.
-Económico: actores económicos, personas y las asignaciones que reciben.
+Económico: actores económicos, personas y las asignaciones que reciben. Cada actor puede tener su fecha de alta y de baja: el que se dio de baja sale de las cuentas y del mapa, y la lista muestra por defecto los que siguen en actividad; con «Dados de baja» o «Todos» se ven los demás.
 Social: personas, grupos familiares, prestaciones e intervenciones, con reserva de datos sensibles.
 Trámites: inventario de trámites del municipio, sus requisitos, su costo y su duración, y cuáles se pueden hacer por internet y con CiDi. No sigue expedientes: describe los trámites.
 Reclamos: cada reclamo con su estado, su historia y el reloj de atención. Los estados cambian solo con las acciones de la pantalla del reclamo. Cuando uno se resuelve o se rechaza, el vecino recibe un aviso.

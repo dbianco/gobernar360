@@ -11,6 +11,7 @@ import {
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { DateField } from '../../platform/DateField'
 import { send, useAction, useActorTypes, useSectors } from './api'
 import { formatCuit } from './format'
 import type { Actor } from './types'
@@ -32,6 +33,8 @@ export function ActorForm(props: { actor?: Actor; onDone: () => void }) {
     email: editing?.email ?? '',
     employee_count: editing?.employee_count?.toString() ?? '',
     notes: editing?.notes ?? '',
+    started_on: editing?.started_on ?? '',
+    ended_on: editing?.ended_on ?? '',
   })
   const [cuitInvalid, setCuitInvalid] = useState(false)
   const label = (key: string) => t(`economic.actors.${key}`)
@@ -57,6 +60,8 @@ export function ActorForm(props: { actor?: Actor; onDone: () => void }) {
       actor_type_id: values.actor_type_id || null,
       sector_id: values.sector_id || null,
       employee_count: values.employee_count === '' ? null : Number(values.employee_count),
+      started_on: values.started_on || null,
+      ended_on: values.ended_on || null,
     }
     const saved = await action.run(() =>
       editing ? send('PATCH', `/actors/${editing.id}`, body) : send('POST', '/actors', body),
@@ -105,6 +110,17 @@ export function ActorForm(props: { actor?: Actor; onDone: () => void }) {
             step={1}
             value={values.employee_count}
             onChange={set('employee_count')}
+          />
+          <DateField
+            label={label('startedOn')}
+            value={values.started_on}
+            onChange={(value) => setValues((current) => ({ ...current, started_on: value }))}
+          />
+          <DateField
+            label={label('endedOn')}
+            min={values.started_on || null}
+            value={values.ended_on}
+            onChange={(value) => setValues((current) => ({ ...current, ended_on: value }))}
           />
           <TextInput
             label={label('phone')}

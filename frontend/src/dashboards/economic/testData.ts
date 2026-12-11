@@ -62,6 +62,8 @@ export function makeActor(overrides: Partial<Actor> = {}): Actor {
     email: 'espiga@example.test',
     employee_count: 6,
     notes: '',
+    started_on: null,
+    ended_on: null,
     zones: [],
     ...overrides,
   }

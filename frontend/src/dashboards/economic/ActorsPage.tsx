@@ -1,6 +1,7 @@
 import {
   Alert,
   Anchor,
+  Badge,
   Button,
   Group,
   Loader,
@@ -21,16 +22,33 @@ import { zoneNames } from '../../platform/geo/zoneNames'
 import { Pager } from '../../platform/Pager'
 import { hasLevel } from '../../platform/access'
 import { ActorForm } from './ActorForm'
+import type { Actor } from './types'
 import { BASE_PATH, useActors, useActorTypes, useSectors } from './api'
-import { formatCuit } from './format'
+import { formatDate, todayIso } from '../../platform/format'
+import { actorState, formatCuit } from './format'
 import { fitPage, usePaging } from '../../platform/paging'
 import { SearchInput } from '../../platform/SearchInput'
+
+const STATUSES = ['active', 'ended', 'all']
+
+/** Says so when an actor is not active today: ended or not started yet. */
+export function ActorStateBadge({ actor }: { actor: Actor }) {
+  const { t } = useTranslation()
+  const state = actorState(actor, todayIso())
+  if (state === 'active') return null
+  const date = formatDate(state === 'ended' ? actor.ended_on : actor.started_on)
+  return (
+    <Badge ml="xs" size="sm" variant="light" color={state === 'ended' ? 'gray' : 'blue'}>
+      {t(`economic.actors.states.${state}`, { date })}
+    </Badge>
+  )
+}
 
 /** Searchable list of the municipality's economic actors. */
 export function ActorsPage() {
   const { t } = useTranslation()
   const { me } = useAuth()
-  const [filters, setFilters] = useState({ q: '', actor_type_id: '', sector_id: '' })
+  const [filters, setFilters] = useState({ q: '', actor_type_id: '', sector_id: '', status: 'active' })
   const paging = usePaging('economic.actors')
   const { limit, offset, setOffset } = paging
   const [creating, setCreating] = useState(false)
@@ -58,6 +76,12 @@ export function ActorsPage() {
             value={filters.q}
             onChange={(value) => filter('q')({ currentTarget: { value } })}
             placeholder={label('searchHint')}
+          />
+          <NativeSelect
+            label={label('status')}
+            value={filters.status}
+            onChange={filter('status')}
+            data={STATUSES.map((value) => ({ value, label: label(`statuses.${value}`) }))}
           />
           <NativeSelect
             label={label('type')}
@@ -101,6 +125,7 @@ export function ActorsPage() {
                     <Anchor component={Link} to={`${BASE_PATH}/actors/${actor.id}`}>
                       {actor.name}
                     </Anchor>
+                    <ActorStateBadge actor={actor} />
                   </Table.Td>
                   <Table.Td>{actor.actor_type?.name ?? t('app.none')}</Table.Td>
                   <Table.Td>{actor.sector?.name ?? t('app.none')}</Table.Td>

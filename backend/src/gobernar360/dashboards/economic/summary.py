@@ -8,6 +8,7 @@ from sqlalchemy import ColumnElement, extract, func, select
 
 from gobernar360.dashboards.economic.access import Viewer
 from gobernar360.dashboards.economic.assignments_router import in_year
+from gobernar360.dashboards.economic.geography import is_active
 from gobernar360.dashboards.economic.models import (
     EMPLOYMENT_STATUSES,
     Actor,
@@ -34,10 +35,13 @@ from gobernar360.platform.clock import Today
 
 router = APIRouter()
 
-# Assignments carry their own date, so their count can be rebuilt for any past day; the
-# actors, people and tools registered are only known as they are today.
+# Assignments carry their own date, and so do the actors (when they started and stopped, the
+# ones without them counting from always), so those counts can be rebuilt for any past day;
+# the people and tools registered are only known as they are today.
 INDICATORS = (
-    IndicatorDefinition("economic.actors", name="Actores económicos", aggregate=True),
+    IndicatorDefinition(
+        "economic.actors", reconstructible=True, name="Actores económicos", aggregate=True
+    ),
     IndicatorDefinition("economic.people", name="Personas registradas", aggregate=True),
     IndicatorDefinition("economic.tools", name="Herramientas de apoyo", aggregate=True),
     IndicatorDefinition(
@@ -53,10 +57,12 @@ def _count(ctx: RequestContext, model: type[Any], *conditions: ColumnElement[boo
     return ctx.db.scalar(select(func.count()).select_from(model).where(*conditions))
 
 
-def _recipients(ctx: RequestContext, model: type[Any], target: Any, year: int) -> RecipientCount:
+def _recipients(
+    ctx: RequestContext, model: type[Any], target: Any, year: int, *conditions: ColumnElement[bool]
+) -> RecipientCount:
     # COUNT leaves out the assignments to the other kind of recipient, whose target is NULL.
     with_assignments = ctx.db.scalar(select(func.count(func.distinct(target))).where(in_year(year)))
-    return RecipientCount(total=_count(ctx, model), with_assignments=with_assignments)
+    return RecipientCount(total=_count(ctx, model, *conditions), with_assignments=with_assignments)
 
 
 def _tool_counts(ctx: RequestContext, target: Any, year: int) -> list[ToolCount]:
@@ -73,10 +79,10 @@ def _tool_counts(ctx: RequestContext, target: Any, year: int) -> list[ToolCount]
     return [ToolCount(tool=tool, category=category, count=total) for tool, category, total in rows]
 
 
-def summary_of_year(ctx: RequestContext, year: int) -> SummaryOut:
+def summary_of_year(ctx: RequestContext, year: int, today: date) -> SummaryOut:
     return SummaryOut(
         year=year,
-        actors=_recipients(ctx, Actor, Assignment.actor_id, year),
+        actors=_recipients(ctx, Actor, Assignment.actor_id, year, is_active(today)),
         people=_recipients(ctx, EconomicPerson, Assignment.person_id, year),
         tools=_count(ctx, Tool),
         assignments=_count(ctx, Assignment, in_year(year)),
@@ -87,16 +93,19 @@ def summary_of_year(ctx: RequestContext, year: int) -> SummaryOut:
 
 @router.get("/summary")
 def get_year_summary(ctx: Viewer, today: Today, year: Year | None = None) -> SummaryOut:
-    return summary_of_year(ctx, year or today.year)
+    return summary_of_year(ctx, year or today.year, today)
 
 
-def _actors_by(ctx: RequestContext, dimension: type[Any], foreign_key: Any) -> list[NameCount]:
-    """Actors per value of an optional list; those without a value come under None."""
+def _actors_by(
+    ctx: RequestContext, dimension: type[Any], foreign_key: Any, today: date
+) -> list[NameCount]:
+    """The active actors per value of an optional list; those without one come under None."""
     count = func.count(Actor.id)
     rows = ctx.db.execute(
         select(dimension.name, count)
         .select_from(Actor)
         .outerjoin(dimension, foreign_key == dimension.id)
+        .where(is_active(today))
         .group_by(dimension.id, dimension.name)
         .order_by(count.desc(), dimension.name)
     )
@@ -128,8 +137,8 @@ def get_reports(ctx: Viewer, today: Today, year: Year | None = None) -> ReportsO
     )
     return ReportsOut(
         year=year,
-        actors_by_type=_actors_by(ctx, ActorType, Actor.actor_type_id),
-        actors_by_sector=_actors_by(ctx, Sector, Actor.sector_id),
+        actors_by_type=_actors_by(ctx, ActorType, Actor.actor_type_id, today),
+        actors_by_sector=_actors_by(ctx, Sector, Actor.sector_id, today),
         people_by_employment_status=[
             StatusCount(status=status, count=by_status[status])
             for status in sorted(
@@ -147,7 +156,7 @@ def get_summary(ctx: RequestContext, today: date) -> list[SummaryIndicator]:
     """Indicators as of `today`; assignments are those of its year up to that day."""
     so_far_this_year = Assignment.date.between(date(today.year, 1, 1), today)
     counts = {
-        "economic.actors": _count(ctx, Actor),
+        "economic.actors": _count(ctx, Actor, is_active(today)),
         "economic.people": _count(ctx, EconomicPerson),
         "economic.tools": _count(ctx, Tool),
         "economic.assignments_year": _count(ctx, Assignment, so_far_this_year),

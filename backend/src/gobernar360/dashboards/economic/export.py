@@ -25,6 +25,8 @@ ACTOR_COLUMNS = (
     "email",
     "employees",
     "notes",
+    "started",
+    "ended",
     *LOCATION_COLUMNS,
 )
 PERSON_COLUMNS = (
@@ -59,6 +61,8 @@ def export_actors(ctx: Viewer) -> Response:
             safe_text(actor.email),
             "" if actor.employee_count is None else actor.employee_count,
             safe_text(actor.notes),
+            actor.started_on or "",
+            actor.ended_on or "",
             *location_cells(actor, places),
         )
         for actor in actors
