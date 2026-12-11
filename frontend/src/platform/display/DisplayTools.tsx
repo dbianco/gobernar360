@@ -27,12 +27,14 @@ function TextSizeMenu() {
     // It stays open, so that sizes can be compared.
     <Menu position="bottom-end" closeOnItemClick={false} width="15rem">
       <Menu.Target>
-        <UnstyledButton className={classes.letters} aria-label={t('display.textSize')}>
-          {/* One span per pair: each has its own size. */}
-          <span aria-hidden>Aa</span>
-          <span aria-hidden>Bb</span>
-          <span aria-hidden>Cc</span>
-        </UnstyledButton>
+        {/* The tooltip names it on hover; the three sizes are shown once it is open. */}
+        <Tooltip label={t('display.textSize')} {...TIP}>
+          <UnstyledButton className={classes.letters} aria-label={t('display.textSize')}>
+            {/* One span per size: a big A and a small a say "the size of the letters". */}
+            <span aria-hidden>A</span>
+            <span aria-hidden>a</span>
+          </UnstyledButton>
+        </Tooltip>
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label>{t('display.textSize')}</Menu.Label>

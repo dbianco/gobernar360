@@ -3,16 +3,12 @@
 exports[`adds an area > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -62,13 +58,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`adds an area > screen at the start 1`] = `"[Cargando…]"`;
@@ -76,16 +75,12 @@ exports[`adds an area > screen at the start 1`] = `"[Cargando…]"`;
 exports[`closes the form with Escape without saving > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -135,13 +130,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`closes the form with Escape without saving > screen at the start 1`] = `"[Cargando…]"`;
@@ -149,16 +147,12 @@ exports[`closes the form with Escape without saving > screen at the start 1`] = 
 exports[`creates a municipal source with its area > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -208,13 +202,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`creates a municipal source with its area > screen at the start 1`] = `"[Cargando…]"`;
@@ -222,16 +219,12 @@ exports[`creates a municipal source with its area > screen at the start 1`] = `"
 exports[`edits a source > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -281,13 +274,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`edits a source > screen at the start 1`] = `"[Cargando…]"`;
@@ -295,16 +291,12 @@ exports[`edits a source > screen at the start 1`] = `"[Cargando…]"`;
 exports[`lists areas and sources with their level and area > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -354,13 +346,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`lists areas and sources with their level and area > screen at the start 1`] = `"[Cargando…]"`;
@@ -368,16 +363,12 @@ exports[`lists areas and sources with their level and area > screen at the start
 exports[`offers an area only for municipal sources > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -427,13 +418,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`offers an area only for municipal sources > screen at the start 1`] = `"[Cargando…]"`;
@@ -441,16 +435,12 @@ exports[`offers an area only for municipal sources > screen at the start 1`] = `
 exports[`renames and deletes items of /areas > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -500,13 +490,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`renames and deletes items of /areas > screen at the start 1`] = `"[Cargando…]"`;
@@ -514,16 +507,12 @@ exports[`renames and deletes items of /areas > screen at the start 1`] = `"[Carg
 exports[`says when the search matches no source > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -552,13 +541,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says when the search matches no source > screen at the start 1`] = `"[Cargando…]"`;
@@ -566,16 +558,12 @@ exports[`says when the search matches no source > screen at the start 1`] = `"[C
 exports[`says when there are no sources, and keeps the form open when saving fails > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -601,13 +589,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
 Agregar fuente
 La operación no se puede realizar: el registro ya existe o el municipio quedaría sin administrador.
 Nombre
@@ -630,16 +621,12 @@ exports[`says why a source in use cannot be deleted > screen at the end 1`] = `
 "No se puede eliminar porque está siendo usado por otros registros.
 Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -689,13 +676,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says why a source in use cannot be deleted > screen at the start 1`] = `"[Cargando…]"`;

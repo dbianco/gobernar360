@@ -2,9 +2,8 @@
 
 exports[`a code typed by hand works however it is written > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Seguir un reclamo
@@ -31,9 +30,8 @@ exports[`a code typed by hand works however it is written > screen at the start 
 
 exports[`says that a code is not of any complaint > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Seguir un reclamo
@@ -49,9 +47,8 @@ exports[`says that a code is not of any complaint > screen at the start 1`] = `"
 
 exports[`says that it could not be asked > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Seguir un reclamo
@@ -67,9 +64,8 @@ exports[`says that it could not be asked > screen at the start 1`] = `"[Cargando
 
 exports[`the link of the confirmation shows how it is going > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Seguir un reclamo

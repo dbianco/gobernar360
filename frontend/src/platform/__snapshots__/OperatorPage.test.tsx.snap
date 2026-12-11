@@ -78,9 +78,8 @@ Crear municipio"
 
 exports[`keeps the platform page away from non-operators > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -102,9 +101,8 @@ exports[`keeps the platform page away from non-operators > screen at the start 1
 
 exports[`lands operators without a municipality on the platform page > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez

@@ -2,9 +2,8 @@
 
 exports[`does not mention a catalogue without datasets > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -22,7 +21,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -44,9 +43,8 @@ exports[`does not mention a catalogue without datasets > screen at the start 1`]
 
 exports[`leads to the open-data catalogue when it has something > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -64,7 +62,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -90,9 +88,8 @@ exports[`leads to the open-data catalogue when it has something > screen at the 
 
 exports[`lets a reader choose among the published years > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -110,7 +107,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -152,9 +149,8 @@ exports[`lets a reader choose among the published years > screen at the start 1`
 exports[`lets residents sign in with CiDi where the municipality does > screen at the end 1`] = `
 "Ingresar con CiDi
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -172,7 +168,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -194,9 +190,8 @@ exports[`lets residents sign in with CiDi where the municipality does > screen a
 
 exports[`lists the published reports to download > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -214,7 +209,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -236,9 +231,8 @@ exports[`lists the published reports to download > screen at the start 1`] = `"[
 
 exports[`says in plain words where the money goes > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -256,7 +250,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -335,9 +329,8 @@ exports[`says in plain words where the money goes > screen at the start 1`] = `"
 
 exports[`says so while no report has been published, and shows no empty section > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -352,9 +345,8 @@ exports[`says so while no report has been published, and shows no empty section 
 
 exports[`says that an indicator is as it was the month before > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -389,9 +381,8 @@ exports[`says that an indicator is as it was the month before > screen at the st
 
 exports[`says the page does not exist for an unknown or unpublished address > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Esta página no existe
 Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta."
@@ -401,9 +392,8 @@ exports[`says the page does not exist for an unknown or unpublished address > sc
 
 exports[`says when a target is met > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -438,9 +428,8 @@ exports[`says when a target is met > screen at the start 1`] = `"[Cargando…]"`
 
 exports[`says when some areas are missing, and does not pretend to be the whole > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -458,7 +447,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -501,9 +490,8 @@ exports[`says when some areas are missing, and does not pretend to be the whole 
 
 exports[`says why the page cannot be shown when it fails > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 No tenés permiso para realizar esta acción."
 `;
@@ -512,9 +500,8 @@ exports[`says why the page cannot be shown when it fails > screen at the start 1
 
 exports[`shows a small count as fewer than the threshold, never the number > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -532,7 +519,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -554,9 +541,8 @@ exports[`shows a small count as fewer than the threshold, never the number > scr
 
 exports[`shows by its published name a dashboard this version does not have > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -574,7 +560,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -596,9 +582,8 @@ exports[`shows by its published name a dashboard this version does not have > sc
 
 exports[`shows ratios with their change and target > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -616,7 +601,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -638,9 +623,8 @@ exports[`shows ratios with their change and target > screen at the start 1`] = `
 
 exports[`shows the approved budget and its execution by quarter and by area > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -658,7 +642,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -737,9 +721,8 @@ exports[`shows the approved budget and its execution by quarter and by area > sc
 
 exports[`shows the jobs that are offered > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -757,7 +740,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -785,9 +768,8 @@ exports[`shows the jobs that are offered > screen at the start 1`] = `"[Cargando
 
 exports[`shows the purchases that were published and the files of open data > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -805,7 +787,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]
@@ -843,9 +825,8 @@ exports[`shows the purchases that were published and the files of open data > sc
 
 exports[`shows what the municipality published to anyone > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -863,7 +844,7 @@ Indicadores
 Proyectos retrasados
 [Qué significa Proyectos retrasados]
 Menos de 5
-[Proyectos retrasados en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Meta: 4
 Presupuesto ejecutado
 [Qué significa Presupuesto ejecutado]

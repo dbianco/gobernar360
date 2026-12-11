@@ -17,7 +17,9 @@ function renderParameters() {
 }
 
 const openTab = async (user: ReturnType<typeof userEvent.setup>, key: string) =>
-  user.click(await screen.findByRole('tab', { name: t(`projects.parameters.${key}`) }))
+  user.click(
+    await screen.findByRole('tab', { name: new RegExp(`^${t(`projects.parameters.${key}`)}`) }),
+  )
 
 it('explains that a parameter in use cannot be deleted', async () => {
   mockApiError('delete', `${BASE}/departments/d-1`, 409, 'in_use')
@@ -65,10 +67,15 @@ it('adds a term', async () => {
   renderParameters()
   const user = userEvent.setup()
 
-  await user.type(await screen.findByLabelText(t('projects.parameters.name')), 'Gestión 2027-2031')
-  await user.type(screen.getByLabelText(t('projects.parameters.startYear')), '2027')
-  await user.type(screen.getByLabelText(t('projects.parameters.endYear')), '2031')
-  await user.click(screen.getByRole('button', { name: t('projects.parameters.addTerm') }))
+  // The form is out of the way until it is asked for.
+  await screen.findByRole('button', { name: t('projects.parameters.newTerm') })
+  expect(screen.queryByLabelText(t('projects.parameters.name'))).toBeNull()
+  await user.click(screen.getByRole('button', { name: t('projects.parameters.newTerm') }))
+  const form = within(await screen.findByRole('dialog'))
+  await user.type(form.getByLabelText(t('projects.parameters.name')), 'Gestión 2027-2031')
+  await user.type(form.getByLabelText(t('projects.parameters.startYear')), '2027')
+  await user.type(form.getByLabelText(t('projects.parameters.endYear')), '2031')
+  await user.click(form.getByRole('button', { name: t('projects.parameters.addTerm') }))
 
   await waitFor(() => expect(requests).toHaveLength(1))
   expect(requests[0].body).toEqual({ name: 'Gestión 2027-2031', start_year: 2027, end_year: 2031 })
@@ -85,12 +92,14 @@ it('adds an objective to an axis of the current term', async () => {
   const user = userEvent.setup()
 
   await openTab(user, 'axes')
-  await user.type(
-    await screen.findByLabelText(
-      t('projects.parameters.newObjectiveFor', { name: 'Ciudad segura' }),
-    ),
-    'Más cámaras',
+  await user.click(
+    await screen.findByRole('button', { name: t('app.tree.toggle', { name: 'Ciudad segura' }) }),
   )
+  const field = await screen.findByLabelText(
+    t('projects.parameters.newObjectiveFor', { name: 'Ciudad segura' }),
+  )
+  await waitFor(() => expect(field).toBeVisible())
+  await user.type(field, 'Más cámaras')
   await user.keyboard('{Enter}')
 
   await waitFor(() => expect(requests).toHaveLength(1))
@@ -110,7 +119,7 @@ it('sets the total budget of a year', async () => {
   await user.tab()
 
   await waitFor(() => expect(requests).toHaveLength(1))
-  expect(requests[0].body).toEqual({ year: 2024, total_amount: '5000000' })
+  expect(requests[0].body).toEqual({ year: 2024, total_amount: '5000000.00' })
 })
 
 it('shows an error instead of an empty catalog when loading fails', async () => {
@@ -190,34 +199,34 @@ it('adds, renames and deletes the axes and objectives of the selected term', asy
     expect(addedAxis[0]?.body).toEqual({ term_id: TERM.id, name: 'Ciudad verde' }),
   )
 
-  await user.click(
-    screen.getByRole('button', { name: t('app.list.renameNamed', { name: 'Ciudad inclusiva' }) }),
-  )
-  const axisField = screen.getByRole('textbox', {
-    name: t('app.list.renameNamed', { name: 'Ciudad inclusiva' }),
-  })
-  await user.clear(axisField)
-  await user.type(axisField, 'Ciudad para todos{Enter}')
+  const menu = (name: string) =>
+    screen.findByRole('button', { name: t('app.tree.actions', { name }) })
+  const choose = async (name: string) =>
+    user.click(await screen.findByRole('menuitem', { name }))
+  const rename = async (from: string, to: string) => {
+    await user.click(await menu(from))
+    await choose(t('app.tree.rename'))
+    const field = screen.getByRole('textbox', { name: t('app.list.renameNamed', { name: from }) })
+    await user.clear(field)
+    await user.type(field, `${to}{Enter}`)
+  }
+
+  await rename('Ciudad inclusiva', 'Ciudad para todos')
   await waitFor(() => expect(renamedAxis[0]?.body).toEqual({ name: 'Ciudad para todos' }))
-  await user.click(
-    screen.getByRole('button', { name: t('app.list.deleteNamed', { name: 'Ciudad inclusiva' }) }),
-  )
-  await waitFor(() => expect(deletedAxis).toHaveLength(1))
 
   const objective = 'Reducir el déficit habitacional'
   await user.click(
-    screen.getByRole('button', { name: t('app.list.renameNamed', { name: objective }) }),
+    await screen.findByRole('button', { name: t('app.tree.toggle', { name: 'Ciudad inclusiva' }) }),
   )
-  const objectiveField = screen.getByRole('textbox', {
-    name: t('app.list.renameNamed', { name: objective }),
-  })
-  await user.clear(objectiveField)
-  await user.type(objectiveField, 'Viviendas dignas{Enter}')
+  await rename(objective, 'Viviendas dignas')
   await waitFor(() => expect(renamedObjective[0]?.body).toEqual({ name: 'Viviendas dignas' }))
-  await user.click(
-    screen.getByRole('button', { name: t('app.list.deleteNamed', { name: objective }) }),
-  )
+  await user.click(await menu(objective))
+  await choose(t('app.delete'))
   await waitFor(() => expect(deletedObjective).toHaveLength(1))
+
+  await user.click(await menu('Ciudad inclusiva'))
+  await choose(t('app.delete'))
+  await waitFor(() => expect(deletedAxis).toHaveLength(1))
 })
 
 it('does not save a budget that did not change, and shows the saved ones', async () => {
@@ -228,7 +237,7 @@ it('does not save a budget that did not change, and shows the saved ones', async
   const user = userEvent.setup()
 
   const input = await screen.findByLabelText(param('budgetFor', { year: 2024 }))
-  await waitFor(() => expect(input).toHaveValue(950000000))
+  await waitFor(() => expect(input).toHaveValue('950.000.000'))
   await user.click(input)
   await user.tab()
   const empty = screen.getByLabelText(param('budgetFor', { year: 2025 }))
@@ -275,7 +284,7 @@ it('shows why the axes or the budgets could not be loaded', async () => {
   await screen.findByRole('tab', { name: param('axes') })
   await openTab(user, 'axes')
 
-  expect(await screen.findByText(t('errors.generic'))).toBeInTheDocument()
+  expect((await screen.findAllByText(t('errors.generic'))).length).toBeGreaterThan(0)
 })
 
 it('lets the admin close the error of a change', async () => {
@@ -296,11 +305,13 @@ it('keeps what was typed for a term the server refused', async () => {
   renderParameters()
   const user = userEvent.setup()
 
-  const name = await screen.findByLabelText(t('projects.parameters.name'))
+  await user.click(await screen.findByRole('button', { name: t('projects.parameters.newTerm') }))
+  const form = within(await screen.findByRole('dialog'))
+  const name = form.getByLabelText(t('projects.parameters.name'))
   await user.type(name, 'Gestión 2027-2031')
-  await user.type(screen.getByLabelText(t('projects.parameters.startYear')), '2027')
-  await user.type(screen.getByLabelText(t('projects.parameters.endYear')), '2031')
-  await user.click(screen.getByRole('button', { name: t('projects.parameters.addTerm') }))
+  await user.type(form.getByLabelText(t('projects.parameters.startYear')), '2027')
+  await user.type(form.getByLabelText(t('projects.parameters.endYear')), '2031')
+  await user.click(form.getByRole('button', { name: t('projects.parameters.addTerm') }))
 
   expect(await screen.findByText(t('errors.conflict'))).toBeInTheDocument()
   expect(name).toHaveValue('Gestión 2027-2031')
@@ -334,7 +345,7 @@ it.each([
   const add = t('projects.parameters.newItem')
   const axis = t('projects.parameters.newAxis')
   expect(await screen.findByLabelText(tab === 'axes' ? axis : add)).toBeInTheDocument()
-  const rename = /^Renombrar/
+  const rename = tab === 'axes' ? /^Acciones de/ : /^Renombrar/
   // With no objectives the axes are still there.
   expect(screen.queryAllByRole('button', { name: rename })).toHaveLength(
     catalog === 'objectives' ? AXES.length : 0,

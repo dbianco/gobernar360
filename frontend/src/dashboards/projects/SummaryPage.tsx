@@ -6,7 +6,7 @@ import { downloadUrl } from '../../api/client'
 import { errorMessage } from '../../platform/errorMessage'
 import { ZoneBreakdown } from '../../platform/geo/ZoneBreakdown'
 import { boundariesOf } from '../../platform/geo/asOf'
-import { formatMoney, formatPercent, formatRatio } from '../../platform/format'
+import { formatMillions, formatMoney, formatPercent, formatRatio } from '../../platform/format'
 import { HeadlineIndicators } from '../../platform/indicators/HeadlineIndicators'
 import { StatCard } from '../../platform/StatCard'
 import { StatusStrip } from '../../platform/status/StatusStrip'
@@ -72,20 +72,21 @@ export function SummaryPage() {
             />
             <StatCard
               label={t('projects.summary.budgetTotal')}
-              value={formatMoney(data.budget.total)}
+              value={formatMillions(data.budget.total)}
+              title={formatMoney(data.budget.total)}
             />
             <StatCard
               label={t('projects.summary.budgetPlanned')}
               value={formatRatio(data.budget.planned_ratio)}
               hint={t('projects.summary.budgetPlannedHint', {
-                amount: formatMoney(data.budget.planned),
+                amount: formatMillions(data.budget.planned),
               })}
             />
             <StatCard
               label={t('projects.summary.budgetExecuted')}
               value={formatRatio(data.budget.executed_ratio)}
               hint={t('projects.summary.budgetExecutedHint', {
-                amount: formatMoney(data.budget.executed),
+                amount: formatMillions(data.budget.executed),
               })}
             />
             <StatCard

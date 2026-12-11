@@ -2,34 +2,29 @@
 
 exports[`adds an intervention type > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -74,38 +69,40 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`adds an intervention type > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`asks for a category before any benefit > screen at the end 1`] = `
 "Categorías de prestaciones
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 Todavía no hay elementos cargados.
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Creá una categoría para poder cargar prestaciones.
 [Metas de los indicadores clave]
 Metas de los indicadores clave
@@ -125,47 +122,45 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`asks for a category before any benefit > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`closes the form with Escape without saving > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -210,47 +205,45 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`closes the form with Escape without saving > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`creates a benefit from the form > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -295,47 +288,45 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`creates a benefit from the form > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`edits a benefit > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -380,13 +371,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`edits a benefit > screen at the start 1`] = `"[Cargando…]"`;
@@ -394,34 +388,29 @@ exports[`edits a benefit > screen at the start 1`] = `"[Cargando…]"`;
 exports[`explains that a benefit already delivered cannot be deleted > screen at the end 1`] = `
 "No se puede eliminar porque está siendo usado por otros registros.
 Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -466,47 +455,45 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`explains that a benefit already delivered cannot be deleted > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`keeps the benefit form open and says why saving failed > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -551,13 +538,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
 Agregar prestación
 La operación no se puede realizar: el registro ya existe o el municipio quedaría sin administrador.
 Nombre
@@ -573,34 +563,29 @@ exports[`keeps the benefit form open and says why saving failed > screen at the 
 
 exports[`lists the catalogs of the municipality > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -645,47 +630,45 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`lists the catalogs of the municipality > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`renames and deletes items of /benefit-categories > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -730,47 +713,45 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`renames and deletes items of /benefit-categories > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`renames and deletes items of /intervention-types > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -815,47 +796,45 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`renames and deletes items of /intervention-types > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says when the benefit search matches nothing > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Buscar
 (Prestación o categoría)
@@ -879,47 +858,45 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says when the benefit search matches nothing > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says when there are categories but no benefits yet > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
+Los grupos en que se ordenan las prestaciones (alimentos, salud, vivienda…). Cada prestación pertenece a uno.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
+Las formas de intervención que se registran con cada hogar o persona (visita, entrevista, derivación…).
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
 Prestaciones
+Lo que el municipio entrega o presta. Se elige al registrar una entrega.
 Agregar prestación
 Todavía no hay prestaciones cargadas.
 [Metas de los indicadores clave]
@@ -940,13 +917,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says when there are categories but no benefits yet > screen at the start 1`] = `"[Cargando…]"`;

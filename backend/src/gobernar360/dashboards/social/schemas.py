@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel, Year
 from gobernar360.platform.people import PersonIn, PersonOut, PersonPatch
+from gobernar360.platform.usage import UsesMixin
 
 Relationship = Literal[
     "head",
@@ -34,6 +35,10 @@ def _text(max_length: int) -> Any:  # pragma: no mutate block
 class NamedRef(OrmModel):
     id: uuid.UUID
     name: str
+
+
+class NamedWithUses(NamedRef, UsesMixin):
+    """An item of a catalog, with how many records use it."""
 
 
 class NameIn(BaseModel):

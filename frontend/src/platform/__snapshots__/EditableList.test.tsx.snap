@@ -1,5 +1,37 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`adds a name with Enter, ignores a blank one and keeps what was typed when it fails > screen at the end 1`] = `
+"[Renombrar Agro]
+Agro
+2
+[Eliminar Agro]
+En uso por 2 registros: no se puede quitar
+[Renombrar Textil]
+Textil
+0
+[Eliminar Textil]
+El número es cuántos registros usan cada elemento. Los que están en uso no se pueden quitar.
+[Nuevo sector]
+(Nuevo sector)
+Agregar"
+`;
+
+exports[`adds a name with Enter, ignores a blank one and keeps what was typed when it fails > screen at the start 1`] = `
+"[Renombrar Agro]
+Agro
+2
+[Eliminar Agro]
+En uso por 2 registros: no se puede quitar
+[Renombrar Textil]
+Textil
+0
+[Eliminar Textil]
+El número es cuántos registros usan cada elemento. Los que están en uso no se pueden quitar.
+[Nuevo sector]
+(Nuevo sector)
+Agregar"
+`;
+
 exports[`adds an item with its name trimmed, and clears the field once added > screen at the end 1`] = `
 "Área de Niñez
 [Renombrar Área de Niñez]
@@ -80,6 +112,38 @@ detalle de
 Agregar"
 `;
 
+exports[`does not let anybody remove what is in use, and says why > screen at the end 1`] = `
+"[Renombrar Agro]
+Agro
+2
+[Eliminar Agro]
+En uso por 2 registros: no se puede quitar
+[Renombrar Textil]
+Textil
+0
+[Eliminar Textil]
+El número es cuántos registros usan cada elemento. Los que están en uso no se pueden quitar.
+[Nuevo sector]
+(Nuevo sector)
+Agregar"
+`;
+
+exports[`does not let anybody remove what is in use, and says why > screen at the start 1`] = `
+"[Renombrar Agro]
+Agro
+2
+[Eliminar Agro]
+En uso por 2 registros: no se puede quitar
+[Renombrar Textil]
+Textil
+0
+[Eliminar Textil]
+El número es cuántos registros usan cada elemento. Los que están en uso no se pueden quitar.
+[Nuevo sector]
+(Nuevo sector)
+Agregar"
+`;
+
 exports[`hides the empty message when asked > screen at the end 1`] = `
 "[Nueva área]
 (Nueva área)
@@ -89,6 +153,42 @@ Agregar"
 exports[`hides the empty message when asked > screen at the start 1`] = `
 "[Nueva área]
 (Nueva área)
+Agregar"
+`;
+
+exports[`keeps a row for each item when it has details under it > screen at the end 1`] = `
+"Agro
+[Renombrar Agro]
+Editar
+[Eliminar Agro]
+Eliminar
+Detalle de Agro
+Textil
+[Renombrar Textil]
+Editar
+[Eliminar Textil]
+Eliminar
+Detalle de Textil
+[Nuevo sector]
+(Nuevo sector)
+Agregar"
+`;
+
+exports[`keeps a row for each item when it has details under it > screen at the start 1`] = `
+"Agro
+[Renombrar Agro]
+Editar
+[Eliminar Agro]
+Eliminar
+Detalle de Agro
+Textil
+[Renombrar Textil]
+Editar
+[Eliminar Textil]
+Eliminar
+Detalle de Textil
+[Nuevo sector]
+(Nuevo sector)
 Agregar"
 `;
 
@@ -136,66 +236,44 @@ exports[`keeps the search box while a search is applied, even if the catalog bec
 "Buscar
 (Nombre)
 [Borrar la búsqueda]
-Área 10
 [Renombrar Área 10]
-Editar
-[Eliminar Área 10]
-Eliminar"
+Área 10
+[Eliminar Área 10]"
 `;
 
 exports[`keeps the search box while a search is applied, even if the catalog became short > screen at the start 1`] = `
 "Buscar
 (Nombre)
-Área de Niñez
 [Renombrar Área de Niñez]
-Editar
+Área de Niñez
 [Eliminar Área de Niñez]
-Eliminar
-Área 2
 [Renombrar Área 2]
-Editar
+Área 2
 [Eliminar Área 2]
-Eliminar
-Área 3
 [Renombrar Área 3]
-Editar
+Área 3
 [Eliminar Área 3]
-Eliminar
-Área 4
 [Renombrar Área 4]
-Editar
+Área 4
 [Eliminar Área 4]
-Eliminar
-Área 5
 [Renombrar Área 5]
-Editar
+Área 5
 [Eliminar Área 5]
-Eliminar
-Área 6
 [Renombrar Área 6]
-Editar
+Área 6
 [Eliminar Área 6]
-Eliminar
-Área 7
 [Renombrar Área 7]
-Editar
+Área 7
 [Eliminar Área 7]
-Eliminar
-Área 8
 [Renombrar Área 8]
-Editar
+Área 8
 [Eliminar Área 8]
-Eliminar
-Área 9
 [Renombrar Área 9]
-Editar
+Área 9
 [Eliminar Área 9]
-Eliminar
-Área 10
 [Renombrar Área 10]
-Editar
+Área 10
 [Eliminar Área 10]
-Eliminar
 [Cantidad por página]
 10 por página
 20 por página
@@ -249,11 +327,9 @@ exports[`pages a long catalog ten at a time and searches it ignoring accents > s
 "Buscar
 (Nombre)
 [Borrar la búsqueda]
-Área de Niñez
 [Renombrar Área de Niñez]
-Editar
+Área de Niñez
 [Eliminar Área de Niñez]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar"
@@ -262,56 +338,36 @@ Agregar"
 exports[`pages a long catalog ten at a time and searches it ignoring accents > screen at the start 1`] = `
 "Buscar
 (Nombre)
-Área de Niñez
 [Renombrar Área de Niñez]
-Editar
+Área de Niñez
 [Eliminar Área de Niñez]
-Eliminar
-Área 2
 [Renombrar Área 2]
-Editar
+Área 2
 [Eliminar Área 2]
-Eliminar
-Área 3
 [Renombrar Área 3]
-Editar
+Área 3
 [Eliminar Área 3]
-Eliminar
-Área 4
 [Renombrar Área 4]
-Editar
+Área 4
 [Eliminar Área 4]
-Eliminar
-Área 5
 [Renombrar Área 5]
-Editar
+Área 5
 [Eliminar Área 5]
-Eliminar
-Área 6
 [Renombrar Área 6]
-Editar
+Área 6
 [Eliminar Área 6]
-Eliminar
-Área 7
 [Renombrar Área 7]
-Editar
+Área 7
 [Eliminar Área 7]
-Eliminar
-Área 8
 [Renombrar Área 8]
-Editar
+Área 8
 [Eliminar Área 8]
-Eliminar
-Área 9
 [Renombrar Área 9]
-Editar
+Área 9
 [Eliminar Área 9]
-Eliminar
-Área 10
 [Renombrar Área 10]
-Editar
+Área 10
 [Eliminar Área 10]
-Eliminar
 [Cantidad por página]
 10 por página
 20 por página
@@ -327,131 +383,81 @@ Agregar"
 exports[`remembers the page size chosen for the catalog > screen at the end 1`] = `
 "Buscar
 (Nombre)
-Área de Niñez
 [Renombrar Área de Niñez]
-Editar
+Área de Niñez
 [Eliminar Área de Niñez]
-Eliminar
-Área 2
 [Renombrar Área 2]
-Editar
+Área 2
 [Eliminar Área 2]
-Eliminar
-Área 3
 [Renombrar Área 3]
-Editar
+Área 3
 [Eliminar Área 3]
-Eliminar
-Área 4
 [Renombrar Área 4]
-Editar
+Área 4
 [Eliminar Área 4]
-Eliminar
-Área 5
 [Renombrar Área 5]
-Editar
+Área 5
 [Eliminar Área 5]
-Eliminar
-Área 6
 [Renombrar Área 6]
-Editar
+Área 6
 [Eliminar Área 6]
-Eliminar
-Área 7
 [Renombrar Área 7]
-Editar
+Área 7
 [Eliminar Área 7]
-Eliminar
-Área 8
 [Renombrar Área 8]
-Editar
+Área 8
 [Eliminar Área 8]
-Eliminar
-Área 9
 [Renombrar Área 9]
-Editar
+Área 9
 [Eliminar Área 9]
-Eliminar
-Área 10
 [Renombrar Área 10]
-Editar
+Área 10
 [Eliminar Área 10]
-Eliminar
-Área 11
 [Renombrar Área 11]
-Editar
+Área 11
 [Eliminar Área 11]
-Eliminar
-Área 12
 [Renombrar Área 12]
-Editar
+Área 12
 [Eliminar Área 12]
-Eliminar
-Área 13
 [Renombrar Área 13]
-Editar
+Área 13
 [Eliminar Área 13]
-Eliminar
-Área 14
 [Renombrar Área 14]
-Editar
+Área 14
 [Eliminar Área 14]
-Eliminar
-Área 15
 [Renombrar Área 15]
-Editar
+Área 15
 [Eliminar Área 15]
-Eliminar
-Área 16
 [Renombrar Área 16]
-Editar
+Área 16
 [Eliminar Área 16]
-Eliminar
-Área 17
 [Renombrar Área 17]
-Editar
+Área 17
 [Eliminar Área 17]
-Eliminar
-Área 18
 [Renombrar Área 18]
-Editar
+Área 18
 [Eliminar Área 18]
-Eliminar
-Área 19
 [Renombrar Área 19]
-Editar
+Área 19
 [Eliminar Área 19]
-Eliminar
-Área 20
 [Renombrar Área 20]
-Editar
+Área 20
 [Eliminar Área 20]
-Eliminar
-Área 21
 [Renombrar Área 21]
-Editar
+Área 21
 [Eliminar Área 21]
-Eliminar
-Área 22
 [Renombrar Área 22]
-Editar
+Área 22
 [Eliminar Área 22]
-Eliminar
-Área 23
 [Renombrar Área 23]
-Editar
+Área 23
 [Eliminar Área 23]
-Eliminar
-Área 24
 [Renombrar Área 24]
-Editar
+Área 24
 [Eliminar Área 24]
-Eliminar
-Área 25
 [Renombrar Área 25]
-Editar
+Área 25
 [Eliminar Área 25]
-Eliminar
 [Cantidad por página]
 10 por página
 20 por página
@@ -467,56 +473,36 @@ Agregar"
 exports[`remembers the page size chosen for the catalog > screen at the start 1`] = `
 "Buscar
 (Nombre)
-Área de Niñez
 [Renombrar Área de Niñez]
-Editar
+Área de Niñez
 [Eliminar Área de Niñez]
-Eliminar
-Área 2
 [Renombrar Área 2]
-Editar
+Área 2
 [Eliminar Área 2]
-Eliminar
-Área 3
 [Renombrar Área 3]
-Editar
+Área 3
 [Eliminar Área 3]
-Eliminar
-Área 4
 [Renombrar Área 4]
-Editar
+Área 4
 [Eliminar Área 4]
-Eliminar
-Área 5
 [Renombrar Área 5]
-Editar
+Área 5
 [Eliminar Área 5]
-Eliminar
-Área 6
 [Renombrar Área 6]
-Editar
+Área 6
 [Eliminar Área 6]
-Eliminar
-Área 7
 [Renombrar Área 7]
-Editar
+Área 7
 [Eliminar Área 7]
-Eliminar
-Área 8
 [Renombrar Área 8]
-Editar
+Área 8
 [Eliminar Área 8]
-Eliminar
-Área 9
 [Renombrar Área 9]
-Editar
+Área 9
 [Eliminar Área 9]
-Eliminar
-Área 10
 [Renombrar Área 10]
-Editar
+Área 10
 [Eliminar Área 10]
-Eliminar
 [Cantidad por página]
 10 por página
 20 por página
@@ -526,6 +512,38 @@ Anterior
 Siguiente
 [Nueva área]
 (Nueva área)
+Agregar"
+`;
+
+exports[`renames a chip by touching it, and Cancel leaves it as it was > screen at the end 1`] = `
+"[Renombrar Agro]
+Agro
+2
+[Eliminar Agro]
+En uso por 2 registros: no se puede quitar
+[Renombrar Textil]
+Textil
+0
+[Eliminar Textil]
+El número es cuántos registros usan cada elemento. Los que están en uso no se pueden quitar.
+[Nuevo sector]
+(Nuevo sector)
+Agregar"
+`;
+
+exports[`renames a chip by touching it, and Cancel leaves it as it was > screen at the start 1`] = `
+"[Renombrar Agro]
+Agro
+2
+[Eliminar Agro]
+En uso por 2 registros: no se puede quitar
+[Renombrar Textil]
+Textil
+0
+[Eliminar Textil]
+El número es cuántos registros usan cada elemento. Los que están en uso no se pueden quitar.
+[Nuevo sector]
+(Nuevo sector)
 Agregar"
 `;
 
@@ -586,56 +604,36 @@ Agregar"
 exports[`says when nothing in a long catalog matches the search > screen at the start 1`] = `
 "Buscar
 (Nombre)
-Área de Niñez
 [Renombrar Área de Niñez]
-Editar
+Área de Niñez
 [Eliminar Área de Niñez]
-Eliminar
-Área 2
 [Renombrar Área 2]
-Editar
+Área 2
 [Eliminar Área 2]
-Eliminar
-Área 3
 [Renombrar Área 3]
-Editar
+Área 3
 [Eliminar Área 3]
-Eliminar
-Área 4
 [Renombrar Área 4]
-Editar
+Área 4
 [Eliminar Área 4]
-Eliminar
-Área 5
 [Renombrar Área 5]
-Editar
+Área 5
 [Eliminar Área 5]
-Eliminar
-Área 6
 [Renombrar Área 6]
-Editar
+Área 6
 [Eliminar Área 6]
-Eliminar
-Área 7
 [Renombrar Área 7]
-Editar
+Área 7
 [Eliminar Área 7]
-Eliminar
-Área 8
 [Renombrar Área 8]
-Editar
+Área 8
 [Eliminar Área 8]
-Eliminar
-Área 9
 [Renombrar Área 9]
-Editar
+Área 9
 [Eliminar Área 9]
-Eliminar
-Área 10
 [Renombrar Área 10]
-Editar
+Área 10
 [Eliminar Área 10]
-Eliminar
 [Cantidad por página]
 10 por página
 20 por página
@@ -649,93 +647,93 @@ Agregar"
 `;
 
 exports[`shows a short catalog whole, without search or pager > screen at the end 1`] = `
-"Área de Niñez
-[Renombrar Área de Niñez]
-Editar
+"[Renombrar Área de Niñez]
+Área de Niñez
 [Eliminar Área de Niñez]
-Eliminar
-Área 2
 [Renombrar Área 2]
-Editar
+Área 2
 [Eliminar Área 2]
-Eliminar
-Área 3
 [Renombrar Área 3]
-Editar
+Área 3
 [Eliminar Área 3]
-Eliminar
-Área 4
 [Renombrar Área 4]
-Editar
+Área 4
 [Eliminar Área 4]
-Eliminar
-Área 5
 [Renombrar Área 5]
-Editar
+Área 5
 [Eliminar Área 5]
-Eliminar
-Área 6
 [Renombrar Área 6]
-Editar
+Área 6
 [Eliminar Área 6]
-Eliminar
-Área 7
 [Renombrar Área 7]
-Editar
+Área 7
 [Eliminar Área 7]
-Eliminar
-Área 8
 [Renombrar Área 8]
-Editar
+Área 8
 [Eliminar Área 8]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar"
 `;
 
 exports[`shows a short catalog whole, without search or pager > screen at the start 1`] = `
-"Área de Niñez
-[Renombrar Área de Niñez]
-Editar
+"[Renombrar Área de Niñez]
+Área de Niñez
 [Eliminar Área de Niñez]
-Eliminar
-Área 2
 [Renombrar Área 2]
-Editar
+Área 2
 [Eliminar Área 2]
-Eliminar
-Área 3
 [Renombrar Área 3]
-Editar
+Área 3
 [Eliminar Área 3]
-Eliminar
-Área 4
 [Renombrar Área 4]
-Editar
+Área 4
 [Eliminar Área 4]
-Eliminar
-Área 5
 [Renombrar Área 5]
-Editar
+Área 5
 [Eliminar Área 5]
-Eliminar
-Área 6
 [Renombrar Área 6]
-Editar
+Área 6
 [Eliminar Área 6]
-Eliminar
-Área 7
 [Renombrar Área 7]
-Editar
+Área 7
 [Eliminar Área 7]
-Eliminar
-Área 8
 [Renombrar Área 8]
-Editar
+Área 8
 [Eliminar Área 8]
-Eliminar
 [Nueva área]
 (Nueva área)
+Agregar"
+`;
+
+exports[`shows short names as chips with how many records use each one > screen at the end 1`] = `
+"[Renombrar Agro]
+Agro
+2
+[Eliminar Agro]
+En uso por 2 registros: no se puede quitar
+[Renombrar Textil]
+Textil
+0
+[Eliminar Textil]
+El número es cuántos registros usan cada elemento. Los que están en uso no se pueden quitar.
+[Nuevo sector]
+(Nuevo sector)
+Agregar"
+`;
+
+exports[`shows short names as chips with how many records use each one > screen at the start 1`] = `
+"[Renombrar Agro]
+Agro
+2
+[Eliminar Agro]
+En uso por 2 registros: no se puede quitar
+[Renombrar Textil]
+Textil
+0
+[Eliminar Textil]
+El número es cuántos registros usan cada elemento. Los que están en uso no se pueden quitar.
+[Nuevo sector]
+(Nuevo sector)
 Agregar"
 `;

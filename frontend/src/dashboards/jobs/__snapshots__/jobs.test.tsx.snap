@@ -85,7 +85,7 @@ Panadería La Espiga
 2
 3
 1
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 1
 1
 0"
@@ -223,7 +223,7 @@ Panadería La Espiga
 2
 3
 1
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 1
 1
 0"
@@ -360,7 +360,7 @@ Panadería La Espiga
 2
 3
 1
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 1
 1
 0"
@@ -572,13 +572,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`administrators write how to apply > screen at the start 1`] = `
@@ -718,7 +721,7 @@ Panadería La Espiga
 2
 3
 1
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 1
 1
 0"
@@ -920,7 +923,7 @@ Puesto
 Puesto de trabajo que se ofrece.
 Empleador
 [Qué significa Empleador]
-Quién lo ofrece. Es un actor del tablero Desarrollo productivo.
+Quién lo ofrece. Es un actor del tablero Producción.
 Estado
 [Qué significa Estado]
 Abierta, vencida (pasó su último día y nadie la cerró), cubierta o cerrada sin cubrir.
@@ -944,7 +947,7 @@ Abierta
 3
 1
 Costurera
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 Abierta
 —
 2
@@ -1411,13 +1414,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`reports parameters that cannot be loaded > screen at the start 1`] = `
@@ -1848,7 +1854,7 @@ Marcar como cubierta
 Cerrar sin cubrir
 Editar
 Empleador
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 Puestos
 1 de 2 cubiertos
 Desde
@@ -2121,7 +2127,7 @@ Panadería La Espiga
 2
 3
 1
-Una persona: su nombre lo ve quien tiene acceso a Desarrollo productivo
+Una persona: su nombre lo ve quien tiene acceso a Producción
 1
 1
 0"

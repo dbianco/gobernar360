@@ -8,6 +8,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstra
 
 from gobernar360.dashboards.traffic.models import VEHICLES
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel, Year
+from gobernar360.platform.usage import UsesMixin
 
 Kind = Literal["collision", "run_over", "fall", "other"]
 Vehicle = Literal["car", "motorcycle", "bicycle", "pickup", "truck", "bus", "farm", "other"]
@@ -81,6 +82,10 @@ class InfractionIn(BaseModel):
 class InfractionOut(OrmModel):
     id: uuid.UUID
     name: str
+
+
+class InfractionWithUses(InfractionOut, UsesMixin):
+    """As listed in a parameters page: with how many records use it."""
 
 
 class FineCountIn(BaseModel):

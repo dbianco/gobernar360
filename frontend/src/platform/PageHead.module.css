@@ -1,0 +1,26 @@
+/* On a wide screen it stays under the fixed header while the page scrolls, so the title and the sections of
+   a dashboard are always at hand. It covers the page's side padding to hide what passes under. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
+  margin-inline: calc(-1 * var(--mantine-spacing-md));
+  padding: 0.25rem var(--mantine-spacing-md) 0.5rem;
+  background-color: var(--g360-page);
+}
+/* Not on a phone: the sections take several lines there and would eat the screen. */
+@media (min-width: 62em) {
+  .head {
+    position: sticky;
+    top: var(--app-shell-header-height);
+    z-index: 5;
+    margin-inline: calc(-1 * var(--mantine-spacing-xl));
+    padding-inline: var(--mantine-spacing-xl);
+  }
+}
+
+.title {
+  margin: 0;
+}

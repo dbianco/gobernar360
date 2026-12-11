@@ -1,5 +1,7 @@
-import { rem } from '@mantine/core'
+import { rem, Text } from '@mantine/core'
+import { useTranslation } from 'react-i18next'
 
+import { hasLine } from './progress'
 import type { SeriesPoint } from './types'
 
 const WIDTH = 132
@@ -39,10 +41,19 @@ export function Sparkline(props: {
   /** As wide as its container, up to twice its size. */
   wide?: boolean
 }) {
+  const { t } = useTranslation()
   const values = props.points.map((point) => point.value)
   const targets = props.points.map((point) => point.target)
   const known = [...values, ...targets].filter((value): value is number => value !== null)
   if (!values.some((value) => value !== null)) return null
+  if (!hasLine(props.points)) {
+    // Not enough history yet: say when the chart will show up instead of a lone dot.
+    return (
+      <Text size="xs" c="dimmed" data-sparkline-pending>
+        {t('indicators.sparklinePending')}
+      </Text>
+    )
+  }
 
   const low = Math.min(...known)
   const high = Math.max(...known)

@@ -27,12 +27,14 @@ from gobernar360.dashboards.complaints.schemas import (
     IntakeIn,
     IntakeOut,
     NamedRef,
+    NamedWithUses,
     NameIn,
     TypeIn,
     TypeOut,
     TypePatch,
     WorkingWeekIn,
 )
+from gobernar360.platform import usage
 from gobernar360.platform.access import RequestContext
 from gobernar360.platform.models import PublicSite
 from gobernar360.platform.tenant_crud import (
@@ -54,8 +56,9 @@ def _named_catalog(path: str, model: type[Area] | type[Zone]) -> None:
     """List, add, rename and delete for a catalog that only has a name."""
 
     @router.get(f"/{path}", name=f"list_{path}")
-    def list_items(ctx: Viewer) -> list[NamedRef]:
-        return ctx.db.scalars(select(model).order_by(*_by_name(model))).all()
+    def list_items(ctx: Viewer) -> list[NamedWithUses]:
+        rows = ctx.db.scalars(select(model).order_by(*_by_name(model))).all()
+        return usage.listed(ctx.db, model, rows)
 
     @router.post(f"/{path}", status_code=201, name=f"create_{path}")
     def create_item(payload: NameIn, ctx: Admin) -> NamedRef:

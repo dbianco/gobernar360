@@ -3,9 +3,8 @@
 exports[`asks before leaving an email with unsaved changes > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -88,9 +87,8 @@ exports[`asks before leaving an email with unsaved changes > screen at the start
 exports[`explains that single sign-on needs a provider the platform does not have > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -129,9 +127,8 @@ exports[`explains that single sign-on needs a provider the platform does not hav
 exports[`finishes saving when the server stores the text it already had > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -213,9 +210,8 @@ exports[`finishes saving when the server stores the text it already had > screen
 exports[`goes back to the default text after confirming > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -297,9 +293,8 @@ exports[`goes back to the default text after confirming > screen at the start 1`
 exports[`has no tab of layers without the Maps dashboard > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -386,9 +381,8 @@ exports[`has no tab of layers without the Maps dashboard > screen at the start 1
 exports[`has the stored layers in a tab when Maps is enabled > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -444,9 +438,8 @@ exports[`has the stored layers in a tab when Maps is enabled > screen at the sta
 
 exports[`has the users of the municipality in a tab > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -536,9 +529,8 @@ exports[`has the users of the municipality in a tab > screen at the start 1`] = 
 exports[`inserts a variable in the body by default, and saves it > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -625,9 +617,8 @@ exports[`inserts a variable in the body by default, and saves it > screen at the
 exports[`inserts a variable in the subject and saves the text > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -715,9 +706,8 @@ exports[`inserts a variable in the subject and saves the text > screen at the st
 exports[`is not reachable for members who are not administrators > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -743,9 +733,8 @@ exports[`is not reachable for members who are not administrators > screen at the
 exports[`keeps the text when going back to the default is not confirmed > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -827,9 +816,8 @@ exports[`keeps the text when going back to the default is not confirmed > screen
 exports[`keeps what was being typed in a tab while another is looked at > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -959,9 +947,8 @@ exports[`keeps what was being typed in a tab while another is looked at > screen
 exports[`lets members or residents sign in with CiDi, each apart > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1039,9 +1026,8 @@ exports[`lets members or residents sign in with CiDi, each apart > screen at the
 exports[`lets the notice and the error of an email be closed > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1128,9 +1114,8 @@ exports[`lets the notice and the error of an email be closed > screen at the sta
 exports[`names every address that is not one > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1218,9 +1203,8 @@ exports[`names every address that is not one > screen at the start 1`] = `
 exports[`names no variable when the server does not say which ones a text lacks > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1309,9 +1293,8 @@ exports[`names no variable when the server does not say which ones a text lacks 
 exports[`never puts the list of alerts in the subject > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1396,9 +1379,8 @@ exports[`never puts the list of alerts in the subject > screen at the start 1`] 
 exports[`offers the formatting tools of the editor > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1485,9 +1467,8 @@ exports[`offers the formatting tools of the editor > screen at the start 1`] = `
 exports[`opens the tab of the address "" > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1573,9 +1554,8 @@ exports[`opens the tab of the address "" > screen at the start 1`] = `
 exports[`opens the tab of the address "/" > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1661,9 +1641,8 @@ exports[`opens the tab of the address "/" > screen at the start 1`] = `
 exports[`opens the tab of the address "/access" > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1701,9 +1680,8 @@ exports[`opens the tab of the address "/access" > screen at the start 1`] = `
 exports[`opens the tab of the address "/emails" > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1789,9 +1767,8 @@ exports[`opens the tab of the address "/emails" > screen at the start 1`] = `
 exports[`opens the tab of the address "/maps" > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1868,9 +1845,8 @@ exports[`opens the tab of the address "/maps" > screen at the start 1`] = `
 exports[`opens the tab of the address "/maps/more" > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1956,9 +1932,8 @@ exports[`opens the tab of the address "/maps/more" > screen at the start 1`] = `
 exports[`opens the tab of the address "/nothing" > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2044,9 +2019,8 @@ exports[`opens the tab of the address "/nothing" > screen at the start 1`] = `
 exports[`orders what can be configured in tabs, each with its own address > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2178,9 +2152,8 @@ exports[`orders what can be configured in tabs, each with its own address > scre
 exports[`points out malformed addresses without saving > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2268,9 +2241,8 @@ exports[`points out malformed addresses without saving > screen at the start 1`]
 exports[`saves the list of recipients typed with commas > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2358,9 +2330,8 @@ exports[`saves the list of recipients typed with commas > screen at the start 1`
 exports[`saves who receives the weekly digest > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2449,9 +2420,8 @@ exports[`saves who receives the weekly digest > screen at the start 1`] = `
 exports[`says in every tab why the settings cannot be loaded > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2487,9 +2457,8 @@ exports[`says in every tab why the settings cannot be loaded > screen at the sta
 exports[`says that the municipality must adhere to CiDi first > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2568,9 +2537,8 @@ exports[`says that the municipality must adhere to CiDi first > screen at the st
 exports[`says which required variable a text lost > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2659,9 +2627,8 @@ exports[`says which required variable a text lost > screen at the start 1`] = `
 exports[`says why it could not be changed > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2700,9 +2667,8 @@ exports[`says why it could not be changed > screen at the start 1`] = `
 exports[`says why single sign-on could not be changed, and leaves it as it was > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2741,9 +2707,8 @@ exports[`says why single sign-on could not be changed, and leaves it as it was >
 exports[`says why the recipients could not be saved > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2831,9 +2796,8 @@ exports[`says why the recipients could not be saved > screen at the start 1`] = 
 exports[`says why the recipients of the digest could not be saved > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -2922,9 +2886,8 @@ exports[`says why the recipients of the digest could not be saved > screen at th
 exports[`says why the settings cannot be loaded > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3000,9 +2963,8 @@ exports[`says why the settings cannot be loaded > screen at the start 1`] = `
 exports[`sends the administrator a test of the text being edited > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3090,9 +3052,8 @@ exports[`sends the administrator a test of the text being edited > screen at the
 exports[`shows an error when the texts cannot be loaded > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3141,9 +3102,8 @@ exports[`shows an error when the texts cannot be loaded > screen at the start 1`
 exports[`shows an example of addresses from the texts of the app > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3230,9 +3190,8 @@ exports[`shows an example of addresses from the texts of the app > screen at the
 exports[`shows each email with its text, and whether it is the default > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3315,9 +3274,8 @@ exports[`shows each email with its text, and whether it is the default > screen 
 exports[`shows nothing of CiDi but its switch while the municipality does not use it > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3395,9 +3353,8 @@ exports[`shows nothing of CiDi but its switch while the municipality does not us
 exports[`shows other errors of saving or testing as they come > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3485,9 +3442,8 @@ exports[`shows other errors of saving or testing as they come > screen at the st
 exports[`stays on the email already shown when it is chosen again > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3575,9 +3531,8 @@ exports[`stays on the email already shown when it is chosen again > screen at th
 exports[`stops using CiDi only after confirming what that means > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3615,9 +3570,8 @@ exports[`stops using CiDi only after confirming what that means > screen at the 
 exports[`takes @noetinger.test for an address: false > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3705,9 +3659,8 @@ exports[`takes @noetinger.test for an address: false > screen at the start 1`] =
 exports[`takes a@b.c for an address: true > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3795,9 +3748,8 @@ exports[`takes a@b.c for an address: true > screen at the start 1`] = `
 exports[`takes ana for an address: false > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3885,9 +3837,8 @@ exports[`takes ana for an address: false > screen at the start 1`] = `
 exports[`takes ana.g+avisos@noetinger.gob.ar for an address: true > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -3975,9 +3926,8 @@ exports[`takes ana.g+avisos@noetinger.gob.ar for an address: true > screen at th
 exports[`takes ana@.test for an address: false > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -4065,9 +4015,8 @@ exports[`takes ana@.test for an address: false > screen at the start 1`] = `
 exports[`takes ana@@noetinger.test for an address: false > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -4155,9 +4104,8 @@ exports[`takes ana@@noetinger.test for an address: false > screen at the start 1
 exports[`takes ana@noetinger for an address: false > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -4245,9 +4193,8 @@ exports[`takes ana@noetinger for an address: false > screen at the start 1`] = `
 exports[`takes ana@noetinger. for an address: false > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -4335,9 +4282,8 @@ exports[`takes ana@noetinger. for an address: false > screen at the start 1`] = 
 exports[`takes ana@noetinger.test for an address: true > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -4425,9 +4371,8 @@ exports[`takes ana@noetinger.test for an address: true > screen at the start 1`]
 exports[`takes ana@noetinger@x.test for an address: false > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -4515,9 +4460,8 @@ exports[`takes ana@noetinger@x.test for an address: false > screen at the start 
 exports[`turns single sign-on on for the municipality > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -4555,9 +4499,8 @@ exports[`turns single sign-on on for the municipality > screen at the start 1`] 
 exports[`where CiDi cannot be used it can only be turned off > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]

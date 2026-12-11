@@ -7,6 +7,7 @@ from typing import Annotated, ClassVar, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel
+from gobernar360.platform.usage import UsesMixin
 
 SourceLevel = Literal["municipal", "provincial", "national", "other"]
 Audience = Literal["people", "organizations", "both"]
@@ -18,6 +19,10 @@ LongText = Annotated[str, StringConstraints(strip_whitespace=True, max_length=50
 class NamedRef(OrmModel):
     id: uuid.UUID
     name: str
+
+
+class NamedWithUses(NamedRef, UsesMixin):
+    """An item of a catalog, with how many records use it."""
 
 
 class NameIn(BaseModel):

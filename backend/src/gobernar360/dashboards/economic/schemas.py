@@ -17,6 +17,7 @@ from pydantic import (
 
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel, Year
 from gobernar360.platform.people import PersonIn, PersonOut, PersonPatch
+from gobernar360.platform.usage import UsesMixin
 
 Audience = Literal["actors", "people", "both"]
 EmploymentStatus = Literal[
@@ -52,6 +53,10 @@ class NamedRef(OrmModel):
     name: str
 
 
+class NamedWithUses(NamedRef, UsesMixin):
+    """An item of a catalog, with how many records use it."""
+
+
 class NameIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -67,6 +72,10 @@ class SubcategoryOut(OrmModel):
     id: uuid.UUID
     category_id: uuid.UUID
     name: str
+
+
+class SubcategoryWithUses(SubcategoryOut, UsesMixin):
+    """As listed in a parameters page: with how many records use it."""
 
 
 class ToolIn(BaseModel):

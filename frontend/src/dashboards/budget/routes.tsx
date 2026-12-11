@@ -1,10 +1,11 @@
-import { Stack, Tabs, Title } from '@mantine/core'
+import { Stack, Tabs } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { hasLevel } from '../../platform/access'
 import { useAuth } from '../../platform/authContext'
 import { ImportsPage } from '../../platform/imports/ImportsPage'
+import { PageHead } from '../../platform/PageHead'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import type { AccessLevel } from '../../platform/types'
 import { BASE_PATH, KEY, REFRESH } from './api'
@@ -29,19 +30,20 @@ export default function BudgetRoutes() {
 
   return (
     <Stack>
-      <Title order={2}>{t('budget.title')}</Title>
-      <Tabs
-        value={section}
-        onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
-      >
-        <Tabs.List>
-          {SECTIONS.filter(({ min }) => hasLevel(me, KEY, min)).map(({ key }) => (
-            <Tabs.Tab key={key} value={key}>
-              {t(key === 'load' ? 'imports.tab' : `budget.tabs.${key}`)}
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
-      </Tabs>
+      <PageHead title={t('budget.title')}>
+        <Tabs
+          value={section}
+          onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
+        >
+          <Tabs.List>
+            {SECTIONS.filter(({ min }) => hasLevel(me, KEY, min)).map(({ key }) => (
+              <Tabs.Tab key={key} value={key}>
+                {t(key === 'load' ? 'imports.tab' : `budget.tabs.${key}`)}
+              </Tabs.Tab>
+            ))}
+          </Tabs.List>
+        </Tabs>
+      </PageHead>
       <Routes>
         <Route index element={<SummaryPage />} />
         <Route path="lines" element={<LinesPage />} />

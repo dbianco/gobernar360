@@ -1,10 +1,11 @@
-import { Stack, Tabs, Title } from '@mantine/core'
+import { Stack, Tabs } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { hasLevel } from '../../platform/access'
 import { useAuth } from '../../platform/authContext'
 import { IndicatorTargets } from '../../platform/indicators/IndicatorTargets'
+import { PageHead } from '../../platform/PageHead'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { BASE_PATH, KEY } from './api'
 import { NewSurveyPage } from './NewSurveyPage'
@@ -21,19 +22,20 @@ export default function SurveysRoutes() {
 
   return (
     <Stack>
-      <Title order={2}>{t('surveys.title')}</Title>
-      <Tabs
-        value={section}
-        onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
-      >
-        <Tabs.List>
-          <Tabs.Tab value="summary">{t('surveys.tabs.summary')}</Tabs.Tab>
-          <Tabs.Tab value="surveys">{t('surveys.tabs.surveys')}</Tabs.Tab>
-          {hasLevel(me, KEY, 'admin') && (
-            <Tabs.Tab value="parameters">{t('surveys.tabs.parameters')}</Tabs.Tab>
-          )}
-        </Tabs.List>
-      </Tabs>
+      <PageHead title={t('surveys.title')}>
+        <Tabs
+          value={section}
+          onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
+        >
+          <Tabs.List>
+            <Tabs.Tab value="summary">{t('surveys.tabs.summary')}</Tabs.Tab>
+            <Tabs.Tab value="surveys">{t('surveys.tabs.surveys')}</Tabs.Tab>
+            {hasLevel(me, KEY, 'admin') && (
+              <Tabs.Tab value="parameters">{t('surveys.tabs.parameters')}</Tabs.Tab>
+            )}
+          </Tabs.List>
+        </Tabs>
+      </PageHead>
       <Routes>
         <Route index element={<SummaryPage />} />
         <Route path="surveys" element={<SurveysPage />} />

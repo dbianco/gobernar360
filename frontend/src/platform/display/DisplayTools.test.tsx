@@ -29,6 +29,14 @@ it('changes the size of the letters, keeps it and stays open to compare', async 
   expect(await size('normal')).toHaveAttribute('aria-checked', 'false')
 })
 
+it('names the button on hover, as the theme one does', async () => {
+  render()
+
+  await userEvent.hover(screen.getByRole('button', { name: t('display.textSize') }))
+
+  expect(await screen.findByRole('tooltip', { name: t('display.textSize') })).toBeVisible()
+})
+
 it('starts from the size the page already has', async () => {
   document.documentElement.dataset.textSize = 'large'
   render()

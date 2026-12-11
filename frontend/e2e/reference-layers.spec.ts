@@ -63,7 +63,7 @@ test('the satellite image is chosen, and without it the map stays usable', async
   await page.getByRole('button', { name: 'Guardar mapas y zonas' }).click()
   await expect(page.getByText('Cambios guardados.')).toBeVisible()
 
-  await openMap(page, 'Desarrollo productivo')
+  await openMap(page, 'Producción')
   const map = page.getByRole('region', { name: 'Mapa de actores económicos' })
   await expect(map.getByText('Imagen: CONAE – Pleiades Neo 2023', { exact: false })).toBeVisible()
   await expect(

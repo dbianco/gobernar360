@@ -3,9 +3,8 @@
 exports[`a closed form still leads to those already sent > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -22,9 +21,8 @@ exports[`a closed form still leads to those already sent > screen at the start 1
 exports[`a mark can be taken away > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -76,9 +74,8 @@ exports[`a mark can be taken away > screen at the start 1`] = `
 exports[`a municipality without a page has no form > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Esta página no existe
 Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta."
@@ -92,9 +89,8 @@ exports[`a municipality without a page has no form > screen at the start 1`] = `
 exports[`a photo that fails does not lose the complaint, and can be tried again > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -118,9 +114,8 @@ exports[`a photo that fails does not lose the complaint, and can be tried again 
 exports[`another one starts empty, but for who sends it > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -163,9 +158,8 @@ exports[`another one starts empty, but for who sends it > screen at the start 1`
 exports[`copies and shares the code with its address > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -190,9 +184,8 @@ exports[`copies and shares the code with its address > screen at the start 1`] =
 exports[`does not add the same photo twice > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -237,9 +230,8 @@ exports[`does not add the same photo twice > screen at the start 1`] = `
 exports[`goes without it when they would rather not say who they are > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -263,9 +255,8 @@ exports[`goes without it when they would rather not say who they are > screen at
 exports[`keeps what was written when it cannot be sent, and says why > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -309,9 +300,8 @@ exports[`keeps what was written when it cannot be sent, and says why > screen at
 exports[`keeps what was written when the session ended meanwhile > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -335,9 +325,8 @@ exports[`keeps what was written when the session ended meanwhile > screen at the
 exports[`marks the place on the map, which opens only when asked for > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -361,9 +350,8 @@ exports[`marks the place on the map, which opens only when asked for > screen at
 exports[`marks where the phone is > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -387,9 +375,8 @@ exports[`marks where the phone is > screen at the start 1`] = `
 exports[`says so when the phone does not tell where it is > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -443,9 +430,8 @@ exports[`says so when the phone does not tell where it is > screen at the start 
 exports[`says what signing in with CiDi is for, and comes back to the form > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -489,9 +475,8 @@ exports[`says what signing in with CiDi is for, and comes back to the form > scr
 
 exports[`says what the municipality wants said, and asks for no name > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -532,9 +517,8 @@ exports[`says what the municipality wants said, and asks for no name > screen at
 exports[`says when the form could not be read > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ocurrió un error. Intentá de nuevo."
 `;
@@ -547,9 +531,8 @@ exports[`says when the form could not be read > screen at the start 1`] = `
 exports[`sends only what and where, and gives the code to follow it > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -573,9 +556,8 @@ exports[`sends only what and where, and gives the code to follow it > screen at 
 exports[`sends the details, the photos one by one and how to be told > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -599,9 +581,8 @@ exports[`sends the details, the photos one by one and how to be told > screen at
 exports[`takes the name of whoever CiDi verified, and does not send one > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -625,9 +606,8 @@ exports[`takes the name of whoever CiDi verified, and does not send one > screen
 exports[`tells whoever is not verified why it does not take their name > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Informar un problema
@@ -671,9 +651,8 @@ exports[`tells whoever is not verified why it does not take their name > screen 
 exports[`the public page leads to the form only while it is open > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger

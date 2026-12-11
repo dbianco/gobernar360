@@ -7,7 +7,7 @@ import { downloadUrl } from '../../api/client'
 import { hasLevel } from '../../platform/access'
 import { useAuth } from '../../platform/authContext'
 import { errorMessage } from '../../platform/errorMessage'
-import { formatMoney, formatRatio } from '../../platform/format'
+import { formatMillions, formatMoney, formatRatio } from '../../platform/format'
 import { HelpTh } from '../../platform/HelpTh'
 import { HeadlineIndicators } from '../../platform/indicators/HeadlineIndicators'
 import { StatCard } from '../../platform/StatCard'
@@ -143,7 +143,8 @@ export function SummaryPage() {
   const summary = useSummary({ year: params.get('year'), currency: params.get('currency') })
   const data = summary.data
   const label = (key: string, options = {}) => t(`procurement.summary.${key}`, options)
-  const money = (value: string) => formatMoney(value, data?.currency)
+  const money = (value: string) => formatMillions(value, data?.currency)
+  const full = (value: string) => formatMoney(value, data?.currency)
   const nothing = data && Object.keys(data.statuses).length === 0 && data.awards === 0
   const empty = nothing && data.years.length === 1
 
@@ -199,14 +200,21 @@ export function SummaryPage() {
             <StatCard
               label={label('awardedTotal')}
               value={money(data.awarded)}
+              title={full(data.awarded)}
               hint={label('awardsCount', { count: data.awards })}
             />
             <StatCard
               label={label('contracted')}
               value={money(data.contracted)}
+              title={full(data.contracted)}
               hint={label('contractedHint')}
             />
-            <StatCard label={label('paid')} value={money(data.paid)} hint={label('paidHint')} />
+            <StatCard
+              label={label('paid')}
+              value={money(data.paid)}
+              title={full(data.paid)}
+              hint={label('paidHint')}
+            />
             <StatCard
               label={label('overdue')}
               value={data.overdue_milestones}

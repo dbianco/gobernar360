@@ -2,9 +2,8 @@
 
 exports[`adds an administrator, who is invited by email > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -82,9 +81,8 @@ exports[`adds an administrator, who is invited by email > screen at the start 1`
 
 exports[`changes the kind and ignores a blank name > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -162,9 +160,8 @@ exports[`changes the kind and ignores a blank name > screen at the start 1`] = `
 
 exports[`changes the kind, and says the details were saved > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -242,9 +239,8 @@ exports[`changes the kind, and says the details were saved > screen at the start
 
 exports[`closes the dialogs and the notice > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -321,9 +317,8 @@ exports[`closes the dialogs and the notice > screen at the start 1`] = `"[Cargan
 
 exports[`disables a dashboard > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -400,9 +395,8 @@ exports[`disables a dashboard > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`does not save a blank name, and shows why a save failed > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -480,9 +474,8 @@ exports[`does not save a blank name, and shows why a save failed > screen at the
 
 exports[`enables a dashboard > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -559,9 +552,8 @@ exports[`enables a dashboard > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`keeps the page away from non-operators > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -588,9 +580,8 @@ exports[`keeps the page away from non-operators > screen at the start 1`] = `"[C
 
 exports[`keeps the password form open when the server refuses, and closes it with Escape > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -667,9 +658,8 @@ exports[`keeps the password form open when the server refuses, and closes it wit
 
 exports[`links to the configuration of the municipality > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -746,9 +736,8 @@ exports[`links to the configuration of the municipality > screen at the start 1`
 
 exports[`lists the users of the municipality and changes a level > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -825,9 +814,8 @@ exports[`lists the users of the municipality and changes a level > screen at the
 
 exports[`makes a user an administrator > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -904,9 +892,8 @@ exports[`makes a user an administrator > screen at the start 1`] = `"[Cargando�
 
 exports[`names a dashboard this version does not know by its key > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -951,9 +938,8 @@ exports[`names a dashboard this version does not know by its key > screen at the
 
 exports[`names the access column of a dashboard this version does not know by its key > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1021,9 +1007,8 @@ exports[`names the access column of a dashboard this version does not know by it
 
 exports[`rejects a short new password without calling the server > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1106,9 +1091,8 @@ exports[`rejects a short new password without calling the server > screen at the
 
 exports[`renames the municipality > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1186,9 +1170,8 @@ exports[`renames the municipality > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`reports users, municipalities or a municipality that cannot be loaded > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1203,9 +1186,8 @@ exports[`reports users, municipalities or a municipality that cannot be loaded >
 
 exports[`says so when the municipality does not exist > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1220,9 +1202,8 @@ exports[`says so when the municipality does not exist > screen at the start 1`] 
 
 exports[`sets a new password for a user > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1300,9 +1281,8 @@ exports[`sets a new password for a user > screen at the start 1`] = `"[Cargando�
 
 exports[`shows an error when the municipalities cannot be loaded > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1317,9 +1297,8 @@ exports[`shows an error when the municipalities cannot be loaded > screen at the
 
 exports[`shows why a password could not be set > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1402,9 +1381,8 @@ exports[`shows why a password could not be set > screen at the start 1`] = `"[Ca
 
 exports[`shows why the details or the dashboards could not be saved > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1483,9 +1461,8 @@ exports[`shows why the details or the dashboards could not be saved > screen at 
 
 exports[`the complete copy and the deletion > can be left without deleting anything > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1562,9 +1539,8 @@ exports[`the complete copy and the deletion > can be left without deleting anyth
 
 exports[`the complete copy and the deletion > deletes it once its name is typed, and goes back to the list > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1599,9 +1575,8 @@ exports[`the complete copy and the deletion > deletes it once its name is typed,
 
 exports[`the complete copy and the deletion > does not take a copy made before the suspension > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1681,9 +1656,8 @@ exports[`the complete copy and the deletion > does not take a copy made before t
 
 exports[`the complete copy and the deletion > downloads one, and says why when it cannot > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1760,9 +1734,8 @@ exports[`the complete copy and the deletion > downloads one, and says why when i
 
 exports[`the complete copy and the deletion > says that there is none yet and what it takes to delete > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1839,9 +1812,8 @@ exports[`the complete copy and the deletion > says that there is none yet and wh
 
 exports[`turns a dashboard off, and shows why a change failed > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez

@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`is only a title when the page has no sections > screen at the end 1`] = `"Mapas"`;
+
+exports[`shows the title as the page heading, with its sections beside it > screen at the end 1`] = `
+"Gabinete
+[Secciones]
+tabs"
+`;

@@ -2,9 +2,8 @@
 
 exports[`corrects the definition, the themes and how often it is updated > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -111,9 +110,8 @@ exports[`corrects the definition, the themes and how often it is updated > scree
 
 exports[`corrects what the dataset says of itself > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -220,9 +218,8 @@ exports[`corrects what the dataset says of itself > screen at the start 1`] = `"
 
 exports[`deletes a dataset of the municipality, once confirmed, and goes back to the others > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -275,9 +272,8 @@ exports[`deletes a dataset of the municipality, once confirmed, and goes back to
 
 exports[`goes back to what the platform brings, once confirmed > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -383,9 +379,8 @@ exports[`goes back to what the platform brings, once confirmed > screen at the s
 
 exports[`has nothing to upload of what comes out of the dashboards > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -465,9 +460,8 @@ exports[`has nothing to upload of what comes out of the dashboards > screen at t
 
 exports[`leads to the screen where the data of transparencia activa is kept > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -571,9 +565,8 @@ exports[`leads to the screen where the data of transparencia activa is kept > sc
 
 exports[`leaves the day of the data alone when nobody changed it, and says why it did not save > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -679,9 +672,8 @@ exports[`leaves the day of the data alone when nobody changed it, and says why i
 
 exports[`opens the upload of a new version, which can be left or published > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -787,9 +779,8 @@ exports[`opens the upload of a new version, which can be left or published > scr
 
 exports[`says that nobody sees it while the page is off > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -895,9 +886,8 @@ exports[`says that nobody sees it while the page is off > screen at the start 1`
 
 exports[`says when the dataset does not exist > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -918,9 +908,8 @@ exports[`says when the dataset does not exist > screen at the start 1`] = `"[Car
 
 exports[`says where the data of the platform comes from > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1025,9 +1014,8 @@ exports[`says where the data of the platform comes from > screen at the start 1`
 
 exports[`shows the dataset and hides it > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1133,9 +1121,8 @@ exports[`shows the dataset and hides it > screen at the start 1`] = `"[Cargando�
 
 exports[`shows the log of changes as the public reads it > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1241,9 +1228,8 @@ exports[`shows the log of changes as the public reads it > screen at the start 1
 
 exports[`shows what the dataset is, what it has and the version the public sees > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1349,9 +1335,8 @@ exports[`shows what the dataset is, what it has and the version the public sees 
 
 exports[`stays on the dataset when it could not be deleted > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1458,9 +1443,8 @@ exports[`stays on the dataset when it could not be deleted > screen at the start
 
 exports[`takes out the files of an old version, once confirmed > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]

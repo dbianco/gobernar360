@@ -1,494 +1,261 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`adds a subcategory under its category > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
-Agregar
-Herramientas
-Agregar herramienta
-Buscar
-(Herramienta o categoría)
-Nombre
-[Qué significa Nombre]
-Nombre de la herramienta que el municipio ofrece.
-Categoría
-[Qué significa Categoría]
-Grupo general al que pertenece la herramienta.
-Subcategoría
-[Qué significa Subcategoría]
-División de la categoría, para agrupar herramientas parecidas.
-Destinatarios
-[Qué significa Destinatarios]
-A quién se puede otorgar: actores económicos, personas o ambos.
-Microcrédito productivo
-Financiamiento
-Microcréditos
-Actores y personas
-[Editar Microcrédito productivo]
-Editar
-[Eliminar Microcrédito productivo]
-Eliminar
-Feria de emprendedores
-Capacitación
-—
-Solo actores
-[Editar Feria de emprendedores]
-Editar
-[Eliminar Feria de emprendedores]
-Eliminar
-Taller de oficios
-Capacitación
-Cursos
-Solo personas
-[Editar Taller de oficios]
-Editar
-[Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Agregar"
 `;
 
 exports[`adds a subcategory under its category > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`adds a tool category > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
-Agregar
-Herramientas
-Agregar herramienta
-Buscar
-(Herramienta o categoría)
-Nombre
-[Qué significa Nombre]
-Nombre de la herramienta que el municipio ofrece.
-Categoría
-[Qué significa Categoría]
-Grupo general al que pertenece la herramienta.
-Subcategoría
-[Qué significa Subcategoría]
-División de la categoría, para agrupar herramientas parecidas.
-Destinatarios
-[Qué significa Destinatarios]
-A quién se puede otorgar: actores económicos, personas o ambos.
-Microcrédito productivo
-Financiamiento
-Microcréditos
-Actores y personas
-[Editar Microcrédito productivo]
-Editar
-[Eliminar Microcrédito productivo]
-Eliminar
-Feria de emprendedores
-Capacitación
-—
-Solo actores
-[Editar Feria de emprendedores]
-Editar
-[Eliminar Feria de emprendedores]
-Eliminar
-Taller de oficios
-Capacitación
-Cursos
-Solo personas
-[Editar Taller de oficios]
-Editar
-[Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Agregar"
 `;
 
 exports[`adds a tool category > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`adds an actor type > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
-Agregar
-Herramientas
-Agregar herramienta
-Buscar
-(Herramienta o categoría)
-Nombre
-[Qué significa Nombre]
-Nombre de la herramienta que el municipio ofrece.
-Categoría
-[Qué significa Categoría]
-Grupo general al que pertenece la herramienta.
-Subcategoría
-[Qué significa Subcategoría]
-División de la categoría, para agrupar herramientas parecidas.
-Destinatarios
-[Qué significa Destinatarios]
-A quién se puede otorgar: actores económicos, personas o ambos.
-Microcrédito productivo
-Financiamiento
-Microcréditos
-Actores y personas
-[Editar Microcrédito productivo]
-Editar
-[Eliminar Microcrédito productivo]
-Eliminar
-Feria de emprendedores
-Capacitación
-—
-Solo actores
-[Editar Feria de emprendedores]
-Editar
-[Eliminar Feria de emprendedores]
-Eliminar
-Taller de oficios
-Capacitación
-Cursos
-Solo personas
-[Editar Taller de oficios]
-Editar
-[Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Agregar"
 `;
 
 exports[`adds an actor type > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`asks for a category before any tool > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+0
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
 Todavía no hay elementos cargados.
 [Nueva categoría]
 (Nueva categoría)
 Agregar
+[Herramientas]
 Herramientas
-Creá una categoría para poder cargar herramientas.
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Los programas y apoyos que el municipio ofrece a actores y personas. Cada herramienta pertenece a una categoría.
+Creá una categoría para poder cargar herramientas."
 `;
 
 exports[`asks for a category before any tool > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`closes the tool form without saving > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
+[Herramientas]
 Herramientas
+Los programas y apoyos que el municipio ofrece a actores y personas. Cada herramienta pertenece a una categoría.
 Agregar herramienta
 Buscar
 (Herramienta o categoría)
@@ -527,92 +294,64 @@ Solo personas
 [Editar Taller de oficios]
 Editar
 [Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Eliminar"
 `;
 
 exports[`closes the tool form without saving > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`creates a tool from the form > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
+[Herramientas]
 Herramientas
+Los programas y apoyos que el municipio ofrece a actores y personas. Cada herramienta pertenece a una categoría.
 Agregar herramienta
 Buscar
 (Herramienta o categoría)
@@ -651,93 +390,65 @@ Solo personas
 [Editar Taller de oficios]
 Editar
 [Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Eliminar"
 `;
 
 exports[`creates a tool from the form > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`explains that a tool with assignments cannot be deleted > screen at the end 1`] = `
 "No se puede eliminar porque está siendo usado por otros registros.
+Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
 Tipos de actor
-Comercio
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
+[Herramientas]
 Herramientas
+Los programas y apoyos que el municipio ofrece a actores y personas. Cada herramienta pertenece a una categoría.
 Agregar herramienta
 Buscar
 (Herramienta o categoría)
@@ -776,131 +487,61 @@ Solo personas
 [Editar Taller de oficios]
 Editar
 [Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Eliminar"
 `;
 
 exports[`explains that a tool with assignments cannot be deleted > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`lists the lists of the municipality and its tools > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+exports[`has a tab for the targets of the indicators and counts the tools on its tab > screen at the end 1`] = `
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
-Herramientas
-Agregar herramienta
-Buscar
-(Herramienta o categoría)
-Nombre
-[Qué significa Nombre]
-Nombre de la herramienta que el municipio ofrece.
-Categoría
-[Qué significa Categoría]
-Grupo general al que pertenece la herramienta.
-Subcategoría
-[Qué significa Subcategoría]
-División de la categoría, para agrupar herramientas parecidas.
-Destinatarios
-[Qué significa Destinatarios]
-A quién se puede otorgar: actores económicos, personas o ambos.
-Microcrédito productivo
-Financiamiento
-Microcréditos
-Actores y personas
-[Editar Microcrédito productivo]
-Editar
-[Eliminar Microcrédito productivo]
-Eliminar
-Feria de emprendedores
-Capacitación
-—
-Solo actores
-[Editar Feria de emprendedores]
-Editar
-[Eliminar Feria de emprendedores]
-Eliminar
-Taller de oficios
-Capacitación
-Cursos
-Solo personas
-[Editar Taller de oficios]
-Editar
-[Eliminar Taller de oficios]
-Eliminar
 [Metas de los indicadores clave]
 Metas de los indicadores clave
 Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
@@ -919,73 +560,73 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
-exports[`lists the lists of the municipality and its tools > screen at the start 1`] = `"[Cargando…]"`;
+exports[`has a tab for the targets of the indicators and counts the tools on its tab > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`only offers the subcategories of the chosen category and edits a tool > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+exports[`lists the lists of the municipality and, in another tab, its tools > screen at the end 1`] = `
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
+[Herramientas]
 Herramientas
+Los programas y apoyos que el municipio ofrece a actores y personas. Cada herramienta pertenece a una categoría.
 Agregar herramienta
 Buscar
 (Herramienta o categoría)
@@ -1024,92 +665,160 @@ Solo personas
 [Editar Taller de oficios]
 Editar
 [Eliminar Taller de oficios]
+Eliminar"
+`;
+
+exports[`lists the lists of the municipality and, in another tab, its tools > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`only offers the subcategories of the chosen category and edits a tool > screen at the end 1`] = `
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
+[Renombrar Comercio]
+Comercio
+[Eliminar Comercio]
+[Renombrar Industria]
+Industria
+[Eliminar Industria]
+[Nuevo tipo de actor]
+(Nuevo tipo de actor)
+Agregar
+[Sectores]
+Sectores
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
+[Renombrar Alimentos]
+Alimentos
+[Eliminar Alimentos]
+[Nuevo sector]
+(Nuevo sector)
+Agregar
+[Categorías de herramientas]
+Categorías de herramientas
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
+Capacitación
+1 elemento
+[Acciones de Capacitación]
+Cursos
+[Acciones de Cursos]
+[Nueva subcategoría de Capacitación]
+(Nueva subcategoría de Capacitación)
+Agregar
+[Mostrar u ocultar Financiamiento]
+Financiamiento
+1 elemento
+[Acciones de Financiamiento]
+Microcréditos
+[Acciones de Microcréditos]
+[Nueva subcategoría de Financiamiento]
+(Nueva subcategoría de Financiamiento)
+Agregar
+[Nueva categoría]
+(Nueva categoría)
+Agregar
+[Herramientas]
+Herramientas
+Los programas y apoyos que el municipio ofrece a actores y personas. Cada herramienta pertenece a una categoría.
+Agregar herramienta
+Buscar
+(Herramienta o categoría)
+Nombre
+[Qué significa Nombre]
+Nombre de la herramienta que el municipio ofrece.
+Categoría
+[Qué significa Categoría]
+Grupo general al que pertenece la herramienta.
+Subcategoría
+[Qué significa Subcategoría]
+División de la categoría, para agrupar herramientas parecidas.
+Destinatarios
+[Qué significa Destinatarios]
+A quién se puede otorgar: actores económicos, personas o ambos.
+Microcrédito productivo
+Financiamiento
+Microcréditos
+Actores y personas
+[Editar Microcrédito productivo]
+Editar
+[Eliminar Microcrédito productivo]
 Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Feria de emprendedores
+Capacitación
+—
+Solo actores
+[Editar Feria de emprendedores]
+Editar
+[Eliminar Feria de emprendedores]
+Eliminar
+Taller de oficios
+Capacitación
+Cursos
+Solo personas
+[Editar Taller de oficios]
+Editar
+[Eliminar Taller de oficios]
+Eliminar"
 `;
 
 exports[`only offers the subcategories of the chosen category and edits a tool > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`picks a subcategory, keeps the form open when saving fails, and closes it with Escape > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
+[Herramientas]
 Herramientas
+Los programas y apoyos que el municipio ofrece a actores y personas. Cada herramienta pertenece a una categoría.
 Agregar herramienta
 Buscar
 (Herramienta o categoría)
@@ -1148,705 +857,344 @@ Solo personas
 [Editar Taller de oficios]
 Editar
 [Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Eliminar"
 `;
 
 exports[`picks a subcategory, keeps the form open when saving fails, and closes it with Escape > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`renames and deletes items of /actor-types > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
-Agregar
-Herramientas
-Agregar herramienta
-Buscar
-(Herramienta o categoría)
-Nombre
-[Qué significa Nombre]
-Nombre de la herramienta que el municipio ofrece.
-Categoría
-[Qué significa Categoría]
-Grupo general al que pertenece la herramienta.
-Subcategoría
-[Qué significa Subcategoría]
-División de la categoría, para agrupar herramientas parecidas.
-Destinatarios
-[Qué significa Destinatarios]
-A quién se puede otorgar: actores económicos, personas o ambos.
-Microcrédito productivo
-Financiamiento
-Microcréditos
-Actores y personas
-[Editar Microcrédito productivo]
-Editar
-[Eliminar Microcrédito productivo]
-Eliminar
-Feria de emprendedores
-Capacitación
-—
-Solo actores
-[Editar Feria de emprendedores]
-Editar
-[Eliminar Feria de emprendedores]
-Eliminar
-Taller de oficios
-Capacitación
-Cursos
-Solo personas
-[Editar Taller de oficios]
-Editar
-[Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Agregar"
 `;
 
 exports[`renames and deletes items of /actor-types > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`renames and deletes items of /sectors > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
-Agregar
-Herramientas
-Agregar herramienta
-Buscar
-(Herramienta o categoría)
-Nombre
-[Qué significa Nombre]
-Nombre de la herramienta que el municipio ofrece.
-Categoría
-[Qué significa Categoría]
-Grupo general al que pertenece la herramienta.
-Subcategoría
-[Qué significa Subcategoría]
-División de la categoría, para agrupar herramientas parecidas.
-Destinatarios
-[Qué significa Destinatarios]
-A quién se puede otorgar: actores económicos, personas o ambos.
-Microcrédito productivo
-Financiamiento
-Microcréditos
-Actores y personas
-[Editar Microcrédito productivo]
-Editar
-[Eliminar Microcrédito productivo]
-Eliminar
-Feria de emprendedores
-Capacitación
-—
-Solo actores
-[Editar Feria de emprendedores]
-Editar
-[Eliminar Feria de emprendedores]
-Eliminar
-Taller de oficios
-Capacitación
-Cursos
-Solo personas
-[Editar Taller de oficios]
-Editar
-[Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Agregar"
 `;
 
 exports[`renames and deletes items of /sectors > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`renames and deletes items of /tool-categories > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+exports[`renames and deletes items of /tool-categories from their menu > screen at the end 1`] = `
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
-Agregar
-Herramientas
-Agregar herramienta
-Buscar
-(Herramienta o categoría)
-Nombre
-[Qué significa Nombre]
-Nombre de la herramienta que el municipio ofrece.
-Categoría
-[Qué significa Categoría]
-Grupo general al que pertenece la herramienta.
-Subcategoría
-[Qué significa Subcategoría]
-División de la categoría, para agrupar herramientas parecidas.
-Destinatarios
-[Qué significa Destinatarios]
-A quién se puede otorgar: actores económicos, personas o ambos.
-Microcrédito productivo
-Financiamiento
-Microcréditos
-Actores y personas
-[Editar Microcrédito productivo]
-Editar
-[Eliminar Microcrédito productivo]
-Eliminar
-Feria de emprendedores
-Capacitación
-—
-Solo actores
-[Editar Feria de emprendedores]
-Editar
-[Eliminar Feria de emprendedores]
-Eliminar
-Taller de oficios
-Capacitación
-Cursos
-Solo personas
-[Editar Taller de oficios]
-Editar
-[Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Agregar"
 `;
 
-exports[`renames and deletes items of /tool-categories > screen at the start 1`] = `"[Cargando…]"`;
+exports[`renames and deletes items of /tool-categories from their menu > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`renames and deletes items of /tool-subcategories > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+exports[`renames and deletes items of /tool-subcategories from their menu > screen at the end 1`] = `
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
-Agregar
-Herramientas
-Agregar herramienta
-Buscar
-(Herramienta o categoría)
-Nombre
-[Qué significa Nombre]
-Nombre de la herramienta que el municipio ofrece.
-Categoría
-[Qué significa Categoría]
-Grupo general al que pertenece la herramienta.
-Subcategoría
-[Qué significa Subcategoría]
-División de la categoría, para agrupar herramientas parecidas.
-Destinatarios
-[Qué significa Destinatarios]
-A quién se puede otorgar: actores económicos, personas o ambos.
-Microcrédito productivo
-Financiamiento
-Microcréditos
-Actores y personas
-[Editar Microcrédito productivo]
-Editar
-[Eliminar Microcrédito productivo]
-Eliminar
-Feria de emprendedores
-Capacitación
-—
-Solo actores
-[Editar Feria de emprendedores]
-Editar
-[Eliminar Feria de emprendedores]
-Eliminar
-Taller de oficios
-Capacitación
-Cursos
-Solo personas
-[Editar Taller de oficios]
-Editar
-[Eliminar Taller de oficios]
-Eliminar
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Agregar"
 `;
 
-exports[`renames and deletes items of /tool-subcategories > screen at the start 1`] = `"[Cargando…]"`;
+exports[`renames and deletes items of /tool-subcategories from their menu > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`says when there are categories but no tools yet > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+0
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
+[Herramientas]
 Herramientas
+Los programas y apoyos que el municipio ofrece a actores y personas. Cada herramienta pertenece a una categoría.
 Agregar herramienta
-Todavía no hay herramientas cargadas.
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Todavía no hay herramientas cargadas."
 `;
 
 exports[`says when there are categories but no tools yet > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`searches the tools by name or category > screen at the end 1`] = `
-"Tipos de actor
-Comercio
+"Listas
+Herramientas
+3
+Metas
+[Tipos de actor]
+Tipos de actor
+Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
+[Sectores]
 Sectores
-Alimentos
+El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
+[Categorías de herramientas]
 Categorías de herramientas
-Cada categoría puede tener subcategorías.
+Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.
+[Mostrar u ocultar Capacitación]
 Capacitación
-[Renombrar Capacitación]
-Editar
-[Eliminar Capacitación]
-Eliminar
+1 elemento
+[Acciones de Capacitación]
 Cursos
-[Renombrar Cursos]
-Editar
-[Eliminar Cursos]
-Eliminar
+[Acciones de Cursos]
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
+[Mostrar u ocultar Financiamiento]
 Financiamiento
-[Renombrar Financiamiento]
-Editar
-[Eliminar Financiamiento]
-Eliminar
+1 elemento
+[Acciones de Financiamiento]
 Microcréditos
-[Renombrar Microcréditos]
-Editar
-[Eliminar Microcréditos]
-Eliminar
+[Acciones de Microcréditos]
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
+[Herramientas]
 Herramientas
+Los programas y apoyos que el municipio ofrece a actores y personas. Cada herramienta pertenece a una categoría.
 Agregar herramienta
 Buscar
 (Herramienta o categoría)
 [Borrar la búsqueda]
-Nada coincide con la búsqueda.
-[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+Nada coincide con la búsqueda."
 `;
 
 exports[`searches the tools by name or category > screen at the start 1`] = `"[Cargando…]"`;

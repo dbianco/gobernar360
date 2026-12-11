@@ -3,7 +3,7 @@
 exports[`says when nobody matches and where suppliers are added > screen at the end 1`] = `
 "Proveedor
 *
-Se busca entre los actores del tablero Desarrollo productivo. Si no aparece, agregalo ahí con su CUIT.
+Se busca entre los actores del tablero Producción. Si no aparece, agregalo ahí con su CUIT.
 (Escribí el nombre o el CUIT)
 Nada coincide con la búsqueda."
 `;
@@ -11,7 +11,7 @@ Nada coincide con la búsqueda."
 exports[`says when nobody matches and where suppliers are added > screen at the start 1`] = `
 "Proveedor
 *
-Se busca entre los actores del tablero Desarrollo productivo. Si no aparece, agregalo ahí con su CUIT.
+Se busca entre los actores del tablero Producción. Si no aparece, agregalo ahí con su CUIT.
 (Escribí el nombre o el CUIT)
 Cargando…"
 `;
@@ -20,7 +20,7 @@ exports[`says why it could not search > screen at the end 1`] = `
 "No tenés permiso para realizar esta acción.
 Proveedor
 *
-Se busca entre los actores del tablero Desarrollo productivo. Si no aparece, agregalo ahí con su CUIT.
+Se busca entre los actores del tablero Producción. Si no aparece, agregalo ahí con su CUIT.
 (Escribí el nombre o el CUIT)
 Nada coincide con la búsqueda."
 `;
@@ -28,7 +28,7 @@ Nada coincide con la búsqueda."
 exports[`says why it could not search > screen at the start 1`] = `
 "Proveedor
 *
-Se busca entre los actores del tablero Desarrollo productivo. Si no aparece, agregalo ahí con su CUIT.
+Se busca entre los actores del tablero Producción. Si no aparece, agregalo ahí con su CUIT.
 (Escribí el nombre o el CUIT)
 Cargando…"
 `;
@@ -36,7 +36,7 @@ Cargando…"
 exports[`searches by name or CUIT and gives what was chosen > screen at the end 1`] = `
 "Proveedor
 *
-Se busca entre los actores del tablero Desarrollo productivo. Si no aparece, agregalo ahí con su CUIT.
+Se busca entre los actores del tablero Producción. Si no aparece, agregalo ahí con su CUIT.
 (Escribí el nombre o el CUIT)
 Hormigones del Sudeste SA · 30-70000002-4"
 `;
@@ -44,7 +44,7 @@ Hormigones del Sudeste SA · 30-70000002-4"
 exports[`searches by name or CUIT and gives what was chosen > screen at the start 1`] = `
 "Proveedor
 *
-Se busca entre los actores del tablero Desarrollo productivo. Si no aparece, agregalo ahí con su CUIT.
+Se busca entre los actores del tablero Producción. Si no aparece, agregalo ahí con su CUIT.
 (Escribí el nombre o el CUIT)
 Cargando…"
 `;

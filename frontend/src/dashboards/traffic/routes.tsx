@@ -1,10 +1,11 @@
-import { Stack, Tabs, Title } from '@mantine/core'
+import { Stack, Tabs } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { hasLevel } from '../../platform/access'
 import { useAuth } from '../../platform/authContext'
 import { ImportsPage } from '../../platform/imports/ImportsPage'
+import { PageHead } from '../../platform/PageHead'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { BASE_PATH, KEY } from './api'
 import { FinesPage } from './FinesPage'
@@ -23,22 +24,23 @@ export default function TrafficRoutes() {
 
   return (
     <Stack>
-      <Title order={2}>{t('traffic.title')}</Title>
-      <Tabs
-        value={section}
-        onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
-      >
-        <Tabs.List>
-          <Tabs.Tab value="summary">{t('traffic.tabs.summary')}</Tabs.Tab>
-          <Tabs.Tab value="incidents">{t('traffic.tabs.incidents')}</Tabs.Tab>
-          <Tabs.Tab value="map">{t('geo.tab')}</Tabs.Tab>
-          <Tabs.Tab value="fines">{t('traffic.tabs.fines')}</Tabs.Tab>
-          {hasLevel(me, KEY, 'editor') && <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>}
-          {hasLevel(me, KEY, 'admin') && (
-            <Tabs.Tab value="parameters">{t('traffic.tabs.parameters')}</Tabs.Tab>
-          )}
-        </Tabs.List>
-      </Tabs>
+      <PageHead title={t('traffic.title')}>
+        <Tabs
+          value={section}
+          onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
+        >
+          <Tabs.List>
+            <Tabs.Tab value="summary">{t('traffic.tabs.summary')}</Tabs.Tab>
+            <Tabs.Tab value="incidents">{t('traffic.tabs.incidents')}</Tabs.Tab>
+            <Tabs.Tab value="map">{t('geo.tab')}</Tabs.Tab>
+            <Tabs.Tab value="fines">{t('traffic.tabs.fines')}</Tabs.Tab>
+            {hasLevel(me, KEY, 'editor') && <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>}
+            {hasLevel(me, KEY, 'admin') && (
+              <Tabs.Tab value="parameters">{t('traffic.tabs.parameters')}</Tabs.Tab>
+            )}
+          </Tabs.List>
+        </Tabs>
+      </PageHead>
       <Routes>
         <Route index element={<SummaryPage />} />
         <Route path="incidents" element={<IncidentsPage />} />

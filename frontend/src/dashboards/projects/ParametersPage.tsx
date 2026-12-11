@@ -1,13 +1,12 @@
 import {
   Alert,
-  Box,
   Button,
   Group,
   Loader,
+  Modal,
   NativeSelect,
   SimpleGrid,
   Stack,
-  Tabs,
   Text,
   TextInput,
   Title,
@@ -17,7 +16,13 @@ import { useTranslation } from 'react-i18next'
 
 import { EditableList, type ListItem } from '../../platform/EditableList'
 import { errorMessage } from '../../platform/errorMessage'
+import { formatNumber } from '../../platform/format'
 import { IndicatorTargets } from '../../platform/indicators/IndicatorTargets'
+import { readAmount } from '../../platform/money/amounts'
+import { MoneyInput } from '../../platform/money/MoneyInput'
+import { CatalogTree } from '../../platform/params/CatalogTree'
+import { ParameterSection } from '../../platform/params/ParameterSection'
+import { ParameterTabs } from '../../platform/params/ParameterTabs'
 import {
   send,
   useAction,
@@ -49,30 +54,40 @@ function Catalog(props: { path: string; field: 'name' | 'full_name'; items: List
   )
 }
 
+/** Shown with thousands separated, as it is read: "950.000.000". */
+const shown = (amount: string) => (amount === '' ? '' : formatNumber(Number(amount), 2))
+
 function BudgetInput({ term, year, amount, run }: { term: Term; year: number; amount: string; run: Run }) {
   const { t } = useTranslation()
-  const [value, setValue] = useState(amount)
+  const [value, setValue] = useState(shown(amount))
+
+  // Saved when the field is left, only if it is an amount and it changed.
+  function save() {
+    const reading = value.trim() ? readAmount(value) : null
+    if (reading && 'amount' in reading && Number(reading.amount) !== Number(amount || NaN)) {
+      void run(() =>
+        send('PUT', `/terms/${term.id}/budgets`, { year, total_amount: reading.amount }),
+      )
+    }
+  }
+
   return (
-    <TextInput
-      label={t('projects.parameters.budgetFor', { year })}
-      type="number"
-      min={0}
-      step="0.01"
-      value={value}
-      onChange={(event) => setValue(event.currentTarget.value)}
-      // Saved when the field loses focus, only if it changed.
-      onBlur={() => {
-        if (value !== '' && Number(value) !== Number(amount || NaN)) {
-          void run(() => send('PUT', `/terms/${term.id}/budgets`, { year, total_amount: value }))
-        }
-      }}
-    />
+    <div onBlur={save}>
+      <MoneyInput
+        label={t('projects.parameters.budgetFor', { year })}
+        placeholder={t('projects.parameters.notLoaded')}
+        currency="ARS"
+        value={value}
+        onChange={setValue}
+      />
+    </div>
   )
 }
 
 function TermsTab({ terms, selected, run }: { terms: Term[]; selected?: Term; run: Run }) {
   const { t } = useTranslation()
   const budgets = useBudgets(selected?.id)
+  const [creating, setCreating] = useState(false)
   const [name, setName] = useState('')
   const [startYear, setStartYear] = useState('')
   const [endYear, setEndYear] = useState('')
@@ -91,6 +106,7 @@ function TermsTab({ terms, selected, run }: { terms: Term[]; selected?: Term; ru
       setName('')
       setStartYear('')
       setEndYear('')
+      setCreating(false)
     }
   }
 
@@ -102,8 +118,12 @@ function TermsTab({ terms, selected, run }: { terms: Term[]; selected?: Term; ru
         onRename={(item, newName) => run(() => send('PATCH', `/terms/${item.id}`, { name: newName }))}
         onDelete={(item) => run(() => send('DELETE', `/terms/${item.id}`))}
       />
+      <Group>
+        <Button onClick={() => setCreating(true)}>{label('newTerm')}</Button>
+      </Group>
+      <Modal opened={creating} onClose={() => setCreating(false)} title={label('newTerm')}>
       <form onSubmit={(event) => void add(event)}>
-        <Group align="flex-end" gap="sm">
+        <Stack gap="sm">
           <TextInput
             label={label('name')}
             withAsterisk={false}
@@ -131,11 +151,12 @@ function TermsTab({ terms, selected, run }: { terms: Term[]; selected?: Term; ru
             value={endYear}
             onChange={(event) => setEndYear(event.currentTarget.value)}
           />
-          <Button type="submit" variant="default">
+          <Button type="submit">
             {label('addTerm')}
           </Button>
-        </Group>
+        </Stack>
       </form>
+      </Modal>
       {budgets.isError && <Alert color="red">{errorMessage(budgets.error)}</Alert>}
       {selected && budgets.data && (
         <Stack gap="xs">
@@ -174,24 +195,23 @@ function AxesTab({ term, run }: { term?: Term; run: Run }) {
   if (axes.isLoading || objectives.isLoading) return <Loader aria-label={t('app.loading')} />
 
   return (
-    <EditableList
-      items={axes.data ?? []}
-      addLabel={label('newAxis')}
-      onAdd={(name) => run(() => send('POST', '/axes', { term_id: term.id, name }))}
-      onRename={(item, name) => run(() => send('PATCH', `/axes/${item.id}`, { name }))}
-      onDelete={(item) => run(() => send('DELETE', `/axes/${item.id}`))}
-      renderDetail={(axis) => (
-        <Box pl="lg" pb="xs">
-          <EditableList
-            items={(objectives.data ?? []).filter((objective) => objective.axis_id === axis.id)}
-            addLabel={label('newObjectiveFor', { name: axis.name })}
-            onAdd={(name) => run(() => send('POST', '/objectives', { axis_id: axis.id, name }))}
-            onRename={(item, name) => run(() => send('PATCH', `/objectives/${item.id}`, { name }))}
-            onDelete={(item) => run(() => send('DELETE', `/objectives/${item.id}`))}
-            hideEmpty
-          />
-        </Box>
-      )}
+    <CatalogTree
+      parents={axes.data ?? []}
+      childrenOf={(axis) => (objectives.data ?? []).filter((objective) => objective.axis_id === axis.id)}
+      addParentLabel={label('newAxis')}
+      addChildLabel={(axis) => label('newObjectiveFor', { name: axis.name })}
+      onAddParent={(name) => run(() => send('POST', '/axes', { term_id: term.id, name }))}
+      onAddChild={(axis, name) =>
+        run(() => send('POST', '/objectives', { axis_id: axis.id, name }))
+      }
+      parentLevel={{
+        onRename: (item, name) => run(() => send('PATCH', `/axes/${item.id}`, { name })),
+        onDelete: (item) => run(() => send('DELETE', `/axes/${item.id}`)),
+      }}
+      childLevel={{
+        onRename: (item, name) => run(() => send('PATCH', `/objectives/${item.id}`, { name })),
+        onDelete: (item) => run(() => send('DELETE', `/objectives/${item.id}`)),
+      }}
     />
   )
 }
@@ -230,39 +250,69 @@ export function ParametersPage() {
           data={termList.map((term) => ({ value: term.id, label: term.name }))}
         />
       )}
-      <Tabs defaultValue="terms" keepMounted={false}>
-        <Tabs.List mb="md">
-          <Tabs.Tab value="terms">{label('terms')}</Tabs.Tab>
-          <Tabs.Tab value="axes">{label('axes')}</Tabs.Tab>
-          <Tabs.Tab value="departments">{label('departments')}</Tabs.Tab>
-          <Tabs.Tab value="programs">{label('programs')}</Tabs.Tab>
-          <Tabs.Tab value="owners">{label('owners')}</Tabs.Tab>
-          <Tabs.Tab value="targets">{label('targets')}</Tabs.Tab>
-        </Tabs.List>
-        <Tabs.Panel value="terms">
-          <TermsTab terms={termList} selected={selected} run={action.run} />
-        </Tabs.Panel>
-        <Tabs.Panel value="axes">
-          <AxesTab term={selected} run={action.run} />
-        </Tabs.Panel>
-        <Tabs.Panel value="departments">
-          <Catalog path="/departments" field="name" items={departments.data ?? []} run={action.run} />
-        </Tabs.Panel>
-        <Tabs.Panel value="programs">
-          <Catalog path="/programs" field="name" items={programs.data ?? []} run={action.run} />
-        </Tabs.Panel>
-        <Tabs.Panel value="owners">
-          <Catalog
-            path="/owners"
-            field="full_name"
-            items={(owners.data ?? []).map((owner) => ({ id: owner.id, name: owner.full_name }))}
-            run={action.run}
-          />
-        </Tabs.Panel>
-        <Tabs.Panel value="targets">
-          <IndicatorTargets dashboardKey="projects" />
-        </Tabs.Panel>
-      </Tabs>
+      <ParameterTabs
+        tabs={[
+          {
+            value: 'terms',
+            label: label('terms'),
+            count: termList.length,
+            content: (
+              <ParameterSection title={label('terms')} description={label('termsHint')}>
+                <TermsTab terms={termList} selected={selected} run={action.run} />
+              </ParameterSection>
+            ),
+          },
+          {
+            value: 'axes',
+            label: label('axes'),
+            content: (
+              <ParameterSection title={label('axes')} description={label('axesHint')}>
+                <AxesTab term={selected} run={action.run} />
+              </ParameterSection>
+            ),
+          },
+          {
+            value: 'departments',
+            label: label('departments'),
+            count: (departments.data ?? []).length,
+            content: (
+              <ParameterSection title={label('departments')} description={label('departmentsHint')}>
+                <Catalog path="/departments" field="name" items={departments.data ?? []} run={action.run} />
+              </ParameterSection>
+            ),
+          },
+          {
+            value: 'programs',
+            label: label('programs'),
+            count: (programs.data ?? []).length,
+            content: (
+              <ParameterSection title={label('programs')} description={label('programsHint')}>
+                <Catalog path="/programs" field="name" items={programs.data ?? []} run={action.run} />
+              </ParameterSection>
+            ),
+          },
+          {
+            value: 'owners',
+            label: label('owners'),
+            count: (owners.data ?? []).length,
+            content: (
+              <ParameterSection title={label('owners')} description={label('ownersHint')}>
+                <Catalog
+                  path="/owners"
+                  field="full_name"
+                  items={(owners.data ?? []).map((owner) => ({
+                    id: owner.id,
+                    name: owner.full_name,
+                    uses: owner.uses,
+                  }))}
+                  run={action.run}
+                />
+              </ParameterSection>
+            ),
+          },
+          { value: 'targets', label: label('targets'), content: <IndicatorTargets dashboardKey="projects" /> },
+        ]}
+      />
     </Stack>
   )
 }

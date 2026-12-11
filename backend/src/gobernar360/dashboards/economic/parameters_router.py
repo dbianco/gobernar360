@@ -18,13 +18,16 @@ from gobernar360.dashboards.economic.models import (
 )
 from gobernar360.dashboards.economic.schemas import (
     NamedRef,
+    NamedWithUses,
     NameIn,
     SubcategoryIn,
     SubcategoryOut,
+    SubcategoryWithUses,
     ToolIn,
     ToolOut,
     ToolPatch,
 )
+from gobernar360.platform import usage
 from gobernar360.platform.access import RequestContext
 from gobernar360.platform.tenant_crud import (
     create_entity,
@@ -41,8 +44,8 @@ def _add_name_catalog(path: str, model: type[Any]) -> None:
     """Routes of a list whose items only have a name."""
 
     @router.get(path, name=f"list {path}")
-    def list_items(ctx: Viewer) -> list[NamedRef]:
-        return ctx.db.scalars(select(model).order_by(model.name)).all()
+    def list_items(ctx: Viewer) -> list[NamedWithUses]:
+        return usage.listed(ctx.db, model, ctx.db.scalars(select(model).order_by(model.name)).all())
 
     @router.post(path, status_code=201, name=f"create {path}")
     def create_item(payload: NameIn, ctx: Admin) -> NamedRef:
@@ -63,8 +66,9 @@ _add_name_catalog("/tool-categories", ToolCategory)
 
 
 @router.get("/tool-subcategories")
-def list_subcategories(ctx: Viewer) -> list[SubcategoryOut]:
-    return ctx.db.scalars(select(ToolSubcategory).order_by(ToolSubcategory.name)).all()
+def list_subcategories(ctx: Viewer) -> list[SubcategoryWithUses]:
+    rows = ctx.db.scalars(select(ToolSubcategory).order_by(ToolSubcategory.name)).all()
+    return usage.listed(ctx.db, ToolSubcategory, rows)
 
 
 @router.post("/tool-subcategories", status_code=201)

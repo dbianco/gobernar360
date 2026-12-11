@@ -4,31 +4,23 @@ exports[`a type can be kept from the residents > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -132,13 +124,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`a type can be kept from the residents > screen at the start 1`] = `
@@ -150,31 +145,23 @@ exports[`adds a type routed to an area with its target > screen at the end 1`] =
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -278,13 +265,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`adds a type routed to an area with its target > screen at the start 1`] = `
@@ -296,31 +286,23 @@ exports[`adds, renames and deletes areas and zones > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -424,13 +406,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`adds, renames and deletes areas and zones > screen at the start 1`] = `
@@ -448,16 +433,12 @@ Todavía no hay elementos cargados.
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -521,13 +502,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`asks for an area before any type > screen at the start 1`] = `
@@ -539,31 +523,23 @@ exports[`closes the type form without saving > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -667,13 +643,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`closes the type form without saving > screen at the start 1`] = `
@@ -686,31 +665,23 @@ exports[`deletes a type, showing why when it is in use > screen at the end 1`] =
 No se puede eliminar porque está siendo usado por otros registros.
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -814,13 +785,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`deletes a type, showing why when it is in use > screen at the start 1`] = `
@@ -832,31 +806,23 @@ exports[`gives no address of a form nobody could use > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -943,13 +909,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`gives no address of a form nobody could use > screen at the start 1`] = `
@@ -960,31 +929,23 @@ exports[`gives no address of a form nobody could use > screen at the start 1`] =
 exports[`lists the types with their area, target and whether they are offered > screen at the end 1`] = `
 "Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1088,13 +1049,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
 [autosize measurement]"
 `;
 
@@ -1104,31 +1068,23 @@ exports[`opens the residents form and shows its address > screen at the end 1`] 
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1238,13 +1194,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`opens the residents form and shows its address > screen at the start 1`] = `
@@ -1256,31 +1215,23 @@ exports[`removes a holiday > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1384,13 +1335,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`removes a holiday > screen at the start 1`] = `
@@ -1412,31 +1366,23 @@ exports[`retires a type > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1540,13 +1486,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`retires a type > screen at the start 1`] = `
@@ -1558,31 +1507,23 @@ exports[`says what is missing for residents to see the form > screen at the end 
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1670,13 +1611,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says what is missing for residents to see the form > screen at the start 1`] = `
@@ -1688,31 +1632,23 @@ exports[`sets the working weekdays and adds a holiday > screen at the end 1`] = 
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1816,13 +1752,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`sets the working weekdays and adds a holiday > screen at the start 1`] = `
@@ -1834,31 +1773,23 @@ exports[`shows why a type, the weekdays or a holiday could not be saved > screen
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1953,13 +1884,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`shows why a type, the weekdays or a holiday could not be saved > screen at the start 1`] = `

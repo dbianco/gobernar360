@@ -1,0 +1,13 @@
+.chip {
+  padding: 0.125rem 0.25rem 0.125rem 0.75rem;
+  border-radius: 2rem;
+  background-color: var(--mantine-color-default-hover);
+}
+
+.name {
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.6;
+}
+.name:hover {
+  text-decoration: underline;
+}

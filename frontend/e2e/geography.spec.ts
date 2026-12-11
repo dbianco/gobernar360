@@ -40,7 +40,7 @@ function watchAreas(page: Page): { bbox: number[]; zoom: number }[] {
 
 test('a member opens the map, filters it and opens a record from it', async ({ page }) => {
   await login(page, 'lectura@noetinger.test')
-  await open(page, 'Desarrollo productivo', 'Mapa')
+  await open(page, 'Producción', 'Mapa')
   await expect(map(page, 'Mapa de actores económicos')).toBeVisible()
   await expect(page.getByText('14 registros en el área visible.')).toBeVisible()
   // Zones and records are there although the background is not.
@@ -64,7 +64,7 @@ test('a member opens the map, filters it and opens a record from it', async ({ p
 test('points cluster and separate, and panning loads only the visible area', async ({ page }) => {
   const areas = watchAreas(page)
   await login(page, 'lectura@noetinger.test')
-  await open(page, 'Desarrollo productivo', 'Mapa')
+  await open(page, 'Producción', 'Mapa')
   const frame = map(page, 'Mapa de actores económicos')
   await expect(page.getByText('14 registros en el área visible.')).toBeVisible()
 
@@ -205,7 +205,7 @@ test('a project moved outside every zone is listed for review', async ({ page })
 
 test('a location is set by clicking on the map', async ({ page }) => {
   await login(page, 'carga@noetinger.test')
-  await open(page, 'Desarrollo productivo', 'Actores')
+  await open(page, 'Producción', 'Actores')
   await page.getByRole('searchbox', { name: 'Buscar' }).fill('vivero')
   await page.getByRole('link', { name: 'Vivero El Ceibo' }).click()
   const location = page.getByRole('region', { name: 'Ubicación', exact: true })
@@ -269,7 +269,7 @@ test('the zone profile of the overview combines the dashboards', async ({ page }
   const profile = page.getByRole('region', { name: 'Perfil de zona' })
   await profile.getByRole('combobox', { name: 'Zona' }).selectOption({ label: 'Centro' })
 
-  for (const dashboard of ['Desarrollo productivo', 'Proyectos', 'Social']) {
+  for (const dashboard of ['Producción', 'Proyectos', 'Social']) {
     await expect(profile.getByRole('region', { name: dashboard })).toBeVisible()
   }
   await expect(profile.getByRole('region', { name: 'Social' })).toContainText('Reservado')
@@ -278,7 +278,7 @@ test('the zone profile of the overview combines the dashboards', async ({ page }
 
 test('figures of a past year keep the boundaries of that year', async ({ page }) => {
   await login(page, 'admin@noetinger.test')
-  await open(page, 'Desarrollo productivo')
+  await open(page, 'Producción')
   await expect(page.getByText('Con los límites actuales de las zonas.')).toBeVisible()
   const lastYear = new Date().getFullYear() - 1
   await page.getByRole('combobox', { name: 'Año' }).selectOption(String(lastYear))
@@ -298,7 +298,7 @@ test('the second municipality sees no zone and no place of the first', async ({ 
     const found = await page.request.get(`${API}/${kind}/features?bbox=-180,-90,180,90&zoom=3`)
     expect(await found.json()).toMatchObject({ total: 0, features: [], clusters: [] })
   }
-  await open(page, 'Desarrollo productivo', 'Mapa')
+  await open(page, 'Producción', 'Mapa')
   await expect(page.getByText('0 registros en el área visible.')).toBeVisible()
 })
 
@@ -320,7 +320,7 @@ test('the administrator chooses the background of the maps for everybody', async
   await logout(page)
   asked.length = 0
   await login(page, 'lectura@noetinger.test')
-  await open(page, 'Desarrollo productivo', 'Mapa')
+  await open(page, 'Producción', 'Mapa')
   await expect(page.getByRole('link', { name: 'OpenTopoMap' })).toBeVisible()
   await expect.poll(() => asked.length).toBeGreaterThan(0)
   expect(asked.every((url) => url.includes('opentopomap.org'))).toBe(true)

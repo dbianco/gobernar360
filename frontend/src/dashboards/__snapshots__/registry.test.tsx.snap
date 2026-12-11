@@ -2,9 +2,8 @@
 
 exports[`opens the jobs dashboard at its address > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -68,9 +67,8 @@ exports[`opens the jobs dashboard at its address > screen at the start 1`] = `"[
 
 exports[`opens the maps dashboard at its address > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -106,9 +104,8 @@ exports[`opens the maps dashboard at its address > screen at the start 1`] = `"[
 
 exports[`opens the surveys dashboard at its address > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -158,9 +155,8 @@ exports[`opens the surveys dashboard at its address > screen at the start 1`] = 
 
 exports[`opens the traffic dashboard at its address > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]

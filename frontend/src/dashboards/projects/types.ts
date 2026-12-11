@@ -18,6 +18,8 @@ export const SDG_NUMBERS = Array.from({ length: 17 }, (_, index) => index + 1)
 export interface NamedRef {
   id: string
   name: string
+  /** How many records use it; only in the lists of the parameters pages. */
+  uses?: number
 }
 
 export interface Term extends NamedRef {
@@ -43,6 +45,7 @@ export interface Objective extends NamedRef {
 export interface Owner {
   id: string
   full_name: string
+  uses?: number
 }
 
 export interface Milestone {

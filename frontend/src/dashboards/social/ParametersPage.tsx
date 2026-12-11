@@ -45,9 +45,12 @@ export function ParametersPage() {
     return <Loader aria-label={t('app.loading')} />
   }
 
-  const catalog = (title: string, path: string, items: Named[], addLabel: string) => (
+  const catalog = (title: string, hint: string, path: string, items: Named[], addLabel: string) => (
     <Stack gap="xs" component="section">
       <Title order={4}>{title}</Title>
+      <Text size="sm" c="dimmed">
+        {hint}
+      </Text>
       <EditableList
         items={items}
         addLabel={addLabel}
@@ -62,9 +65,16 @@ export function ParametersPage() {
     <Stack gap="xl">
       {action.error && <Alert color="red">{action.error}</Alert>}
       <SimpleGrid cols={{ base: 1, md: 2 }} spacing="xl">
-        {catalog(label('categories'), '/benefit-categories', categories.data, label('newCategory'))}
+        {catalog(
+          label('categories'),
+          label('categoriesHint'),
+          '/benefit-categories',
+          categories.data,
+          label('newCategory'),
+        )}
         {catalog(
           label('interventionTypes'),
+          label('interventionTypesHint'),
           '/intervention-types',
           interventionTypes.data,
           label('newInterventionType'),
@@ -73,7 +83,12 @@ export function ParametersPage() {
 
       <Stack gap="xs" component="section">
         <Group justify="space-between">
-          <Title order={4}>{label('benefits')}</Title>
+          <div>
+            <Title order={4}>{label('benefits')}</Title>
+            <Text size="sm" c="dimmed">
+              {label('benefitsHint')}
+            </Text>
+          </div>
           {categories.data.length > 0 && (
             <Button onClick={() => setEditing('new')}>{label('addBenefit')}</Button>
           )}

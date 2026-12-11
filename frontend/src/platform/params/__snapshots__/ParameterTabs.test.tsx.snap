@@ -1,0 +1,44 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`builds a tab when it is opened and keeps what was typed in it when leaving > screen at the end 1`] = `
+"Listas
+Herramientas
+6
+Contenido de listas
+[Borrador]"
+`;
+
+exports[`builds a tab when it is opened and keeps what was typed in it when leaving > screen at the start 1`] = `
+"Listas
+Herramientas
+6
+Contenido de listas"
+`;
+
+exports[`opens the tab asked for > screen at the end 1`] = `
+"Listas
+Herramientas
+6
+[Borrador]"
+`;
+
+exports[`opens the tab asked for > screen at the start 1`] = `
+"Listas
+Herramientas
+6
+[Borrador]"
+`;
+
+exports[`shows the first tab, with the count beside the name of the others > screen at the end 1`] = `
+"Listas
+Herramientas
+6
+Contenido de listas"
+`;
+
+exports[`shows the first tab, with the count beside the name of the others > screen at the start 1`] = `
+"Listas
+Herramientas
+6
+Contenido de listas"
+`;

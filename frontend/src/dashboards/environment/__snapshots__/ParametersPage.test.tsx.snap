@@ -10,11 +10,13 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
+Agrupan las variables dentro de la categoría elegida arriba.
 Todavía no hay elementos cargados.
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Para definir variables primero agregá una subcategoría.
 [Metas de los indicadores clave]
 Metas de los indicadores clave
@@ -34,13 +36,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`adds a subcategory to the chosen category > screen at the start 1`] = `"[Cargando…]"`;
@@ -55,11 +60,13 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
+Agrupan las variables dentro de la categoría elegida arriba.
 Todavía no hay elementos cargados.
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Para definir variables primero agregá una subcategoría.
 [Metas de los indicadores clave]
 Metas de los indicadores clave
@@ -79,13 +86,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`asks for a subcategory before a variable can be added > screen at the start 1`] = `"[Cargando…]"`;
@@ -100,15 +110,15 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
-Consumo eléctrico
+Agrupan las variables dentro de la categoría elegida arriba.
 [Renombrar Consumo eléctrico]
-Editar
+Consumo eléctrico
 [Eliminar Consumo eléctrico]
-Eliminar
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Agregar variable
 Buscar
 (Variable o subcategoría)
@@ -150,13 +160,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`closes the form with Escape without saving > screen at the start 1`] = `"[Cargando…]"`;
@@ -171,15 +184,15 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
-Consumo eléctrico
+Agrupan las variables dentro de la categoría elegida arriba.
 [Renombrar Consumo eléctrico]
-Editar
+Consumo eléctrico
 [Eliminar Consumo eléctrico]
-Eliminar
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Agregar variable
 Buscar
 (Variable o subcategoría)
@@ -221,13 +234,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`creates a variable from the form > screen at the start 1`] = `"[Cargando…]"`;
@@ -242,20 +258,18 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
-Consumo eléctrico
+Agrupan las variables dentro de la categoría elegida arriba.
 [Renombrar Consumo eléctrico]
-Editar
+Consumo eléctrico
 [Eliminar Consumo eléctrico]
-Eliminar
-Alumbrado público
 [Renombrar Alumbrado público]
-Editar
+Alumbrado público
 [Eliminar Alumbrado público]
-Eliminar
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Agregar variable
 Buscar
 (Variable o subcategoría)
@@ -297,13 +311,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`creates an annual variable in another subcategory, and shows a missing target as none > screen at the start 1`] = `"[Cargando…]"`;
@@ -318,15 +335,15 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
-Consumo eléctrico
+Agrupan las variables dentro de la categoría elegida arriba.
 [Renombrar Consumo eléctrico]
-Editar
+Consumo eléctrico
 [Eliminar Consumo eléctrico]
-Eliminar
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Agregar variable
 Buscar
 (Variable o subcategoría)
@@ -368,13 +385,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`edits a variable without sending its frequency > screen at the start 1`] = `"[Cargando…]"`;
@@ -390,15 +410,15 @@ Biodiversidad
 Gobernanza
 No se puede eliminar porque está siendo usado por otros registros.
 Subcategorías
-Consumo eléctrico
+Agrupan las variables dentro de la categoría elegida arriba.
 [Renombrar Consumo eléctrico]
-Editar
+Consumo eléctrico
 [Eliminar Consumo eléctrico]
-Eliminar
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Agregar variable
 Buscar
 (Variable o subcategoría)
@@ -440,13 +460,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`explains that a variable with values cannot be deleted > screen at the start 1`] = `"[Cargando…]"`;
@@ -461,15 +484,15 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
-Consumo eléctrico
+Agrupan las variables dentro de la categoría elegida arriba.
 [Renombrar Consumo eléctrico]
-Editar
+Consumo eléctrico
 [Eliminar Consumo eléctrico]
-Eliminar
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Agregar variable
 Buscar
 (Variable o subcategoría)
@@ -511,13 +534,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
 Agregar variable
 La operación no se puede realizar: el registro ya existe o el municipio quedaría sin administrador.
 Subcategoría
@@ -555,15 +581,15 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
-Calidad del agua
+Agrupan las variables dentro de la categoría elegida arriba.
 [Renombrar Calidad del agua]
-Editar
+Calidad del agua
 [Eliminar Calidad del agua]
-Eliminar
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Agregar variable
 Buscar
 (Variable o subcategoría)
@@ -605,13 +631,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`lists the subcategories and variables of the chosen category > screen at the start 1`] = `"[Cargando…]"`;
@@ -626,15 +655,15 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
-Consumo eléctrico
+Agrupan las variables dentro de la categoría elegida arriba.
 [Renombrar Consumo eléctrico]
-Editar
+Consumo eléctrico
 [Eliminar Consumo eléctrico]
-Eliminar
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Agregar variable
 Buscar
 (Variable o subcategoría)
@@ -676,13 +705,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`reads a dotted target as thousands and rejects an ambiguous one > screen at the start 1`] = `"[Cargando…]"`;
@@ -697,15 +729,15 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
-Consumo eléctrico
+Agrupan las variables dentro de la categoría elegida arriba.
 [Renombrar Consumo eléctrico]
-Editar
+Consumo eléctrico
 [Eliminar Consumo eléctrico]
-Eliminar
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Agregar variable
 Buscar
 (Variable o subcategoría)
@@ -747,13 +779,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`renames and deletes items of /subcategories > screen at the start 1`] = `"[Cargando…]"`;
@@ -768,15 +803,15 @@ Movilidad
 Biodiversidad
 Gobernanza
 Subcategorías
-Calidad del agua
+Agrupan las variables dentro de la categoría elegida arriba.
 [Renombrar Calidad del agua]
-Editar
+Calidad del agua
 [Eliminar Calidad del agua]
-Eliminar
 [Nueva subcategoría]
 (Nueva subcategoría)
 Agregar
 Variables
+Lo que se mide: consumos, residuos, calidad del agua… Cada variable tiene su unidad, su frecuencia y, si se quiere, una meta.
 Agregar variable
 Buscar
 (Variable o subcategoría)
@@ -800,13 +835,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says when a category has subcategories but no variables, and when a search matches nothing > screen at the start 1`] = `"[Cargando…]"`;

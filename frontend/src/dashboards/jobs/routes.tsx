@@ -1,10 +1,11 @@
-import { Stack, Tabs, Title } from '@mantine/core'
+import { Stack, Tabs } from '@mantine/core'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { hasLevel } from '../../platform/access'
 import { useAuth } from '../../platform/authContext'
+import { PageHead } from '../../platform/PageHead'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { ApplicantPage } from './ApplicantPage'
 import { ApplicantsPage } from './ApplicantsPage'
@@ -29,22 +30,23 @@ export default function JobsRoutes() {
 
   return (
     <Stack>
-      <Title order={2}>{t('jobs.title')}</Title>
-      <Tabs
-        value={section}
-        onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
-      >
-        <Tabs.List>
-          <Tabs.Tab value="summary">{t('jobs.tabs.summary')}</Tabs.Tab>
-          <Tabs.Tab value="offers">{t('jobs.tabs.offers')}</Tabs.Tab>
-          {hasLevel(me, KEY, 'editor') && (
-            <Tabs.Tab value="applicants">{t('jobs.tabs.applicants')}</Tabs.Tab>
-          )}
-          {hasLevel(me, KEY, 'admin') && (
-            <Tabs.Tab value="parameters">{t('jobs.tabs.parameters')}</Tabs.Tab>
-          )}
-        </Tabs.List>
-      </Tabs>
+      <PageHead title={t('jobs.title')}>
+        <Tabs
+          value={section}
+          onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
+        >
+          <Tabs.List>
+            <Tabs.Tab value="summary">{t('jobs.tabs.summary')}</Tabs.Tab>
+            <Tabs.Tab value="offers">{t('jobs.tabs.offers')}</Tabs.Tab>
+            {hasLevel(me, KEY, 'editor') && (
+              <Tabs.Tab value="applicants">{t('jobs.tabs.applicants')}</Tabs.Tab>
+            )}
+            {hasLevel(me, KEY, 'admin') && (
+              <Tabs.Tab value="parameters">{t('jobs.tabs.parameters')}</Tabs.Tab>
+            )}
+          </Tabs.List>
+        </Tabs>
+      </PageHead>
       <Routes>
         <Route index element={<SummaryPage />} />
         <Route path="offers" element={<OffersPage />} />

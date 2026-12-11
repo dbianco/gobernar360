@@ -1,9 +1,10 @@
-import { Group, Stack, Tabs, Title } from '@mantine/core'
+import { Group, Stack, Tabs } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../../platform/authContext'
 import { ImportsPage } from '../../platform/imports/ImportsPage'
+import { PageHead } from '../../platform/PageHead'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { hasLevel } from '../../platform/access'
 import { IndicatorsPage } from './IndicatorsPage'
@@ -59,25 +60,26 @@ export default function ProjectsRoutes() {
 
   return (
     <Stack>
-      <Title order={2}>{t('projects.title')}</Title>
-      <Tabs
-        value={section}
-        onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
-      >
-        <Tabs.List>
-          <Tabs.Tab value="summary">{t('projects.tabs.summary')}</Tabs.Tab>
-          <Tabs.Tab value="plan">{t('projects.tabs.plan')}</Tabs.Tab>
-          <Tabs.Tab value="projects">{t('projects.tabs.projects')}</Tabs.Tab>
-          <Tabs.Tab value="map">{t('geo.tab')}</Tabs.Tab>
-          <Tabs.Tab value="indicators">{t('projects.tabs.indicators')}</Tabs.Tab>
-          {hasLevel(me, 'projects', 'editor') && (
-            <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
-          )}
-          {hasLevel(me, 'projects', 'admin') && (
-            <Tabs.Tab value="parameters">{t('projects.tabs.parameters')}</Tabs.Tab>
-          )}
-        </Tabs.List>
-      </Tabs>
+      <PageHead title={t('projects.title')}>
+        <Tabs
+          value={section}
+          onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
+        >
+          <Tabs.List>
+            <Tabs.Tab value="summary">{t('projects.tabs.summary')}</Tabs.Tab>
+            <Tabs.Tab value="plan">{t('projects.tabs.plan')}</Tabs.Tab>
+            <Tabs.Tab value="projects">{t('projects.tabs.projects')}</Tabs.Tab>
+            <Tabs.Tab value="map">{t('geo.tab')}</Tabs.Tab>
+            <Tabs.Tab value="indicators">{t('projects.tabs.indicators')}</Tabs.Tab>
+            {hasLevel(me, 'projects', 'editor') && (
+              <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
+            )}
+            {hasLevel(me, 'projects', 'admin') && (
+              <Tabs.Tab value="parameters">{t('projects.tabs.parameters')}</Tabs.Tab>
+            )}
+          </Tabs.List>
+        </Tabs>
+      </PageHead>
       <Routes>
         <Route
           path="load"

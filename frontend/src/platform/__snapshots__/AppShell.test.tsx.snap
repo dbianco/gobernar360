@@ -6,9 +6,8 @@ exports[`asks which municipality to work with when none is active > screen at th
 Noetinger
 Saira
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -29,9 +28,8 @@ exports[`asks which municipality to work with when none is active > screen at th
 
 exports[`blocks direct navigation to a dashboard the user cannot see > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -55,9 +53,8 @@ exports[`changes the municipality from the switcher > screen at the end 1`] = `
 Noetinger
 Saira
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -78,9 +75,8 @@ exports[`changes the municipality from the switcher > screen at the start 1`] = 
 
 exports[`does not list dashboards the user has no access to > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -102,9 +98,8 @@ exports[`does not list dashboards the user has no access to > screen at the star
 
 exports[`explains the situation to a user without any municipality > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -118,9 +113,8 @@ exports[`explains the situation to a user without any municipality > screen at t
 
 exports[`gives every navigation link an icon > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -135,7 +129,7 @@ Proyectos
 Social
 Territorio
 Ambiental
-Desarrollo productivo
+Producción
 Transparencia
 Informes
 Página pública
@@ -155,9 +149,8 @@ exports[`has a help link for everyone, which opens the guide > screen at the sta
 
 exports[`has no notices without a municipality to have them in > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -171,9 +164,8 @@ exports[`has no notices without a municipality to have them in > screen at the s
 
 exports[`hides the users link from non-admin members > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -195,9 +187,8 @@ exports[`hides the users link from non-admin members > screen at the start 1`] =
 
 exports[`lists only the dashboards granted to the user > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -220,9 +211,8 @@ exports[`lists only the dashboards granted to the user > screen at the start 1`]
 
 exports[`offers reports and the public page to municipality admins only > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -245,9 +235,8 @@ exports[`offers reports and the public page to municipality admins only > screen
 
 exports[`opens /admin/publication for a municipality administrator > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -290,9 +279,8 @@ exports[`opens /admin/publication for a municipality administrator > screen at t
 
 exports[`opens /admin/reports for a municipality administrator > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -381,9 +369,8 @@ exports[`opens /admin/reports for a municipality administrator > screen at the s
 
 exports[`opens the configuration at /admin, and the old addresses of users and zones in it > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -456,9 +443,8 @@ exports[`opens the configuration at /admin, and the old addresses of users and z
 
 exports[`opens the open data for whoever was given them, and for nobody else > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -511,9 +497,8 @@ exports[`opens the open data for whoever was given them, and for nobody else > s
 
 exports[`returns to the login page when the session has expired > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 Email
@@ -527,9 +512,8 @@ exports[`returns to the login page when the session has expired > screen at the 
 
 exports[`sends a member who is not an administrator from /admin/publication to the overview > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -552,9 +536,8 @@ exports[`sends a member who is not an administrator from /admin/publication to t
 
 exports[`sends a member who is not an administrator from /admin/reports to the overview > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -577,9 +560,8 @@ exports[`sends a member who is not an administrator from /admin/reports to the o
 
 exports[`sends a member without the permission from /open-data to the overview > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -602,9 +584,8 @@ exports[`sends a member without the permission from /open-data to the overview >
 
 exports[`sends a member without the permission from /open-data/compras to the overview > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -627,9 +608,8 @@ exports[`sends a member without the permission from /open-data/compras to the ov
 
 exports[`sends a member without the permission from /open-data/transparency/staff to the overview > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -662,9 +642,8 @@ signed out"
 
 exports[`shows the configuration link to municipality admins, with the users and zones inside it > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -695,9 +674,8 @@ exports[`shows the municipality switcher only with several memberships > screen 
 Noetinger
 Saira
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -718,9 +696,8 @@ exports[`shows the municipality switcher only with several memberships > screen 
 
 exports[`shows what one owes and follows beside the name, and their pages > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -753,9 +730,8 @@ exports[`shows what one owes and follows beside the name, and their pages > scre
 
 exports[`signs out locally even when the request fails > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 Email
@@ -769,9 +745,8 @@ exports[`signs out locally even when the request fails > screen at the start 1`]
 
 exports[`signs the user out > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 Email
@@ -786,9 +761,8 @@ exports[`signs the user out > screen at the start 1`] = `"[Cargando…]"`;
 exports[`the groups of the menu > are at the bottom on a phone, with the rest in the menu of the name > screen at the end 1`] = `
 "[gobernar360]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -821,9 +795,8 @@ exports[`the groups of the menu > are at the bottom on a phone, with the rest in
 
 exports[`the groups of the menu > are closed on the overview and open one at a time > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -855,9 +828,8 @@ exports[`the groups of the menu > are closed on the overview and open one at a t
 
 exports[`the groups of the menu > are not there for a single thing: it is in the menu by itself > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -890,9 +862,8 @@ exports[`the groups of the menu > are not there for a single thing: it is in the
 exports[`the groups of the menu > leave the municipality over the page on a phone, to be read or changed > screen at the end 1`] = `
 "[gobernar360]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -914,9 +885,8 @@ exports[`the groups of the menu > leave the municipality over the page on a phon
 exports[`the groups of the menu > mark on a phone the page that is open > screen at the end 1`] = `
 "[gobernar360]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -1004,9 +974,8 @@ exports[`the groups of the menu > mark on a phone the page that is open > screen
 
 exports[`the groups of the menu > start with the one of the page open, and mark the page > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]

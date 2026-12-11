@@ -2,9 +2,8 @@
 
 exports[`clears the filters when the term changes > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -95,7 +94,7 @@ Finalizado
 Avance promedio
 48 %
 Presupuesto total
-$ 1.000.000
+$ 1 M
 Presupuesto planificado
 40 %
 $ 400.000 sobre el presupuesto total
@@ -120,9 +119,8 @@ exports[`clears the filters when the term changes > screen at the start 1`] = `"
 
 exports[`moves between the sections with the tabs > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -215,7 +213,7 @@ Finalizado
 Avance promedio
 48 %
 Presupuesto total
-$ 1.000.000
+$ 1 M
 Presupuesto planificado
 40 %
 $ 400.000 sobre el presupuesto total

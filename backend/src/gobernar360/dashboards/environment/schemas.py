@@ -7,6 +7,7 @@ from typing import Annotated, ClassVar, Literal
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel, Year
+from gobernar360.platform.usage import UsesMixin
 
 Category = Literal["energy", "waste", "water", "air", "mobility", "biodiversity", "governance"]
 Frequency = Literal["monthly", "annual"]
@@ -33,6 +34,10 @@ class SubcategoryOut(OrmModel):
     id: uuid.UUID
     category: str
     name: str
+
+
+class SubcategoryWithUses(SubcategoryOut, UsesMixin):
+    """As listed in a parameters page: with how many records use it."""
 
 
 class VariableIn(BaseModel):

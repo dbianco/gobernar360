@@ -61,8 +61,8 @@ test('a target below the current number of delayed projects is missed', async ({
   await row.getByRole('spinbutton', { name: `Meta ${year} de Proyectos retrasados` }).fill(
     String(current - 1),
   )
-  await row.getByRole('button', { name: 'Guardar' }).click()
-  await expect(row.getByRole('button', { name: 'Guardar' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Guardar metas' }).click()
+  await expect(page.getByRole('button', { name: 'Guardar metas' })).toHaveCount(0)
 
   await page.getByRole('tab', { name: 'Resumen' }).click()
   await expect(delayed).toContainText('Fuera de meta')
@@ -99,7 +99,7 @@ test('the overview has the dashboards in the groups of the menu', async ({ page 
 
   await expect(area('Gestión').getByRole('link')).toHaveCount(2)
   await expect(area('Economía').getByRole('link', { name: /^Presupuesto/ })).toBeVisible()
-  await expect(area('Territorio').getByRole('link', { name: /^Desarrollo productivo/ })).toBeVisible()
+  await expect(area('Territorio').getByRole('link', { name: /^Producción/ })).toBeVisible()
   // The first thing is what one owes and is late.
   await page.getByRole('link', { name: 'Ver compromiso' }).click()
   await expect(page.getByText('Certificar la segunda etapa de la pavimentación')).toBeVisible()

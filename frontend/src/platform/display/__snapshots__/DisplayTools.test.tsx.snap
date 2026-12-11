@@ -2,9 +2,8 @@
 
 exports[`changes the size even if the browser refuses to keep it > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 Tamaño de letra
 Chica
 AaBbCc
@@ -19,17 +18,15 @@ AaBbCc
 
 exports[`changes the size even if the browser refuses to keep it > screen at the start 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]"
 `;
 
 exports[`changes the size of the letters, keeps it and stays open to compare > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 Tamaño de letra
 Chica
 AaBbCc
@@ -44,34 +41,45 @@ AaBbCc
 
 exports[`changes the size of the letters, keeps it and stays open to compare > screen at the start 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]"
 `;
 
 exports[`goes from the light theme to the dark one and back, with the lamp lit only in the light > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 Pasar al tema oscuro
 [Pasar al tema oscuro]"
 `;
 
 exports[`goes from the light theme to the dark one and back, with the lamp lit only in the light > screen at the start 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
+[Pasar al tema oscuro]"
+`;
+
+exports[`names the button on hover, as the theme one does > screen at the end 1`] = `
+"Tamaño de letra
+[Tamaño de letra]
+A
+a
+[Pasar al tema oscuro]"
+`;
+
+exports[`names the button on hover, as the theme one does > screen at the start 1`] = `
+"[Tamaño de letra]
+A
+a
 [Pasar al tema oscuro]"
 `;
 
 exports[`starts from the size the page already has > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 Tamaño de letra
 Chica
 AaBbCc
@@ -86,8 +94,7 @@ AaBbCc
 
 exports[`starts from the size the page already has > screen at the start 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]"
 `;

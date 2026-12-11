@@ -7,7 +7,7 @@ import { downloadUrl } from '../../api/client'
 import { hasLevel } from '../../platform/access'
 import { useAuth } from '../../platform/authContext'
 import { errorMessage } from '../../platform/errorMessage'
-import { formatMoney, formatRatio } from '../../platform/format'
+import { formatMillions, formatMoney, formatRatio } from '../../platform/format'
 import { HeadlineIndicators } from '../../platform/indicators/HeadlineIndicators'
 import { StatCard } from '../../platform/StatCard'
 import { StatusStrip } from '../../platform/status/StatusStrip'
@@ -31,7 +31,10 @@ const SECOND = 'var(--mantine-color-orange-5)'
 function Headlines({ summary }: { summary: Summary }) {
   const { t } = useTranslation()
   const label = (key: string, options = {}) => t(`budget.summary.${key}`, options)
-  const money = (value: string | null) => formatMoney(value, summary.budget.currency)
+  const { currency } = summary.budget
+  // Headlines are read for their size: millions, with the full amount under the pointer.
+  const money = (value: string | null) => formatMillions(value, currency)
+  const full = (value: string | null) => formatMoney(value, currency)
   const { expenses, resources } = summary
   const changed = Number(expenses.modifications) !== 0
 
@@ -43,6 +46,7 @@ function Headlines({ summary }: { summary: Summary }) {
           <StatCard
             label={label('current')}
             value={money(expenses.current)}
+            title={full(expenses.current)}
             hint={
               changed
                 ? label('currentHint', {
@@ -55,16 +59,19 @@ function Headlines({ summary }: { summary: Summary }) {
           <StatCard
             label={label('committed')}
             value={money(expenses.executed)}
+            title={full(expenses.executed)}
             hint={label('ofCurrent', { ratio: formatRatio(expenses.executed_ratio) })}
           />
           <StatCard
             label={label('paid')}
             value={money(expenses.paid)}
+            title={full(expenses.paid)}
             hint={label('ofCurrent', { ratio: formatRatio(expenses.paid_ratio) })}
           />
           <StatCard
             label={label('available')}
             value={money(expenses.available)}
+            title={full(expenses.available)}
             hint={
               summary.exceeded_lines === 0
                 ? label('noneExceeded')
@@ -76,13 +83,16 @@ function Headlines({ summary }: { summary: Summary }) {
       <Stack gap="xs" component="section" aria-label={label('resources')}>
         <Title order={4}>{label('resources')}</Title>
         <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }}>
-          <StatCard label={label('estimated')} value={money(resources.current)} />
+          <StatCard label={label('estimated')} value={money(resources.current)}
+            title={full(resources.current)} />
           <StatCard
             label={label('collected')}
             value={money(resources.executed)}
+            title={full(resources.executed)}
             hint={label('ofEstimated', { ratio: formatRatio(resources.executed_ratio) })}
           />
-          <StatCard label={label('pending')} value={money(resources.available)} />
+          <StatCard label={label('pending')} value={money(resources.available)}
+            title={full(resources.available)} />
         </SimpleGrid>
       </Stack>
     </>

@@ -2,9 +2,8 @@
 
 exports[`asks to present the catalogue before anything is shown > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -64,9 +63,8 @@ exports[`asks to present the catalogue before anything is shown > screen at the 
 
 exports[`goes to the overview from an address that is not of any tab > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -124,9 +122,8 @@ exports[`goes to the overview from an address that is not of any tab > screen at
 
 exports[`has a tab for each thing that is kept, with an address of its own > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -184,9 +181,8 @@ exports[`has a tab for each thing that is kept, with an address of its own > scr
 
 exports[`offers neither while the public page is off > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -245,9 +241,8 @@ exports[`offers neither while the public page is off > screen at the start 1`] =
 
 exports[`offers the package for the Province and the public page once something is shown > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -306,9 +301,8 @@ exports[`offers the package for the Province and the public page once something 
 
 exports[`says of each of the four what is missing and where to keep it > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -368,9 +362,8 @@ exports[`says of each of the four what is missing and where to keep it > screen 
 
 exports[`says why the overview cannot be shown > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -397,9 +390,8 @@ exports[`says why the overview cannot be shown > screen at the start 1`] = `"[Ca
 
 exports[`shows a dataset to the public, and says why it could not > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
