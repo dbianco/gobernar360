@@ -16,7 +16,9 @@ test('an administrator adds a sector, sees how many actors use it and removes it
 
   // The lists are in the first tab, each saying what it is for.
   await expect(page.getByText(/El rubro al que pertenece cada actor/)).toBeVisible()
-  await page.getByRole('textbox', { name: 'Nuevo sector' }).fill(`${SECTOR}{Enter}`)
+  const field = page.getByRole('textbox', { name: 'Nuevo sector' })
+  await field.fill(SECTOR)
+  await field.press('Enter')
   const added = page.getByRole('listitem').filter({ hasText: SECTOR })
   await expect(added).toBeVisible()
   await expect(added.getByText('0', { exact: true })).toBeVisible()
