@@ -15,6 +15,7 @@ from gobernar360.dashboards.traffic.schemas import (
     FineCountOut,
     InfractionIn,
     InfractionOut,
+    InfractionWithUses,
 )
 from gobernar360.platform import usage
 from gobernar360.platform.api_types import Year
@@ -30,7 +31,7 @@ router = APIRouter()
 
 
 @router.get("/infractions")
-def list_infractions(ctx: Viewer) -> list[InfractionOut]:
+def list_infractions(ctx: Viewer) -> list[InfractionWithUses]:
     rows = ctx.db.scalars(
         select(Infraction).order_by(func.unaccent(Infraction.name), Infraction.id)
     ).all()

@@ -51,13 +51,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`adds a classification of the municipality > screen at the start 1`] = `
@@ -164,13 +167,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`adds an area with its plain words > screen at the start 1`] = `
@@ -250,13 +256,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`deletes a classification after asking, unless it is in use > screen at the start 1`] = `
@@ -335,13 +344,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`edits a classification, and says why it could not > screen at the start 1`] = `
@@ -420,13 +432,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says what each classification stands for > screen at the start 1`] = `
@@ -509,13 +524,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says when a classification has no entries yet, or why they cannot be shown > screen at the start 1`] = `
@@ -622,13 +640,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says which international function each function is > screen at the start 1`] = `
@@ -736,13 +757,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says why an entry was not saved or deleted > screen at the start 1`] = `
@@ -794,13 +818,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`says why the classifications cannot be shown > screen at the start 1`] = `
@@ -879,13 +906,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`shows the entries of a classification with what residents are told of each area > screen at the start 1`] = `
@@ -938,13 +968,16 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60."
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 `;
 
 exports[`starts a municipality from the usual classifications > screen at the start 1`] = `

@@ -1,6 +1,5 @@
 import {
   Alert,
-  Box,
   Button,
   Group,
   Loader,
@@ -9,13 +8,15 @@ import {
   Stack,
   Table,
   Text,
-  Title,
 } from '@mantine/core'
-import { type ReactNode, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { HelpTh } from '../../platform/HelpTh'
 import { EditableList } from '../../platform/EditableList'
+import { CatalogTree } from '../../platform/params/CatalogTree'
+import { ParameterSection } from '../../platform/params/ParameterSection'
+import { ParameterTabs } from '../../platform/params/ParameterTabs'
 import { errorMessage } from '../../platform/errorMessage'
 import { IndicatorTargets } from '../../platform/indicators/IndicatorTargets'
 import {
@@ -32,20 +33,6 @@ import type { Named, Tool } from './types'
 import { Pager } from '../../platform/Pager'
 import { useLocalTable } from '../../platform/paging'
 import { SearchInput } from '../../platform/SearchInput'
-
-function Section(props: { title: string; hint?: string; children: ReactNode }) {
-  return (
-    <Stack gap="xs" component="section">
-      <Title order={4}>{props.title}</Title>
-      {props.hint && (
-        <Text size="sm" c="dimmed">
-          {props.hint}
-        </Text>
-      )}
-      {props.children}
-    </Stack>
-  )
-}
 
 /** The municipality's own lists and the tools it offers. Dashboard admins only. */
 export function ParametersPage() {
@@ -80,123 +67,131 @@ export function ParametersPage() {
     />
   )
 
+  const lists = (
+    <>
+      <SimpleGrid cols={{ base: 1, md: 2 }} spacing="xl">
+        <ParameterSection title={label('actorTypes')} description={label('actorTypesHint')}>
+          {catalog('/actor-types', actorTypes.data, label('newActorType'))}
+        </ParameterSection>
+        <ParameterSection title={label('sectors')} description={label('sectorsHint')}>
+          {catalog('/sectors', sectors.data, label('newSector'))}
+        </ParameterSection>
+      </SimpleGrid>
+      <ParameterSection title={label('categories')} description={label('categoriesHint')}>
+        <CatalogTree
+          parents={categories.data}
+          childrenOf={(category) =>
+            subcategories.data.filter((item) => item.category_id === category.id)
+          }
+          addParentLabel={label('newCategory')}
+          addChildLabel={(category) => label('newSubcategoryFor', { name: category.name })}
+          onAddParent={(name) => action.run(() => send('POST', '/tool-categories', { name }))}
+          onAddChild={(category, name) =>
+            action.run(() =>
+              send('POST', '/tool-subcategories', { category_id: category.id, name }),
+            )
+          }
+          parentLevel={{
+            onRename: (item, name) =>
+              action.run(() => send('PATCH', `/tool-categories/${item.id}`, { name })),
+            onDelete: (item) => action.run(() => send('DELETE', `/tool-categories/${item.id}`)),
+          }}
+          childLevel={{
+            onRename: (item, name) =>
+              action.run(() => send('PATCH', `/tool-subcategories/${item.id}`, { name })),
+            onDelete: (item) =>
+              action.run(() => send('DELETE', `/tool-subcategories/${item.id}`)),
+          }}
+        />
+      </ParameterSection>
+    </>
+  )
+
+  const toolsTab = (
+    <ParameterSection title={label('tools')} description={label('toolsHint')}>
+      <Group justify="flex-end">
+        {categories.data.length > 0 && (
+          <Button onClick={() => setEditing('new')}>{label('addTool')}</Button>
+        )}
+      </Group>
+      {categories.data.length === 0 && <Text c="dimmed">{label('needsCategory')}</Text>}
+      {categories.data.length > 0 && tools.data.length === 0 && (
+        <Text c="dimmed">{label('noTools')}</Text>
+      )}
+      {table.hasItems && (
+        <SearchInput
+          value={table.query}
+          onChange={table.setQuery}
+          placeholder={label('searchHint')}
+        />
+      )}
+      {table.hasItems && table.total === 0 && <Text c="dimmed">{t('app.noMatches')}</Text>}
+      {table.rows.length > 0 && (
+        <Table.ScrollContainer minWidth={640}>
+          <Table>
+            <Table.Thead>
+              <Table.Tr>
+                <HelpTh help={t('economic.help.parametersPage.name')}>{label('name')}</HelpTh>
+                <HelpTh help={t('economic.help.parametersPage.category')}>
+                  {label('category')}
+                </HelpTh>
+                <HelpTh help={t('economic.help.parametersPage.subcategory')}>
+                  {label('subcategory')}
+                </HelpTh>
+                <HelpTh help={t('economic.help.parametersPage.audience')}>
+                  {label('audience')}
+                </HelpTh>
+                <Table.Th />
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {table.rows.map((tool) => (
+                <Table.Tr key={tool.id}>
+                  <Table.Td>{tool.name}</Table.Td>
+                  <Table.Td>{tool.category.name}</Table.Td>
+                  <Table.Td>{tool.subcategory?.name ?? t('app.none')}</Table.Td>
+                  <Table.Td>{t(`economic.audiences.${tool.audience}`)}</Table.Td>
+                  <Table.Td>
+                    <Group gap="xs" justify="flex-end" wrap="nowrap">
+                      <Button
+                        size="compact-xs"
+                        variant="default"
+                        aria-label={label('editNamed', { name: tool.name })}
+                        onClick={() => setEditing(tool)}
+                      >
+                        {t('app.edit')}
+                      </Button>
+                      <Button
+                        size="compact-xs"
+                        variant="subtle"
+                        color="red"
+                        aria-label={label('deleteNamed', { name: tool.name })}
+                        onClick={() => void action.run(() => send('DELETE', `/tools/${tool.id}`))}
+                      >
+                        {t('app.delete')}
+                      </Button>
+                    </Group>
+                  </Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      )}
+      <Pager {...table.pager} />
+    </ParameterSection>
+  )
+
   return (
     <Stack gap="xl">
       {action.error && <Alert color="red">{action.error}</Alert>}
-      <SimpleGrid cols={{ base: 1, md: 3 }} spacing="xl">
-        <Section title={label('actorTypes')}>
-          {catalog('/actor-types', actorTypes.data, label('newActorType'))}
-        </Section>
-        <Section title={label('sectors')}>
-          {catalog('/sectors', sectors.data, label('newSector'))}
-        </Section>
-        <Section title={label('categories')} hint={label('categoriesHint')}>
-          <EditableList
-            items={categories.data}
-            addLabel={label('newCategory')}
-            onAdd={(name) => action.run(() => send('POST', '/tool-categories', { name }))}
-            onRename={(item, name) =>
-              action.run(() => send('PATCH', `/tool-categories/${item.id}`, { name }))
-            }
-            onDelete={(item) => action.run(() => send('DELETE', `/tool-categories/${item.id}`))}
-            renderDetail={(category) => (
-              <Box pl="lg" pb="xs">
-                <EditableList
-                  items={subcategories.data.filter((item) => item.category_id === category.id)}
-                  addLabel={label('newSubcategoryFor', { name: category.name })}
-                  onAdd={(name) =>
-                    action.run(() =>
-                      send('POST', '/tool-subcategories', { category_id: category.id, name }),
-                    )
-                  }
-                  onRename={(item, name) =>
-                    action.run(() => send('PATCH', `/tool-subcategories/${item.id}`, { name }))
-                  }
-                  onDelete={(item) =>
-                    action.run(() => send('DELETE', `/tool-subcategories/${item.id}`))
-                  }
-                  hideEmpty
-                />
-              </Box>
-            )}
-          />
-        </Section>
-      </SimpleGrid>
-
-      <Stack gap="xs" component="section">
-        <Group justify="space-between">
-          <Title order={4}>{label('tools')}</Title>
-          {categories.data.length > 0 && (
-            <Button onClick={() => setEditing('new')}>{label('addTool')}</Button>
-          )}
-        </Group>
-        {categories.data.length === 0 && <Text c="dimmed">{label('needsCategory')}</Text>}
-        {categories.data.length > 0 && tools.data.length === 0 && (
-          <Text c="dimmed">{label('noTools')}</Text>
-        )}
-        {table.hasItems && (
-          <SearchInput
-            value={table.query}
-            onChange={table.setQuery}
-            placeholder={label('searchHint')}
-          />
-        )}
-        {table.hasItems && table.total === 0 && <Text c="dimmed">{t('app.noMatches')}</Text>}
-        {table.rows.length > 0 && (
-          <Table.ScrollContainer minWidth={640}>
-            <Table>
-              <Table.Thead>
-                <Table.Tr>
-                  <HelpTh help={t('economic.help.parametersPage.name')}>{label('name')}</HelpTh>
-                  <HelpTh help={t('economic.help.parametersPage.category')}>
-                    {label('category')}
-                  </HelpTh>
-                  <HelpTh help={t('economic.help.parametersPage.subcategory')}>
-                    {label('subcategory')}
-                  </HelpTh>
-                  <HelpTh help={t('economic.help.parametersPage.audience')}>
-                    {label('audience')}
-                  </HelpTh>
-                  <Table.Th />
-                </Table.Tr>
-              </Table.Thead>
-              <Table.Tbody>
-                {table.rows.map((tool) => (
-                  <Table.Tr key={tool.id}>
-                    <Table.Td>{tool.name}</Table.Td>
-                    <Table.Td>{tool.category.name}</Table.Td>
-                    <Table.Td>{tool.subcategory?.name ?? t('app.none')}</Table.Td>
-                    <Table.Td>{t(`economic.audiences.${tool.audience}`)}</Table.Td>
-                    <Table.Td>
-                      <Group gap="xs" justify="flex-end" wrap="nowrap">
-                        <Button
-                          size="compact-xs"
-                          variant="default"
-                          aria-label={label('editNamed', { name: tool.name })}
-                          onClick={() => setEditing(tool)}
-                        >
-                          {t('app.edit')}
-                        </Button>
-                        <Button
-                          size="compact-xs"
-                          variant="subtle"
-                          color="red"
-                          aria-label={label('deleteNamed', { name: tool.name })}
-                          onClick={() => void action.run(() => send('DELETE', `/tools/${tool.id}`))}
-                        >
-                          {t('app.delete')}
-                        </Button>
-                      </Group>
-                    </Table.Td>
-                  </Table.Tr>
-                ))}
-              </Table.Tbody>
-            </Table>
-          </Table.ScrollContainer>
-        )}
-        <Pager {...table.pager} />
-      </Stack>
-      <IndicatorTargets dashboardKey="economic" />
+      <ParameterTabs
+        tabs={[
+          { value: 'lists', label: label('tabs.lists'), content: lists },
+          { value: 'tools', label: label('tabs.tools'), count: tools.data.length, content: toolsTab },
+          { value: 'targets', label: label('tabs.targets'), content: <IndicatorTargets dashboardKey="economic" /> },
+        ]}
+      />
       <Modal
         opened={editing !== null}
         onClose={() => setEditing(null)}

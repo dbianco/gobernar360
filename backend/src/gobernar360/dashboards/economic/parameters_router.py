@@ -22,6 +22,7 @@ from gobernar360.dashboards.economic.schemas import (
     NameIn,
     SubcategoryIn,
     SubcategoryOut,
+    SubcategoryWithUses,
     ToolIn,
     ToolOut,
     ToolPatch,
@@ -65,7 +66,7 @@ _add_name_catalog("/tool-categories", ToolCategory)
 
 
 @router.get("/tool-subcategories")
-def list_subcategories(ctx: Viewer) -> list[SubcategoryOut]:
+def list_subcategories(ctx: Viewer) -> list[SubcategoryWithUses]:
     rows = ctx.db.scalars(select(ToolSubcategory).order_by(ToolSubcategory.name)).all()
     return usage.listed(ctx.db, ToolSubcategory, rows)
 

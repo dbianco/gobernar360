@@ -8,7 +8,9 @@ export const hasLine = (points: SeriesPoint[]) =>
  * How much of the way to the target the value has covered, from 0 to 1. For an indicator
  * where less is better, a value at or under its target has covered all of it.
  */
-export function targetProgress(indicator: IndicatorEvolution): number | null {
+export function targetProgress(
+  indicator: Pick<IndicatorEvolution, 'value' | 'target' | 'higher_is_better'>,
+): number | null {
   const { value, target, higher_is_better: higher } = indicator
   if (value === null || target === null || higher === null) return null
   if (higher) return target <= 0 ? 1 : Math.min(1, Math.max(0, value / target))

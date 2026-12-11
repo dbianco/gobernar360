@@ -36,8 +36,7 @@ function fromInput(text: string, unit: IndicatorUnit): number | null {
 function reading(item: IndicatorTarget, edits: Record<string, string>) {
   const text = edits[item.key] ?? toInput(item.target, item.unit)
   const value = fromInput(text, item.unit)
-  const invalid = value !== null && Number.isNaN(value)
-  return { text, value, invalid, changed: !invalid && value !== item.target }
+  return { text, value, changed: value !== item.target }
 }
 
 function TargetRow(props: {
@@ -46,7 +45,6 @@ function TargetRow(props: {
   today: number | null | undefined
   text: string
   value: number | null
-  invalid: boolean
   changed: boolean
   onChange: (text: string) => void
 }) {
@@ -54,13 +52,11 @@ function TargetRow(props: {
   const { item } = props
   const label = (key: string, options = {}) => t(`indicators.targets.${key}`, options)
   const name = t(indicatorLabelKey(item.key))
-  const progress = props.invalid
-    ? null
-    : targetProgress({
-        value: props.today ?? null,
-        target: props.value,
-        higher_is_better: item.higher_is_better,
-      })
+  const progress = targetProgress({
+    value: props.today ?? null,
+    target: props.value,
+    higher_is_better: item.higher_is_better,
+  })
   const gap =
     props.today != null && props.value !== null
       ? formatAmount(props.value - props.today, item.unit)
@@ -82,7 +78,6 @@ function TargetRow(props: {
           step="any"
           w={140}
           value={props.text}
-          error={props.invalid}
           onChange={(event) => props.onChange(event.currentTarget.value)}
           rightSection={item.unit && item.unit !== 'money' ? <Text size="xs">%</Text> : null}
         />
@@ -123,7 +118,7 @@ export function IndicatorTargets(props: { dashboardKey: string }) {
   const { t } = useTranslation()
   const [year, setYear] = useState(currentYear)
   const [edits, setEdits] = useState<Record<string, string>>({})
-  const [failed, setFailed] = useState<string[]>([])
+  const [refused, setRefused] = useState<{ names: string[]; message: string } | null>(null)
   const targets = useTargets(props.dashboardKey, year)
   const evolution = useEvolution(props.dashboardKey)
   const change = useSetTarget(props.dashboardKey)
@@ -135,28 +130,29 @@ export function IndicatorTargets(props: { dashboardKey: string }) {
 
   const rows = (targets.data ?? []).map((item) => ({ item, ...reading(item, edits) }))
   const dirty = rows.filter((row) => row.changed)
-  const nobodyMayBeSaved = dirty.length === 0 || change.pending || rows.some((row) => row.invalid)
 
   const changeYear = (next: number) => {
     setYear(next)
     setEdits({})
-    setFailed([])
+    setRefused(null)
   }
 
   async function saveAll() {
-    const refused: string[] = []
+    const names: string[] = []
+    let message = ''
     for (const row of dirty) {
-      const done = await change.set(year, row.item.key, row.value)
-      if (done) {
+      const failure = await change.set(year, row.item.key, row.value)
+      if (failure === null) {
         setEdits((previous) => {
           const { [row.item.key]: _saved, ...rest } = previous
           return rest
         })
       } else {
-        refused.push(t(indicatorLabelKey(row.item.key)))
+        names.push(t(indicatorLabelKey(row.item.key)))
+        message = failure
       }
     }
-    setFailed(refused)
+    setRefused(names.length > 0 ? { names, message } : null)
   }
 
   return (
@@ -168,10 +164,9 @@ export function IndicatorTargets(props: { dashboardKey: string }) {
       <Group>
         <YearSelect value={year} onChange={changeYear} />
       </Group>
-      {change.error && (
-        <Alert color="red" withCloseButton onClose={change.clearError}>
-          {change.error}
-          {failed.length > 0 && ` ${label('notSaved', { names: failed.join(', ') })}`}
+      {refused && (
+        <Alert color="red" withCloseButton onClose={() => setRefused(null)}>
+          {refused.message} {label('notSaved', { names: refused.names.join(', ') })}
         </Alert>
       )}
       {targets.isError && <Alert color="red">{errorMessage(targets.error)}</Alert>}
@@ -196,7 +191,6 @@ export function IndicatorTargets(props: { dashboardKey: string }) {
                   today={today.get(row.item.key)}
                   text={row.text}
                   value={row.value}
-                  invalid={row.invalid}
                   changed={row.changed}
                   onChange={(text) => setEdits((previous) => ({ ...previous, [row.item.key]: text }))}
                 />
@@ -206,13 +200,22 @@ export function IndicatorTargets(props: { dashboardKey: string }) {
         </Table.ScrollContainer>
       )}
       {dirty.length > 0 && (
-        <Group justify="space-between" className="g360-savebar" role="group" aria-label={label('unsaved', { count: dirty.length })}>
+        <Group
+          justify="space-between"
+          p="sm"
+          role="group"
+          aria-label={label('unsaved', { count: dirty.length })}
+          style={{
+            borderRadius: 'var(--mantine-radius-md)',
+            backgroundColor: 'var(--mantine-color-default-hover)',
+          }}
+        >
           <Text fw={600}>{label('unsaved', { count: dirty.length })}</Text>
           <Group gap="xs">
             <Button variant="default" onClick={() => setEdits({})}>
               {label('discard')}
             </Button>
-            <Button disabled={nobodyMayBeSaved} onClick={() => void saveAll()}>
+            <Button disabled={change.pending} onClick={() => void saveAll()}>
               {label('saveAll')}
             </Button>
           </Group>

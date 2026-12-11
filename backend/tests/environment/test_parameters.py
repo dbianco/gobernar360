@@ -53,7 +53,7 @@ def test_dashboard_admin_creates_subcategory_and_variable(client):
         "subcategory": subcategory.json(),
     }
     assert client.get(f"{BASE}/subcategories", params={"category": "energy"}).json() == [
-        subcategory.json()
+        {**subcategory.json(), "uses": 1}
     ]
     assert client.get(f"{BASE}/subcategories", params={"category": "water"}).json() == []
     assert client.get(f"{BASE}/variables", params={"category": "energy"}).json() == [

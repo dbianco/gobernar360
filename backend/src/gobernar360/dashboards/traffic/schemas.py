@@ -79,9 +79,13 @@ class InfractionIn(BaseModel):
     name: Name
 
 
-class InfractionOut(OrmModel, UsesMixin):
+class InfractionOut(OrmModel):
     id: uuid.UUID
     name: str
+
+
+class InfractionWithUses(InfractionOut, UsesMixin):
+    """As listed in a parameters page: with how many records use it."""
 
 
 class FineCountIn(BaseModel):

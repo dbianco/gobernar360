@@ -12,6 +12,7 @@ from gobernar360.dashboards.environment.schemas import (
     Category,
     SubcategoryIn,
     SubcategoryOut,
+    SubcategoryWithUses,
     SubcategoryPatch,
     VariableIn,
     VariableOut,
@@ -30,7 +31,7 @@ router = APIRouter()
 
 
 @router.get("/subcategories")
-def list_subcategories(ctx: Viewer, category: Category | None = None) -> list[SubcategoryOut]:
+def list_subcategories(ctx: Viewer, category: Category | None = None) -> list[SubcategoryWithUses]:
     query = select(Subcategory).order_by(Subcategory.name)
     if category is not None:
         query = query.where(Subcategory.category == category)

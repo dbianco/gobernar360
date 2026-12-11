@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`lists the dashboard's indicators with this year's targets and their direction > screen at the end 1`] = `
+exports[`discards what was typed > screen at the end 1`] = `
 "[Metas de los indicadores clave]
 Metas de los indicadores clave
 Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
@@ -19,25 +19,94 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
 Proyectos retrasados
 Más bajo es mejor
+6
 [Meta 2026 de Proyectos retrasados]
-Guardar
+[Avance]
+Falta 2
 Presupuesto ejecutado
 Más alto es mejor
+25 %
 [Meta 2026 de Presupuesto ejecutado]
 %
-Guardar"
+Sin meta"
 `;
 
-exports[`lists the dashboard's indicators with this year's targets and their direction > screen at the start 1`] = `
+exports[`discards what was typed > screen at the start 1`] = `
+"[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`lists the indicators with their direction, today's value and this year's target > screen at the end 1`] = `
+"[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
+Proyectos retrasados
+Más bajo es mejor
+6
+[Meta 2026 de Proyectos retrasados]
+[Avance]
+Falta 2
+Presupuesto ejecutado
+Más alto es mejor
+25 %
+[Meta 2026 de Presupuesto ejecutado]
+%
+Sin meta"
+`;
+
+exports[`lists the indicators with their direction, today's value and this year's target > screen at the start 1`] = `
 "[Metas de los indicadores clave]
 Metas de los indicadores clave
 Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
@@ -76,22 +145,28 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
 Proyectos retrasados
 Más bajo es mejor
+6
 [Meta 2026 de Proyectos retrasados]
-Guardar
+[Avance]
+Falta 2
 Presupuesto ejecutado
 Más alto es mejor
+25 %
 [Meta 2026 de Presupuesto ejecutado]
 %
-Guardar"
+Sin meta"
 `;
 
 exports[`removes a target left empty > screen at the start 1`] = `
@@ -114,7 +189,7 @@ Año
 [Cargando…]"
 `;
 
-exports[`saves a changed target > screen at the end 1`] = `
+exports[`saves every changed target with one button > screen at the end 1`] = `
 "[Metas de los indicadores clave]
 Metas de los indicadores clave
 Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
@@ -133,25 +208,31 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
 Proyectos retrasados
 Más bajo es mejor
+6
 [Meta 2026 de Proyectos retrasados]
-Guardar
+[Avance]
+Falta 2
 Presupuesto ejecutado
 Más alto es mejor
+25 %
 [Meta 2026 de Presupuesto ejecutado]
 %
-Guardar"
+Sin meta"
 `;
 
-exports[`saves a changed target > screen at the start 1`] = `
+exports[`saves every changed target with one button > screen at the start 1`] = `
 "[Metas de los indicadores clave]
 Metas de los indicadores clave
 Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
@@ -171,7 +252,7 @@ Año
 [Cargando…]"
 `;
 
-exports[`saves only once something changed > screen at the end 1`] = `
+exports[`says which target was refused and keeps what was typed for it > screen at the end 1`] = `
 "[Metas de los indicadores clave]
 Metas de los indicadores clave
 Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
@@ -188,27 +269,39 @@ Año
 2018
 2017
 2016
+No tenés permiso para realizar esta acción.
+No se guardó: Proyectos retrasados.
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
 Proyectos retrasados
 Más bajo es mejor
+6
 [Meta 2026 de Proyectos retrasados]
-Guardar
+[Avance]
+Cumplida
 Presupuesto ejecutado
 Más alto es mejor
+25 %
 [Meta 2026 de Presupuesto ejecutado]
 %
-Guardar"
+Sin meta
+[1 meta modificada sin guardar]
+1 meta modificada sin guardar
+Descartar
+Guardar metas"
 `;
 
-exports[`saves only once something changed > screen at the start 1`] = `
+exports[`says which target was refused and keeps what was typed for it > screen at the start 1`] = `
 "[Metas de los indicadores clave]
 Metas de los indicadores clave
 Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
@@ -287,18 +380,23 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2026
 [Qué significa Meta 2026]
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
 Presupuesto ejecutado
 Más alto es mejor
+25 %
 [Meta 2026 de Presupuesto ejecutado]
 %
-Guardar"
+[Avance]
+Falta 40,5 p.p."
 `;
 
 exports[`shows a ratio already set as a percentage > screen at the start 1`] = `
@@ -321,65 +419,7 @@ Año
 [Cargando…]"
 `;
 
-exports[`shows the error when a target is refused > screen at the end 1`] = `
-"[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-No tenés permiso para realizar esta acción.
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
-Proyectos retrasados
-Más bajo es mejor
-[Meta 2026 de Proyectos retrasados]
-Guardar
-Presupuesto ejecutado
-Más alto es mejor
-[Meta 2026 de Presupuesto ejecutado]
-%
-Guardar"
-`;
-
-exports[`shows the error when a target is refused > screen at the start 1`] = `
-"[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-[Cargando…]"
-`;
-
-exports[`shows the targets of another year > screen at the end 1`] = `
+exports[`shows another year's targets without today's value > screen at the end 1`] = `
 "[Metas de los indicadores clave]
 Metas de los indicadores clave
 Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
@@ -398,82 +438,30 @@ Año
 2016
 Indicador
 [Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
 Meta 2025
 [Qué significa Meta 2025]
 El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy.
 Proyectos retrasados
 Más bajo es mejor
+—
 [Meta 2025 de Proyectos retrasados]
-Guardar
+Sin dato de hoy
 Presupuesto ejecutado
 Más alto es mejor
+—
 [Meta 2025 de Presupuesto ejecutado]
 %
-Guardar"
+Sin meta"
 `;
 
-exports[`shows the targets of another year > screen at the start 1`] = `
-"[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-[Cargando…]"
-`;
-
-exports[`takes ratio targets as percentages > screen at the end 1`] = `
-"[Metas de los indicadores clave]
-Metas de los indicadores clave
-Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
-Año
-2027
-2026
-2025
-2024
-2023
-2022
-2021
-2020
-2019
-2018
-2017
-2016
-Indicador
-[Qué significa Indicador]
-Uno de los indicadores clave del resumen del tablero.
-Sentido
-[Qué significa Sentido]
-Si conviene que el valor suba o que baje: define si la meta se cumple al alcanzarla o al no superarla.
-Meta 2026
-[Qué significa Meta 2026]
-El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
-Proyectos retrasados
-Más bajo es mejor
-[Meta 2026 de Proyectos retrasados]
-Guardar
-Presupuesto ejecutado
-Más alto es mejor
-[Meta 2026 de Presupuesto ejecutado]
-%
-Guardar"
-`;
-
-exports[`takes ratio targets as percentages > screen at the start 1`] = `
+exports[`shows another year's targets without today's value > screen at the start 1`] = `
 "[Metas de los indicadores clave]
 Metas de los indicadores clave
 Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.

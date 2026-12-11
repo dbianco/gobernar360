@@ -25,7 +25,10 @@ from gobernar360.dashboards.projects.schemas import (
     AxisIn,
     AxisOut,
     NamedRef,
+    AxisWithUses,
     NamedWithUses,
+    ObjectiveWithUses,
+    OwnerWithUses,
     NameIn,
     NamePatch,
     ObjectiveIn,
@@ -123,7 +126,7 @@ def set_annual_budget(term_id: uuid.UUID, payload: AnnualBudgetIn, ctx: Admin) -
 
 
 @router.get("/axes")
-def list_axes(ctx: Viewer, term_id: uuid.UUID | None = None) -> list[AxisOut]:
+def list_axes(ctx: Viewer, term_id: uuid.UUID | None = None) -> list[AxisWithUses]:
     query = select(Axis).order_by(Axis.name)
     if term_id is not None:
         query = query.where(Axis.term_id == term_id)
@@ -150,7 +153,7 @@ def delete_axis(axis_id: uuid.UUID, ctx: Admin) -> None:
 @router.get("/objectives")
 def list_objectives(
     ctx: Viewer, axis_id: uuid.UUID | None = None, term_id: uuid.UUID | None = None
-) -> list[ObjectiveOut]:
+) -> list[ObjectiveWithUses]:
     query = select(Objective).order_by(Objective.name)
     if axis_id is not None:
         query = query.where(Objective.axis_id == axis_id)
@@ -226,7 +229,7 @@ def delete_program(program_id: uuid.UUID, ctx: Admin) -> None:
 
 
 @router.get("/owners")
-def list_owners(ctx: Viewer) -> list[OwnerOut]:
+def list_owners(ctx: Viewer) -> list[OwnerWithUses]:
     rows = ctx.db.scalars(select(Owner).order_by(Owner.full_name)).all()
     return usage.listed(ctx.db, Owner, rows)
 

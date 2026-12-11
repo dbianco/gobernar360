@@ -73,10 +73,14 @@ class AxisIn(BaseModel):
     name: Name
 
 
-class AxisOut(OrmModel, UsesMixin):
+class AxisOut(OrmModel):
     id: uuid.UUID
     term_id: uuid.UUID
     name: str
+
+
+class AxisWithUses(AxisOut, UsesMixin):
+    """As listed in a parameters page: with how many records use it."""
 
 
 Commitment = Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)]
@@ -93,11 +97,15 @@ class ObjectivePatch(PatchModel):
     description: Commitment | None = None
 
 
-class ObjectiveOut(OrmModel, UsesMixin):
+class ObjectiveOut(OrmModel):
     id: uuid.UUID
     axis_id: uuid.UUID
     name: str
     description: str
+
+
+class ObjectiveWithUses(ObjectiveOut, UsesMixin):
+    """As listed in a parameters page: with how many records use it."""
 
 
 class NamePatch(BaseModel):
@@ -112,9 +120,13 @@ class OwnerIn(BaseModel):
     full_name: Name
 
 
-class OwnerOut(OrmModel, UsesMixin):
+class OwnerOut(OrmModel):
     id: uuid.UUID
     full_name: str
+
+
+class OwnerWithUses(OwnerOut, UsesMixin):
+    """As listed in a parameters page: with how many records use it."""
 
 
 Priority = Literal["A+", "A", "B", "C"]

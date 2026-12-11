@@ -40,9 +40,11 @@ def test_dashboard_admin_creates_term_axis_and_objective(client):
     )
 
     assert (term.status_code, axis.status_code, objective.status_code) == (201, 201, 201)
-    assert client.get(f"{BASE}/axes", params={"term_id": term.json()["id"]}).json() == [axis.json()]
+    assert client.get(f"{BASE}/axes", params={"term_id": term.json()["id"]}).json() == [
+        {**axis.json(), "uses": 1}
+    ]
     assert client.get(f"{BASE}/objectives", params={"axis_id": axis.json()["id"]}).json() == [
-        objective.json()
+        {**objective.json(), "uses": 0}
     ]
 
 

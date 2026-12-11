@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { api } from '../../api/client'
+import { errorMessage } from '../errorMessage'
 import { useAction } from '../useAction'
 import type { CombinedEvolution, IndicatorEvolution, IndicatorTarget, YearValues } from './types'
 
@@ -32,17 +33,28 @@ export function useTargets(dashboardKey: string, year: number) {
   })
 }
 
-/** Sets or clears (null) a target; refreshes the dashboard and the overview. */
+/**
+ * Sets or clears (null) a target; refreshes the dashboard and the overview. `set` answers
+ * null when it worked and the message of what went wrong when it did not.
+ */
 export function useSetTarget(dashboardKey: string) {
   const action = useAction([dashboardKey, 'overview'])
-  const set = (year: number, indicatorKey: string, value: number | null) =>
-    action.run(() =>
-      api(`${path(dashboardKey)}/targets/${year}/${indicatorKey}`, {
-        method: 'PUT',
-        body: { value },
-      }),
-    )
-  return { set, error: action.error, pending: action.pending, clearError: action.clearError }
+  const set = async (year: number, indicatorKey: string, value: number | null) => {
+    let failure: string | null = null
+    await action.run(async () => {
+      try {
+        await api(`${path(dashboardKey)}/targets/${year}/${indicatorKey}`, {
+          method: 'PUT',
+          body: { value },
+        })
+      } catch (caught) {
+        failure = errorMessage(caught)
+        throw caught
+      }
+    })
+    return failure
+  }
+  return { set, pending: action.pending }
 }
 
 /** Indicators that relate two dashboards, for members who can see both. */

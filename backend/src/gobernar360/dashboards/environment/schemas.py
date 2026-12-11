@@ -30,10 +30,14 @@ class SubcategoryPatch(BaseModel):
     name: Name
 
 
-class SubcategoryOut(OrmModel, UsesMixin):
+class SubcategoryOut(OrmModel):
     id: uuid.UUID
     category: str
     name: str
+
+
+class SubcategoryWithUses(SubcategoryOut, UsesMixin):
+    """As listed in a parameters page: with how many records use it."""
 
 
 class VariableIn(BaseModel):

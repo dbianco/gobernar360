@@ -1395,7 +1395,15 @@
       "sectors": "Sectores",
       "newSector": "Nuevo sector",
       "categories": "Categorías de herramientas",
-      "categoriesHint": "Cada categoría puede tener subcategorías.",
+      "categoriesHint": "Agrupan las herramientas de apoyo que ofrece el municipio. Cada categoría puede tener subcategorías: abrila para verlas o agregar una.",
+      "actorTypesHint": "Clasifican a los actores económicos (comercio, industria, cooperativa…). Se eligen al cargar un actor y se usan para filtrar y para los gráficos del Resumen.",
+      "sectorsHint": "El rubro al que pertenece cada actor (agro, alimentos, turismo…). Se elige al cargar un actor y sirve para filtrar y comparar.",
+      "toolsHint": "Los programas y apoyos que el municipio ofrece a actores y personas. Cada herramienta pertenece a una categoría.",
+      "tabs": {
+        "lists": "Listas",
+        "tools": "Herramientas",
+        "targets": "Metas"
+      },
       "newCategory": "Nueva categoría",
       "newSubcategoryFor": "Nueva subcategoría de {{name}}",
       "tools": "Herramientas",
