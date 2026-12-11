@@ -13,6 +13,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -69,6 +73,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -125,6 +133,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -181,6 +193,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -231,6 +247,66 @@ exports[`deletes the actor after confirming and returns to the list > screen at 
 [Cargando…]"
 `;
 
+exports[`gives the dates of the actor, and says when they are not known or it has not ended > screen at the end 1`] = `
+"Volver a actores
+Panadería La Espiga
+Editar
+Eliminar
+Tipo
+Comercio
+Sector
+Alimentos
+CUIT
+30-71111111-8
+Empleados
+6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
+Teléfono
+3472 555111
+Email
+espiga@example.test
+Domicilio
+San Martín 245
+Notas
+—
+[Ubicación]
+Ubicación
+Ubicar en el mapa
+Todavía no tiene ubicación en el mapa.
+Personas vinculadas
+Vincular persona
+Pérez, Juana
+Titular
+[Desvincular a Pérez, Juana]
+Desvincular
+Herramientas asignadas
+Asignar herramienta
+Fecha
+[Qué significa Fecha]
+Día en que se otorgó la herramienta.
+Herramienta
+[Qué significa Herramienta]
+Programa, crédito, capacitación u otra herramienta que el municipio otorgó.
+Nota
+[Qué significa Nota]
+Aclaración libre sobre la asignación.
+10/03/2026
+Microcrédito productivo
+Primera cuota
+[Editar la asignación de Microcrédito productivo]
+Editar
+[Eliminar la asignación de Microcrédito productivo]
+Eliminar"
+`;
+
+exports[`gives the dates of the actor, and says when they are not known or it has not ended > screen at the start 1`] = `
+"Volver a actores
+[Cargando…]"
+`;
+
 exports[`keeps it when the deletion is not confirmed > screen at the end 1`] = `
 "Volver a actores
 Panadería La Espiga
@@ -244,6 +320,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -300,6 +380,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -349,6 +433,12 @@ Alimentos
 CUIT
 11 dígitos, con o sin guiones.
 Empleados
+Fecha de alta
+(dd/mm/aaaa)
+[Abrir calendario]
+Fecha de baja
+(dd/mm/aaaa)
+[Abrir calendario]
 Teléfono
 Email
 Domicilio
@@ -375,6 +465,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -441,6 +535,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -497,6 +595,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -553,6 +655,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -591,6 +697,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -658,6 +768,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -712,6 +826,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email
@@ -746,6 +864,44 @@ exports[`shows the actor, its people and its assignments > screen at the start 1
 [Cargando…]"
 `;
 
+exports[`shows when the actor started and ended > screen at the end 1`] = `
+"Volver a actores
+Panadería La Espiga
+Tipo
+Comercio
+Sector
+Alimentos
+CUIT
+30-71111111-8
+Empleados
+6
+Fecha de alta
+01/03/2014
+Fecha de baja
+31/01/2026
+Teléfono
+3472 555111
+Email
+espiga@example.test
+Domicilio
+San Martín 245
+Notas
+—
+[Ubicación]
+Ubicación
+Todavía no tiene ubicación en el mapa.
+Personas vinculadas
+Pérez, Juana
+Titular
+Herramientas asignadas
+Todavía no hay herramientas asignadas."
+`;
+
+exports[`shows when the actor started and ended > screen at the start 1`] = `
+"Volver a actores
+[Cargando…]"
+`;
+
 exports[`unlinks a person > screen at the end 1`] = `
 "Volver a actores
 Panadería La Espiga
@@ -759,6 +915,10 @@ CUIT
 30-71111111-8
 Empleados
 6
+Fecha de alta
+Sin dato
+Fecha de baja
+Sigue en actividad
 Teléfono
 3472 555111
 Email

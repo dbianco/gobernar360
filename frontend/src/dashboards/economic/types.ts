@@ -52,6 +52,9 @@ export interface Actor extends Named {
   email: string
   employee_count: number | null
   notes: string
+  /** ISO dates; either may be unknown. */
+  started_on: string | null
+  ended_on: string | null
   zones: Named[]
 }
 

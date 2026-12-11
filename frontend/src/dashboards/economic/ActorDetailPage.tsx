@@ -26,6 +26,7 @@ import { ActorForm } from './ActorForm'
 import { BASE_PATH, send, useAction, useActor, usePeople } from './api'
 import { AssignmentsPanel } from './AssignmentsPanel'
 import { Field } from '../../platform/Field'
+import { formatDate } from '../../platform/format'
 import { formatCuit } from './format'
 import { ACTORS } from './located'
 import { type ActorDetail, type Role, ROLES } from './types'
@@ -154,6 +155,12 @@ export function ActorDetailPage() {
               <Field label={label('sector')}>{data.sector?.name}</Field>
               <Field label={label('cuit')}>{formatCuit(data.cuit)}</Field>
               <Field label={label('employees')}>{data.employee_count}</Field>
+              <Field label={label('startedOn')}>
+                {data.started_on ? formatDate(data.started_on) : label('unknownDate')}
+              </Field>
+              <Field label={label('endedOn')}>
+                {data.ended_on ? formatDate(data.ended_on) : label('noEnd')}
+              </Field>
               <Field label={label('phone')}>{data.phone}</Field>
               <Field label={label('email')}>{data.email}</Field>
               <Field label={label('address')}>{data.address}</Field>

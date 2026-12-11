@@ -98,8 +98,8 @@ test('the overview has the dashboards in the groups of the menu', async ({ page 
   const area = (name: string) => page.getByRole('region', { name, exact: true })
 
   await expect(area('Gestión').getByRole('link')).toHaveCount(2)
-  await expect(area('Hacienda').getByRole('link', { name: /^Presupuesto/ })).toBeVisible()
-  await expect(area('Territorio').getByRole('link', { name: /^Económico/ })).toBeVisible()
+  await expect(area('Economía').getByRole('link', { name: /^Presupuesto/ })).toBeVisible()
+  await expect(area('Territorio').getByRole('link', { name: /^Desarrollo productivo/ })).toBeVisible()
   // The first thing is what one owes and is late.
   await page.getByRole('link', { name: 'Ver compromiso' }).click()
   await expect(page.getByText('Certificar la segunda etapa de la pavimentación')).toBeVisible()

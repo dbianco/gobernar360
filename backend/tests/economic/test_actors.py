@@ -45,6 +45,8 @@ def test_editor_creates_an_actor_with_only_a_name(client):
         "email": "",
         "employee_count": None,
         "notes": "",
+        "started_on": None,
+        "ended_on": None,
         "zones": [],
     }
 

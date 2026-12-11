@@ -2,13 +2,13 @@
 Reading needs viewer access; loading data needs editor access."""
 
 import uuid
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
-from gobernar360.core.errors import conflict, not_found
+from gobernar360.core.errors import conflict, not_found, validation_error
 from gobernar360.dashboards.economic.access import KEY, Editor, Viewer
 from gobernar360.dashboards.economic.geography import ActorFilters, actor_conditions
 from gobernar360.dashboards.economic.models import (
@@ -29,6 +29,7 @@ from gobernar360.dashboards.economic.schemas import (
 )
 from gobernar360.platform import publication, subjects
 from gobernar360.platform.access import RequestContext
+from gobernar360.platform.clock import Today
 from gobernar360.platform.listing import Page, PagingParams, SearchText, page_of
 from gobernar360.platform.models import Person
 from gobernar360.platform.tenant_crud import (
@@ -48,19 +49,29 @@ def _check_references(ctx: RequestContext, changes: dict[str, Any]) -> None:
             resolve(ctx, model, changes[field], field)
 
 
+def _check_dates(actor: Actor, changes: dict[str, Any]) -> None:
+    """The end cannot come before the start, whichever of the two is being changed."""
+    started = changes.get("started_on", actor.started_on)
+    ended = changes.get("ended_on", actor.ended_on)
+    if started and ended and ended < started:
+        raise validation_error("ended_on cannot be before started_on")
+
+
 @router.get("/actors")
 def list_actors(
     ctx: Viewer,
     paging: PagingParams,
+    today: Today,
     q: SearchText = None,
     actor_type_id: uuid.UUID | None = None,
     sector_id: uuid.UUID | None = None,
+    status: Literal["active", "ended", "all"] | None = None,
 ) -> Page[ActorOut]:
-    filters = ActorFilters(q=q, actor_type_id=actor_type_id, sector_id=sector_id)
+    filters = ActorFilters(q=q, actor_type_id=actor_type_id, sector_id=sector_id, status=status)
     query = (
         select(Actor)
         .options(selectinload(Actor.zones))
-        .where(*actor_conditions(filters))
+        .where(*actor_conditions(filters, today))
         .order_by(Actor.name, Actor.id)
     )
     return page_of(ctx, query, paging)
@@ -97,6 +108,7 @@ def update_actor(actor_id: uuid.UUID, payload: ActorPatch, ctx: Editor) -> Actor
     actor = get_or_404(ctx, Actor, actor_id)
     changes = payload.model_dump(exclude_unset=True)
     _check_references(ctx, changes)
+    _check_dates(actor, changes)
     update_entity(ctx, actor, changes)
     ctx.db.refresh(actor)
     # Its name may be on the public page, in what the municipality bought from it.

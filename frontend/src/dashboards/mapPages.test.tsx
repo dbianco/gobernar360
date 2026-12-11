@@ -49,7 +49,8 @@ it('filters the actors on the map as in their list', async () => {
   renderEconomic(<EconomicMap />)
   const user = userEvent.setup()
   await mapFrame(t('geo.map.labels.economic.actors'))
-  await waitFor(() => expect(last(requests)).toEqual({}))
+  // Only the actors in activity, as in their list.
+  await waitFor(() => expect(last(requests)).toEqual({ status: 'active' }))
 
   const filter = (key: string) => screen.getByRole('combobox', { name: t(`economic.actors.${key}`) })
   await screen.findByRole('option', { name: SHOP.name })
@@ -62,6 +63,7 @@ it('filters the actors on the map as in their list', async () => {
       q: 'p',
       actor_type_id: SHOP.id,
       sector_id: FOOD.id,
+      status: 'active',
     }),
   )
   expect(

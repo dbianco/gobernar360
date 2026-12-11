@@ -13,7 +13,7 @@ const RecordsMap = lazy(() => import('../../platform/geo/RecordsMap'))
 /** The economic actors on the map, with the filters of their list. */
 export function MapPage() {
   const { t } = useTranslation()
-  const [filters, setFilters] = useState({ q: '', actor_type_id: '', sector_id: '' })
+  const [filters, setFilters] = useState({ q: '', actor_type_id: '', sector_id: '', status: 'active' })
   const actorTypes = useActorTypes()
   const sectors = useSectors()
   const label = (key: string) => t(`economic.actors.${key}`)
@@ -31,6 +31,15 @@ export function MapPage() {
           value={filters.q}
           onChange={(value) => change('q', value)}
           placeholder={label('searchHint')}
+        />
+        <NativeSelect
+          label={label('status')}
+          value={filters.status}
+          onChange={(event) => change('status', event.currentTarget.value)}
+          data={['active', 'ended', 'all'].map((value) => ({
+            value,
+            label: label(`statuses.${value}`),
+          }))}
         />
         <NativeSelect
           label={label('type')}
