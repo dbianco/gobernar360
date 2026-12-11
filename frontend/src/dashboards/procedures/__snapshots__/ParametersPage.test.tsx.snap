@@ -3,16 +3,12 @@
 exports[`adds an area > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -76,16 +72,12 @@ exports[`adds an area > screen at the start 1`] = `"[Cargando…]"`;
 exports[`closes the form with Escape without saving > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -149,16 +141,12 @@ exports[`closes the form with Escape without saving > screen at the start 1`] = 
 exports[`creates a municipal source with its area > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -222,16 +210,12 @@ exports[`creates a municipal source with its area > screen at the start 1`] = `"
 exports[`edits a source > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -295,16 +279,12 @@ exports[`edits a source > screen at the start 1`] = `"[Cargando…]"`;
 exports[`lists areas and sources with their level and area > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -368,16 +348,12 @@ exports[`lists areas and sources with their level and area > screen at the start
 exports[`offers an area only for municipal sources > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -441,16 +417,12 @@ exports[`offers an area only for municipal sources > screen at the start 1`] = `
 exports[`renames and deletes items of /areas > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -514,16 +486,12 @@ exports[`renames and deletes items of /areas > screen at the start 1`] = `"[Carg
 exports[`says when the search matches no source > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -566,16 +534,12 @@ exports[`says when the search matches no source > screen at the start 1`] = `"[C
 exports[`says when there are no sources, and keeps the form open when saving fails > screen at the end 1`] = `
 "Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
@@ -630,16 +594,12 @@ exports[`says why a source in use cannot be deleted > screen at the end 1`] = `
 "No se puede eliminar porque está siendo usado por otros registros.
 Áreas
 Oficinas del municipio que llevan trámites o guardan datos.
-Obras Privadas
 [Renombrar Obras Privadas]
-Editar
+Obras Privadas
 [Eliminar Obras Privadas]
-Eliminar
-Rentas
 [Renombrar Rentas]
-Editar
+Rentas
 [Eliminar Rentas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar

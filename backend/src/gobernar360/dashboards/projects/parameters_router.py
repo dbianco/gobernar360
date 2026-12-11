@@ -25,6 +25,7 @@ from gobernar360.dashboards.projects.schemas import (
     AxisIn,
     AxisOut,
     NamedRef,
+    NamedWithUses,
     NameIn,
     NamePatch,
     ObjectiveIn,
@@ -36,6 +37,7 @@ from gobernar360.dashboards.projects.schemas import (
     TermOut,
     TermPatch,
 )
+from gobernar360.platform import usage
 from gobernar360.platform.access import RequestContext
 from gobernar360.platform.tenant_crud import (
     create_entity,
@@ -125,7 +127,7 @@ def list_axes(ctx: Viewer, term_id: uuid.UUID | None = None) -> list[AxisOut]:
     query = select(Axis).order_by(Axis.name)
     if term_id is not None:
         query = query.where(Axis.term_id == term_id)
-    return ctx.db.scalars(query).all()
+    return usage.listed(ctx.db, Axis, ctx.db.scalars(query).all())
 
 
 @router.post("/axes", status_code=201)
@@ -154,7 +156,7 @@ def list_objectives(
         query = query.where(Objective.axis_id == axis_id)
     if term_id is not None:
         query = query.join(Axis, Objective.axis_id == Axis.id).where(Axis.term_id == term_id)
-    return ctx.db.scalars(query).all()
+    return usage.listed(ctx.db, Objective, ctx.db.scalars(query).all())
 
 
 @router.post("/objectives", status_code=201)
@@ -181,8 +183,9 @@ def delete_objective(objective_id: uuid.UUID, ctx: Admin) -> None:
 
 
 @router.get("/departments")
-def list_departments(ctx: Viewer) -> list[NamedRef]:
-    return ctx.db.scalars(select(Department).order_by(Department.name)).all()
+def list_departments(ctx: Viewer) -> list[NamedWithUses]:
+    rows = ctx.db.scalars(select(Department).order_by(Department.name)).all()
+    return usage.listed(ctx.db, Department, rows)
 
 
 @router.post("/departments", status_code=201)
@@ -201,8 +204,10 @@ def delete_department(department_id: uuid.UUID, ctx: Admin) -> None:
 
 
 @router.get("/programs")
-def list_programs(ctx: Viewer) -> list[NamedRef]:
-    return ctx.db.scalars(select(Program).order_by(Program.name)).all()
+def list_programs(ctx: Viewer) -> list[NamedWithUses]:
+    return usage.listed(
+        ctx.db, Program, ctx.db.scalars(select(Program).order_by(Program.name)).all()
+    )
 
 
 @router.post("/programs", status_code=201)
@@ -222,7 +227,8 @@ def delete_program(program_id: uuid.UUID, ctx: Admin) -> None:
 
 @router.get("/owners")
 def list_owners(ctx: Viewer) -> list[OwnerOut]:
-    return ctx.db.scalars(select(Owner).order_by(Owner.full_name)).all()
+    rows = ctx.db.scalars(select(Owner).order_by(Owner.full_name)).all()
+    return usage.listed(ctx.db, Owner, rows)
 
 
 @router.post("/owners", status_code=201)

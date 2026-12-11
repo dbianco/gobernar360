@@ -16,6 +16,7 @@ from gobernar360.dashboards.traffic.schemas import (
     InfractionIn,
     InfractionOut,
 )
+from gobernar360.platform import usage
 from gobernar360.platform.api_types import Year
 from gobernar360.platform.tenant_crud import (
     create_entity,
@@ -30,9 +31,10 @@ router = APIRouter()
 
 @router.get("/infractions")
 def list_infractions(ctx: Viewer) -> list[InfractionOut]:
-    return ctx.db.scalars(
+    rows = ctx.db.scalars(
         select(Infraction).order_by(func.unaccent(Infraction.name), Infraction.id)
     ).all()
+    return usage.listed(ctx.db, Infraction, rows)
 
 
 @router.post("/infractions", status_code=201)

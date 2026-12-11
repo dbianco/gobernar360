@@ -1,0 +1,223 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`adds a child with the field of its own parent, and a parent with the last one > screen at the end 1`] = `
+"[Mostrar u ocultar Capacitación]
+Capacitación
+2 elementos
+[Acciones de Capacitación]
+Oficios
+1 uso
+[Acciones de Oficios]
+Gestión
+0 usos
+[Acciones de Gestión]
+[Nueva subcategoría de Capacitación]
+(Nueva subcategoría de Capacitación)
+Agregar
+[Mostrar u ocultar Empleo]
+Empleo
+0 elementos
+[Acciones de Empleo]
+[Nueva subcategoría de Empleo]
+(Nueva subcategoría de Empleo)
+Agregar
+[Nueva categoría]
+(Nueva categoría)
+Agregar"
+`;
+
+exports[`adds a child with the field of its own parent, and a parent with the last one > screen at the start 1`] = `
+"[Mostrar u ocultar Capacitación]
+Capacitación
+2 elementos
+[Acciones de Capacitación]
+Oficios
+1 uso
+[Acciones de Oficios]
+Gestión
+0 usos
+[Acciones de Gestión]
+[Nueva subcategoría de Capacitación]
+(Nueva subcategoría de Capacitación)
+Agregar
+[Mostrar u ocultar Empleo]
+Empleo
+0 elementos
+[Acciones de Empleo]
+[Nueva subcategoría de Empleo]
+(Nueva subcategoría de Empleo)
+Agregar
+[Nueva categoría]
+(Nueva categoría)
+Agregar"
+`;
+
+exports[`deletes what nobody uses and refuses what is in use, saying by how many > screen at the end 1`] = `
+"[Mostrar u ocultar Capacitación]
+Capacitación
+2 elementos
+[Acciones de Capacitación]
+Oficios
+1 uso
+[Acciones de Oficios]
+Gestión
+0 usos
+[Acciones de Gestión]
+[Nueva subcategoría de Capacitación]
+(Nueva subcategoría de Capacitación)
+Agregar
+[Mostrar u ocultar Empleo]
+Empleo
+0 elementos
+[Acciones de Empleo]
+[Nueva subcategoría de Empleo]
+(Nueva subcategoría de Empleo)
+Agregar
+[Nueva categoría]
+(Nueva categoría)
+Agregar"
+`;
+
+exports[`deletes what nobody uses and refuses what is in use, saying by how many > screen at the start 1`] = `
+"[Mostrar u ocultar Capacitación]
+Capacitación
+2 elementos
+[Acciones de Capacitación]
+Oficios
+1 uso
+[Acciones de Oficios]
+Gestión
+0 usos
+[Acciones de Gestión]
+[Nueva subcategoría de Capacitación]
+(Nueva subcategoría de Capacitación)
+Agregar
+[Mostrar u ocultar Empleo]
+Empleo
+0 elementos
+[Acciones de Empleo]
+[Nueva subcategoría de Empleo]
+(Nueva subcategoría de Empleo)
+Agregar
+[Nueva categoría]
+(Nueva categoría)
+Agregar"
+`;
+
+exports[`folds away the children of each parent until it is opened > screen at the end 1`] = `
+"[Mostrar u ocultar Capacitación]
+Capacitación
+2 elementos
+[Acciones de Capacitación]
+Oficios
+1 uso
+[Acciones de Oficios]
+Gestión
+0 usos
+[Acciones de Gestión]
+[Nueva subcategoría de Capacitación]
+(Nueva subcategoría de Capacitación)
+Agregar
+[Mostrar u ocultar Empleo]
+Empleo
+0 elementos
+[Acciones de Empleo]
+[Nueva subcategoría de Empleo]
+(Nueva subcategoría de Empleo)
+Agregar
+[Nueva categoría]
+(Nueva categoría)
+Agregar"
+`;
+
+exports[`folds away the children of each parent until it is opened > screen at the start 1`] = `
+"[Mostrar u ocultar Capacitación]
+Capacitación
+2 elementos
+[Acciones de Capacitación]
+Oficios
+1 uso
+[Acciones de Oficios]
+Gestión
+0 usos
+[Acciones de Gestión]
+[Nueva subcategoría de Capacitación]
+(Nueva subcategoría de Capacitación)
+Agregar
+[Mostrar u ocultar Empleo]
+Empleo
+0 elementos
+[Acciones de Empleo]
+[Nueva subcategoría de Empleo]
+(Nueva subcategoría de Empleo)
+Agregar
+[Nueva categoría]
+(Nueva categoría)
+Agregar"
+`;
+
+exports[`renames a parent and a child from their menus > screen at the end 1`] = `
+"[Mostrar u ocultar Capacitación]
+Capacitación
+2 elementos
+[Acciones de Capacitación]
+Oficios
+1 uso
+[Acciones de Oficios]
+Gestión
+0 usos
+[Acciones de Gestión]
+[Nueva subcategoría de Capacitación]
+(Nueva subcategoría de Capacitación)
+Agregar
+[Mostrar u ocultar Empleo]
+Empleo
+0 elementos
+[Acciones de Empleo]
+[Nueva subcategoría de Empleo]
+(Nueva subcategoría de Empleo)
+Agregar
+[Nueva categoría]
+(Nueva categoría)
+Agregar"
+`;
+
+exports[`renames a parent and a child from their menus > screen at the start 1`] = `
+"[Mostrar u ocultar Capacitación]
+Capacitación
+2 elementos
+[Acciones de Capacitación]
+Oficios
+1 uso
+[Acciones de Oficios]
+Gestión
+0 usos
+[Acciones de Gestión]
+[Nueva subcategoría de Capacitación]
+(Nueva subcategoría de Capacitación)
+Agregar
+[Mostrar u ocultar Empleo]
+Empleo
+0 elementos
+[Acciones de Empleo]
+[Nueva subcategoría de Empleo]
+(Nueva subcategoría de Empleo)
+Agregar
+[Nueva categoría]
+(Nueva categoría)
+Agregar"
+`;
+
+exports[`says when there is nothing yet > screen at the end 1`] = `
+"Todavía no hay elementos cargados.
+[Nueva categoría]
+(Nueva categoría)
+Agregar"
+`;
+
+exports[`says when there is nothing yet > screen at the start 1`] = `
+"Todavía no hay elementos cargados.
+[Nueva categoría]
+(Nueva categoría)
+Agregar"
+`;

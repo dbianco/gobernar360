@@ -17,6 +17,7 @@ from gobernar360.dashboards.environment.schemas import (
     VariableOut,
     VariablePatch,
 )
+from gobernar360.platform import usage
 from gobernar360.platform.tenant_crud import (
     create_entity,
     delete_entity,
@@ -33,7 +34,7 @@ def list_subcategories(ctx: Viewer, category: Category | None = None) -> list[Su
     query = select(Subcategory).order_by(Subcategory.name)
     if category is not None:
         query = query.where(Subcategory.category == category)
-    return ctx.db.scalars(query).all()
+    return usage.listed(ctx.db, Subcategory, ctx.db.scalars(query).all())
 
 
 @router.post("/subcategories", status_code=201)

@@ -7,6 +7,7 @@ from typing import Annotated, ClassVar, Literal
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel, Year
+from gobernar360.platform.usage import UsesMixin
 
 Category = Literal["energy", "waste", "water", "air", "mobility", "biodiversity", "governance"]
 Frequency = Literal["monthly", "annual"]
@@ -29,7 +30,7 @@ class SubcategoryPatch(BaseModel):
     name: Name
 
 
-class SubcategoryOut(OrmModel):
+class SubcategoryOut(OrmModel, UsesMixin):
     id: uuid.UUID
     category: str
     name: str

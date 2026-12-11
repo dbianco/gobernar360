@@ -15,6 +15,7 @@ from pydantic import (
 
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel, Year
 from gobernar360.platform.subjects import SubjectIn, SubjectOut
+from gobernar360.platform.usage import UsesMixin
 
 Money = Annotated[
     Decimal,
@@ -26,6 +27,10 @@ Money = Annotated[
 class NamedRef(OrmModel):
     id: uuid.UUID
     name: str
+
+
+class NamedWithUses(NamedRef, UsesMixin):
+    """An item of a catalog, with how many records use it."""
 
 
 class TermIn(BaseModel):
@@ -68,7 +73,7 @@ class AxisIn(BaseModel):
     name: Name
 
 
-class AxisOut(OrmModel):
+class AxisOut(OrmModel, UsesMixin):
     id: uuid.UUID
     term_id: uuid.UUID
     name: str
@@ -88,7 +93,7 @@ class ObjectivePatch(PatchModel):
     description: Commitment | None = None
 
 
-class ObjectiveOut(OrmModel):
+class ObjectiveOut(OrmModel, UsesMixin):
     id: uuid.UUID
     axis_id: uuid.UUID
     name: str
@@ -107,7 +112,7 @@ class OwnerIn(BaseModel):
     full_name: Name
 
 
-class OwnerOut(OrmModel):
+class OwnerOut(OrmModel, UsesMixin):
     id: uuid.UUID
     full_name: str
 

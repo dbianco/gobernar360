@@ -2,25 +2,19 @@
 
 exports[`adds a subcategory under its category > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -31,11 +25,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -44,11 +36,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -126,25 +116,19 @@ exports[`adds a subcategory under its category > screen at the start 1`] = `"[Ca
 
 exports[`adds a tool category > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -155,11 +139,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -168,11 +150,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -250,25 +230,19 @@ exports[`adds a tool category > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`adds an actor type > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -279,11 +253,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -292,11 +264,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -374,25 +344,19 @@ exports[`adds an actor type > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`asks for a category before any tool > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -435,25 +399,19 @@ exports[`asks for a category before any tool > screen at the start 1`] = `"[Carg
 
 exports[`closes the tool form without saving > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -464,11 +422,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -477,11 +433,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -559,25 +513,19 @@ exports[`closes the tool form without saving > screen at the start 1`] = `"[Carg
 
 exports[`creates a tool from the form > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -588,11 +536,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -601,11 +547,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -684,25 +628,19 @@ exports[`creates a tool from the form > screen at the start 1`] = `"[Cargando…
 exports[`explains that a tool with assignments cannot be deleted > screen at the end 1`] = `
 "No se puede eliminar porque está siendo usado por otros registros.
 Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -713,11 +651,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -726,11 +662,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -808,25 +742,19 @@ exports[`explains that a tool with assignments cannot be deleted > screen at the
 
 exports[`lists the lists of the municipality and its tools > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -837,11 +765,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -850,11 +776,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -932,25 +856,19 @@ exports[`lists the lists of the municipality and its tools > screen at the start
 
 exports[`only offers the subcategories of the chosen category and edits a tool > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -961,11 +879,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -974,11 +890,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -1056,25 +970,19 @@ exports[`only offers the subcategories of the chosen category and edits a tool >
 
 exports[`picks a subcategory, keeps the form open when saving fails, and closes it with Escape > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -1085,11 +993,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -1098,11 +1004,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -1180,25 +1084,19 @@ exports[`picks a subcategory, keeps the form open when saving fails, and closes 
 
 exports[`renames and deletes items of /actor-types > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -1209,11 +1107,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -1222,11 +1118,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -1304,25 +1198,19 @@ exports[`renames and deletes items of /actor-types > screen at the start 1`] = `
 
 exports[`renames and deletes items of /sectors > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -1333,11 +1221,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -1346,11 +1232,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -1428,25 +1312,19 @@ exports[`renames and deletes items of /sectors > screen at the start 1`] = `"[Ca
 
 exports[`renames and deletes items of /tool-categories > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -1457,11 +1335,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -1470,11 +1346,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -1552,25 +1426,19 @@ exports[`renames and deletes items of /tool-categories > screen at the start 1`]
 
 exports[`renames and deletes items of /tool-subcategories > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -1581,11 +1449,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -1594,11 +1460,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -1676,25 +1540,19 @@ exports[`renames and deletes items of /tool-subcategories > screen at the start 
 
 exports[`says when there are categories but no tools yet > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -1705,11 +1563,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -1718,11 +1574,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar
@@ -1763,25 +1617,19 @@ exports[`says when there are categories but no tools yet > screen at the start 1
 
 exports[`searches the tools by name or category > screen at the end 1`] = `
 "Tipos de actor
-Comercio
 [Renombrar Comercio]
-Editar
+Comercio
 [Eliminar Comercio]
-Eliminar
-Industria
 [Renombrar Industria]
-Editar
+Industria
 [Eliminar Industria]
-Eliminar
 [Nuevo tipo de actor]
 (Nuevo tipo de actor)
 Agregar
 Sectores
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
 [Nuevo sector]
 (Nuevo sector)
 Agregar
@@ -1792,11 +1640,9 @@ Capacitación
 Editar
 [Eliminar Capacitación]
 Eliminar
-Cursos
 [Renombrar Cursos]
-Editar
+Cursos
 [Eliminar Cursos]
-Eliminar
 [Nueva subcategoría de Capacitación]
 (Nueva subcategoría de Capacitación)
 Agregar
@@ -1805,11 +1651,9 @@ Financiamiento
 Editar
 [Eliminar Financiamiento]
 Eliminar
-Microcréditos
 [Renombrar Microcréditos]
-Editar
+Microcréditos
 [Eliminar Microcréditos]
-Eliminar
 [Nueva subcategoría de Financiamiento]
 (Nueva subcategoría de Financiamiento)
 Agregar

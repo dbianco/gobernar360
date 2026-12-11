@@ -1,13 +1,25 @@
-import { Alert, Button, Group, Loader, Stack, Table, Text, TextInput, Title } from '@mantine/core'
-import { type FormEvent, useState } from 'react'
+import {
+  Alert,
+  Button,
+  Group,
+  Loader,
+  Progress,
+  Stack,
+  Table,
+  Text,
+  TextInput,
+  Title,
+} from '@mantine/core'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { errorMessage } from '../errorMessage'
 import { HelpTh } from '../HelpTh'
 import { YearSelect } from '../YearSelect'
 import { currentYear } from '../years'
-import { useSetTarget, useTargets } from './api'
-import { directionKey, indicatorLabelKey } from './format'
+import { useEvolution, useSetTarget, useTargets } from './api'
+import { directionKey, formatAmount, formatIndicator, indicatorLabelKey } from './format'
+import { targetProgress } from './progress'
 import type { IndicatorTarget, IndicatorUnit } from './types'
 
 /** Ratios are typed as percentages: a target of 0.6 is entered as 60. */
@@ -20,67 +32,132 @@ function fromInput(text: string, unit: IndicatorUnit): number | null {
   return unit === 'ratio' ? value / 100 : value
 }
 
+/** What a typed text means for a target, and whether saving it would change anything. */
+function reading(item: IndicatorTarget, edits: Record<string, string>) {
+  const text = edits[item.key] ?? toInput(item.target, item.unit)
+  const value = fromInput(text, item.unit)
+  const invalid = value !== null && Number.isNaN(value)
+  return { text, value, invalid, changed: !invalid && value !== item.target }
+}
+
 function TargetRow(props: {
   item: IndicatorTarget
   year: number
-  label: string
-  pending: boolean
-  onSave: (value: number | null) => void
+  today: number | null | undefined
+  text: string
+  value: number | null
+  invalid: boolean
+  changed: boolean
+  onChange: (text: string) => void
 }) {
   const { t } = useTranslation()
   const { item } = props
-  const [text, setText] = useState(toInput(item.target, item.unit))
-  const value = fromInput(text, item.unit)
-  const changed = value !== item.target && !(value !== null && Number.isNaN(value))
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault()
-    if (changed) props.onSave(value)
-  }
+  const label = (key: string, options = {}) => t(`indicators.targets.${key}`, options)
+  const name = t(indicatorLabelKey(item.key))
+  const progress = props.invalid
+    ? null
+    : targetProgress({
+        value: props.today ?? null,
+        target: props.value,
+        higher_is_better: item.higher_is_better,
+      })
+  const gap =
+    props.today != null && props.value !== null
+      ? formatAmount(props.value - props.today, item.unit)
+      : null
 
   return (
-    <Table.Tr>
+    <Table.Tr bg={props.changed ? 'var(--mantine-color-orange-light)' : undefined}>
       <Table.Th scope="row" fw={400}>
-        {props.label}
+        {name}
+        <Text size="xs" c="dimmed">
+          {t(`indicators.detail.${directionKey(item.higher_is_better)}`)}
+        </Text>
       </Table.Th>
+      <Table.Td>{props.today == null ? '—' : formatIndicator(props.today, item.unit)}</Table.Td>
       <Table.Td>
-        {t(`indicators.detail.${directionKey(item.higher_is_better)}`)}
+        <TextInput
+          aria-label={label('inputLabel', { name, year: props.year })}
+          type="number"
+          step="any"
+          w={140}
+          value={props.text}
+          error={props.invalid}
+          onChange={(event) => props.onChange(event.currentTarget.value)}
+          rightSection={item.unit && item.unit !== 'money' ? <Text size="xs">%</Text> : null}
+        />
       </Table.Td>
-      <Table.Td>
-        <form onSubmit={submit}>
-          <Group gap="xs" wrap="nowrap">
-            <TextInput
-              aria-label={t('indicators.targets.inputLabel', {
-                name: props.label,
-                year: props.year,
-              })}
-              type="number"
-              step="any"
-              w={140}
-              value={text}
-              onChange={(event) => setText(event.currentTarget.value)}
-              rightSection={item.unit && item.unit !== 'money' ? <Text size="xs">%</Text> : null}
+      <Table.Td miw={140}>
+        {props.value === null ? (
+          <Text size="xs" c="dimmed">
+            {label('noTarget')}
+          </Text>
+        ) : progress === null ? (
+          <Text size="xs" c="dimmed">
+            {label('noToday')}
+          </Text>
+        ) : (
+          <>
+            <Progress
+              size="sm"
+              value={Math.round(progress * 100)}
+              color={progress === 1 ? 'teal' : 'orange'}
+              aria-label={label('progress')}
             />
-            <Button type="submit" size="xs" variant="light" disabled={!changed || props.pending}>
-              {t('indicators.targets.save')}
-            </Button>
-          </Group>
-        </form>
+            <Text size="xs" c="dimmed">
+              {progress === 1 ? label('met') : label('missing', { amount: gap?.replace('-', '') })}
+            </Text>
+          </>
+        )}
       </Table.Td>
     </Table.Tr>
   )
 }
 
 /**
- * The targets of a dashboard's headline indicators, one per indicator and year. For its
+ * The targets of a dashboard's headline indicators, one per indicator and year, beside
+ * where each indicator stands today. Edited together and saved with one button. For its
  * administrators, in the dashboard's parameters.
  */
 export function IndicatorTargets(props: { dashboardKey: string }) {
   const { t } = useTranslation()
   const [year, setYear] = useState(currentYear)
+  const [edits, setEdits] = useState<Record<string, string>>({})
+  const [failed, setFailed] = useState<string[]>([])
   const targets = useTargets(props.dashboardKey, year)
+  const evolution = useEvolution(props.dashboardKey)
   const change = useSetTarget(props.dashboardKey)
   const label = (key: string, options = {}) => t(`indicators.targets.${key}`, options)
+  // Today's value only means something next to this year's target.
+  const today = new Map(
+    year === currentYear() ? (evolution.data ?? []).map((item) => [item.key, item.value]) : [],
+  )
+
+  const rows = (targets.data ?? []).map((item) => ({ item, ...reading(item, edits) }))
+  const dirty = rows.filter((row) => row.changed)
+  const nobodyMayBeSaved = dirty.length === 0 || change.pending || rows.some((row) => row.invalid)
+
+  const changeYear = (next: number) => {
+    setYear(next)
+    setEdits({})
+    setFailed([])
+  }
+
+  async function saveAll() {
+    const refused: string[] = []
+    for (const row of dirty) {
+      const done = await change.set(year, row.item.key, row.value)
+      if (done) {
+        setEdits((previous) => {
+          const { [row.item.key]: _saved, ...rest } = previous
+          return rest
+        })
+      } else {
+        refused.push(t(indicatorLabelKey(row.item.key)))
+      }
+    }
+    setFailed(refused)
+  }
 
   return (
     <Stack gap="sm" component="section" aria-label={label('title')}>
@@ -89,39 +166,57 @@ export function IndicatorTargets(props: { dashboardKey: string }) {
         {label('hint')}
       </Text>
       <Group>
-        <YearSelect value={year} onChange={setYear} />
+        <YearSelect value={year} onChange={changeYear} />
       </Group>
       {change.error && (
         <Alert color="red" withCloseButton onClose={change.clearError}>
           {change.error}
+          {failed.length > 0 && ` ${label('notSaved', { names: failed.join(', ') })}`}
         </Alert>
       )}
       {targets.isError && <Alert color="red">{errorMessage(targets.error)}</Alert>}
       {targets.isLoading && <Loader size="sm" aria-label={t('app.loading')} />}
       {targets.data && (
-        <Table.ScrollContainer minWidth={560}>
+        <Table.ScrollContainer minWidth={640}>
           <Table>
             <Table.Thead>
               <Table.Tr>
                 <HelpTh help={label('help.indicator')}>{label('indicator')}</HelpTh>
-                <HelpTh help={label('help.direction')}>{label('direction')}</HelpTh>
+                <HelpTh help={label('help.today')}>{label('today')}</HelpTh>
                 <HelpTh help={label('help.target')}>{label('target', { year })}</HelpTh>
+                <HelpTh help={label('help.progress')}>{label('progress')}</HelpTh>
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
-              {targets.data.map((item) => (
+              {rows.map((row) => (
                 <TargetRow
-                  key={`${year}/${item.key}/${item.target}`}
-                  item={item}
+                  key={`${year}/${row.item.key}`}
+                  item={row.item}
                   year={year}
-                  label={t(indicatorLabelKey(item.key))}
-                  pending={change.pending}
-                  onSave={(value) => void change.set(year, item.key, value)}
+                  today={today.get(row.item.key)}
+                  text={row.text}
+                  value={row.value}
+                  invalid={row.invalid}
+                  changed={row.changed}
+                  onChange={(text) => setEdits((previous) => ({ ...previous, [row.item.key]: text }))}
                 />
               ))}
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>
+      )}
+      {dirty.length > 0 && (
+        <Group justify="space-between" className="g360-savebar" role="group" aria-label={label('unsaved', { count: dirty.length })}>
+          <Text fw={600}>{label('unsaved', { count: dirty.length })}</Text>
+          <Group gap="xs">
+            <Button variant="default" onClick={() => setEdits({})}>
+              {label('discard')}
+            </Button>
+            <Button disabled={nobodyMayBeSaved} onClick={() => void saveAll()}>
+              {label('saveAll')}
+            </Button>
+          </Group>
+        </Group>
       )}
     </Stack>
   )

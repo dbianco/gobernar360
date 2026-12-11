@@ -15,6 +15,7 @@ from gobernar360.dashboards.complaints.models import (
 from gobernar360.platform.api_types import Name, OrmModel, PatchModel
 from gobernar360.platform.people import PersonIn, PersonOut
 from gobernar360.platform.resident_notices import MAX_MESSAGE
+from gobernar360.platform.usage import UsesMixin
 
 State = Literal[
     "received", "assigned", "in_progress", "waiting", "resolved", "closed", "rejected", "reopened"
@@ -32,6 +33,10 @@ Weekday = Annotated[int, Field(ge=1, le=7)]
 class NamedRef(OrmModel):
     id: uuid.UUID
     name: str
+
+
+class NamedWithUses(NamedRef, UsesMixin):
+    """An item of a catalog, with how many records use it."""
 
 
 class NameIn(BaseModel):

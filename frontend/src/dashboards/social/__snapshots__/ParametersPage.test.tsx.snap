@@ -2,30 +2,22 @@
 
 exports[`adds an intervention type > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -92,16 +84,12 @@ Todavía no hay elementos cargados.
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -138,30 +126,22 @@ exports[`asks for a category before any benefit > screen at the start 1`] = `"[C
 
 exports[`closes the form with Escape without saving > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -223,30 +203,22 @@ exports[`closes the form with Escape without saving > screen at the start 1`] = 
 
 exports[`creates a benefit from the form > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -308,30 +280,22 @@ exports[`creates a benefit from the form > screen at the start 1`] = `"[Cargando
 
 exports[`edits a benefit > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -394,30 +358,22 @@ exports[`edits a benefit > screen at the start 1`] = `"[Cargando…]"`;
 exports[`explains that a benefit already delivered cannot be deleted > screen at the end 1`] = `
 "No se puede eliminar porque está siendo usado por otros registros.
 Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -479,30 +435,22 @@ exports[`explains that a benefit already delivered cannot be deleted > screen at
 
 exports[`keeps the benefit form open and says why saving failed > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -573,30 +521,22 @@ exports[`keeps the benefit form open and says why saving failed > screen at the 
 
 exports[`lists the catalogs of the municipality > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -658,30 +598,22 @@ exports[`lists the catalogs of the municipality > screen at the start 1`] = `"[C
 
 exports[`renames and deletes items of /benefit-categories > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -743,30 +675,22 @@ exports[`renames and deletes items of /benefit-categories > screen at the start 
 
 exports[`renames and deletes items of /intervention-types > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -828,30 +752,22 @@ exports[`renames and deletes items of /intervention-types > screen at the start 
 
 exports[`says when the benefit search matches nothing > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar
@@ -892,30 +808,22 @@ exports[`says when the benefit search matches nothing > screen at the start 1`] 
 
 exports[`says when there are categories but no benefits yet > screen at the end 1`] = `
 "Categorías de prestaciones
-Alimentos
 [Renombrar Alimentos]
-Editar
+Alimentos
 [Eliminar Alimentos]
-Eliminar
-Hábitat
 [Renombrar Hábitat]
-Editar
+Hábitat
 [Eliminar Hábitat]
-Eliminar
 [Nueva categoría]
 (Nueva categoría)
 Agregar
 Tipos de intervención
-Entrevista presencial
 [Renombrar Entrevista presencial]
-Editar
+Entrevista presencial
 [Eliminar Entrevista presencial]
-Eliminar
-Visita a domicilio
 [Renombrar Visita a domicilio]
-Editar
+Visita a domicilio
 [Eliminar Visita a domicilio]
-Eliminar
 [Nuevo tipo de intervención]
 (Nuevo tipo de intervención)
 Agregar

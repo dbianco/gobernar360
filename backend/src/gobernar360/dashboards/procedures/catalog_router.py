@@ -21,6 +21,7 @@ from gobernar360.dashboards.procedures.models import (
 )
 from gobernar360.dashboards.procedures.schemas import (
     NamedRef,
+    NamedWithUses,
     NameIn,
     RequirementIn,
     RequirementOut,
@@ -29,6 +30,7 @@ from gobernar360.dashboards.procedures.schemas import (
     SourceOut,
     SourcePatch,
 )
+from gobernar360.platform import usage
 from gobernar360.platform.access import RequestContext
 from gobernar360.platform.listing import SearchText, contains
 from gobernar360.platform.tenant_crud import (
@@ -43,8 +45,8 @@ router = APIRouter()
 
 
 @router.get("/areas")
-def list_areas(ctx: Viewer) -> list[NamedRef]:
-    return ctx.db.scalars(select(Area).order_by(Area.name)).all()
+def list_areas(ctx: Viewer) -> list[NamedWithUses]:
+    return usage.listed(ctx.db, Area, ctx.db.scalars(select(Area).order_by(Area.name)).all())
 
 
 @router.post("/areas", status_code=201)

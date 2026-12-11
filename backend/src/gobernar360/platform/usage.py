@@ -45,3 +45,9 @@ def annotate(db: Session, model: type, rows: Sequence[Any]) -> None:
             totals[target] += count
     for row in rows:
         row.uses = totals[row.id]
+
+
+def listed[T](db: Session, model: type, rows: Sequence[T]) -> Sequence[T]:
+    """The rows of a catalog list, each with `uses` set."""
+    annotate(db, model, rows)
+    return rows

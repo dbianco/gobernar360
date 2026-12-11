@@ -61,6 +61,7 @@ def test_subcategory_belongs_to_a_category(client):
         "id": created.json()["id"],
         "category_id": str(category.id),
         "name": "Créditos",
+        "uses": 0,
     }
     assert [s["name"] for s in client.get(f"{BASE}/tool-subcategories").json()] == [
         "Créditos",

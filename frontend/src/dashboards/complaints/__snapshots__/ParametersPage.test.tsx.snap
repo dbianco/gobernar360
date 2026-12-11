@@ -4,31 +4,23 @@ exports[`a type can be kept from the residents > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -150,31 +142,23 @@ exports[`adds a type routed to an area with its target > screen at the end 1`] =
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -296,31 +280,23 @@ exports[`adds, renames and deletes areas and zones > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -448,16 +424,12 @@ Todavía no hay elementos cargados.
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -539,31 +511,23 @@ exports[`closes the type form without saving > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -686,31 +650,23 @@ exports[`deletes a type, showing why when it is in use > screen at the end 1`] =
 No se puede eliminar porque está siendo usado por otros registros.
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -832,31 +788,23 @@ exports[`gives no address of a form nobody could use > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -960,31 +908,23 @@ exports[`gives no address of a form nobody could use > screen at the start 1`] =
 exports[`lists the types with their area, target and whether they are offered > screen at the end 1`] = `
 "Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1104,31 +1044,23 @@ exports[`opens the residents form and shows its address > screen at the end 1`] 
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1256,31 +1188,23 @@ exports[`removes a holiday > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1412,31 +1336,23 @@ exports[`retires a type > screen at the end 1`] = `
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1558,31 +1474,23 @@ exports[`says what is missing for residents to see the form > screen at the end 
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1688,31 +1596,23 @@ exports[`sets the working weekdays and adds a holiday > screen at the end 1`] = 
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar
@@ -1834,31 +1734,23 @@ exports[`shows why a type, the weekdays or a holiday could not be saved > screen
 "[autosize measurement]
 Áreas
 Oficinas que resuelven reclamos. Cada una tiene su bandeja.
-Alumbrado Público
 [Renombrar Alumbrado Público]
-Editar
+Alumbrado Público
 [Eliminar Alumbrado Público]
-Eliminar
-Obras Públicas
 [Renombrar Obras Públicas]
-Editar
+Obras Públicas
 [Eliminar Obras Públicas]
-Eliminar
 [Nueva área]
 (Nueva área)
 Agregar
 Zonas
 Partes de la localidad en las que se ubica cada reclamo.
-Centro
 [Renombrar Centro]
-Editar
+Centro
 [Eliminar Centro]
-Eliminar
-Norte
 [Renombrar Norte]
-Editar
+Norte
 [Eliminar Norte]
-Eliminar
 [Nueva zona]
 (Nueva zona)
 Agregar

@@ -206,3 +206,78 @@ it('keeps the search box while a search is applied, even if the catalog became s
   expect(screen.getByRole('searchbox', { name: t('app.search') })).toHaveValue('area 1')
   expect(screen.queryByText('Área 2')).toBeNull()
 })
+
+const withUses = [
+  { id: 'a', name: 'Agro', uses: 2 },
+  { id: 'b', name: 'Textil', uses: 0 },
+]
+
+function renderChips(props = {}) {
+  const handlers = { onAdd: vi.fn(async () => true), onRename: vi.fn(async () => true), onDelete: vi.fn() }
+  renderApp(<EditableList items={withUses} addLabel="Nuevo sector" {...handlers} {...props} />, {
+    me: makeMe(),
+  })
+  return handlers
+}
+
+it('shows short names as chips with how many records use each one', async () => {
+  renderChips()
+
+  expect(await screen.findByRole('button', { name: t('app.list.renameNamed', { name: 'Agro' }) })).toBeInTheDocument()
+  expect(screen.getAllByRole('listitem')).toHaveLength(2)
+  expect(screen.getByText('2')).toBeInTheDocument()
+  expect(screen.getByText(t('app.list.usesHint'))).toBeInTheDocument()
+})
+
+it('does not let anybody remove what is in use, and says why', async () => {
+  const { onDelete } = renderChips()
+  const user = userEvent.setup()
+
+  const used = await screen.findByRole('button', { name: t('app.list.deleteNamed', { name: 'Agro' }) })
+  expect(used).toBeDisabled()
+  expect(used).toHaveAccessibleDescription(t('app.list.inUse', { count: 2 }))
+  await user.click(used)
+  expect(onDelete).not.toHaveBeenCalled()
+
+  await user.click(screen.getByRole('button', { name: t('app.list.deleteNamed', { name: 'Textil' }) }))
+  expect(onDelete).toHaveBeenCalledWith(withUses[1])
+})
+
+it('renames a chip by touching it, and Cancel leaves it as it was', async () => {
+  const { onRename } = renderChips()
+  const user = userEvent.setup()
+
+  await user.click(await screen.findByRole('button', { name: t('app.list.renameNamed', { name: 'Textil' }) }))
+  const field = screen.getByRole('textbox', { name: t('app.list.renameNamed', { name: 'Textil' }) })
+  await user.clear(field)
+  await user.type(field, 'Indumentaria{Enter}')
+
+  await waitFor(() => expect(onRename).toHaveBeenCalledWith(withUses[1], 'Indumentaria'))
+
+  await user.click(await screen.findByRole('button', { name: t('app.list.renameNamed', { name: 'Agro' }) }))
+  await user.click(screen.getByRole('button', { name: t('app.cancel') }))
+  expect(screen.queryByRole('textbox', { name: t('app.list.renameNamed', { name: 'Agro' }) })).toBeNull()
+})
+
+it('adds a name with Enter, ignores a blank one and keeps what was typed when it fails', async () => {
+  const onAdd = vi.fn(async () => false)
+  renderChips({ onAdd })
+  const user = userEvent.setup()
+  const field = await screen.findByRole('textbox', { name: 'Nuevo sector' })
+
+  await user.type(field, '   {Enter}')
+  expect(onAdd).not.toHaveBeenCalled()
+
+  await user.clear(field)
+  await user.type(field, 'Turismo{Enter}')
+  expect(onAdd).toHaveBeenCalledWith('Turismo')
+  expect(field).toHaveValue('Turismo')
+})
+
+it('keeps a row for each item when it has details under it', async () => {
+  renderChips({ renderDetail: (item: { name: string }) => <p>{`Detalle de ${item.name}`}</p> })
+
+  expect(await screen.findByText('Detalle de Agro')).toBeInTheDocument()
+  expect(screen.queryByRole('listitem')).toBeNull()
+  expect(screen.getByRole('button', { name: t('app.list.deleteNamed', { name: 'Agro' }) })).toBeDisabled()
+})
