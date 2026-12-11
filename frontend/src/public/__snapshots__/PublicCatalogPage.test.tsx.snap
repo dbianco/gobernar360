@@ -2,9 +2,8 @@
 
 exports[`goes to the dataset a portal links to > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Datos abiertos de Noetinger
@@ -57,9 +56,8 @@ exports[`goes to the dataset a portal links to > screen at the start 1`] = `"[Ca
 
 exports[`offers the other files of a dataset, and says which its data is of > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Datos abiertos de Noetinger
@@ -108,9 +106,8 @@ exports[`offers the other files of a dataset, and says which its data is of > sc
 
 exports[`presents the catalogue, its licence and who to ask, to anyone > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Datos abiertos de Noetinger
@@ -163,9 +160,8 @@ exports[`presents the catalogue, its licence and who to ask, to anyone > screen 
 
 exports[`says so while the catalogue has no datasets > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Datos abiertos de Noetinger
@@ -184,9 +180,8 @@ exports[`says so while the catalogue has no datasets > screen at the start 1`] =
 
 exports[`says the page does not exist for a municipality without a catalogue > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Esta página no existe
 Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta."
@@ -196,9 +191,8 @@ exports[`says the page does not exist for a municipality without a catalogue > s
 
 exports[`says why the catalogue cannot be shown when it fails > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Demasiados pedidos seguidos. Esperá un momento y volvé a intentar."
 `;
@@ -207,9 +201,8 @@ exports[`says why the catalogue cannot be shown when it fails > screen at the st
 
 exports[`says why the history cannot be shown > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Datos abiertos de Noetinger
@@ -263,9 +256,8 @@ exports[`says why the history cannot be shown > screen at the start 1`] = `"[Car
 
 exports[`shows of each dataset when it changed, what it has and its files > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Datos abiertos de Noetinger
@@ -318,9 +310,8 @@ exports[`shows of each dataset when it changed, what it has and its files > scre
 
 exports[`stays at the top for a dataset that is no longer there > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Datos abiertos de Noetinger
@@ -373,9 +364,8 @@ exports[`stays at the top for a dataset that is no longer there > screen at the 
 
 exports[`tells which of its parts came, were corrected or are gone in each version > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Datos abiertos de Noetinger
@@ -432,9 +422,8 @@ exports[`tells which of its parts came, were corrected or are gone in each versi
 
 exports[`tells who changed a dataset, when and what, to whoever opens its history > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Datos abiertos de Noetinger

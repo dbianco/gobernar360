@@ -104,9 +104,8 @@ El catálogo de conjuntos de datos que cualquiera puede descargar y reutilizar, 
 
 exports[`creates a dataset and goes on to its file > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]

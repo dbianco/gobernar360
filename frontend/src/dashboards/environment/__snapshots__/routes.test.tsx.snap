@@ -2,9 +2,8 @@
 
 exports[`does not open the parameters to an editor who types the address > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -30,9 +29,8 @@ exports[`does not open the parameters to an editor who types the address > scree
 
 exports[`lists the dashboard in the navigation > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -151,9 +149,8 @@ exports[`lists the dashboard in the navigation > screen at the start 1`] = `"[Ca
 
 exports[`moves between the sections with the tabs > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -275,9 +272,8 @@ exports[`moves between the sections with the tabs > screen at the start 1`] = `"
 
 exports[`shows a dashboard admin every section > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -399,9 +395,8 @@ exports[`shows a dashboard admin every section > screen at the start 1`] = `"[Ca
 
 exports[`shows a viewer only the read-only sections > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -520,9 +515,8 @@ exports[`shows a viewer only the read-only sections > screen at the start 1`] = 
 
 exports[`shows an editor the data entry section but not the parameters > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]

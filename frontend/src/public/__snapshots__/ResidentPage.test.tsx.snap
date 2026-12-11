@@ -2,9 +2,8 @@
 
 exports[`is not found where residents cannot sign in > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Esta página no existe
 Puede que el municipio todavía no la haya publicado o que la dirección no sea correcta."
@@ -14,9 +13,8 @@ exports[`is not found where residents cannot sign in > screen at the start 1`] =
 
 exports[`leads to the complaint form while it is open:  > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Ingresar con CiDi
@@ -33,9 +31,8 @@ exports[`leads to the complaint form while it is open:  > screen at the start 1`
 
 exports[`leads to the complaint form while it is open: Ana Peralta > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Ingresar con CiDi
@@ -51,9 +48,8 @@ exports[`leads to the complaint form while it is open: Ana Peralta > screen at t
 
 exports[`offers to sign in with CiDi and says what is kept > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Ingresar con CiDi
@@ -67,9 +63,8 @@ exports[`offers to sign in with CiDi and says what is kept > screen at the start
 
 exports[`reports a session that cannot be read > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Ingresar con CiDi
@@ -81,9 +76,8 @@ exports[`reports a session that cannot be read > screen at the start 1`] = `"[Ca
 
 exports[`says that they came back with cancelled > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Ingresar con CiDi
@@ -98,9 +92,8 @@ exports[`says that they came back with cancelled > screen at the start 1`] = `"[
 
 exports[`says that they came back with whatever > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Ingresar con CiDi
@@ -115,9 +108,8 @@ exports[`says that they came back with whatever > screen at the start 1`] = `"[C
 
 exports[`tells whoever has level 1 what they lack and how to get it > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Ingresar con CiDi
@@ -133,9 +125,8 @@ exports[`tells whoever has level 1 what they lack and how to get it > screen at 
 
 exports[`tells whoever signed in how sure CiDi is of who they are, and lets them out > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 Ingresar con CiDi

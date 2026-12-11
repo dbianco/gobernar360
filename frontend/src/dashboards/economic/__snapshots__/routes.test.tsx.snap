@@ -2,9 +2,8 @@
 
 exports[`does not open the parameters to an editor who types the address > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -33,9 +32,8 @@ exports[`does not open the parameters to an editor who types the address > scree
 
 exports[`keeps the parameters from an editor > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -143,9 +141,8 @@ exports[`keeps the parameters from an editor > screen at the start 1`] = `"[Carg
 
 exports[`lists the dashboard in the navigation > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -252,9 +249,8 @@ exports[`lists the dashboard in the navigation > screen at the start 1`] = `"[Ca
 
 exports[`moves between the sections with the tabs > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -363,9 +359,8 @@ exports[`moves between the sections with the tabs > screen at the start 1`] = `"
 
 exports[`shows a dashboard admin the parameters > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -474,9 +469,8 @@ exports[`shows a dashboard admin the parameters > screen at the start 1`] = `"[C
 
 exports[`shows a viewer every section except the parameters > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]

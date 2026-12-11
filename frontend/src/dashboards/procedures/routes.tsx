@@ -1,9 +1,10 @@
-import { Stack, Tabs, Title } from '@mantine/core'
+import { Stack, Tabs } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../../platform/authContext'
 import { ImportsPage } from '../../platform/imports/ImportsPage'
+import { PageHead } from '../../platform/PageHead'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { hasLevel } from '../../platform/access'
 import { BASE_PATH, KEY } from './api'
@@ -25,25 +26,26 @@ export default function ProceduresRoutes() {
 
   return (
     <Stack>
-      <Title order={2}>{t('procedures.title')}</Title>
-      <Tabs
-        value={section}
-        onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
-      >
-        <Tabs.List>
-          {SECTIONS.map((key) => (
-            <Tabs.Tab key={key} value={key}>
-              {t(`procedures.tabs.${key}`)}
-            </Tabs.Tab>
-          ))}
-          {hasLevel(me, 'procedures', 'editor') && (
-            <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
-          )}
-          {hasLevel(me, KEY, 'admin') && (
-            <Tabs.Tab value="parameters">{t('procedures.tabs.parameters')}</Tabs.Tab>
-          )}
-        </Tabs.List>
-      </Tabs>
+      <PageHead title={t('procedures.title')}>
+        <Tabs
+          value={section}
+          onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
+        >
+          <Tabs.List>
+            {SECTIONS.map((key) => (
+              <Tabs.Tab key={key} value={key}>
+                {t(`procedures.tabs.${key}`)}
+              </Tabs.Tab>
+            ))}
+            {hasLevel(me, 'procedures', 'editor') && (
+              <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
+            )}
+            {hasLevel(me, KEY, 'admin') && (
+              <Tabs.Tab value="parameters">{t('procedures.tabs.parameters')}</Tabs.Tab>
+            )}
+          </Tabs.List>
+        </Tabs>
+      </PageHead>
       <Routes>
         <Route index element={<SummaryPage />} />
         <Route path="procedures" element={<ProceduresPage />} />

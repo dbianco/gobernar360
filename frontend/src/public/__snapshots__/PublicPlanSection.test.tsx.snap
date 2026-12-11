@@ -2,9 +2,8 @@
 
 exports[`a page that does not publish it does not mention it > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -19,9 +18,8 @@ exports[`a page that does not publish it does not mention it > screen at the sta
 
 exports[`goes from one term to another when both are published > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -69,9 +67,8 @@ exports[`goes from one term to another when both are published > screen at the s
 
 exports[`says what was committed, how it is going and what it is measured with > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger

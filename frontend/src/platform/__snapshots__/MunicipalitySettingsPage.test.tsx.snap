@@ -3,9 +3,8 @@
 exports[`keeps the configuration of a municipality away from non-operators > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -36,9 +35,8 @@ exports[`keeps the configuration of a municipality away from non-operators > scr
 exports[`leaves the users and the zones to the municipality, which has its own screen for them > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -147,9 +145,8 @@ exports[`leaves the users and the zones to the municipality, which has its own s
 exports[`never shows the stored layers to the operator, even with the Maps dashboard > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -229,9 +226,8 @@ exports[`never shows the stored layers to the operator, even with the Maps dashb
 exports[`saves what the operator changes in that municipality > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -308,9 +304,8 @@ exports[`saves what the operator changes in that municipality > screen at the st
 exports[`says so when the municipality does not exist > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -329,9 +324,8 @@ exports[`says so when the municipality does not exist > screen at the start 1`] 
 exports[`says when the municipality cannot be loaded > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -349,9 +343,8 @@ exports[`says when the municipality cannot be loaded > screen at the start 1`] =
 
 exports[`shows the operator the configuration of the municipality, with a way back > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez

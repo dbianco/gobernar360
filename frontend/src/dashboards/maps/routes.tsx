@@ -1,7 +1,8 @@
-import { Stack, Title } from '@mantine/core'
+import { Stack } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
+import { PageHead } from '../../platform/PageHead'
 import { BASE_PATH } from './api'
 import { MapsPage } from './MapsPage'
 import ViewPage from './ViewPage'
@@ -11,7 +12,7 @@ export default function MapsRoutes() {
 
   return (
     <Stack>
-      <Title order={2}>{t('maps.title')}</Title>
+      <PageHead title={t('maps.title')} />
       <Routes>
         <Route index element={<MapsPage />} />
         <Route path="v/:id" element={<ViewPage />} />

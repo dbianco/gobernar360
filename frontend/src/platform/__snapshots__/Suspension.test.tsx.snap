@@ -2,9 +2,8 @@
 
 exports[`a member working when the municipality is suspended sees it at the next action > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -19,9 +18,8 @@ exports[`a member working when the municipality is suspended sees it at the next
 
 exports[`cancels a suspension or leaves it without a reason > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -65,9 +63,8 @@ exports[`cancels a suspension or leaves it without a reason > screen at the star
 
 exports[`checking again after the operator resumes it brings the member back > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -90,9 +87,8 @@ exports[`checking again after the operator resumes it brings the member back > s
 
 exports[`marks suspended municipalities in the operator list > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -133,9 +129,8 @@ exports[`marks suspended municipalities in the operator list > screen at the sta
 
 exports[`offers only the municipalities that are not suspended > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -150,9 +145,8 @@ exports[`offers only the municipalities that are not suspended > screen at the s
 
 exports[`opens the procedures and complaints dashboards from the app > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -218,9 +212,8 @@ exports[`opens the procedures and complaints dashboards from the app > screen at
 
 exports[`shows why suspending or resuming failed > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -268,9 +261,8 @@ exports[`shows why suspending or resuming failed > screen at the start 1`] = `"[
 
 exports[`the operator sees who suspended it, when and why, and resumes it > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -317,9 +309,8 @@ exports[`the operator sees who suspended it, when and why, and resumes it > scre
 
 exports[`the operator suspends a municipality giving a reason > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez

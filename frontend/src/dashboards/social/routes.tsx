@@ -1,9 +1,10 @@
-import { Stack, Tabs, Title } from '@mantine/core'
+import { Stack, Tabs } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../../platform/authContext'
 import { ImportsPage } from '../../platform/imports/ImportsPage'
+import { PageHead } from '../../platform/PageHead'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { hasLevel } from '../../platform/access'
 import { BASE_PATH } from './api'
@@ -37,25 +38,26 @@ export default function SocialRoutes() {
 
   return (
     <Stack>
-      <Title order={2}>{t('social.title')}</Title>
-      <Tabs
-        value={section}
-        onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
-      >
-        <Tabs.List>
-          {SECTIONS.map((key) => (
-            <Tabs.Tab key={key} value={key}>
-              {key === 'map' ? t('geo.tab') : t(`social.tabs.${key}`)}
-            </Tabs.Tab>
-          ))}
-          {hasLevel(me, 'social', 'editor') && (
-            <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
-          )}
-          {hasLevel(me, 'social', 'admin') && (
-            <Tabs.Tab value="parameters">{t('social.tabs.parameters')}</Tabs.Tab>
-          )}
-        </Tabs.List>
-      </Tabs>
+      <PageHead title={t('social.title')}>
+        <Tabs
+          value={section}
+          onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
+        >
+          <Tabs.List>
+            {SECTIONS.map((key) => (
+              <Tabs.Tab key={key} value={key}>
+                {key === 'map' ? t('geo.tab') : t(`social.tabs.${key}`)}
+              </Tabs.Tab>
+            ))}
+            {hasLevel(me, 'social', 'editor') && (
+              <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
+            )}
+            {hasLevel(me, 'social', 'admin') && (
+              <Tabs.Tab value="parameters">{t('social.tabs.parameters')}</Tabs.Tab>
+            )}
+          </Tabs.List>
+        </Tabs>
+      </PageHead>
       <Routes>
         <Route index element={<SummaryPage />} />
         <Route path="people" element={<PeoplePage />} />

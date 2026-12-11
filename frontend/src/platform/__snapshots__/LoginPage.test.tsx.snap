@@ -2,9 +2,8 @@
 
 exports[`does not offer single sign-on when it is off > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 Email
@@ -18,9 +17,8 @@ exports[`does not offer single sign-on when it is off > screen at the start 1`] 
 
 exports[`explains any other single sign-on failure in general terms > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 No se pudo completar el inicio de sesión único. Intentá de nuevo.
@@ -35,9 +33,8 @@ exports[`explains any other single sign-on failure in general terms > screen at 
 
 exports[`explains why CiDi did not sign the person in: level > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 Quien administra un municipio necesita una cuenta de CiDi de nivel 2, con la identidad verificada. Ingresá con tu contraseña.
@@ -52,9 +49,8 @@ exports[`explains why CiDi did not sign the person in: level > screen at the sta
 
 exports[`explains why CiDi did not sign the person in: no_account > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 Ninguna cuenta activa tiene vinculado ese CiDi. Ingresá con tu contraseña y vinculalo desde Mi cuenta.
@@ -69,9 +65,8 @@ exports[`explains why CiDi did not sign the person in: no_account > screen at th
 
 exports[`explains why CiDi did not sign the person in: whatever > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 No se pudo ingresar con CiDi. Probá de nuevo.
@@ -86,9 +81,8 @@ exports[`explains why CiDi did not sign the person in: whatever > screen at the 
 
 exports[`explains why single sign-on did not sign the person in: failed > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 No se pudo completar el inicio de sesión único. Intentá de nuevo.
@@ -103,9 +97,8 @@ exports[`explains why single sign-on did not sign the person in: failed > screen
 
 exports[`explains why single sign-on did not sign the person in: no_account > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 No hay una cuenta de gobernar360 con el email de ese inicio de sesión. Pedile acceso a quien administra tu municipio.
@@ -120,9 +113,8 @@ exports[`explains why single sign-on did not sign the person in: no_account > sc
 
 exports[`explains why single sign-on did not sign the person in: unverified_email > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 El proveedor de identidad no confirmó que el email sea tuyo, así que no se puede usar para ingresar.
@@ -137,9 +129,8 @@ exports[`explains why single sign-on did not sign the person in: unverified_emai
 
 exports[`leads to password recovery, keeping the email typed so far > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Recuperar contraseña
 Escribí el email de tu cuenta y te enviamos un enlace para elegir una contraseña nueva.
@@ -152,9 +143,8 @@ exports[`leads to password recovery, keeping the email typed so far > screen at 
 
 exports[`offers CiDi only when somebody can sign in with it > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 Email
@@ -170,9 +160,8 @@ exports[`offers CiDi only when somebody can sign in with it > screen at the star
 
 exports[`offers single sign-on only when the server has it configured > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 Email
@@ -188,9 +177,8 @@ exports[`offers single sign-on only when the server has it configured > screen a
 
 exports[`redirects to the overview after a successful login > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
@@ -212,9 +200,8 @@ exports[`redirects to the overview after a successful login > screen at the star
 
 exports[`sends signed-out visitors to the login page > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 Email
@@ -228,9 +215,8 @@ exports[`sends signed-out visitors to the login page > screen at the start 1`] =
 
 exports[`shows an error message when credentials are rejected > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 El email o la contraseña no son correctos.
@@ -245,9 +231,8 @@ exports[`shows an error message when credentials are rejected > screen at the st
 
 exports[`treats a profile check the server could not answer as signed out > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Ingresar a la plataforma
 Email

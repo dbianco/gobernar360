@@ -1,9 +1,10 @@
-import { Stack, Tabs, Title } from '@mantine/core'
+import { Stack, Tabs } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../../platform/authContext'
 import { ImportsPage } from '../../platform/imports/ImportsPage'
+import { PageHead } from '../../platform/PageHead'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { hasLevel } from '../../platform/access'
 import { ActorDetailPage } from './ActorDetailPage'
@@ -28,25 +29,26 @@ export default function EconomicRoutes() {
 
   return (
     <Stack>
-      <Title order={2}>{t('economic.title')}</Title>
-      <Tabs
-        value={section}
-        onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
-      >
-        <Tabs.List>
-          {SECTIONS.map((key) => (
-            <Tabs.Tab key={key} value={key}>
-              {key === 'map' ? t('geo.tab') : t(`economic.tabs.${key}`)}
-            </Tabs.Tab>
-          ))}
-          {hasLevel(me, 'economic', 'editor') && (
-            <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
-          )}
-          {hasLevel(me, 'economic', 'admin') && (
-            <Tabs.Tab value="parameters">{t('economic.tabs.parameters')}</Tabs.Tab>
-          )}
-        </Tabs.List>
-      </Tabs>
+      <PageHead title={t('economic.title')}>
+        <Tabs
+          value={section}
+          onChange={(value) => navigate(value === 'summary' ? BASE_PATH : `${BASE_PATH}/${value}`)}
+        >
+          <Tabs.List>
+            {SECTIONS.map((key) => (
+              <Tabs.Tab key={key} value={key}>
+                {key === 'map' ? t('geo.tab') : t(`economic.tabs.${key}`)}
+              </Tabs.Tab>
+            ))}
+            {hasLevel(me, 'economic', 'editor') && (
+              <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>
+            )}
+            {hasLevel(me, 'economic', 'admin') && (
+              <Tabs.Tab value="parameters">{t('economic.tabs.parameters')}</Tabs.Tab>
+            )}
+          </Tabs.List>
+        </Tabs>
+      </PageHead>
       <Routes>
         <Route index element={<SummaryPage />} />
         <Route path="actors" element={<ActorsPage />} />

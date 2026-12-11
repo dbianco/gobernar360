@@ -359,9 +359,8 @@ Los avisos te llegan a si administrás un tablero, si tenés un compromiso a tu 
 
 exports[`shows the new name in the header once saved > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]

@@ -2,9 +2,8 @@
 
 exports[`coming back to one already answered does not ask again > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 ¿Cómo está tu barrio?
@@ -17,9 +16,8 @@ exports[`coming back to one already answered does not ask again > screen at the 
 
 exports[`keeps what was answered when it cannot be sent, and says why > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 ¿Cómo está tu barrio?
@@ -56,9 +54,8 @@ exports[`keeps what was answered when it cannot be sent, and says why > screen a
 
 exports[`nothing is compulsory, and an answer can be taken back > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 ¿Cómo está tu barrio?
@@ -71,9 +68,8 @@ exports[`nothing is compulsory, and an answer can be taken back > screen at the 
 
 exports[`one that closed says so > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Esta encuesta no está abierta
 Puede que ya haya cerrado o que la dirección no sea correcta."
@@ -83,9 +79,8 @@ exports[`one that closed says so > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`sends what was answered, of nobody, and thanks > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 ¿Cómo está tu barrio?
@@ -98,9 +93,8 @@ exports[`sends what was answered, of nobody, and thanks > screen at the start 1`
 
 exports[`the public page shows those open, and nothing when there is none > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Municipio
 Noetinger
@@ -122,9 +116,8 @@ exports[`the public page shows those open, and nothing when there is none > scre
 
 exports[`what fills in every field is told apart from people > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 ¿Cómo está tu barrio?
@@ -137,9 +130,8 @@ exports[`what fills in every field is told apart from people > screen at the sta
 
 exports[`who already answered is told so, here or by the server > screen at the end 1`] = `
 "[Tamaño de letra]
-Aa
-Bb
-Cc
+A
+a
 [Pasar al tema oscuro]
 Volver a la página de Noetinger
 ¿Cómo está tu barrio?
