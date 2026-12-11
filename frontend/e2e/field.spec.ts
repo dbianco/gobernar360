@@ -9,17 +9,19 @@ const SEEN = 'Señalización pintada, falta el cartel (e2e)'
 // One story: each step needs the one before.
 test.describe.configure({ mode: 'serial' })
 
-/** A small photo, made by the browser itself. */
+/** A small photo, made by the browser itself. The page code is a string: this project's e2e types have no DOM. */
+const PHOTO_SCRIPT = `(() => {
+  const canvas = document.createElement('canvas')
+  canvas.width = 64
+  canvas.height = 48
+  const context = canvas.getContext('2d')
+  context.fillStyle = '#c33'
+  context.fillRect(0, 0, 64, 48)
+  return canvas.toDataURL('image/jpeg').split(',')[1]
+})()`
+
 async function aPhoto(page: Page) {
-  const base64 = await page.evaluate(() => {
-    const canvas = document.createElement('canvas')
-    canvas.width = 64
-    canvas.height = 48
-    const context = canvas.getContext('2d')!
-    context.fillStyle = '#c33'
-    context.fillRect(0, 0, 64, 48)
-    return canvas.toDataURL('image/jpeg').split(',')[1]
-  })
+  const base64 = await page.evaluate<string>(PHOTO_SCRIPT)
   return { name: 'cartel.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(base64, 'base64') }
 }
 
