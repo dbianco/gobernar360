@@ -45,6 +45,27 @@ it('shows the execution against the plan, and what is left', async () => {
   expect(screen.getByLabelText(label('through'))).toHaveValue('9')
 })
 
+it('writes the headline amounts in millions and keeps the full figure under the pointer', async () => {
+  const big = {
+    ...FIGURES,
+    approved: '4744000000.00',
+    modifications: '35000000.00',
+    current: '4779000000.00',
+    executed: '3839909615.00',
+    paid: '3519671407.00',
+    available: '939090385.00',
+  }
+  mockSummary(makeSummary({ expenses: big }))
+  renderBudget(<SummaryPage />)
+
+  const expenses = await region('expenses')
+  const current = expenses.getByText(/^\$\s4\.779 M$/)
+  expect(current).toHaveAttribute('title', expect.stringMatching(/^\$\s4\.779\.000\.000$/))
+  expect(expenses.getByText(/^\$\s3\.839,9 M$/)).toBeVisible()
+  expect(expenses.getByText(/^\$\s939,1 M$/)).toBeVisible()
+  expect(expenses.getByText(/^\$\s4\.744 M aprobado, \$\s35 M en modificaciones$/)).toBeVisible()
+})
+
 it('shows each area with the way to its lines, and the whole', async () => {
   mockSummary()
   renderBudget(<SummaryPage />)

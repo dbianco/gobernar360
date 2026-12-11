@@ -10,7 +10,7 @@ Proyectos
 Sin estado
 9
 Proyectos activos
-[Proyectos activos en los últimos 12 meses]"
+El gráfico aparece con el próximo cierre de mes"
 `;
 
 exports[`says nothing of a plan that nothing measures yet > screen at the start 1`] = `
@@ -32,7 +32,7 @@ Avance del plan
 52 %
 Sin dato del mes anterior
 Sin dato de un año atrás
-[Avance del plan en los últimos 12 meses]
+El gráfico aparece con el próximo cierre de mes
 Sin meta para este año
 Ciudad inclusiva
 52 %
@@ -45,7 +45,7 @@ Proyectos
 Sin estado
 9
 Proyectos activos
-[Proyectos activos en los últimos 12 meses]"
+El gráfico aparece con el próximo cierre de mes"
 `;
 
 exports[`the home page says how the plan is going, in all and by axis > screen at the start 1`] = `
@@ -64,7 +64,7 @@ Proyectos
 Sin estado
 52 %
 Avance del plan de gobierno
-[Avance del plan de gobierno en los últimos 12 meses]"
+El gráfico aparece con el próximo cierre de mes"
 `;
 
 exports[`the rest of the home page is there without it > screen at the start 1`] = `

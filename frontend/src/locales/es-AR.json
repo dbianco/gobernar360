@@ -2094,6 +2094,8 @@
     "noPreviousMonth": "Sin dato del mes anterior",
     "noLastYear": "Sin dato de un año atrás",
     "sparkline": "{{name}} en los últimos 12 meses",
+    "sparklinePending": "El gráfico aparece con el próximo cierre de mes",
+    "targetProgress": "Avance hacia la meta",
     "open": "Ver la evolución de {{name}}",
     "onTrack": "En meta",
     "offTrack": "Fuera de meta",

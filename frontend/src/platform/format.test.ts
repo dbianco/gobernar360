@@ -4,6 +4,7 @@ import {
   formatBytes,
   formatDate,
   formatDni,
+  formatMillions,
   formatMoney,
   formatNumber,
   formatPercent,
@@ -35,6 +36,18 @@ it('writes money in pesos without cents', () => {
   expect(formatMoney(1234.6)).toMatch(/^\$\s?1\.235$/)
   expect(formatMoney(0)).toMatch(/^\$\s?0$/)
   expect(formatMoney(null)).toBe('—')
+})
+
+it('writes large amounts of money in millions, and small ones in full', () => {
+  expect(formatMillions('4779000000.00')).toMatch(/^\$\s?4\.779 M$/)
+  expect(formatMillions(3839909615)).toMatch(/^\$\s?3\.839,9 M$/)
+  expect(formatMillions('939090385')).toMatch(/^\$\s?939,1 M$/)
+  expect(formatMillions(35000000)).toMatch(/^\$\s?35 M$/)
+  expect(formatMillions(-2500000)).toMatch(/^[-−]\$?\s?2,5 M$|^-\$\s?2,5 M$/)
+  expect(formatMillions(999999)).toMatch(/^\$\s?999\.999$/)
+  expect(formatMillions(0)).toMatch(/^\$\s?0$/)
+  expect(formatMillions(null)).toBe('—')
+  expect(formatMillions(1500000, 'USD')).toMatch(/^US\$\s?1,5 M$/)
 })
 
 it('writes money of another currency, and with its cents when they matter', () => {

@@ -251,3 +251,47 @@ it('has no info icon for an indicator nobody described', () => {
   expect(card.queryByRole('button', { name: about(DELAYED) })).not.toBeInTheDocument()
   expect(card.getByRole('button', { name: t('indicators.open', { name: DELAYED }) })).toBeVisible()
 })
+
+/** A series with only this month recorded: there is no line to draw yet. */
+const lonely = (overrides = {}) =>
+  delayed({
+    series: [{ year: 2026, month: 11, value: 6, target: null }],
+    previous_value: null,
+    change_previous_month: null,
+    last_year_value: null,
+    change_last_year: null,
+    ...overrides,
+  })
+
+it('says when the chart will appear instead of drawing a single dot', () => {
+  const card = renderCard(lonely())
+
+  expect(card.queryByRole('img', { name: /meses/ })).not.toBeInTheDocument()
+  expect(card.getByText(t('indicators.sparklinePending'))).toBeInTheDocument()
+})
+
+it('shows how far the value is from the target when there is no line yet', () => {
+  // Fewer delayed projects is better: six against a target of four.
+  const card = renderCard(lonely({ target: 4, deviation: -2, on_track: false }))
+
+  const bar = card.getByRole('progressbar', { name: t('indicators.targetProgress') })
+  expect(bar).toHaveAttribute('aria-valuenow', '67')
+})
+
+it('fills the bar when the target is met, and leaves it out without a target or a line', () => {
+  const met = renderCard(lonely({ target: 7, deviation: 1, on_track: true }))
+  expect(
+    met.getByRole('progressbar', { name: t('indicators.targetProgress') }),
+  ).toHaveAttribute('aria-valuenow', '100')
+})
+
+it('has no bar without a target, nor when the line is drawn', () => {
+  const noTarget = renderCard(lonely())
+  expect(noTarget.queryByRole('progressbar')).not.toBeInTheDocument()
+})
+
+it('has no bar when there is a line to draw', () => {
+  const card = renderCard(delayed({ target: 4, deviation: -2, on_track: false }))
+  expect(card.queryByRole('progressbar')).not.toBeInTheDocument()
+  expect(card.queryByText(t('indicators.sparklinePending'))).not.toBeInTheDocument()
+})

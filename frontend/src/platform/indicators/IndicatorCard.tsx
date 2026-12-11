@@ -4,6 +4,7 @@ import {
   Group,
   Loader,
   Paper,
+  Progress,
   SimpleGrid,
   Stack,
   Text,
@@ -28,6 +29,7 @@ import {
 } from './format'
 import { ICON_BUTTON, ICON_SIZE, ICON_STROKE, TOOLTIP, TREND_COLOR } from './iconStyle'
 import { IndicatorInfo } from './IndicatorInfo'
+import { hasLine, targetProgress } from './progress'
 import { Sparkline } from './Sparkline'
 import type { IndicatorEvolution } from './types'
 
@@ -182,6 +184,14 @@ export function IndicatorCard({
             />
           </Stack>
           <Sparkline points={indicator.series} label={t('indicators.sparkline', { name: label })} />
+          {withTarget && !hasLine(indicator.series) && targetProgress(indicator) !== null && (
+            <Progress
+              size="sm"
+              value={Math.round((targetProgress(indicator) ?? 0) * 100)}
+              color={indicator.on_track === false ? 'orange' : 'teal'}
+              aria-label={t('indicators.targetProgress')}
+            />
+          )}
           {withTarget && indicator.higher_is_better !== null && (
             <TargetStatus indicator={indicator} />
           )}
