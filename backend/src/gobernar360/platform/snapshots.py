@@ -8,7 +8,7 @@ the others keep whatever was recorded at the time, or stay empty.
 
 import logging
 import uuid
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
@@ -95,9 +95,14 @@ def _store(
 
 
 def snapshot_municipality(
-    municipality_id: uuid.UUID, today: date, rebuild: Iterable[Month] = ()
+    municipality_id: uuid.UUID,
+    today: date,
+    rebuild: Iterable[Month] = (),
+    only: Collection[str] | None = None,
 ) -> int:
     """Snapshot one municipality in its own tenant-scoped transaction.
+
+    `only` limits it to those dashboards; None means every enabled one.
 
     Returns the number of rows changed. Row-level security keeps every read and write
     inside the municipality.
@@ -105,6 +110,8 @@ def snapshot_municipality(
     changed = 0
     with tenant_session(municipality_id) as db:
         for key in sorted(enabled_dashboard_keys(db, municipality_id)):
+            if only is not None and key not in only:
+                continue
             module = registry.get_module(key)
             if not module.indicators:
                 continue

@@ -577,6 +577,48 @@ def test_seed_demo_adds_indicator_history_to_an_older_demo_database_once():
         assert (_count(session, IndicatorSnapshot), _count(session, IndicatorTarget)) == counts
 
 
+def test_seed_demo_adds_the_history_of_what_was_enabled_or_added_after_the_first_seed():
+    seed_demo()
+    with admin_session() as session:
+        counts = _count(session, IndicatorSnapshot), _count(session, IndicatorTarget)
+        projects_rows = session.scalar(
+            select(func.count())
+            .select_from(IndicatorSnapshot)
+            .where(IndicatorSnapshot.dashboard_key == "projects")
+        )
+    # A dashboard whose closed months were never recorded, as when it was enabled later.
+    with admin_session() as session, session.begin():
+        session.execute(
+            delete(IndicatorSnapshot).where(IndicatorSnapshot.dashboard_key == "budget")
+        )
+        session.execute(delete(IndicatorTarget).where(IndicatorTarget.dashboard_key == "budget"))
+        # And an indicator that a catalogue gained later, in a dashboard that had its history.
+        session.execute(
+            delete(IndicatorSnapshot).where(
+                IndicatorSnapshot.indicator_key == "projects.plan_progress"
+            )
+        )
+        session.execute(
+            delete(IndicatorTarget).where(IndicatorTarget.indicator_key == "projects.plan_progress")
+        )
+
+    changed = seed_demo()
+    changed_again = seed_demo()
+
+    assert (changed, changed_again) == (True, False)
+    with admin_session() as session:
+        assert (_count(session, IndicatorSnapshot), _count(session, IndicatorTarget)) == counts
+        # What other dashboards already had is not recorded twice.
+        assert (
+            session.scalar(
+                select(func.count())
+                .select_from(IndicatorSnapshot)
+                .where(IndicatorSnapshot.dashboard_key == "projects")
+            )
+            == projects_rows
+        )
+
+
 def test_seeded_dashboards_report_only_indicators_of_their_catalogue():
     seed_demo()
 
