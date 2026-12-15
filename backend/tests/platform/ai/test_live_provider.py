@@ -37,7 +37,12 @@ def test_fake_mode_answers_with_the_fake(monkeypatch):
 
 
 def test_the_client_has_a_long_timeout_and_follows_no_redirects():
-    client = next(provider.get_ai_client())
+    client = provider.get_ai_client()
 
     assert client.timeout.read == 90
     assert client.follow_redirects is False
+
+
+def test_the_client_is_still_open_for_the_job_that_runs_after_the_request():
+    assert provider.get_ai_client() is provider.get_ai_client()
+    assert not provider.get_ai_client().is_closed

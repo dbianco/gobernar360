@@ -45,6 +45,8 @@ def test_the_adapter_sends_the_system_and_the_data_as_cacheable_blocks():
     assert json.loads(request.content) == {
         "model": "claude-sonnet-5-5",
         "max_tokens": 100,
+        # Thinking would spend the token budget before a single word of the answer.
+        "thinking": {"type": "between_tools"},
         "system": [
             {"type": "text", "text": "S"},
             {"type": "text", "text": "D", "cache_control": {"type": "ephemeral"}},
