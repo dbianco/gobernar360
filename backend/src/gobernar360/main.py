@@ -98,6 +98,10 @@ def check_production(settings: Settings) -> None:
         raise RuntimeError(
             "GOBERNAR360_IDECOR_MODE is fake: the maps would show saved samples, not IDECOR."
         )
+    if settings.ai_mode == "fake":
+        raise RuntimeError(
+            "GOBERNAR360_AI_MODE is fake: the assistant would answer with canned text, not a model."
+        )
     known = settings.known_passwords()
     if known:
         raise RuntimeError(

@@ -98,3 +98,15 @@ def test_production_does_not_start_with_the_fake_idecor(production):
     )
     main.check_production(_settings(**production, idecor_mode="live"))
     main.check_production(_settings(idecor_mode="fake"))
+
+
+@pytest.mark.parametrize("production", [{"environment": "production"}, {"cookie_secure": True}])
+def test_production_does_not_start_with_the_fake_ai(production):
+    with pytest.raises(RuntimeError) as raised:
+        main.check_production(_settings(**production, ai_mode="fake"))
+
+    assert str(raised.value) == (
+        "GOBERNAR360_AI_MODE is fake: the assistant would answer with canned text, not a model."
+    )
+    main.check_production(_settings(**production, ai_mode="live"))
+    main.check_production(_settings(ai_mode="fake"))
