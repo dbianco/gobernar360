@@ -137,10 +137,20 @@ HTTP inyectable (`get_http_client`) para probar sin red. El modelo lo elige el o
 - Operador: `PUT /api/platform/ai` (token, modelo, topes) y uso por municipio.
 - Administrador: `PUT /api/admin/settings/ai` (encendido y prompt).
 
-**Pantalla:** una página «Asistente» enlazada desde el resumen general: el diagnóstico arriba
-con la fecha de armado, un botón «Regenerar informe IA» (con el tope restante) y el chat
-debajo. Textos en `es-AR.json`; la sección de Ayuda se actualiza. Configuración gana la
-pestaña del prompt; la pantalla del operador, la del token y el uso.
+**Pantalla** (opción A de los diseños, elegida): una página «Asistente», una pestaña más del
+resumen general, que se lee de arriba hacia abajo. Primero una tarjeta con el diagnóstico (fecha
+y hora de armado, regeneraciones que quedan, el botón «Regenerar informe IA», el aviso de
+informe desactualizado si cambió el prompt, el aviso de que los datos agregados van a un
+proveedor externo, y de dónde sale cada cifra). Debajo, la tarjeta «Preguntale al asistente»
+con la conversación, preguntas sugeridas y la caja de texto.
+
+- **El chat se puede colapsar** desde su encabezado (flecha y cantidad de mensajes): cerrado,
+  queda solo el encabezado, así el informe se lee entero sin bajar. Por defecto abierto en
+  pantallas anchas y cerrado en el teléfono; lo que elija la persona se recuerda en su
+  navegador (`localStorage`, solo comodidad: la página funciona sin él).
+- Un mismo diseño para web y teléfono: una sola columna, sin versión aparte.
+- Textos en `es-AR.json`; la sección de Ayuda se actualiza. Configuración gana la pestaña del
+  prompt; la pantalla del operador, la del token y el uso.
 
 ## Privacidad y seguridad
 
@@ -174,6 +184,7 @@ pestaña del prompt; la pantalla del operador, la del token y el uso.
   municipio y día.
 - Las conversaciones son privadas, también frente a los administradores.
 - Streaming de la respuesta.
+- El chat arranca abierto en pantallas anchas y cerrado en el teléfono.
 - El modelo y los topes los pone el operador; el modelo por defecto es el más reciente de
   tamaño medio.
 
