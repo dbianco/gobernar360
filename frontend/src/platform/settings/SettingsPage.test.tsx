@@ -576,6 +576,7 @@ it('orders what can be configured in tabs, each with its own address', async () 
     t('settings.tabs.cidi'),
     t('settings.tabs.users'),
     t('settings.tabs.maps'),
+    t('settings.tabs.ai'),
   ])
   expect(tab('emails')).toHaveAttribute('aria-selected', 'true')
   expect(heading('recipients')).toBeVisible()
@@ -710,4 +711,21 @@ it('has no tab of layers without the Maps dashboard', async () => {
 
   await screen.findByRole('tab', { name: t('settings.tabs.maps') })
   expect(screen.queryByRole('tab', { name: t('settings.tabs.layers') })).toBeNull()
+})
+
+it('opens the assistant\'s settings in a tab of its own', async () => {
+  mockApi('get', '/admin/settings/ai', {
+    available: false,
+    enabled: false,
+    allowed: true,
+    token_loaded: true,
+    prompt: '',
+    prompt_version: 1,
+  })
+  renderSettings()
+  const user = userEvent.setup()
+
+  await user.click(await screen.findByRole('tab', { name: t('settings.tabs.ai') }))
+
+  expect(await screen.findByRole('switch', { name: t('settings.ai.enable') })).toBeInTheDocument()
 })

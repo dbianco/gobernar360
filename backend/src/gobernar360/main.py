@@ -46,6 +46,8 @@ from gobernar360.platform import (
     status_router,
     subjects_router,
 )
+from gobernar360.platform.ai import router as ai_router
+from gobernar360.platform.ai import settings_router as ai_settings_router
 from gobernar360.platform.cidi import fake_identity
 from gobernar360.platform.geo import (
     background_router,
@@ -97,6 +99,10 @@ def check_production(settings: Settings) -> None:
     if settings.idecor_mode == "fake":
         raise RuntimeError(
             "GOBERNAR360_IDECOR_MODE is fake: the maps would show saved samples, not IDECOR."
+        )
+    if settings.ai_mode == "fake":
+        raise RuntimeError(
+            "GOBERNAR360_AI_MODE is fake: the assistant would answer with canned text, not a model."
         )
     known = settings.known_passwords()
     if known:
@@ -188,6 +194,8 @@ def create_app() -> FastAPI:
     api.include_router(operator_router.router)
     api.include_router(admin_router.router)
     api.include_router(settings_router.router)
+    api.include_router(ai_settings_router.router)
+    api.include_router(ai_router.router)
     api.include_router(overview_router.router)
     api.include_router(status_router.router)
     api.include_router(indicators_router.router)

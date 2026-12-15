@@ -26,6 +26,7 @@ import { ArchivePanel } from './ArchivePanel'
 import { errorMessage } from './errorMessage'
 import { formatDateTime } from './format'
 import { MembersPanel } from './MembersPanel'
+import { MunicipalityAiPanel } from './OperatorAiPanel'
 import {
   KINDS,
   type MunicipalityDetail,
@@ -278,6 +279,13 @@ export function MunicipalityPage() {
               title={t('platform.users')}
               canSetPassword
             />
+          </Paper>
+          <Paper withBorder p="md">
+            <Title order={3} mb="sm">
+              {t('platform.ai.municipalityTitle')}
+            </Title>
+            {/* Remounted when another municipality is opened. */}
+            <MunicipalityAiPanel key={municipality.id} municipalityId={municipality.id} />
           </Paper>
           <Paper withBorder p="md">
             <Title order={3} mb="sm">

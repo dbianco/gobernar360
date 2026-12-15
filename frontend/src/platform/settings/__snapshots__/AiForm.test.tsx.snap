@@ -1,0 +1,115 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`cannot be switched on when the operator closed it for the municipality, and says why > screen at the end 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver.
+El operador de la plataforma desactivó el asistente para este municipio.
+Activar el asistente de IA
+Prompt del municipio
+Prioridades y tono que el asistente debe tener en cuenta. No puede cambiar sus reglas: responde solo con los datos de los tableros.
+0 de 5000 caracteres
+Los datos agregados de los tableros se envían a un proveedor externo de IA para armar el informe y las respuestas. No se envían datos de personas ni de hogares en forma individual.
+Guardar"
+`;
+
+exports[`cannot be switched on when the operator closed it for the municipality, and says why > screen at the start 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver."
+`;
+
+exports[`cannot be switched on while the operator has not loaded the token, and says why > screen at the end 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver.
+El operador de la plataforma todavía no cargó el acceso al proveedor de IA.
+Activar el asistente de IA
+Prompt del municipio
+Prioridades y tono que el asistente debe tener en cuenta. No puede cambiar sus reglas: responde solo con los datos de los tableros.
+0 de 5000 caracteres
+Los datos agregados de los tableros se envían a un proveedor externo de IA para armar el informe y las respuestas. No se envían datos de personas ni de hogares en forma individual.
+Guardar"
+`;
+
+exports[`cannot be switched on while the operator has not loaded the token, and says why > screen at the start 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver."
+`;
+
+exports[`refuses a prompt of more than 5000 characters > screen at the end 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver.
+Activar el asistente de IA
+Prompt del municipio
+Prioridades y tono que el asistente debe tener en cuenta. No puede cambiar sus reglas: responde solo con los datos de los tableros.
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+El prompt puede tener hasta 5000 caracteres.
+5001 de 5000 caracteres
+Los datos agregados de los tableros se envían a un proveedor externo de IA para armar el informe y las respuestas. No se envían datos de personas ni de hogares en forma individual.
+Guardar"
+`;
+
+exports[`refuses a prompt of more than 5000 characters > screen at the start 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver."
+`;
+
+exports[`saves whether it is on and the prompt of the municipality > screen at the end 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver.
+Activar el asistente de IA
+Prompt del municipio
+Prioridades y tono que el asistente debe tener en cuenta. No puede cambiar sus reglas: responde solo con los datos de los tableros.
+0 de 5000 caracteres
+Los datos agregados de los tableros se envían a un proveedor externo de IA para armar el informe y las respuestas. No se envían datos de personas ni de hogares en forma individual.
+Guardar
+Cambios guardados."
+`;
+
+exports[`saves whether it is on and the prompt of the municipality > screen at the start 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver."
+`;
+
+exports[`shows what is saved, and the notice about the external provider > screen at the end 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver.
+Activar el asistente de IA
+Prompt del municipio
+Prioridades y tono que el asistente debe tener en cuenta. No puede cambiar sus reglas: responde solo con los datos de los tableros.
+Foco en obras.
+14 de 5000 caracteres
+Los datos agregados de los tableros se envían a un proveedor externo de IA para armar el informe y las respuestas. No se envían datos de personas ni de hogares en forma individual.
+Guardar"
+`;
+
+exports[`shows what is saved, and the notice about the external provider > screen at the start 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver."
+`;
+
+exports[`shows why it could not be saved > screen at the end 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver.
+No tenés permiso para realizar esta acción.
+Activar el asistente de IA
+Prompt del municipio
+Prioridades y tono que el asistente debe tener en cuenta. No puede cambiar sus reglas: responde solo con los datos de los tableros.
+0 de 5000 caracteres
+Los datos agregados de los tableros se envían a un proveedor externo de IA para armar el informe y las respuestas. No se envían datos de personas ni de hogares en forma individual.
+Guardar"
+`;
+
+exports[`shows why it could not be saved > screen at the start 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver."
+`;
+
+exports[`shows why the settings could not be read > screen at the end 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver.
+No tenés permiso para realizar esta acción."
+`;
+
+exports[`shows why the settings could not be read > screen at the start 1`] = `
+"Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver."
+`;

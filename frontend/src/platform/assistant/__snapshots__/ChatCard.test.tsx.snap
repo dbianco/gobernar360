@@ -1,0 +1,315 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`collapses to its header and opens again > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Ocultar el chat]
+Hola
+Hola, ¿qué querés ver?
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Nueva conversación
+Enviar"
+`;
+
+exports[`collapses to its header and opens again > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`does not send an empty question > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Ocultar el chat]
+Hola
+Hola, ¿qué querés ver?
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Nueva conversación
+Enviar"
+`;
+
+exports[`does not send an empty question > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`follows what was chosen before, whatever the width > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Ocultar el chat]
+Hola
+Hola, ¿qué querés ver?
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Nueva conversación
+Enviar"
+`;
+
+exports[`follows what was chosen before, whatever the width > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`keeps the question and says why when the limit was reached > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Ocultar el chat]
+Hola
+Hola, ¿qué querés ver?
+Se alcanzó el límite del asistente por hoy.
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Una más
+Nueva conversación
+Enviar"
+`;
+
+exports[`keeps the question and says why when the limit was reached > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`offers questions to start with, and a suggestion sends its text > screen at the end 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+Probá con una de estas preguntas
+¿Qué indicadores están lejos de la meta?
+¿Qué cambió este mes?
+Resumilo en tres líneas
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`offers questions to start with, and a suggestion sends its text > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`remembers what the person chose > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Mostrar el chat]"
+`;
+
+exports[`remembers what the person chose > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`replaces the box with a notice when the conversation is of an old report > screen at the end 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+Probá con una de estas preguntas
+¿Qué indicadores están lejos de la meta?
+¿Qué cambió este mes?
+Resumilo en tres líneas
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`replaces the box with a notice when the conversation is of an old report > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`says that an answer could not be had > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Ocultar el chat]
+Hola
+No se pudo obtener la respuesta. Probá de nuevo.
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Nueva conversación
+Enviar"
+`;
+
+exports[`says that an answer could not be had > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`says why a conversation could not be started and sends no question > screen at the end 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+Probá con una de estas preguntas
+¿Qué indicadores están lejos de la meta?
+¿Qué cambió este mes?
+Resumilo en tres líneas
+Todavía no hay un informe de hoy para consultar.
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Hola
+Enviar"
+`;
+
+exports[`says why a conversation could not be started and sends no question > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`sends nothing when Enter is pressed on an empty box > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Ocultar el chat]
+Hola
+Hola, ¿qué querés ver?
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Nueva conversación
+Enviar"
+`;
+
+exports[`sends nothing when Enter is pressed on an empty box > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`sends the question, shows it at once, and shows that the answer is being written > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Ocultar el chat]
+¿Cómo vamos?
+Bien.
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Nueva conversación
+Enviar"
+`;
+
+exports[`sends the question, shows it at once, and shows that the answer is being written > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`sends with Enter and writes a new line with Shift+Enter > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Ocultar el chat]
+Hola
+Hola, ¿qué querés ver?
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Nueva conversación
+Enviar"
+`;
+
+exports[`sends with Enter and writes a new line with Shift+Enter > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`starts another conversation on request > screen at the end 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+Probá con una de estas preguntas
+¿Qué indicadores están lejos de la meta?
+¿Qué cambió este mes?
+Resumilo en tres líneas
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`starts another conversation on request > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`starts closed on a narrow screen and open on a wide one > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Mostrar el chat]"
+`;
+
+exports[`starts closed on a narrow screen and open on a wide one > screen at the start 1`] = `
+"Preguntale al asistente
+[Mostrar el chat]"
+`;
+
+exports[`starts the conversation with the first question when there is none > screen at the end 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+Probá con una de estas preguntas
+¿Qué indicadores están lejos de la meta?
+¿Qué cambió este mes?
+Resumilo en tres líneas
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`starts the conversation with the first question when there is none > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;
+
+exports[`works when the browser keeps nothing > screen at the end 1`] = `
+"Preguntale al asistente
+[2 mensajes]
+2
+[Mostrar el chat]"
+`;
+
+exports[`works when the browser keeps nothing > screen at the start 1`] = `
+"Preguntale al asistente
+[Ocultar el chat]
+[Tu pregunta]
+(Escribí tu pregunta sobre los tableros)
+Enviar"
+`;

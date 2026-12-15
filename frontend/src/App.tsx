@@ -10,6 +10,7 @@ import { AccountPage } from './platform/AccountPage'
 import { AdminRoutes } from './platform/AdminRoutes'
 import { AppShell } from './platform/AppShell'
 import { useAuth } from './platform/authContext'
+import { AssistantPage } from './platform/assistant/AssistantPage'
 import { CommitmentPage } from './platform/commitments/CommitmentPage'
 import { VisitsPage } from './platform/field/VisitsPage'
 import { CommitmentsPage } from './platform/commitments/CommitmentsPage'
@@ -115,6 +116,7 @@ export default function App() {
         <Route index element={<OverviewPage />} />
         <Route path="account" element={<AccountPage />} />
         <Route path="help" element={<HelpPage />} />
+        <Route path="assistant" element={<AssistantPage />} />
         <Route path="commitments" element={<CommitmentsPage />} />
         <Route path="commitments/:id" element={<CommitmentPage />} />
         <Route path="visits" element={<VisitsPage />} />

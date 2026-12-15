@@ -6,6 +6,7 @@ import {
   IconDatabaseShare,
   IconFileReport,
   IconHelp,
+  IconSparkles,
   IconLayoutDashboard,
   IconMapPin,
   IconSettings,
@@ -17,6 +18,7 @@ import { Link, Navigate, Outlet, useLocation } from 'react-router-dom'
 import { dashboards } from '../dashboards/registry'
 import { AccountMenu } from './AccountMenu'
 import classes from './AppShell.module.css'
+import { useAssistantStatus } from './assistant/api'
 import { useAuth } from './authContext'
 import { BottomMenu } from './BottomMenu'
 import { HeaderNotices } from './commitments/HeaderNotices'
@@ -35,7 +37,7 @@ import type { Me } from './types'
 type Translate = (key: string) => string
 
 /** What the user may open, in the groups of the menu. */
-function menuOf(me: Me, t: Translate) {
+function menuOf(me: Me, t: Translate, assistant: boolean) {
   const membership = activeMembership(me)
   const isAdmin = membership?.is_admin === true
   const granted = new Set(me.dashboards.map((dashboard) => dashboard.key))
@@ -60,6 +62,8 @@ function menuOf(me: Me, t: Translate) {
     : []
   return {
     overview: membership ? [item('/', t('nav.overview'), IconLayoutDashboard)] : [],
+    assistant:
+      membership && assistant ? [item('/assistant', t('nav.assistant'), IconSparkles)] : [],
     commitments: membership
       ? [
           item('/commitments', t('commitments.section'), IconChecklist),
@@ -86,10 +90,13 @@ export function AppShell() {
   const { me } = useAuth()
   const location = useLocation()
   const onPhone = useMediaQuery('(max-width: 61.99em)', false, { getInitialValueInEffect: false })
+  const membership = me ? activeMembership(me) : null
+  // Only a municipality that turned it on offers it in the menu.
+  const assistant = useAssistantStatus(membership !== null)
   if (!me) return null
 
-  const membership = activeMembership(me)
-  const menu = menuOf(me, t)
+  // Nothing to analyse for a member who cannot open any dashboard.
+  const menu = menuOf(me, t, assistant.data?.available === true && me.dashboards.length > 0)
   // Pages that do not need an active municipality.
   const onPlatformPages = ['/platform', '/account'].some((path) =>
     location.pathname.startsWith(path),
@@ -126,7 +133,7 @@ export function AppShell() {
         <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
           <DisplayTools />
           {membership && <HeaderNotices />}
-          <AccountMenu more={onPhone ? [...menu.commitments, ...menu.last] : []} />
+          <AccountMenu more={onPhone ? [...menu.assistant, ...menu.commitments, ...menu.last] : []} />
         </Group>
       </Shell.Header>
 
@@ -140,7 +147,7 @@ export function AppShell() {
             {!switches && membership?.municipality.name}
           </div>
           <SideMenu
-            first={[...menu.overview, ...menu.commitments]}
+            first={[...menu.overview, ...menu.assistant, ...menu.commitments]}
             groups={menu.groups}
             last={menu.last}
           />

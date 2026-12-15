@@ -13,3 +13,16 @@ it('speaks in general terms of codes it does not know and of what is not an answ
   expect(errorMessage(new Error('boom'))).toBe(t('errors.generic'))
   expect(errorMessage(null)).toBe(t('errors.generic'))
 })
+
+it('has the words for what the assistant refuses', () => {
+  for (const code of [
+    'assistant_unavailable',
+    'assistant_limit',
+    'report_not_ready',
+    'conversation_outdated',
+    'answer_pending',
+  ]) {
+    expect(errorMessage(new ApiError(409, code, 'x'))).toBe(t(`errors.${code}`))
+    expect(t(`errors.${code}`)).not.toBe(t('errors.generic'))
+  }
+})

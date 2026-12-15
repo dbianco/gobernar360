@@ -535,3 +535,27 @@ def install_error_handlers(app: FastAPI) -> None:
         return error_response(
             422, "validation_error", "The request is not valid.", details=jsonable_encoder(details)
         )
+
+
+def assistant_unavailable() -> ApiError:
+    return ApiError(
+        403, "assistant_unavailable", "The assistant is not available for this municipality."
+    )
+
+
+def assistant_limit() -> ApiError:
+    return ApiError(429, "assistant_limit", "The limit of the assistant for today was reached.")
+
+
+def report_not_ready() -> ApiError:
+    return ApiError(409, "report_not_ready", "There is no report of today to ask about yet.")
+
+
+def answer_pending() -> ApiError:
+    return ApiError(409, "answer_pending", "The assistant is still answering the last question.")
+
+
+def conversation_outdated() -> ApiError:
+    return ApiError(
+        409, "conversation_outdated", "This conversation is about data that has been replaced."
+    )

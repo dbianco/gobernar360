@@ -135,3 +135,10 @@ it('never shows the stored layers to the operator, even with the Maps dashboard'
   await screen.findByRole('tab', { name: t('settings.tabs.maps') })
   expect(screen.queryByRole('tab', { name: t('settings.tabs.layers') })).toBeNull()
 })
+
+it('has no tab of the assistant for the operator, who has a panel of its own', async () => {
+  renderPage()
+
+  await screen.findByRole('tab', { name: t('settings.tabs.maps') })
+  expect(screen.queryByRole('tab', { name: t('settings.tabs.ai') })).toBeNull()
+})

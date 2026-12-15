@@ -26,6 +26,8 @@ export const backendEnv = {
   GOBERNAR360_SECRETS_KEY: 'ZTJlLW9ubHkta2V5LWUyZS1vbmx5LWtleS1lMmUtMDE=',
   // Map layers come from the IDECOR answers saved for Noetinger, not from the network.
   GOBERNAR360_IDECOR_MODE: 'fake',
+  // The assistant answers with canned text instead of asking a provider.
+  GOBERNAR360_AI_MODE: 'fake',
   GOBERNAR360_PUBLIC_DATABASE_URL: `postgresql+psycopg://gobernar360_public:gobernar360_public@${DATABASE}`,
 }
 

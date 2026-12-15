@@ -10,6 +10,7 @@ import { useAuth } from '../authContext'
 import { errorMessage } from '../errorMessage'
 import { MapLoader } from '../geo/MapLoader'
 import { UsersAdminPage } from '../UsersAdminPage'
+import { AiForm } from './AiForm'
 import { CidiPanel } from './CidiPanel'
 import { EmailTemplatesPanel } from './EmailTemplatesPanel'
 import { GeographyForm } from './GeographyForm'
@@ -25,15 +26,19 @@ import type { MunicipalitySettings } from './types'
  * first, which is the address of the screen. Something that fits none goes in a "general"
  * tab, to be added before the rest when there is such a thing.
  */
-const ALL_TABS = ['emails', 'access', 'cidi', 'users', 'maps', 'layers'] as const
+const ALL_TABS = ['emails', 'access', 'cidi', 'users', 'maps', 'layers', 'ai'] as const
 type Tab = (typeof ALL_TABS)[number]
 
 /**
- * The users and the zones belong to the municipality's own administrators, and so do the
- * stored map layers, which exist only where the Maps dashboard is enabled.
+ * The users, the zones and the assistant's prompt belong to the municipality's own
+ * administrators (the operator has a panel for the assistant), and so do the stored map
+ * layers, which exist only where the Maps dashboard is enabled.
  */
 const tabsFor = (own: boolean, maps: boolean): Tab[] =>
-  ALL_TABS.filter((tab) => (own || tab !== 'users') && (tab !== 'layers' || (own && maps)))
+  ALL_TABS.filter(
+    (tab) =>
+      (own || (tab !== 'users' && tab !== 'ai')) && (tab !== 'layers' || (own && maps)),
+  )
 
 // Loaded on demand: it brings the map.
 const ZonesPage = lazy(() =>
@@ -59,6 +64,7 @@ function TabContent({
 }) {
   if (tab === 'users') return <UsersAdminPage />
   if (tab === 'layers') return <LayersCacheForm />
+  if (tab === 'ai') return <AiForm />
   if (tab === 'emails') {
     return (
       <>

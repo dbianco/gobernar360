@@ -20,6 +20,7 @@ import { Link } from 'react-router-dom'
 import { api } from '../api/client'
 import { dashboardLabelKey } from '../dashboards/registry'
 import { errorMessage } from './errorMessage'
+import { InstallationAiPanel } from './OperatorAiPanel'
 import { KINDS, useMunicipalities } from './operatorApi'
 import { Pager } from './Pager'
 import { useLocalTable } from './paging'
@@ -160,6 +161,12 @@ export function OperatorPage() {
             </Button>
           </Group>
         </form>
+      </Paper>
+      <Paper withBorder p="md">
+        <Title order={3} mb="sm">
+          {t('platform.ai.title')}
+        </Title>
+        <InstallationAiPanel />
       </Paper>
     </Stack>
   )

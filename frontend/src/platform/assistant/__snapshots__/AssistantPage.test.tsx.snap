@@ -1,0 +1,125 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`cannot regenerate with none left, and says why > screen at the end 1`] = `
+"Asistente
+Diagnóstico de hoy · 15/12/2026
+Armado a las 09:30 · te quedan 0 de 3 regeneraciones
+No te quedan regeneraciones por hoy.
+Regenerar informe IA
+La producción sube.
+Mirar los trámites
+Revisar la meta
+Armado solo con datos agregados de los tableros que podés ver. Se envía a un proveedor externo de IA.
+Preguntale al asistente
+[Mostrar el chat]"
+`;
+
+exports[`cannot regenerate with none left, and says why > screen at the start 1`] = `"Asistente"`;
+
+exports[`falls back to a general text for a reason it does not know > screen at the end 1`] = `
+"Asistente
+Diagnóstico de hoy · 15/12/2026
+No se pudo armar el informe
+Ocurrió un error al armar el informe.
+Reintentar
+Armado solo con datos agregados de los tableros que podés ver. Se envía a un proveedor externo de IA."
+`;
+
+exports[`falls back to a general text for a reason it does not know > screen at the start 1`] = `"Asistente"`;
+
+exports[`has nothing to analyse for a member without dashboards > screen at the end 1`] = `
+"Asistente
+Diagnóstico de hoy · 15/12/2026
+No tenés tableros habilitados para analizar.
+Armado solo con datos agregados de los tableros que podés ver. Se envía a un proveedor externo de IA."
+`;
+
+exports[`has nothing to analyse for a member without dashboards > screen at the start 1`] = `"Asistente"`;
+
+exports[`offers to make the first report of the day > screen at the end 1`] = `
+"Asistente
+Diagnóstico de hoy · 15/12/2026
+Generar informe de hoy
+Armado solo con datos agregados de los tableros que podés ver. Se envía a un proveedor externo de IA."
+`;
+
+exports[`offers to make the first report of the day > screen at the start 1`] = `"Asistente"`;
+
+exports[`regenerates, and shows that it is being made until the polled report is ready > screen at the end 1`] = `
+"Asistente
+Diagnóstico de hoy · 15/12/2026
+Armado a las 09:30 · te quedan 1 de 3 regeneraciones
+Regenerar informe IA
+Ahora sí.
+Armado solo con datos agregados de los tableros que podés ver. Se envía a un proveedor externo de IA.
+Preguntale al asistente
+[Mostrar el chat]"
+`;
+
+exports[`regenerates, and shows that it is being made until the polled report is ready > screen at the start 1`] = `"Asistente"`;
+
+exports[`says why a report failed and lets it be tried again > screen at the end 1`] = `
+"Asistente
+Diagnóstico de hoy · 15/12/2026
+No se pudo armar el informe
+El proveedor de IA llegó a su límite de uso. Probá de nuevo en unos minutos.
+Reintentar
+Armado solo con datos agregados de los tableros que podés ver. Se envía a un proveedor externo de IA."
+`;
+
+exports[`says why a report failed and lets it be tried again > screen at the start 1`] = `"Asistente"`;
+
+exports[`shows the day, when it was made, what is left and where the data goes > screen at the end 1`] = `
+"Asistente
+Diagnóstico de hoy · 15/12/2026
+Armado a las 09:30 · te quedan 2 de 3 regeneraciones
+Regenerar informe IA
+La producción sube.
+Mirar los trámites
+Revisar la meta
+Armado solo con datos agregados de los tableros que podés ver. Se envía a un proveedor externo de IA.
+Preguntale al asistente
+[Mostrar el chat]"
+`;
+
+exports[`shows the day, when it was made, what is left and where the data goes > screen at the start 1`] = `"Asistente"`;
+
+exports[`shows the error of an action that was refused > screen at the end 1`] = `
+"Asistente
+Diagnóstico de hoy · 15/12/2026
+Armado a las 09:30 · te quedan 2 de 3 regeneraciones
+Regenerar informe IA
+Se alcanzó el límite del asistente por hoy.
+La producción sube.
+Mirar los trámites
+Revisar la meta
+Armado solo con datos agregados de los tableros que podés ver. Se envía a un proveedor externo de IA.
+Preguntale al asistente
+[Mostrar el chat]"
+`;
+
+exports[`shows the error of an action that was refused > screen at the start 1`] = `"Asistente"`;
+
+exports[`shows the error when the report cannot be read > screen at the end 1`] = `
+"Asistente
+El asistente no está disponible."
+`;
+
+exports[`shows the error when the report cannot be read > screen at the start 1`] = `"Asistente"`;
+
+exports[`warns that the report is older than the municipality prompt > screen at the end 1`] = `
+"Asistente
+Diagnóstico de hoy · 15/12/2026
+Armado a las 09:30 · te quedan 2 de 3 regeneraciones
+Regenerar informe IA
+Informe desactualizado
+El municipio cambió las indicaciones del asistente después de armar este informe. Regeneralo para que las tenga en cuenta.
+La producción sube.
+Mirar los trámites
+Revisar la meta
+Armado solo con datos agregados de los tableros que podés ver. Se envía a un proveedor externo de IA.
+Preguntale al asistente
+[Mostrar el chat]"
+`;
+
+exports[`warns that the report is older than the municipality prompt > screen at the start 1`] = `"Asistente"`;

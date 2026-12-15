@@ -147,6 +147,53 @@ exports[`gives every navigation link an icon > screen at the start 1`] = `"[Carg
 
 exports[`has a help link for everyone, which opens the guide > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`has no assistant in the menu for a member who cannot open any dashboard > screen at the end 1`] = `
+"[Tamaño de letra]
+A
+a
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Visitas
+Ayuda
+Resumen general
+Noviembre 2026
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`has no assistant in the menu for a member who cannot open any dashboard > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`has no assistant in the menu when the municipality did not turn it on > screen at the end 1`] = `
+"[Tamaño de letra]
+A
+a
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Visitas
+Proyectos
+Ayuda
+Resumen general
+Noviembre 2026
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`has no assistant in the menu when the municipality did not turn it on > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`has no notices without a municipality to have them in > screen at the end 1`] = `
 "[Tamaño de letra]
 A
@@ -232,6 +279,31 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 `;
 
 exports[`offers reports and the public page to municipality admins only > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`offers the assistant only where the municipality turned it on > screen at the end 1`] = `
+"[Tamaño de letra]
+A
+a
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Asistente IA
+Compromisos
+Visitas
+Proyectos
+Ayuda
+Resumen general
+Noviembre 2026
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`offers the assistant only where the municipality turned it on > screen at the start 1`] = `"[Cargando…]"`;
 
 exports[`opens /admin/publication for a municipality administrator > screen at the end 1`] = `
 "[Tamaño de letra]
@@ -395,6 +467,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Tipo de mapa
 Fondo de los mapas
 El mapa que se ve detrás de las zonas y los registros, para todas las personas del municipio. Los mapas usan los datos abiertos de OpenStreetMap; la imagen satelital, si la hay, es de la CONAE.

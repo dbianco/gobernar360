@@ -35,6 +35,12 @@ file keeps how each thing was decided and judged, by number.
 | Run `uv run gobernar360 seed-demo --reset` on the development database (F16) | it deletes what is there |
 | Load a month of a municipality's own road incidents (25), and ask whether it runs a job board (26) | both were built from what the IPPL ask, not from a municipality's request |
 
+### AI assistant (built, 2026-12-15)
+
+A daily diagnosis of the dashboards a member can see, and a chat about it: `docs/superpowers/specs/2026-12-15-ai-assistant-design.md`.
+Left out on purpose: streaming of answers (the job and polling keep the rule of never holding a connection while the provider answers),
+tools for the model (it reads a pre-built summary only), and any use of records of people or households.
+
 ### Small things left out on purpose
 
 - 22: "my complaints" for residents who signed in, and one answer per person in surveys. What they need is there
