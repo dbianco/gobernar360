@@ -21,6 +21,9 @@ class AnthropicPort:
         body = {
             "model": model,
             "max_tokens": max_tokens,
+            # This model thinks before answering unless told not to, and the thinking spends
+            # the budget of a long report before the first word of it.
+            "thinking": {"type": "between_tools"},
             "system": [
                 {"type": "text", "text": system},
                 {"type": "text", "text": data, "cache_control": {"type": "ephemeral"}},
