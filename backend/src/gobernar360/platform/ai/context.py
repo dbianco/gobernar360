@@ -16,6 +16,7 @@ from gobernar360.platform.indicators import IndicatorEvolution
 from gobernar360.platform.overview_router import combined_data, overview_data
 
 NO_DATA = "sin dato"
+NO_RECORDS = "(todavía no hay datos cargados en este tablero)"
 
 
 @dataclass(frozen=True)
@@ -104,8 +105,8 @@ def build(ctx: RequestContext, today: date) -> BuiltContext:
         if module.report_tables:
             for table in module.report_tables(ctx, first_day, today):
                 lines += _table(table)
-        if lines:
-            sections[key] = [f"## {module.name}", *lines]
+        # The scope depends on what the member may see, never on whether there is data today.
+        sections[key] = [f"## {module.name}", *(lines or [NO_RECORDS])]
     combined = combined_data(ctx, today)
     text_parts = ["\n".join(lines) for _, lines in sorted(sections.items())]
     if combined and sections:

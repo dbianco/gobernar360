@@ -46,6 +46,7 @@ from gobernar360.platform import (
     status_router,
     subjects_router,
 )
+from gobernar360.platform.ai import router as ai_router
 from gobernar360.platform.ai import settings_router as ai_settings_router
 from gobernar360.platform.cidi import fake_identity
 from gobernar360.platform.geo import (
@@ -194,6 +195,7 @@ def create_app() -> FastAPI:
     api.include_router(admin_router.router)
     api.include_router(settings_router.router)
     api.include_router(ai_settings_router.router)
+    api.include_router(ai_router.router)
     api.include_router(overview_router.router)
     api.include_router(status_router.router)
     api.include_router(indicators_router.router)

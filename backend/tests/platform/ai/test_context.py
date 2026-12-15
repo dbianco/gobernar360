@@ -111,3 +111,14 @@ def test_the_context_holds_no_personal_data():
         assert personal not in built.text
     # Nor any document number, whatever it was called.
     assert not re.search(r"\b\d{7,8}\b", built.text)
+
+
+def test_a_dashboard_without_records_is_still_in_the_scope():
+    municipality = make_municipality()
+    _member(municipality, "empty@noetinger.test", economic="viewer")
+
+    with _ctx(municipality, "empty@noetinger.test") as ctx:
+        built = context.build(ctx, TODAY)
+
+    assert built.scope == "economic" and built.dashboards == ["economic"]
+    assert context.NO_RECORDS in built.text
