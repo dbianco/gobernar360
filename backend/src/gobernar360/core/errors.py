@@ -551,6 +551,10 @@ def report_not_ready() -> ApiError:
     return ApiError(409, "report_not_ready", "There is no report of today to ask about yet.")
 
 
+def answer_pending() -> ApiError:
+    return ApiError(409, "answer_pending", "The assistant is still answering the last question.")
+
+
 def conversation_outdated() -> ApiError:
     return ApiError(
         409, "conversation_outdated", "This conversation is about data that has been replaced."

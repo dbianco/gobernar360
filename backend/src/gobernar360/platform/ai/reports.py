@@ -43,6 +43,8 @@ class ReportView(BaseModel):
     diagnosis: str
     generated_at: datetime | None
     regenerations_left: int
+    # What the report may be regenerated in a day, whoever sets it.
+    regenerations_cap: int
     # The municipality changed its prompt after this report was made.
     outdated: bool
     dashboards: list[str]
@@ -53,7 +55,7 @@ def today_of(moment: datetime) -> date:
     return moment.astimezone(LOCAL_TIMEZONE).date()
 
 
-def _find(ctx: RequestContext, scope: str, day: date) -> AiReport | None:
+def find(ctx: RequestContext, scope: str, day: date) -> AiReport | None:
     return ctx.db.scalar(
         select(AiReport).where(
             AiReport.municipality_id == ctx.municipality_id,
@@ -82,6 +84,7 @@ def _view(
             diagnosis="",
             generated_at=None,
             regenerations_left=cap,
+            regenerations_cap=cap,
             outdated=False,
             dashboards=dashboards,
             error="",
@@ -93,6 +96,7 @@ def _view(
         diagnosis=row.diagnosis,
         generated_at=row.finished_at,
         regenerations_left=max(0, cap - row.regenerations),
+        regenerations_cap=cap,
         outdated=row.prompt_version
         != settings.municipality(ctx.db, ctx.municipality_id).prompt_version,
         dashboards=dashboards,
@@ -102,7 +106,7 @@ def _view(
 
 def current(ctx: RequestContext, today: date, now: datetime) -> ReportView:
     built = context_of.build(ctx, today)
-    row = _find(ctx, built.scope, today) if built.scope else None
+    row = find(ctx, built.scope, today) if built.scope else None
     return _view(ctx, row, today, built.dashboards, now)
 
 
@@ -129,7 +133,7 @@ def request(
     if not built.scope:
         return _view(ctx, None, today, [], now)
     _lock(ctx, built.scope, today)
-    row = _find(ctx, built.scope, today)
+    row = find(ctx, built.scope, today)
     own = settings.municipality(ctx.db, ctx.municipality_id)
     model = settings.installation(ctx.db).model
     spend = False

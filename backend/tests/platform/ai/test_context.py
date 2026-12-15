@@ -10,10 +10,10 @@ from gobernar360.core.db import tenant_session
 from gobernar360.core.security import normalize_email
 from gobernar360.platform.access import RequestContext
 from gobernar360.platform.ai import context
-from gobernar360.platform.models import Membership, User
+from gobernar360.platform.models import DashboardStatus, IndicatorTarget, Membership, User
 from tests.complaints import factories as complaints
 from tests.economic.factories import make_actor
-from tests.factories import make_membership, make_municipality, make_user
+from tests.factories import admin_session, make_membership, make_municipality, make_user
 from tests.jobs.factories import make_applicant
 from tests.social.factories import make_household
 
@@ -122,3 +122,37 @@ def test_a_dashboard_without_records_is_still_in_the_scope():
 
     assert built.scope == "economic" and built.dashboards == ["economic"]
     assert context.NO_RECORDS in built.text
+
+
+def test_the_context_has_targets_lights_and_indicators_that_combine_dashboards():
+    municipality = make_municipality()
+    _member(municipality, "all@noetinger.test", economic="viewer", procedures="viewer")
+    make_actor(municipality, "Panadería La Espiga")
+    with admin_session() as session, session.begin():
+        session.add(
+            IndicatorTarget(
+                municipality_id=municipality.id,
+                dashboard_key="economic",
+                indicator_key="economic.actors",
+                year=TODAY.year,
+                value=5,
+            )
+        )
+        session.add(
+            DashboardStatus(
+                municipality_id=municipality.id,
+                dashboard_key="economic",
+                year=TODAY.year,
+                month=TODAY.month,
+                color="green",
+            )
+        )
+
+    with _ctx(municipality, "all@noetinger.test") as ctx:
+        built = context.build(ctx, TODAY)
+
+    assert f"meta {TODAY.year}: 5" in built.text
+    assert f"Semáforos (el más reciente primero): {TODAY.year}-12 green" in built.text
+    assert "## Indicadores que combinan tableros" in built.text
+    assert " por cada " in built.text
+    assert "ni subir ni bajar es mejor" in built.text or "mejor si" in built.text

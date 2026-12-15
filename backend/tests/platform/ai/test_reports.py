@@ -94,6 +94,7 @@ def test_the_first_request_generates_and_the_next_reads_the_same_report(client, 
         "diagnosis": "Respuesta de prueba.",
         "generated_at": None,
         "regenerations_left": 3,
+        "regenerations_cap": 3,
         "outdated": False,
         "dashboards": ["economic"],
         "error": "",
@@ -176,6 +177,8 @@ def test_a_municipality_cap_overrides_the_default(client, port):
 
     assert first.status_code == 200
     assert _error(second) == (429, "assistant_limit")
+    shown = client.get("/api/assistant/report").json()
+    assert (shown["regenerations_cap"], shown["regenerations_left"]) == (1, 0)
 
 
 def test_two_regenerations_at_once_run_once(client, port):

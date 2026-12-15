@@ -79,6 +79,12 @@ def _combined_name(key: str) -> str:
     return f"{names[0]} por cada {names[1]}"
 
 
+def scope_of(ctx: RequestContext) -> str:
+    """The dashboards the member can open now, as a report's scope: cheap, no figures."""
+    levels = effective_levels(ctx.db, ctx.membership)
+    return ",".join(sorted(key for key, level in levels.items() if level >= AccessLevel.VIEWER))
+
+
 def build(ctx: RequestContext, today: date) -> BuiltContext:
     overview = {entry.dashboard_key: entry for entry in overview_data(ctx, today)}
     first_day = today.replace(day=1)

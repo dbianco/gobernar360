@@ -357,7 +357,13 @@ def test_only_the_delivery_reads_secrets():
         for path in source.rglob("*.py")
         if re.search(r"\bsecrets\.decrypt\(|\bconnection\.load\(", path.read_text())
     }
-    assert callers == {"platform/cidi/connection.py", "platform/notice_delivery.py"}
+    # The assistant's token is the installation's, not a municipality's connection: only
+    # `ai/settings.installation_token` reads it, for the provider dependency.
+    assert callers == {
+        "platform/cidi/connection.py",
+        "platform/notice_delivery.py",
+        "platform/ai/settings.py",
+    }
 
 
 # Whose
