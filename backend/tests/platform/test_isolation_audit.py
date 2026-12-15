@@ -19,6 +19,7 @@ WITHOUT_POLICY = {
     "municipality_dashboards",
     "municipality_settings",
     "email_templates",
+    "ai_municipality_settings",
     # Somebody on their way to CiDi: found by the secret in their cookie, before any municipality
     # is chosen, and never listed.
     "cidi_attempts",
