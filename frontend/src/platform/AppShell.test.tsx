@@ -55,6 +55,37 @@ it('lists only the dashboards granted to the user', async () => {
   expect(nav.getAllByRole('link')).toHaveLength(6)
 })
 
+it('offers the assistant only where the municipality turned it on', async () => {
+  mockApi('get', '/assistant/status', { available: true })
+  renderApp(<App />, { me: makeMe({ dashboards: { projects: 'viewer' } }) })
+
+  const nav = await navigation()
+
+  expect(await nav.findByRole('link', { name: t('nav.assistant') })).toHaveAttribute(
+    'href',
+    '/assistant',
+  )
+})
+
+it('has no assistant in the menu for a member who cannot open any dashboard', async () => {
+  mockApi('get', '/assistant/status', { available: true })
+  renderApp(<App />, { me: makeMe() })
+
+  const nav = await navigation()
+
+  await nav.findByRole('link', { name: t('nav.overview') })
+  expect(nav.queryByRole('link', { name: t('nav.assistant') })).not.toBeInTheDocument()
+})
+
+it('has no assistant in the menu when the municipality did not turn it on', async () => {
+  renderApp(<App />, { me: makeMe({ dashboards: { projects: 'viewer' } }) })
+
+  const nav = await navigation()
+
+  await nav.findByRole('link', { name: t('nav.overview') })
+  expect(nav.queryByRole('link', { name: t('nav.assistant') })).not.toBeInTheDocument()
+})
+
 it('does not list dashboards the user has no access to', async () => {
   mockApi('get', '/overview', [])
   renderApp(<App />, { me: makeMe() })

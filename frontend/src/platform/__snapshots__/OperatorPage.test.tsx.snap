@@ -21,7 +21,17 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
 `;
 
 exports[`clears the form once created, and keeps it when the server refuses > screen at the start 1`] = `
@@ -35,7 +45,10 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
 `;
 
 exports[`creates a municipality > screen at the end 1`] = `
@@ -59,7 +72,17 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
 `;
 
 exports[`creates a municipality > screen at the start 1`] = `
@@ -73,7 +96,10 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
 `;
 
 exports[`keeps the platform page away from non-operators > screen at the end 1`] = `
@@ -119,7 +145,17 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
 `;
 
 exports[`lands operators without a municipality on the platform page > screen at the start 1`] = `"[Cargando…]"`;
@@ -145,7 +181,17 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
 `;
 
 exports[`links each municipality to its configuration > screen at the start 1`] = `
@@ -159,7 +205,10 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
 `;
 
 exports[`lists the dashboards each municipality has, and searches them > screen at the end 1`] = `
@@ -176,7 +225,17 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
 `;
 
 exports[`lists the dashboards each municipality has, and searches them > screen at the start 1`] = `
@@ -190,7 +249,10 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
 `;
 
 exports[`lists the dashboards each municipality has, by name > screen at the end 1`] = `
@@ -214,7 +276,17 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
 `;
 
 exports[`lists the dashboards each municipality has, by name > screen at the start 1`] = `
@@ -228,7 +300,10 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
 `;
 
 exports[`reports municipalities that cannot be loaded, and an empty platform > screen at the end 1`] = `
@@ -242,7 +317,17 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
 `;
 
 exports[`reports municipalities that cannot be loaded, and an empty platform > screen at the start 1`] = `
@@ -256,7 +341,10 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
 `;
 
 exports[`shows an error when the municipalities cannot be loaded > screen at the end 1`] = `
@@ -270,7 +358,17 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
 `;
 
 exports[`shows an error when the municipalities cannot be loaded > screen at the start 1`] = `
@@ -284,7 +382,10 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
 `;
 
 exports[`shows why a municipality could not be created and lets the message go > screen at the end 1`] = `
@@ -308,7 +409,17 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
 `;
 
 exports[`shows why a municipality could not be created and lets the message go > screen at the start 1`] = `
@@ -322,5 +433,8 @@ Minúsculas, números y guiones. Ejemplo: villa-maria
 Tipo
 Municipio
 Comuna
-Crear municipio"
+Crear municipio
+Asistente de IA
+Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
 `;

@@ -29,6 +29,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -113,6 +114,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Inicio de sesión único
 La plataforma no tiene un proveedor de identidad configurado. Pedíselo a quien opera la plataforma.
 Permitir ingresar con inicio de sesión único
@@ -153,6 +155,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -236,6 +239,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -319,6 +323,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -409,6 +414,7 @@ CiDi
 Usuarios
 Mapas y zonas
 Capas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -464,6 +470,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -555,6 +562,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -643,6 +651,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -759,6 +768,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -842,6 +852,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -973,6 +984,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 CiDi (Ciudadano Digital)
 Usar CiDi en este municipio
 CiDi es la cuenta de la Provincia. Con ella el municipio puede avisar a los vecinos, dejar que ingresen desde la página pública y que el equipo ingrese sin contraseña. Apagado, nada de eso funciona y los avisos salen por correo.
@@ -1052,6 +1064,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -1140,6 +1153,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Estas direcciones no son válidas: uno, dos
 Destinatarios de los avisos
@@ -1229,6 +1243,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -1319,6 +1334,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -1405,6 +1421,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -1464,6 +1481,103 @@ exports[`offers the formatting tools of the editor > screen at the start 1`] = `
 [Cargando…]"
 `;
 
+exports[`opens the assistant's settings in a tab of its own > screen at the end 1`] = `
+"[autosize measurement]
+[Tamaño de letra]
+A
+a
+[Pasar al tema oscuro]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Visitas
+Transparencia
+Informes
+Página pública
+Datos abiertos
+Configuración
+Ayuda
+Configuración
+Lo que elijas acá vale para todo el municipio.
+[Configuración]
+Correos
+Acceso
+CiDi
+Usuarios
+Mapas y zonas
+Asistente IA
+Avisos por email
+Destinatarios de los avisos
+Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
+(intendencia@municipio.gob.ar, prensa@municipio.gob.ar)
+jefa@noetinger.test
+Guardar destinatarios
+Resumen semanal
+Destinatarios del resumen semanal
+Direcciones separadas por comas, por ejemplo la de la intendencia. Una vez por semana reciben un correo con lo que cambió: semáforos, indicadores fuera de su meta, hitos, reclamos y compromisos. Si la dejás vacía, no se envía.
+(intendencia@municipio.gob.ar, prensa@municipio.gob.ar)
+Guardar resumen semanal
+Textos de los correos
+Cada correo que envía el municipio usa el texto por defecto hasta que guardes uno propio. Las variables se reemplazan al enviar: por ejemplo, {{name}} por el nombre de la persona.
+Correo
+Acceso nuevo (invitación)
+Recuperar contraseña
+Le llega a quien agregás como usuario cuando todavía no tiene cuenta: trae el enlace para elegir su contraseña.
+Texto por defecto
+Asunto
+*
+Variables
+Tocá una para agregarla donde está el cursor, en el asunto o en el texto.
+[Insertar la variable Nombre de la persona]
+Nombre de la persona
+[Insertar la variable Quién dio el acceso]
+Quién dio el acceso
+[Insertar la variable Municipio]
+Municipio
+[Insertar la variable Enlace]
+Enlace
+*
+[Insertar la variable Vencimiento del enlace]
+Vencimiento del enlace
+* Obligatoria: el correo no funciona sin ella.
+Texto
+[Formato del texto]
+[Negrita]
+[Cursiva]
+[Subrayado]
+[Tachado]
+[Título]
+[Lista con viñetas]
+[Lista numerada]
+[Enlace]
+[Quitar enlace]
+[Deshacer]
+[Rehacer]
+[Texto]
+Hola, {{name}}:
+elegí tu contraseña
+Enviarme una prueba
+Guardar texto
+Asistente de IA
+El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver.
+Activar el asistente de IA
+Prompt del municipio
+Prioridades y tono que el asistente debe tener en cuenta. No puede cambiar sus reglas: responde solo con los datos de los tableros.
+0 de 5000 caracteres
+Los datos agregados de los tableros se envían a un proveedor externo de IA para armar el informe y las respuestas. No se envían datos de personas ni de hogares en forma individual.
+Guardar"
+`;
+
+exports[`opens the assistant's settings in a tab of its own > screen at the start 1`] = `
+"[autosize measurement]
+[Cargando…]"
+`;
+
 exports[`opens the tab of the address "" > screen at the end 1`] = `
 "[autosize measurement]
 [Tamaño de letra]
@@ -1493,6 +1607,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -1580,6 +1695,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -1667,6 +1783,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Inicio de sesión único
 Permitir ingresar con inicio de sesión único
 Los usuarios del municipio pueden ingresar con la cuenta del proveedor de identidad de la plataforma, si su email coincide y el proveedor lo verificó. Esa sesión solo da acceso a los municipios que lo permiten."
@@ -1706,6 +1823,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -1793,6 +1911,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Tipo de mapa
 Fondo de los mapas
 El mapa que se ve detrás de las zonas y los registros, para todas las personas del municipio. Los mapas usan los datos abiertos de OpenStreetMap; la imagen satelital, si la hay, es de la CONAE.
@@ -1871,6 +1990,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -1958,6 +2078,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -2045,6 +2166,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -2178,6 +2300,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Estas direcciones no son válidas: no-es-un-email
 Destinatarios de los avisos
@@ -2267,6 +2390,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Cambios guardados.
 Destinatarios de los avisos
@@ -2356,6 +2480,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -2446,7 +2571,8 @@ Correos
 Acceso
 CiDi
 Usuarios
-Mapas y zonas"
+Mapas y zonas
+Asistente IA"
 `;
 
 exports[`says in every tab why the settings cannot be loaded > screen at the start 1`] = `
@@ -2483,6 +2609,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 CiDi (Ciudadano Digital)
 Usar CiDi en este municipio
 CiDi es la cuenta de la Provincia. Con ella el municipio puede avisar a los vecinos, dejar que ingresen desde la página pública y que el equipo ingrese sin contraseña. Apagado, nada de eso funciona y los avisos salen por correo.
@@ -2563,6 +2690,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -2653,6 +2781,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 CiDi (Ciudadano Digital)
 Ocurrió un error. Intentá de nuevo.
 Usar CiDi en este municipio
@@ -2693,6 +2822,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Inicio de sesión único
 Ocurrió un error. Intentá de nuevo.
 Permitir ingresar con inicio de sesión único
@@ -2733,6 +2863,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Ocurrió un error. Intentá de nuevo.
 Destinatarios de los avisos
@@ -2822,6 +2953,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -2913,6 +3045,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Textos de los correos
 Cada correo que envía el municipio usa el texto por defecto hasta que guardes uno propio. Las variables se reemplazan al enviar: por ejemplo, {{name}} por el nombre de la persona.
 Correo
@@ -2989,6 +3122,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -3078,6 +3212,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -3128,6 +3263,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -3216,6 +3352,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -3300,6 +3437,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 CiDi (Ciudadano Digital)
 Usar CiDi en este municipio
 CiDi es la cuenta de la Provincia. Con ella el municipio puede avisar a los vecinos, dejar que ingresen desde la página pública y que el equipo ingrese sin contraseña. Apagado, nada de eso funciona y los avisos salen por correo.
@@ -3379,6 +3517,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -3468,6 +3607,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Destinatarios de los avisos
 Direcciones separadas por comas. Reciben todos los avisos de los tableros del municipio. Si la dejás vacía, cada aviso le llega a quien administra su tablero.
@@ -3557,6 +3697,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 CiDi (Ciudadano Digital)
 Usar CiDi en este municipio
 CiDi es la cuenta de la Provincia. Con ella el municipio puede avisar a los vecinos, dejar que ingresen desde la página pública y que el equipo ingrese sin contraseña. Apagado, nada de eso funciona y los avisos salen por correo."
@@ -3596,6 +3737,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Estas direcciones no son válidas: @noetinger.test
 Destinatarios de los avisos
@@ -3685,6 +3827,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Cambios guardados.
 Destinatarios de los avisos
@@ -3774,6 +3917,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Estas direcciones no son válidas: ana
 Destinatarios de los avisos
@@ -3863,6 +4007,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Cambios guardados.
 Destinatarios de los avisos
@@ -3952,6 +4097,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Estas direcciones no son válidas: ana@.test
 Destinatarios de los avisos
@@ -4041,6 +4187,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Estas direcciones no son válidas: ana@@noetinger.test
 Destinatarios de los avisos
@@ -4130,6 +4277,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Estas direcciones no son válidas: ana@noetinger
 Destinatarios de los avisos
@@ -4219,6 +4367,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Estas direcciones no son válidas: ana@noetinger.
 Destinatarios de los avisos
@@ -4308,6 +4457,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Cambios guardados.
 Destinatarios de los avisos
@@ -4397,6 +4547,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Avisos por email
 Estas direcciones no son válidas: ana@noetinger@x.test
 Destinatarios de los avisos
@@ -4486,6 +4637,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 Inicio de sesión único
 Permitir ingresar con inicio de sesión único
 Los usuarios del municipio pueden ingresar con la cuenta del proveedor de identidad de la plataforma, si su email coincide y el proveedor lo verificó. Esa sesión solo da acceso a los municipios que lo permiten."
@@ -4525,6 +4677,7 @@ Acceso
 CiDi
 Usuarios
 Mapas y zonas
+Asistente IA
 CiDi (Ciudadano Digital)
 Usar CiDi en este municipio
 CiDi es la cuenta de la Provincia. Con ella el municipio puede avisar a los vecinos, dejar que ingresen desde la página pública y que el equipo ingrese sin contraseña. Apagado, nada de eso funciona y los avisos salen por correo.

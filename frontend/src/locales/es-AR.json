@@ -195,7 +195,12 @@
     "cidi_level_needed": "Para administrar el municipio con CiDi hace falta una cuenta de nivel 2, con la identidad verificada. También podés ingresar con tu contraseña.",
     "resident_level_needed": "Para esto hace falta una cuenta de CiDi de nivel 2, con la identidad verificada.",
     "cidi_sign_in_unavailable": "Todavía no se puede ingresar con CiDi en esta instalación.",
-    "resident_without_name": "CiDi no informó tu nombre. Podés enviar el reclamo sin él: destildá «Enviar a nombre de»."
+    "resident_without_name": "CiDi no informó tu nombre. Podés enviar el reclamo sin él: destildá «Enviar a nombre de».",
+    "assistant_unavailable": "El asistente no está disponible.",
+    "assistant_limit": "Se alcanzó el límite del asistente por hoy.",
+    "report_not_ready": "Todavía no hay un informe de hoy para consultar.",
+    "conversation_outdated": "El informe cambió: empezá una conversación nueva.",
+    "answer_pending": "El asistente todavía está respondiendo la última pregunta."
   },
   "login": {
     "title": "Ingresar a la plataforma",
@@ -270,7 +275,8 @@
       "community": "Comunidad",
       "territory": "Territorio",
       "transparency": "Público"
-    }
+    },
+    "assistant": "Asistente IA"
   },
   "municipality": {
     "choose": "Elegí el municipio con el que querés trabajar",
@@ -927,7 +933,8 @@
       "cidi": "CiDi",
       "users": "Usuarios",
       "maps": "Mapas y zonas",
-      "layers": "Capas"
+      "layers": "Capas",
+      "ai": "Asistente IA"
     },
     "layers": {
       "title": "Capas guardadas",
@@ -1239,6 +1246,18 @@
       "secretValue": "Valor de la clave nueva",
       "save": "Guardar conexión y avisos",
       "urlInvalid": "Tiene que empezar con http:// o https://."
+    },
+    "ai": {
+      "title": "Asistente de IA",
+      "intro": "El asistente arma un diagnóstico diario con los datos de los tableros y responde preguntas sobre ellos. Cada persona ve solo lo que sus permisos le dejan ver.",
+      "noToken": "El operador de la plataforma todavía no cargó el acceso al proveedor de IA.",
+      "closed": "El operador de la plataforma desactivó el asistente para este municipio.",
+      "enable": "Activar el asistente de IA",
+      "prompt": "Prompt del municipio",
+      "promptHint": "Prioridades y tono que el asistente debe tener en cuenta. No puede cambiar sus reglas: responde solo con los datos de los tableros.",
+      "counter": "{{count}} de {{max}} caracteres",
+      "tooLong": "El prompt puede tener hasta {{max}} caracteres.",
+      "notice": "Los datos agregados de los tableros se envían a un proveedor externo de IA para armar el informe y las respuestas. No se envían datos de personas ni de hogares en forma individual."
     }
   },
   "platform": {
@@ -1296,6 +1315,27 @@
       "deleteTitle": "Eliminar {{name}}",
       "deleteBody": "Se borran para siempre todos los datos de {{name}}: sus tableros, sus informes y su página pública. Solo se puede recuperar con la copia completa que descargaste. Las cuentas de sus usuarios quedan, sin este municipio.",
       "typeName": "Para confirmar, escribí {{name}}"
+    },
+    "ai": {
+      "title": "Asistente de IA",
+      "municipalityTitle": "Asistente de IA",
+      "intro": "Acceso al proveedor de IA que usan todos los municipios de la instalación.",
+      "token": "Token del proveedor",
+      "tokenHint": "No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.",
+      "loaded": "Cargado",
+      "model": "Modelo",
+      "caps": {
+        "regenerations_per_day": "Regeneraciones del informe por día",
+        "messages_per_user_day": "Preguntas por persona y día",
+        "messages_per_municipality_day": "Preguntas por municipio y día"
+      },
+      "capInvalid": "Un número entre 0 y {{max}}.",
+      "capHint": "Vacío: el valor de la instalación.",
+      "allowed": "Permitir el asistente",
+      "usage": {
+        "title": "Uso de este mes",
+        "text": "{{reports}} informes · {{messages}} respuestas · {{input}} tokens enviados · {{output}} tokens recibidos"
+      }
     }
   },
   "account": {
@@ -4246,7 +4286,8 @@
         "title": "Plataforma",
         "body": [
           "El operador crea municipios, habilita los tableros de cada uno, suspende o reanuda un municipio y configura sus fuentes oficiales de geografía. No ve los datos de los tableros en la pantalla, pero la copia completa de un municipio los tiene todos: queda registrado quién la descargó.",
-          "\"Copia completa y eliminación\", en la pantalla de cada municipio, descarga un archivo con todo lo que cargó. Para eliminar un municipio hay que suspenderlo, descargar la copia después de eso y escribir su nombre."
+          "\"Copia completa y eliminación\", en la pantalla de cada municipio, descarga un archivo con todo lo que cargó. Para eliminar un municipio hay que suspenderlo, descargar la copia después de eso y escribir su nombre.",
+          "En la página de la plataforma, \"Asistente de IA\" carga una sola vez el token del proveedor para toda la instalación (no se vuelve a mostrar), el modelo y los límites de uso por defecto. En la página de cada municipio podés permitir o cerrar el asistente, ajustar sus límites y ver cuánto usó en el mes. Cada municipio decide después si lo activa."
         ],
         "audience": "operator"
       },
@@ -4292,6 +4333,22 @@
           "Las personas las carga el municipio, con nivel de carga, y solo ese nivel las ve. Quien tiene nivel de lectura ve cuántas son. Si alguien ya está en el registro del municipio, se encuentra por su DNI y no se carga dos veces.",
           "Cada postulación puede quedar como convocada, contratada o descartada. Las contrataciones cuentan en el mes en que se marcan.",
           "Una oferta con fecha deja de estar abierta al día siguiente. Para que la lean los vecinos, elegila en «Página pública»: se muestra el puesto, lo que se pide, hasta cuándo hay tiempo y cómo postularse. Nunca se publica nada de las personas que se postulan."
+        ]
+      },
+      "assistant": {
+        "title": "Asistente de IA",
+        "body": [
+          "Si tu municipio lo activó, \"Asistente IA\" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.",
+          "El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá \"Regenerar informe IA\": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.",
+          "Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.",
+          "Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
+        ]
+      },
+      "assistantSettings": {
+        "title": "Asistente de IA (configuración)",
+        "body": [
+          "En Configuración, la solapa \"Asistente IA\" activa o apaga el asistente para tu municipio y guarda las indicaciones propias, por ejemplo qué prioridades mirar o qué tono usar. Las indicaciones no cambian las reglas: el asistente siempre responde solo con los datos de los tableros.",
+          "Si el operador de la plataforma todavía no cargó el acceso al proveedor, o cerró el asistente para tu municipio, el interruptor no se puede usar y la solapa lo explica."
         ]
       }
     }
@@ -5618,6 +5675,55 @@
         "offers": "Ofertas abiertas en el mes.",
         "applications": "Postulaciones del mes, una por persona y oferta.",
         "hired": "Personas contratadas en el mes."
+      }
+    }
+  },
+  "assistant": {
+    "title": "Asistente",
+    "report": {
+      "title": "Diagnóstico de hoy · {{date}}",
+      "meta": "Armado a las {{time}} · te quedan {{left}} de {{total}} regeneraciones",
+      "regenerate": "Regenerar informe IA",
+      "regenerateWhy": {
+        "generating": "El informe se está armando.",
+        "none": "No te quedan regeneraciones por hoy."
+      },
+      "generate": "Generar informe de hoy",
+      "generating": "Armando el informe…",
+      "noDashboards": "No tenés tableros habilitados para analizar.",
+      "notice": "Armado solo con datos agregados de los tableros que podés ver. Se envía a un proveedor externo de IA.",
+      "outdated": {
+        "title": "Informe desactualizado",
+        "text": "El municipio cambió las indicaciones del asistente después de armar este informe. Regeneralo para que las tenga en cuenta."
+      },
+      "failed": {
+        "title": "No se pudo armar el informe",
+        "retry": "Reintentar",
+        "generic": "Ocurrió un error al armar el informe.",
+        "unavailable": "El proveedor de IA no está disponible en este momento.",
+        "rejected": "El proveedor de IA rechazó el pedido: avisá a quien administra la plataforma.",
+        "limit": "El proveedor de IA llegó a su límite de uso. Probá de nuevo en unos minutos.",
+        "empty": "El proveedor de IA no devolvió ningún texto.",
+        "timeout": "El informe tardó demasiado en armarse."
+      }
+    },
+    "chat": {
+      "title": "Preguntale al asistente",
+      "count": "{{count}} mensajes",
+      "collapse": "Ocultar el chat",
+      "expand": "Mostrar el chat",
+      "typing": "escribiendo…",
+      "failed": "No se pudo obtener la respuesta. Probá de nuevo.",
+      "input": "Tu pregunta",
+      "placeholder": "Escribí tu pregunta sobre los tableros",
+      "send": "Enviar",
+      "new": "Nueva conversación",
+      "outdated": "Esta conversación usa datos anteriores. Empezá una nueva.",
+      "suggestionsTitle": "Probá con una de estas preguntas",
+      "suggestions": {
+        "indicators": "¿Qué indicadores están lejos de la meta?",
+        "changes": "¿Qué cambió este mes?",
+        "summary": "Resumilo en tres líneas"
       }
     }
   }

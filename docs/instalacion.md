@@ -157,6 +157,11 @@ antes y volvé a iniciar.
   anterior.
 - **`GOBERNAR360_SECRETS_KEY`**: al cambiarla, los municipios tienen que volver a cargar los datos
   secretos de sus conexiones, y quienes ingresan con CiDi, vincular de nuevo su cuenta.
+- **El asistente de IA**: el token del proveedor no va en `deploy/.env`: lo carga quien opera la
+  plataforma, una sola vez, en la página de la plataforma (*Asistente de IA*), y queda cifrado con
+  `GOBERNAR360_SECRETS_KEY`. Al cambiar esa clave hay que cargarlo de nuevo. `GOBERNAR360_AI_MODE`
+  tiene que quedar en `live` (la instalación no inicia con `fake`, que responde texto de prueba).
+  Cada municipio decide después si lo activa.
 - **`GOBERNAR360_BACKUP_KEY`**: los respaldos anteriores se abren solo con la anterior. Guardala.
 
 ## Si algo no anda

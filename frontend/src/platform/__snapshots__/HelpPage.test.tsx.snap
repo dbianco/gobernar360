@@ -56,10 +56,16 @@ Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, 
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas.
 Plataforma
 Para el operador de la plataforma
 El operador crea municipios, habilita los tableros de cada uno, suspende o reanuda un municipio y configura sus fuentes oficiales de geografía. No ve los datos de los tableros en la pantalla, pero la copia completa de un municipio los tiene todos: queda registrado quién la descargó.
-"Copia completa y eliminación", en la pantalla de cada municipio, descarga un archivo con todo lo que cargó. Para eliminar un municipio hay que suspenderlo, descargar la copia después de eso y escribir su nombre."
+"Copia completa y eliminación", en la pantalla de cada municipio, descarga un archivo con todo lo que cargó. Para eliminar un municipio hay que suspenderlo, descargar la copia después de eso y escribir su nombre.
+En la página de la plataforma, "Asistente de IA" carga una sola vez el token del proveedor para toda la instalación (no se vuelve a mostrar), el modelo y los límites de uso por defecto. En la página de cada municipio podés permitir o cerrar el asistente, ajustar sus límites y ver cuánto usó en el mes. Cada municipio decide después si lo activa."
 `;
 
 exports[`adds the platform for the operator > screen at the start 1`] = `
@@ -117,7 +123,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`adds what only the administrators of a municipality do > screen at the end 1`] = `
@@ -176,6 +187,11 @@ Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, 
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas.
 Configuración
 Para administradores del municipio
 Está en el menú y se ordena en pestañas:
@@ -212,7 +228,11 @@ Para administradores del municipio
 Cuando un reclamo se resuelve o se rechaza, el vecino recibe un aviso. Por defecto es un correo, si tiene email en el registro de personas.
 A quien reclamó desde la página web y dejó un correo se le escribe a ese correo, salvo que el municipio avise solo por CiDi.
 Si el municipio usa CiDi, su adhesión está aprobada y la conexión completa, el aviso puede entregarse a CiDi. Se elige en Configuración > CiDi. La plataforma solo dice "Entregado a CiDi" y cuándo; no afirma que tenga efecto legal.
-Cada aviso tiene un texto editable en Configuración > Correos."
+Cada aviso tiene un texto editable en Configuración > Correos.
+Asistente de IA (configuración)
+Para administradores del municipio
+En Configuración, la solapa "Asistente IA" activa o apaga el asistente para tu municipio y guarda las indicaciones propias, por ejemplo qué prioridades mirar o qué tono usar. Las indicaciones no cambian las reglas: el asistente siempre responde solo con los datos de los tableros.
+Si el operador de la plataforma todavía no cargó el acceso al proveedor, o cerró el asistente para tu municipio, el interruptor no se puede usar y la solapa lo explica."
 `;
 
 exports[`adds what only the administrators of a municipality do > screen at the start 1`] = `
@@ -270,7 +290,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`explains the basics to any member, and only that > screen at the end 1`] = `
@@ -328,7 +353,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`explains the basics to any member, and only that > screen at the start 1`] = `
@@ -386,7 +416,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`explains the budget dashboard to whoever can open it > screen at the end 1`] = `
@@ -455,7 +490,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`explains the budget dashboard to whoever can open it > screen at the start 1`] = `
@@ -513,7 +553,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`explains the maps dashboard to whoever can open it > screen at the end 1`] = `
@@ -579,7 +624,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`explains the maps dashboard to whoever can open it > screen at the start 1`] = `
@@ -637,7 +687,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`explains the open data to whoever manages them, and nothing else of the administrators > screen at the end 1`] = `
@@ -696,6 +751,11 @@ Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, 
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
 En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas.
 Datos abiertos
 El catálogo público de conjuntos de datos. Lo administran quienes administran el municipio y las personas a las que ellos les den el permiso «Gestiona los datos abiertos», en Configuración, Usuarios. Antes de publicar hay que completar su presentación: título, quién publica, un email de contacto y la licencia.
 Hay dos clases de conjuntos. Los que arma la plataforma (los indicadores de cada mes, las escuelas y los centros de salud de IDECOR) se actualizan solos. Los del municipio se crean con «Nuevo conjunto de datos» y se mantienen subiendo archivos CSV.
@@ -768,7 +828,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`explains the purchases to whoever can open them > screen at the end 1`] = `
@@ -836,7 +901,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`explains the purchases to whoever can open them > screen at the start 1`] = `
@@ -894,7 +964,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`opens a topic when it is clicked > screen at the end 1`] = `
@@ -952,7 +1027,12 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;
 
 exports[`opens a topic when it is clicked > screen at the start 1`] = `
@@ -1010,5 +1090,10 @@ Los avisos dentro de la plataforma aparecen en la campana. Además se mandan cor
 Un indicador avisa cuando está fuera de su meta y empeoró dos meses seguidos, contando solo meses cerrados. Llega una vez mientras dure; si mejora y vuelve a empeorar, avisa de nuevo.
 Un compromiso vencido le llega a quien lo tiene a cargo. Si se tomó en el gabinete, también a quienes administran ese tablero; los informales no le llegan a nadie más.
 El resumen semanal es un solo correo con lo que cambió de lunes a domingo. Se manda a las direcciones que se eligen en Configuración > Correos, y solo si hay algo para contar.
-En "Mi cuenta" podés apagar cada tipo de aviso por email."
+En "Mi cuenta" podés apagar cada tipo de aviso por email.
+Asistente de IA
+Si tu municipio lo activó, "Asistente IA" en el menú arma una vez por día un diagnóstico de la situación con los datos de los tableros que podés ver. Dos personas con los mismos tableros leen el mismo informe.
+El informe se arma una sola vez por día para no gastar de más. Si cambió algo y querés uno nuevo, tocá "Regenerar informe IA": cada informe se puede regenerar una cantidad limitada de veces por día, y el contador te dice cuántas te quedan.
+Debajo del informe podés hacer preguntas, como en un chat. Responde solo con los datos de los tableros: si no tiene lo que le pedís, te lo dice. Cada conversación pertenece al informe del día y solo la ves vos; si el informe se regenera o pasa el día, la conversación queda para leer y se empieza una nueva. El chat se puede plegar con la flecha de su título.
+Se envían a un proveedor externo de IA solo cifras agregadas de los tableros. Nunca se envían datos de personas ni de hogares en forma individual, y conviene no escribir nombres ni documentos en las preguntas."
 `;

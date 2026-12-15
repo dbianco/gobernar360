@@ -69,6 +69,28 @@ export const server = setupServer(
   http.get('*/api/cidi/residents/:slug', () =>
     HttpResponse.json({ error: { code: 'not_found', message: '' } }, { status: 404 }),
   ),
+  // The menu offers the assistant only where the municipality turned it on.
+  http.get('*/api/assistant/status', () => HttpResponse.json({ available: false })),
+  // The operator's pages show the assistant's settings, for the installation and for each
+  // municipality.
+  http.get('*/api/platform/ai', () =>
+    HttpResponse.json({
+      token_loaded: false,
+      model: 'claude-sonnet-5-5',
+      regenerations_per_day: 3,
+      messages_per_user_day: 30,
+      messages_per_municipality_day: 300,
+    }),
+  ),
+  http.get('*/api/platform/municipalities/:id/ai', () =>
+    HttpResponse.json({
+      allowed: true,
+      regenerations_per_day: null,
+      messages_per_user_day: null,
+      messages_per_municipality_day: null,
+      usage: { reports: 0, messages: 0, input_tokens: 0, output_tokens: 0 },
+    }),
+  ),
   // Several flows end on the home page.
   http.get('*/api/overview', () => HttpResponse.json([])),
   http.get('*/api/dashboards/:key/evolution', () => HttpResponse.json([])),

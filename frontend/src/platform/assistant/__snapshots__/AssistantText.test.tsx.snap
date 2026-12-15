@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`never reads the text as HTML > screen at the end 1`] = `"<b>x</b> <img src=x onerror=alert(1)>"`;
+
+exports[`never reads the text as HTML > screen at the start 1`] = `"<b>x</b> <img src=x onerror=alert(1)>"`;
+
+exports[`shows paragraphs, and the lines that start with a dash as a list > screen at the end 1`] = `
+"La situación mejora.
+Primero
+Segundo
+Cierre."
+`;
+
+exports[`shows paragraphs, and the lines that start with a dash as a list > screen at the start 1`] = `
+"La situación mejora.
+Primero
+Segundo
+Cierre."
+`;

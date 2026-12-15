@@ -1,0 +1,152 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`accepts caps from 0 to 1000 and refuses the rest > screen at the end 1`] = `
+"Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+(Cargado)
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
+`;
+
+exports[`accepts caps from 0 to 1000 and refuses the rest > screen at the start 1`] = `
+"Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
+`;
+
+exports[`never shows the token that is loaded, and leaving it empty sends none > screen at the end 1`] = `
+"Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+(Cargado)
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar
+Cambios guardados."
+`;
+
+exports[`never shows the token that is loaded, and leaving it empty sends none > screen at the start 1`] = `
+"Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
+`;
+
+exports[`refuses a cap of a municipality out of range > screen at the end 1`] = `
+"Permitir el asistente
+Regeneraciones del informe por día
+Vacío: el valor de la instalación.
+Preguntas por persona y día
+Vacío: el valor de la instalación.
+Un número entre 0 y 1000.
+Preguntas por municipio y día
+Vacío: el valor de la instalación.
+Uso de este mes
+4 informes · 12 respuestas · 123.456 tokens enviados · 7.890 tokens recibidos
+Guardar"
+`;
+
+exports[`refuses a cap of a municipality out of range > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`sends a new token, and the model and caps that changed > screen at the end 1`] = `
+"Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar
+Cambios guardados."
+`;
+
+exports[`sends a new token, and the model and caps that changed > screen at the start 1`] = `
+"Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
+`;
+
+exports[`shows what a municipality may do and what it used this month > screen at the end 1`] = `
+"Permitir el asistente
+Regeneraciones del informe por día
+Vacío: el valor de la instalación.
+Preguntas por persona y día
+Vacío: el valor de la instalación.
+Preguntas por municipio y día
+Vacío: el valor de la instalación.
+Uso de este mes
+4 informes · 12 respuestas · 123.456 tokens enviados · 7.890 tokens recibidos
+Guardar"
+`;
+
+exports[`shows what a municipality may do and what it used this month > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows why a municipality could not be read > screen at the end 1`] = `"No se encontró el registro."`;
+
+exports[`shows why a municipality could not be read > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows why a municipality could not be saved or read > screen at the end 1`] = `
+"No tenés permiso para realizar esta acción.
+Permitir el asistente
+Regeneraciones del informe por día
+Vacío: el valor de la instalación.
+Preguntas por persona y día
+Vacío: el valor de la instalación.
+Preguntas por municipio y día
+Vacío: el valor de la instalación.
+Uso de este mes
+4 informes · 12 respuestas · 123.456 tokens enviados · 7.890 tokens recibidos
+Guardar"
+`;
+
+exports[`shows why a municipality could not be saved or read > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows why the installation could not be read > screen at the end 1`] = `
+"Acceso al proveedor de IA que usan todos los municipios de la instalación.
+No tenés permiso para realizar esta acción."
+`;
+
+exports[`shows why the installation could not be read > screen at the start 1`] = `
+"Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
+`;
+
+exports[`shows why the installation could not be saved or read > screen at the end 1`] = `
+"Acceso al proveedor de IA que usan todos los municipios de la instalación.
+Revisá los datos ingresados.
+Token del proveedor
+No se vuelve a mostrar. Si lo dejás vacío, se conserva el que está cargado.
+(Cargado)
+[Toggle password visibility]
+Modelo
+Regeneraciones del informe por día
+Preguntas por persona y día
+Preguntas por municipio y día
+Guardar"
+`;
+
+exports[`shows why the installation could not be saved or read > screen at the start 1`] = `
+"Acceso al proveedor de IA que usan todos los municipios de la instalación.
+[Cargando…]"
+`;
+
+exports[`switches it off for a municipality, and an empty cap goes back to the default > screen at the end 1`] = `
+"Permitir el asistente
+Regeneraciones del informe por día
+Vacío: el valor de la instalación.
+Preguntas por persona y día
+Vacío: el valor de la instalación.
+Preguntas por municipio y día
+Vacío: el valor de la instalación.
+Uso de este mes
+4 informes · 12 respuestas · 123.456 tokens enviados · 7.890 tokens recibidos
+Guardar
+Cambios guardados."
+`;
+
+exports[`switches it off for a municipality, and an empty cap goes back to the default > screen at the start 1`] = `"[Cargando…]"`;
