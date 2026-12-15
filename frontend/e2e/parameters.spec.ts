@@ -11,7 +11,7 @@ test('an administrator adds a sector, sees how many actors use it and removes it
   page,
 }) => {
   await login(page, 'admin@noetinger.test')
-  await goTo(page, 'Económico')
+  await goTo(page, 'Producción')
   await page.getByRole('tab', { name: 'Parámetros' }).click()
 
   // The lists are in the first tab, each saying what it is for.
@@ -33,7 +33,7 @@ test('an administrator adds a sector, sees how many actors use it and removes it
 
 test('the targets of two indicators are saved with one button', async ({ page }) => {
   await login(page, 'admin@noetinger.test')
-  await goTo(page, 'Económico')
+  await goTo(page, 'Producción')
   await page.getByRole('tab', { name: 'Parámetros' }).click()
   await page.getByRole('tab', { name: 'Metas' }).click()
 

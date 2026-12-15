@@ -1,5 +1,6 @@
 """Shared fixtures. The suite runs against a real database, normally gobernar360_test."""
 
+import logging
 import os
 from pathlib import Path
 
@@ -45,6 +46,11 @@ def _point_settings_at(database: str) -> None:
 # Must be set before any gobernar360 module reads its settings.
 _chosen = {"pid": os.getpid(), "database": _test_database()}
 _point_settings_at(_chosen["database"])
+
+# GitHub Actions makes the command line framework colour its output, which the tests that
+# read it would then find full of escape codes. It decides when it is imported.
+for _name in ("GITHUB_ACTIONS", "FORCE_COLOR", "PY_COLORS"):
+    os.environ.pop(_name, None)
 
 from gobernar360.core.config import Settings  # noqa: E402
 
@@ -96,6 +102,17 @@ def migrated_database():
     config = Config(str(BACKEND_DIR / "alembic.ini"))
     config.set_main_option("script_location", str(BACKEND_DIR / "migrations"))
     command.upgrade(config, "head")
+
+
+@pytest.fixture(autouse=True)
+def keep_the_loggers():
+    """A command that sets up logging must not leave its handler, on a stream that is closed
+    when the command ends, for the tests that come after it."""
+    root = logging.getLogger()
+    handlers, level = list(root.handlers), root.level
+    yield
+    root.handlers = handlers
+    root.setLevel(level)
 
 
 @pytest.fixture(autouse=True)
