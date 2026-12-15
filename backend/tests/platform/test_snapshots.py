@@ -80,9 +80,9 @@ def test_running_the_snapshot_twice_gives_the_same_rows():
 
     assert rows() == first
     assert report.changed_rows == 0
-    # This month with every indicator, and the three closed months of the one that can
-    # be rebuilt.
-    assert len(first) == 4 + 3
+    # This month with every indicator, and the three closed months of each of the two
+    # that can be rebuilt.
+    assert len(first) == 4 + 3 * 2
 
 
 def test_a_rebuilt_month_matches_what_the_api_said_that_day(client):
@@ -123,40 +123,42 @@ def test_a_rebuilt_year_to_date_count_starts_again_in_january():
 
 def test_an_indicator_that_cannot_be_rebuilt_stays_empty_in_past_months():
     municipality = economic_member("viewer")
-    economic_data(municipality, [date(2026, 1, 10)], actors=3)
+    economic_data(municipality, [date(2026, 1, 10)])
 
     take_snapshots(date(2026, 4, 15), since=(2026, 1))
 
-    # Only today is known: the actors loaded in January are not.
-    assert values(municipality, "economic.actors") == {(2026, 4): 3}
+    # Only today is known: the tools registered in January are not.
+    assert values(municipality, "economic.tools") == {(2026, 4): 1}
 
 
 def test_rebuilding_keeps_what_was_recorded_at_the_time():
     municipality = economic_member("viewer")
-    economic_data(municipality, [date(2026, 1, 10)], actors=3)
-    # The January run, when the municipality had a single actor.
+    economic_data(municipality, [date(2026, 1, 10)])
+    # The January run, when the municipality had no tool yet.
     take_snapshots(date(2026, 1, 31))
     with admin_session() as session, session.begin():
         january = session.scalar(
-            select(IndicatorSnapshot).where(IndicatorSnapshot.indicator_key == "economic.actors")
+            select(IndicatorSnapshot).where(IndicatorSnapshot.indicator_key == "economic.tools")
         )
-        january.value = 1
+        january.value = 0
 
     take_snapshots(date(2026, 4, 15), since=(2026, 1))
 
-    assert values(municipality, "economic.actors") == {(2026, 1): 1, (2026, 4): 3}
+    assert values(municipality, "economic.tools") == {(2026, 1): 0, (2026, 4): 1}
 
 
 def test_a_municipality_never_gets_snapshot_rows_of_another(client):
     noetinger = economic_member("viewer")
-    economic_data(noetinger, [date(2026, 3, 2)], actors=2)
+    economic_data(noetinger, [date(2026, 3, 2)])
     saira = economic_member("viewer", "luis@saira.test", municipality_name="Saira")
-    economic_data(saira, [date(2026, 1, 5), date(2026, 2, 5), date(2026, 3, 5)], actors=5)
+    for day in [date(2026, 1, 5), date(2026, 2, 5), date(2026, 3, 5)]:
+        economic_data(saira, [day])
 
     take_snapshots(date(2026, 4, 15), since=(2026, 1))
 
-    assert values(noetinger, "economic.actors") == {(2026, 4): 2}
-    assert values(saira, "economic.actors") == {(2026, 4): 5}
+    # A tool is made with each call.
+    assert values(noetinger, "economic.tools") == {(2026, 4): 1}
+    assert values(saira, "economic.tools") == {(2026, 4): 3}
     assert values(noetinger, "economic.assignments_year")[(2026, 3)] == 1
     assert values(saira, "economic.assignments_year")[(2026, 3)] == 3
     with tenant_session(noetinger.id) as db:
@@ -262,7 +264,7 @@ def test_the_command_rebuilds_from_a_month_and_is_safe_to_repeat(monkeypatch):
     assert "Rebuilt 2026-01 to 2026-03." in first.output
     assert second.exit_code == 0
     assert "0 rows written or changed." in second.output
-    assert len(rows()) == count == 7
+    assert len(rows()) == count == 10
 
 
 @pytest.mark.parametrize("month", ["2026-13", "26-01", "enero", "2026-5"])
