@@ -21,6 +21,7 @@ if config.config_file_name is not None:
 # Importing the model modules registers their tables on Base.metadata.
 import gobernar360.dashboards.budget.models  # noqa: E402, F401
 import gobernar360.dashboards.cabinet.models  # noqa: E402, F401
+import gobernar360.dashboards.communication.models  # noqa: E402, F401
 import gobernar360.dashboards.complaints.models  # noqa: E402, F401
 import gobernar360.dashboards.economic.models  # noqa: E402, F401
 import gobernar360.dashboards.environment.models  # noqa: E402, F401
