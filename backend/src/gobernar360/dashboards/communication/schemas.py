@@ -92,4 +92,26 @@ class PostOut(BaseModel):
     achievement_ids: list[uuid.UUID]
 
 
-__all__ = ["AccountIn", "AccountOut", "Name", "PostIn", "PostOut"]
+class WeekRow(BaseModel):
+    # The Monday the week starts on.
+    week_start: date
+    account_id: uuid.UUID
+    posts: int
+
+
+class AccountPulse(BaseModel):
+    account_id: uuid.UUID
+    label: str
+    kind: AccountKind
+    network: Network
+    last_post_on: date | None
+    days_since: int | None
+
+
+class SummaryOut(BaseModel):
+    year: int
+    weekly: list[WeekRow]
+    accounts: list[AccountPulse]
+
+
+__all__ = ["AccountIn", "AccountOut", "Name", "PostIn", "PostOut", "SummaryOut"]
