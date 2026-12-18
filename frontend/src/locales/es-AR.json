@@ -358,7 +358,8 @@
       "jobs.hired_year": "Personas contratadas en el año",
       "communication.posts_month": "Publicaciones del mes",
       "communication.interactions_month": "Interacciones del mes",
-      "communication.engagement_rate": "Tasa de interacción del mes"
+      "communication.engagement_rate": "Tasa de interacción del mes",
+      "communication.achievements_told": "Logros contados"
     },
     "descriptions": {
       "projects.active": "Proyectos de la gestión más reciente que no están finalizados: sin iniciar, en implementación o retrasados.",
@@ -424,7 +425,8 @@
       "jobs.hired_year": "Cuántas personas fueron contratadas por medio de la bolsa de empleo desde el 1 de enero.",
       "communication.posts_month": "Publicaciones de las cuentas del municipio y del intendente en el mes, hasta hoy.",
       "communication.interactions_month": "Me gusta, comentarios, compartidos y guardados de las publicaciones del mes, según las cifras cargadas.",
-      "communication.engagement_rate": "Interacciones sobre alcance de las publicaciones del mes que tienen las dos cifras cargadas."
+      "communication.engagement_rate": "Interacciones sobre alcance de las publicaciones del mes que tienen las dos cifras cargadas.",
+      "communication.achievements_told": "De los logros de los últimos 90 días que no se descartaron, qué parte ya tiene al menos una publicación."
     },
     "lights": "Estado de los tableros",
     "combined": {

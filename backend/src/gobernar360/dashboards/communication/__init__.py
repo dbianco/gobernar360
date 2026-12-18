@@ -2,7 +2,13 @@
 
 from fastapi import APIRouter
 
-from gobernar360.dashboards.communication import accounts_router, export, posts_router, summary
+from gobernar360.dashboards.communication import (
+    accounts_router,
+    achievements_router,
+    export,
+    posts_router,
+    summary,
+)
 from gobernar360.dashboards.communication.access import KEY
 from gobernar360.dashboards.registry import DashboardModule
 
@@ -10,6 +16,7 @@ router = APIRouter()
 router.include_router(summary.router)
 router.include_router(accounts_router.router)
 router.include_router(posts_router.router)
+router.include_router(achievements_router.router)
 router.include_router(export.router)
 
 module = DashboardModule(

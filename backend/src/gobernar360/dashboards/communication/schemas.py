@@ -92,6 +92,54 @@ class PostOut(BaseModel):
     achievement_ids: list[uuid.UUID]
 
 
+ShownState = Literal["told", "untold", "dismissed"]
+SourceKind = Literal["project_finished", "target_met", "manual"]
+
+
+class AchievementRef(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source_kind: SourceKind
+    ref: Annotated[str, StringConstraints(min_length=1, max_length=200)]
+
+
+class LinksIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    achievements: Annotated[list[AchievementRef], Field(max_length=50)]
+
+
+class DismissIn(AchievementRef):
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, max_length=300)] | None = None
+
+
+class ManualIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+    occurred_on: date
+
+
+class PostRef(BaseModel):
+    id: uuid.UUID
+    url: str
+    account_label: str
+    published_on: date
+
+
+class AchievementOut(BaseModel):
+    # None while it is only a candidate: nobody has acted on it.
+    id: uuid.UUID | None
+    source_kind: SourceKind
+    ref: str
+    title: str
+    occurred_on: date
+    dashboard_key: str | None
+    state: ShownState
+    dismissed_reason: str | None
+    posts: list[PostRef]
+
+
 class WeekRow(BaseModel):
     # The Monday the week starts on.
     week_start: date

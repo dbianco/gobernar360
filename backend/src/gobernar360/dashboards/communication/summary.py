@@ -5,6 +5,7 @@ from datetime import date
 from fastapi import APIRouter
 from sqlalchemy import Date, cast, func, select
 
+from gobernar360.dashboards.communication import achievements
 from gobernar360.dashboards.communication.access import Viewer
 from gobernar360.dashboards.communication.models import Account, Post
 from gobernar360.dashboards.communication.schemas import AccountPulse, SummaryOut, WeekRow
@@ -40,6 +41,8 @@ INDICATORS = (
     IndicatorDefinition(
         "communication.engagement_rate", unit="ratio", name="Tasa de interacción del mes"
     ),
+    # Depends on what the dashboards offer today, so a past month cannot be rebuilt.
+    IndicatorDefinition("communication.achievements_told", unit="ratio", name="Logros contados"),
 )
 
 
@@ -66,6 +69,9 @@ def get_summary(ctx: RequestContext, on: date) -> list[SummaryIndicator]:
         SummaryIndicator("communication.posts_month", posts),
         SummaryIndicator("communication.interactions_month", int(interactions)),
         SummaryIndicator("communication.engagement_rate", rate, "ratio"),
+        SummaryIndicator(
+            "communication.achievements_told", achievements.told_share(ctx, on), "ratio"
+        ),
     ]
 
 

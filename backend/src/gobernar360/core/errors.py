@@ -218,6 +218,22 @@ def communication_url_taken() -> ApiError:
     return ApiError(409, "communication_url_taken", "A post with that address is already loaded.")
 
 
+def achievement_unknown() -> ApiError:
+    return ApiError(
+        404, "achievement_unknown", "No achievement of that kind and reference is on offer."
+    )
+
+
+def achievement_dismissed() -> ApiError:
+    return ApiError(
+        409, "achievement_dismissed", "The achievement was dismissed: restore it first."
+    )
+
+
+def achievement_told() -> ApiError:
+    return ApiError(409, "achievement_told", "A post already tells it: unlink the posts first.")
+
+
 def communication_personal_data() -> ApiError:
     return ApiError(
         422,
