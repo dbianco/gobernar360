@@ -269,7 +269,10 @@
       "procedure_rejected": "El trámite no se puede cargar: mirá la fila {{line}}.",
       "month_needed": "Falta el mes.",
       "measured_once_a_year": "«{{value}}» se mide una vez por año: va en la columna del valor, sin mes.",
-      "cidi_in_person": "Un trámite presencial no tiene nivel de CiDi."
+      "cidi_in_person": "Un trámite presencial no tiene nivel de CiDi.",
+      "not_an_address": "«{{value}}» no es una dirección: tiene que empezar con http:// o https://.",
+      "future_day": "El {{value}} todavía no llegó.",
+      "names_someone": "El texto nombra a alguien del registro o del personal: escribí solo qué se contó."
     },
     "budget": {
       "lines": {
@@ -476,6 +479,41 @@
       "example": "Exceso de velocidad",
       "notes": {
         "fines": "Multas de {{year}}: se agregan {{created}} cantidades y se corrigen {{updated}}."
+      }
+    },
+    "communication": {
+      "name": "Publicaciones",
+      "description": "Una fila por publicación de las cuentas del municipio o del intendente, con las cifras que dan las estadísticas de cada red. Solo cifras: ninguna columna con comentarios ni con nombres de quienes reaccionaron.",
+      "fields": {
+        "date": "Fecha",
+        "account": "Cuenta",
+        "url": "Enlace",
+        "format": "Formato",
+        "summary": "Descripción",
+        "reach": "Alcance",
+        "impressions": "Impresiones",
+        "likes": "Me gusta",
+        "comments": "Comentarios",
+        "shares": "Compartidos",
+        "saves": "Guardados",
+        "link_clicks": "Clics en enlaces",
+        "metrics_as_of": "Cifras al"
+      },
+      "options": {
+        "conflicts": "Si el archivo dice otra cosa de una publicación ya cargada",
+        "conflicts_hint": "Las cifras que faltan se completan siempre. En cada fila se puede elegir otra cosa.",
+        "ask": "Dejar la fila sin cargar hasta que yo elija",
+        "keep": "Vale lo que ya está cargado",
+        "replace": "Vale lo que dice el archivo"
+      },
+      "accounts": "las cuentas",
+      "example": {
+        "account": "Municipalidad",
+        "format": "Foto",
+        "summary": "Inauguración de la plaza"
+      },
+      "notes": {
+        "posts": "Se agregan {{created}} publicaciones y se corrigen {{updated}}. Las cifras sin fecha se toman como copiadas hoy."
       }
     }
   },

@@ -6,6 +6,7 @@ from gobernar360.dashboards.communication import (
     accounts_router,
     achievements_router,
     export,
+    imports,
     posts_router,
     summary,
 )
@@ -25,4 +26,5 @@ module = DashboardModule(
     router=router,
     get_summary=summary.get_summary,
     indicators=summary.INDICATORS,
+    importable=(imports.POSTS,),
 )

@@ -25,7 +25,7 @@ from gobernar360.platform.access import RequestContext
 from gobernar360.platform.api_types import Year
 from gobernar360.platform.clock import Today
 from gobernar360.platform.listing import Page, PagingParams, SearchText, every_word, page_of
-from gobernar360.platform.names import PersonFinder
+from gobernar360.platform.names import NameFinder, PersonFinder
 from gobernar360.platform.tenant_crud import (
     create_entity,
     delete_entity,
@@ -80,12 +80,14 @@ def present(ctx: RequestContext, posts: Iterable[Post]) -> list[PostOut]:
     ]
 
 
+def check_names_finders(ctx: RequestContext) -> tuple[NameFinder, NameFinder]:
+    """What tells whether a text names somebody of the registry or of the staff list."""
+    return PersonFinder(ctx), staff.names_of(staff.officials_of(ctx))
+
+
 def check_summary(ctx: RequestContext, summary: str) -> None:
     """No text of a post names somebody of the registry or of the staff list."""
-    if not summary:
-        return
-    finders = (PersonFinder(ctx), staff.names_of(staff.officials_of(ctx)))
-    if any(finder(summary) for finder in finders):
+    if summary and any(finder(summary) for finder in check_names_finders(ctx)):
         raise communication_personal_data()
 
 
