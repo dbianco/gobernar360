@@ -61,7 +61,7 @@ it('a year is chosen', async () => {
 })
 
 it('shows the empty state when there are no accounts yet and links to the parameters', async () => {
-  mockApi('get', `${API}/summary`, { year: 2026, weekly: [], accounts: [] })
+  mockApi('get', `${API}/summary`, { year: 2026, weekly: [], monthly: [], accounts: [] })
   open('', 'admin')
   expect(await screen.findByText(label('summary.empty'))).toBeInTheDocument()
   expect(screen.getByRole('link', { name: label('summary.goToParameters') })).toHaveAttribute(
@@ -71,7 +71,7 @@ it('shows the empty state when there are no accounts yet and links to the parame
 })
 
 it('without accounts, an editor is not sent to the parameters', async () => {
-  mockApi('get', `${API}/summary`, { year: 2026, weekly: [], accounts: [] })
+  mockApi('get', `${API}/summary`, { year: 2026, weekly: [], monthly: [], accounts: [] })
   open()
   expect(await screen.findByText(label('summary.empty'))).toBeInTheDocument()
   expect(screen.queryByRole('link', { name: label('summary.goToParameters') })).not.toBeInTheDocument()
@@ -164,15 +164,15 @@ it('reports accounts that cannot be loaded', async () => {
 // Sections
 
 it.each([
-  ['viewer', ['summary', 'posts']],
-  ['editor', ['summary', 'posts']],
-  ['admin', ['summary', 'posts', 'parameters']],
+  ['viewer', ['summary', 'posts', 'achievements']],
+  ['editor', ['summary', 'posts', 'achievements', 'load']],
+  ['admin', ['summary', 'posts', 'achievements', 'load', 'parameters']],
 ] as const)('a %s has its sections and no others', async (level, sections) => {
   mockApi('get', `${API}/summary`, SUMMARY)
   open('/nowhere', level)
   await waitFor(() =>
     expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual(
-      sections.map((key) => label(`tabs.${key}`)),
+      sections.map((key) => (key === 'load' ? t('imports.tab') : label(`tabs.${key}`))),
     ),
   )
   await screen.findByRole('region', { name: MAYOR.label })
@@ -193,4 +193,25 @@ it('goes from one section to another', async () => {
   expect(await screen.findByText(label('parameters.none'))).toBeInTheDocument()
   await user.click(screen.getByRole('tab', { name: label('tabs.summary') }))
   expect(await screen.findByRole('region', { name: MAYOR.label })).toBeInTheDocument()
+})
+
+it('an account without posts says so in its chart', async () => {
+  mockApi('get', `${API}/summary`, {
+    ...SUMMARY,
+    accounts: [
+      ...SUMMARY.accounts,
+      { ...SUMMARY.accounts[0], account_id: 'ac-3', label: 'Canal nuevo', last_post_on: null, days_since: null },
+    ],
+  })
+  open()
+  const chart = within(await screen.findByRole('region', { name: 'Canal nuevo' }))
+  expect(chart.getByText(t('app.chart.noData'))).toBeInTheDocument()
+})
+
+it('pressing Enter in the new account form with only spaces sends nothing', async () => {
+  mockApi('get', `${API}/accounts`, [])
+  const posted = mockApi('post', `${API}/accounts`, MAYOR, 201)
+  const user = open('/parameters', 'admin')
+  await user.type(await screen.findByRole('textbox', { name: label('parameters.label') }), '   {Enter}')
+  expect(posted).toHaveLength(0)
 })

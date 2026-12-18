@@ -27,7 +27,7 @@ export interface Account {
   label: string
   active: boolean
   /** How many posts use it: one in use cannot be removed. */
-  uses?: number
+  uses: number
 }
 
 export interface AccountBody {
@@ -88,5 +88,7 @@ export interface Summary {
   year: number
   /** The Monday each week starts on; only weeks with posts. */
   weekly: { week_start: string; account_id: string; posts: number }[]
+  /** Posts of each calendar month, January first. */
+  monthly: number[]
   accounts: AccountPulse[]
 }

@@ -281,3 +281,51 @@ it('a post that does not exist reports the error', async () => {
   open('/posts/po-1')
   expect(await screen.findByText(t('errors.not_found'))).toBeInTheDocument()
 })
+
+it('the account and the format of a post are chosen in the form', async () => {
+  mockApi('get', `${API}/posts`, PAGE)
+  const posted = mockApi('post', `${API}/posts`, makePost({ id: 'po-9' }), 201)
+  mockApi('get', `${API}/posts/po-9`, makePost({ id: 'po-9' }))
+  mockApi('get', `${API}/achievements`, [])
+  const user = open()
+  await user.click(await screen.findByRole('button', { name: label('posts.create') }))
+  const form = within(await screen.findByRole('dialog'))
+  await user.selectOptions(await form.findByRole('combobox', { name: label('postForm.account') }), MAYOR.label)
+  await user.selectOptions(form.getByRole('combobox', { name: label('postForm.format') }), label('formats.reel'))
+  await user.type(form.getByRole('textbox', { name: new RegExp(label('postForm.url')) }), 'https://x.test/2')
+  await user.click(button(t('app.save')))
+  await waitFor(() => expect(posted).toHaveLength(1))
+  expect(posted[0].body).toMatchObject({ account_id: 'ac-2', format: 'reel' })
+})
+
+it('the form closes with Escape', async () => {
+  mockApi('get', `${API}/posts`, PAGE)
+  const user = open()
+  await user.click(await screen.findByRole('button', { name: label('posts.create') }))
+  await screen.findByRole('dialog')
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+})
+
+it('the edit form closes with Escape', async () => {
+  const user = openPost()
+  await user.click(await screen.findByRole('button', { name: t('app.edit') }))
+  await screen.findByRole('dialog')
+  await user.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+})
+
+it('a post with nothing copied shows dashes, and the form keeps the date empty', async () => {
+  openPost({
+    metrics_as_of: null,
+    interactions: null,
+    reach: null,
+    likes: null,
+    comments: null,
+    shares: null,
+    saves: null,
+    summary: '',
+  })
+  expect(await screen.findByRole('heading', { name: `${MUNICIPALITY.label} · 20/11/2026` })).toBeInTheDocument()
+  expect(screen.getAllByText('—').length).toBeGreaterThan(5)
+})

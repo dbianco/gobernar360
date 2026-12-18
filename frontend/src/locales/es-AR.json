@@ -5815,6 +5815,12 @@
         "summary": "De qué trata, en una línea.",
         "reach": "Cuentas distintas que la vieron, según las estadísticas de la red. Un guion: no se cargó.",
         "interactions": "Me gusta, comentarios, compartidos y guardados sumados. Un guion: no se cargó ninguno."
+      },
+      "achievements": {
+        "title": "Qué se logró.",
+        "source": "El tablero del que sale, o a mano si lo registró una persona.",
+        "date": "Día en que ocurrió.",
+        "state": "Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo."
       }
     },
     "formats": {
@@ -5880,6 +5886,43 @@
       "toldElsewhere": "Ya se contó en otra publicación.",
       "save": "Guardar logros",
       "saved": "Logros guardados."
+    },
+    "timeline": {
+      "title": "El año en tres carriles",
+      "lanes": {
+        "achievements": "Logros",
+        "posts": "Publicaciones",
+        "untold": "Sin contar"
+      },
+      "month": "{{month}}: {{achievements}} logros, {{posts}} publicaciones, {{untold}} sin contar"
+    },
+    "achievements": {
+      "year": "Año",
+      "pending": "Logros por contar",
+      "pendingHint": "Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.",
+      "nothingPending": "No hay logros pendientes: todo lo que pasó este año ya se contó o se descartó.",
+      "title": "Logro",
+      "source": "De dónde sale",
+      "date": "Fecha",
+      "state": "Estado",
+      "manual": "Registrado a mano",
+      "untoldState": "Sin contar",
+      "dismissedState": "Descartado: {{reason}}",
+      "link": "Vincular a una publicación",
+      "dismiss": "Descartar",
+      "restore": "Restaurar",
+      "reason": "Motivo",
+      "reasonHint": "Opcional: por qué no hace falta contarlo.",
+      "searchPost": "Buscar la publicación",
+      "noPosts": "No hay publicaciones que coincidan.",
+      "choose": "Elegir",
+      "linkTo": "Vincular a {{post}}",
+      "createPost": "Crear una publicación nueva",
+      "register": "Registrar un logro",
+      "registerTitle": "Registrar un logro",
+      "titleField": "Qué se logró",
+      "titleHint": "Una línea, sin nombres de personas.",
+      "dateField": "Fecha"
     }
   }
 }

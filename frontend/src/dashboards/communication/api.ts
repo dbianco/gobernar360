@@ -1,4 +1,4 @@
-import type { Query } from '../../api/client'
+import { api, type Query } from '../../api/client'
 import { dashboardApi } from '../../platform/dashboardApi'
 import type { Account, Achievement, Page, Post, Summary } from './types'
 
@@ -20,3 +20,5 @@ export const done = async (method: 'PUT' | 'DELETE', path: string) => {
   await send(method, path)
   return true
 }
+
+export const get = <T>(path: string, query?: Query) => api<T>(`${BASE}${path}`, { query })

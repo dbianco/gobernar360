@@ -120,8 +120,8 @@ function AccountsTable({ accounts }: { accounts: Account[] }) {
                       color="red"
                       size="compact-sm"
                       leftSection={<IconTrash size={14} aria-hidden />}
-                      disabled={(account.uses ?? 0) > 0}
-                      title={(account.uses ?? 0) > 0 ? t('communication.parameters.inUse') : undefined}
+                      disabled={account.uses > 0}
+                      title={account.uses > 0 ? t('communication.parameters.inUse') : undefined}
                       onClick={() => void remove(account)}
                     >
                       {t('app.delete')}

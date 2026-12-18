@@ -138,3 +138,15 @@ def test_the_year_defaults_to_the_current_one_and_other_years_are_empty(client, 
 
     assert client.get(f"{BASE}/summary").json()["year"] == 2026
     assert client.get(f"{BASE}/summary", params={"year": 2025}).json()["weekly"] == []
+
+
+def test_posts_are_counted_by_calendar_month_of_the_year(client, town):
+    city = make_account(town)
+    # A week that starts in May still counts its June days in June.
+    for day in (date(2026, 5, 31), date(2026, 6, 1), date(2026, 6, 30), date(2025, 6, 1)):
+        make_post(town, city, published_on=day)
+
+    body = client.get(f"{BASE}/summary", params={"year": 2026}).json()
+
+    assert body["monthly"] == [0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0]
+    assert client.get(f"{BASE}/summary", params={"year": 2024}).json()["monthly"] == [0] * 12

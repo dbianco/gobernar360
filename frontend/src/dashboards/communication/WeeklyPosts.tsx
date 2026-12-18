@@ -79,10 +79,6 @@ export function WeeklyPosts(props: { title: string; weeks: string[]; counts: Map
             />
             <Tooltip
               cursor={{ fill: GRID, opacity: 0.3 }}
-              labelFormatter={(_, items) =>
-                t('communication.summary.weekOf', { date: formatDate(items[0]?.payload?.week) })
-              }
-              formatter={(value) => [value, t('communication.summary.posts')]}
               contentStyle={{
                 background: 'var(--mantine-color-body)',
                 border: '1px solid var(--mantine-color-default-border)',
@@ -94,6 +90,7 @@ export function WeeklyPosts(props: { title: string; weeks: string[]; counts: Map
             />
             <Bar
               dataKey="posts"
+              name={t('communication.summary.posts')}
               fill="var(--g360-series)"
               radius={[4, 4, 0, 0]}
               maxBarSize={24}

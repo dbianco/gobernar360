@@ -4,6 +4,8 @@ exports[`a admin has its sections and no others > screen at the end 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 Parámetros
 [Estado mensual]
 Estado mensual 2026
@@ -72,6 +74,7 @@ exports[`a admin has its sections and no others > screen at the start 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -119,6 +122,8 @@ exports[`a editor has its sections and no others > screen at the end 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -186,6 +191,7 @@ exports[`a editor has its sections and no others > screen at the start 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -233,6 +239,7 @@ exports[`a viewer has its sections and no others > screen at the end 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -300,6 +307,7 @@ exports[`a viewer has its sections and no others > screen at the start 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -347,6 +355,7 @@ exports[`a viewer who types the address of the parameters is not let in > screen
 "Comunicación
 Resumen
 Publicaciones
+Logros
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -355,6 +364,7 @@ exports[`a viewer who types the address of the parameters is not let in > screen
 "Comunicación
 Resumen
 Publicaciones
+Logros
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -363,6 +373,8 @@ exports[`a year is chosen > screen at the end 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 [Estado mensual]
 Estado mensual 2025
 El color lo asigna quien administra el tablero.
@@ -430,6 +442,7 @@ exports[`a year is chosen > screen at the start 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -477,6 +490,8 @@ exports[`an account is made inactive and one with no posts is deleted after conf
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 Parámetros
 Cuentas
 Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
@@ -550,6 +565,7 @@ exports[`an account is made inactive and one with no posts is deleted after conf
 "Comunicación
 Resumen
 Publicaciones
+Logros
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -558,6 +574,8 @@ exports[`an account that never posted is flagged > screen at the end 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -611,6 +629,134 @@ exports[`an account that never posted is flagged > screen at the start 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`an account without posts says so in its chart > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Instagram
+·
+Municipio
+Última publicación: 20/11/2026
+[Intendente en Facebook]
+Intendente en Facebook
+Facebook
+·
+Intendente
+Última publicación: 10/11/2026
+Sin publicar hace 13 días
+[Canal nuevo]
+Canal nuevo
+Instagram
+·
+Municipio
+Todavía no hay publicaciones cargadas.
+Sin publicaciones
+[Publicaciones por semana]
+Publicaciones por semana
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Ver como tabla
+[Intendente en Facebook]
+Intendente en Facebook
+Ver como tabla
+[Canal nuevo]
+Canal nuevo
+Sin datos para mostrar."
+`;
+
+exports[`an account without posts says so in its chart > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -658,6 +804,8 @@ exports[`cancelling the confirmation keeps the account > screen at the end 1`] =
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 Parámetros
 Cuentas
 Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
@@ -726,6 +874,7 @@ exports[`cancelling the confirmation keeps the account > screen at the start 1`]
 "Comunicación
 Resumen
 Publicaciones
+Logros
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -734,6 +883,8 @@ exports[`goes from one section to another > screen at the end 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 Parámetros
 [Estado mensual]
 Estado mensual 2026
@@ -802,6 +953,7 @@ exports[`goes from one section to another > screen at the start 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -845,10 +997,74 @@ Año
 [Cargando…]"
 `;
 
+exports[`pressing Enter in the new account form with only spaces sends nothing > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Parámetros
+Cuentas
+Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
+Nombre
+Cómo se reconoce, por ejemplo «Municipalidad en Instagram».
+Red
+Instagram
+Facebook
+X
+TikTok
+YouTube
+Otra red
+De quién es
+Municipio
+Intendente
+Agregar cuenta
+Todavía no hay cuentas.
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
+`;
+
+exports[`pressing Enter in the new account form with only spaces sends nothing > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
 exports[`renders the summary with the weekly posts by account and who went quiet > screen at the end 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -929,6 +1145,7 @@ exports[`renders the summary with the weekly posts by account and who went quiet
 "Comunicación
 Resumen
 Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -976,6 +1193,8 @@ exports[`reports accounts that cannot be loaded > screen at the end 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 Parámetros
 Cuentas
 Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
@@ -1014,6 +1233,7 @@ exports[`reports accounts that cannot be loaded > screen at the start 1`] = `
 "Comunicación
 Resumen
 Publicaciones
+Logros
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -1022,6 +1242,8 @@ exports[`shows the empty state when there are no accounts yet and links to the p
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 Parámetros
 [Estado mensual]
 Estado mensual 2026
@@ -1071,6 +1293,7 @@ exports[`shows the empty state when there are no accounts yet and links to the p
 "Comunicación
 Resumen
 Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -1118,6 +1341,8 @@ exports[`shows the error alert when the summary fails > screen at the end 1`] = 
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -1165,6 +1390,7 @@ exports[`shows the error alert when the summary fails > screen at the start 1`] 
 "Comunicación
 Resumen
 Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -1212,6 +1438,8 @@ exports[`the network and the owner of a new account are chosen > screen at the e
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 Parámetros
 Cuentas
 Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
@@ -1263,6 +1491,7 @@ exports[`the network and the owner of a new account are chosen > screen at the s
 "Comunicación
 Resumen
 Publicaciones
+Logros
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -1271,6 +1500,8 @@ exports[`the parameters page adds an account and shows the server error on a dup
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 Parámetros
 Cuentas
 Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
@@ -1345,6 +1576,7 @@ exports[`the parameters page adds an account and shows the server error on a dup
 "Comunicación
 Resumen
 Publicaciones
+Logros
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -1353,6 +1585,8 @@ exports[`without accounts, an editor is not sent to the parameters > screen at t
 "Comunicación
 Resumen
 Publicaciones
+Logros
+Cargar archivos
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -1400,6 +1634,7 @@ exports[`without accounts, an editor is not sent to the parameters > screen at t
 "Comunicación
 Resumen
 Publicaciones
+Logros
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.

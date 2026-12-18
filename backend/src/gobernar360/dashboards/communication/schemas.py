@@ -159,6 +159,8 @@ class AccountPulse(BaseModel):
 class SummaryOut(BaseModel):
     year: int
     weekly: list[WeekRow]
+    # Posts of each calendar month, January first.
+    monthly: list[int]
     accounts: list[AccountPulse]
 
 

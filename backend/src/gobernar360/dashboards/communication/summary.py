@@ -3,7 +3,7 @@
 from datetime import date
 
 from fastapi import APIRouter
-from sqlalchemy import Date, cast, func, select
+from sqlalchemy import Date, Integer, cast, func, select
 
 from gobernar360.dashboards.communication import achievements
 from gobernar360.dashboards.communication.access import Viewer
@@ -89,6 +89,18 @@ def _weekly(ctx: RequestContext, year: int) -> list[WeekRow]:
     ]
 
 
+def _monthly(ctx: RequestContext, year: int) -> list[int]:
+    month = cast(func.extract("month", Post.published_on), Integer)
+    counts = dict(
+        ctx.db.execute(
+            select(month, func.count(Post.id))
+            .where(Post.published_on.between(date(year, 1, 1), date(year, 12, 31)))
+            .group_by(month)
+        ).all()
+    )
+    return [counts.get(number, 0) for number in range(1, 13)]
+
+
 def _accounts(ctx: RequestContext, today: date) -> list[AccountPulse]:
     last = dict(
         ctx.db.execute(
@@ -116,4 +128,9 @@ def _accounts(ctx: RequestContext, today: date) -> list[AccountPulse]:
 @router.get("/summary")
 def get_year_summary(ctx: Viewer, today: Today, year: Year | None = None) -> SummaryOut:
     year = year or today.year
-    return SummaryOut(year=year, weekly=_weekly(ctx, year), accounts=_accounts(ctx, today))
+    return SummaryOut(
+        year=year,
+        weekly=_weekly(ctx, year),
+        monthly=_monthly(ctx, year),
+        accounts=_accounts(ctx, today),
+    )

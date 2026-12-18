@@ -4,8 +4,10 @@ import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-
 
 import { hasLevel } from '../../platform/access'
 import { useAuth } from '../../platform/authContext'
+import { ImportsPage } from '../../platform/imports/ImportsPage'
 import { PageHead } from '../../platform/PageHead'
 import { RequireDashboard } from '../../platform/RequireDashboard'
+import { AchievementsPage } from './AchievementsPage'
 import { BASE_PATH, KEY } from './api'
 import { ParametersPage } from './ParametersPage'
 import { PostPage } from './PostPage'
@@ -29,6 +31,8 @@ export default function CommunicationRoutes() {
           <Tabs.List>
             <Tabs.Tab value="summary">{t('communication.tabs.summary')}</Tabs.Tab>
             <Tabs.Tab value="posts">{t('communication.tabs.posts')}</Tabs.Tab>
+            <Tabs.Tab value="achievements">{t('communication.tabs.achievements')}</Tabs.Tab>
+            {hasLevel(me, KEY, 'editor') && <Tabs.Tab value="load">{t('imports.tab')}</Tabs.Tab>}
             {hasLevel(me, KEY, 'admin') && (
               <Tabs.Tab value="parameters">{t('communication.tabs.parameters')}</Tabs.Tab>
             )}
@@ -39,6 +43,15 @@ export default function CommunicationRoutes() {
         <Route index element={<SummaryPage />} />
         <Route path="posts" element={<PostsPage />} />
         <Route path="posts/:id" element={<PostPage />} />
+        <Route path="achievements" element={<AchievementsPage />} />
+        <Route
+          path="load"
+          element={
+            <RequireDashboard dashboardKey={KEY} min="editor">
+              <ImportsPage dashboardKey={KEY} refresh={[KEY, 'overview', 'imports']} />
+            </RequireDashboard>
+          }
+        />
         <Route
           path="parameters"
           element={

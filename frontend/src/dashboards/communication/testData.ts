@@ -24,6 +24,7 @@ export const SUMMARY: Summary = {
     { week_start: '2026-11-16', account_id: 'ac-1', posts: 2 },
     { week_start: '2026-11-09', account_id: 'ac-2', posts: 1 },
   ],
+  monthly: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0],
   accounts: [
     {
       account_id: 'ac-1',
