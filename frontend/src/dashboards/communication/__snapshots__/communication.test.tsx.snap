@@ -1,0 +1,1412 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a admin has its sections and no others > screen at the end 1`] = `
+"Comunicación
+Resumen
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Instagram
+·
+Municipio
+Última publicación: 20/11/2026
+[Intendente en Facebook]
+Intendente en Facebook
+Facebook
+·
+Intendente
+Última publicación: 10/11/2026
+Sin publicar hace 13 días
+[Publicaciones por semana]
+Publicaciones por semana
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Ver como tabla
+[Intendente en Facebook]
+Intendente en Facebook
+Ver como tabla"
+`;
+
+exports[`a admin has its sections and no others > screen at the start 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a editor has its sections and no others > screen at the end 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Instagram
+·
+Municipio
+Última publicación: 20/11/2026
+[Intendente en Facebook]
+Intendente en Facebook
+Facebook
+·
+Intendente
+Última publicación: 10/11/2026
+Sin publicar hace 13 días
+[Publicaciones por semana]
+Publicaciones por semana
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Ver como tabla
+[Intendente en Facebook]
+Intendente en Facebook
+Ver como tabla"
+`;
+
+exports[`a editor has its sections and no others > screen at the start 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a viewer has its sections and no others > screen at the end 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Instagram
+·
+Municipio
+Última publicación: 20/11/2026
+[Intendente en Facebook]
+Intendente en Facebook
+Facebook
+·
+Intendente
+Última publicación: 10/11/2026
+Sin publicar hace 13 días
+[Publicaciones por semana]
+Publicaciones por semana
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Ver como tabla
+[Intendente en Facebook]
+Intendente en Facebook
+Ver como tabla"
+`;
+
+exports[`a viewer has its sections and no others > screen at the start 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a viewer who types the address of the parameters is not let in > screen at the end 1`] = `
+"Comunicación
+Resumen
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`a viewer who types the address of the parameters is not let in > screen at the start 1`] = `
+"Comunicación
+Resumen
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`a year is chosen > screen at the end 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2025
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Instagram
+·
+Municipio
+Última publicación: 20/11/2026
+[Intendente en Facebook]
+Intendente en Facebook
+Facebook
+·
+Intendente
+Última publicación: 10/11/2026
+Sin publicar hace 13 días
+[Publicaciones por semana]
+Publicaciones por semana
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Ver como tabla
+[Intendente en Facebook]
+Intendente en Facebook
+Ver como tabla"
+`;
+
+exports[`a year is chosen > screen at the start 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`an account is made inactive and one with no posts is deleted after confirming > screen at the end 1`] = `
+"Comunicación
+Resumen
+Parámetros
+Cuentas
+Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
+Nombre
+Cómo se reconoce, por ejemplo «Municipalidad en Instagram».
+Red
+Instagram
+Facebook
+X
+TikTok
+YouTube
+Otra red
+De quién es
+Municipio
+Intendente
+Agregar cuenta
+[Cuentas]
+Nombre
+[Qué significa Nombre]
+Nombre con el que se reconoce la cuenta.
+Red
+[Qué significa Red]
+Red social donde está la cuenta.
+De quién es
+[Qué significa De quién es]
+Si es de la municipalidad o del intendente.
+Activa
+[Qué significa Activa]
+Una cuenta inactiva deja de mostrarse en el resumen, pero conserva sus publicaciones.
+Municipalidad en Instagram
+Instagram
+Municipio
+[Cuenta activa: Municipalidad en Instagram]
+Eliminar
+Intendente en Facebook
+Facebook
+Intendente
+[Cuenta activa: Intendente en Facebook]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
+`;
+
+exports[`an account is made inactive and one with no posts is deleted after confirming > screen at the start 1`] = `
+"Comunicación
+Resumen
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`an account that never posted is flagged > screen at the end 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Instagram
+·
+Municipio
+Todavía no hay publicaciones cargadas.
+Sin publicaciones"
+`;
+
+exports[`an account that never posted is flagged > screen at the start 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`cancelling the confirmation keeps the account > screen at the end 1`] = `
+"Comunicación
+Resumen
+Parámetros
+Cuentas
+Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
+Nombre
+Cómo se reconoce, por ejemplo «Municipalidad en Instagram».
+Red
+Instagram
+Facebook
+X
+TikTok
+YouTube
+Otra red
+De quién es
+Municipio
+Intendente
+Agregar cuenta
+[Cuentas]
+Nombre
+[Qué significa Nombre]
+Nombre con el que se reconoce la cuenta.
+Red
+[Qué significa Red]
+Red social donde está la cuenta.
+De quién es
+[Qué significa De quién es]
+Si es de la municipalidad o del intendente.
+Activa
+[Qué significa Activa]
+Una cuenta inactiva deja de mostrarse en el resumen, pero conserva sus publicaciones.
+Intendente en Facebook
+Facebook
+Intendente
+[Cuenta activa: Intendente en Facebook]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
+`;
+
+exports[`cancelling the confirmation keeps the account > screen at the start 1`] = `
+"Comunicación
+Resumen
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`goes from one section to another > screen at the end 1`] = `
+"Comunicación
+Resumen
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Instagram
+·
+Municipio
+Última publicación: 20/11/2026
+[Intendente en Facebook]
+Intendente en Facebook
+Facebook
+·
+Intendente
+Última publicación: 10/11/2026
+Sin publicar hace 13 días
+[Publicaciones por semana]
+Publicaciones por semana
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Ver como tabla
+[Intendente en Facebook]
+Intendente en Facebook
+Ver como tabla"
+`;
+
+exports[`goes from one section to another > screen at the start 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`renders the summary with the weekly posts by account and who went quiet > screen at the end 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Instagram
+·
+Municipio
+Última publicación: 20/11/2026
+[Intendente en Facebook]
+Intendente en Facebook
+Facebook
+·
+Intendente
+Última publicación: 10/11/2026
+Sin publicar hace 13 días
+[Publicaciones por semana]
+Publicaciones por semana
+[Municipalidad en Instagram]
+Municipalidad en Instagram
+Ver como tabla
+[Intendente en Facebook]
+Intendente en Facebook
+Ver como gráfico
+[Intendente en Facebook]
+Semana
+[Qué significa Semana]
+Lunes en que empieza la semana.
+Publicaciones
+[Qué significa Publicaciones]
+Publicaciones de esa cuenta en esa semana.
+02/11/2026
+0
+09/11/2026
+1
+16/11/2026
+0"
+`;
+
+exports[`renders the summary with the weekly posts by account and who went quiet > screen at the start 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`reports accounts that cannot be loaded > screen at the end 1`] = `
+"Comunicación
+Resumen
+Parámetros
+Cuentas
+Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
+Ocurrió un error. Intentá de nuevo.
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
+`;
+
+exports[`reports accounts that cannot be loaded > screen at the start 1`] = `
+"Comunicación
+Resumen
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`shows the empty state when there are no accounts yet and links to the parameters > screen at the end 1`] = `
+"Comunicación
+Resumen
+Parámetros
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Todavía no hay cuentas para seguir. Las cuentas se agregan en Parámetros.
+Ir a Parámetros"
+`;
+
+exports[`shows the empty state when there are no accounts yet and links to the parameters > screen at the start 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`shows the error alert when the summary fails > screen at the end 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`shows the error alert when the summary fails > screen at the start 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`the network and the owner of a new account are chosen > screen at the end 1`] = `
+"Comunicación
+Resumen
+Parámetros
+Cuentas
+Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
+Nombre
+Cómo se reconoce, por ejemplo «Municipalidad en Instagram».
+Red
+Instagram
+Facebook
+X
+TikTok
+YouTube
+Otra red
+De quién es
+Municipio
+Intendente
+Agregar cuenta
+Todavía no hay cuentas.
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
+`;
+
+exports[`the network and the owner of a new account are chosen > screen at the start 1`] = `
+"Comunicación
+Resumen
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`the parameters page adds an account and shows the server error on a duplicate > screen at the end 1`] = `
+"Comunicación
+Resumen
+Parámetros
+Cuentas
+Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
+La operación no se puede realizar: el registro ya existe o el municipio quedaría sin administrador.
+Nombre
+Cómo se reconoce, por ejemplo «Municipalidad en Instagram».
+Red
+Instagram
+Facebook
+X
+TikTok
+YouTube
+Otra red
+De quién es
+Municipio
+Intendente
+Agregar cuenta
+[Cuentas]
+Nombre
+[Qué significa Nombre]
+Nombre con el que se reconoce la cuenta.
+Red
+[Qué significa Red]
+Red social donde está la cuenta.
+De quién es
+[Qué significa De quién es]
+Si es de la municipalidad o del intendente.
+Activa
+[Qué significa Activa]
+Una cuenta inactiva deja de mostrarse en el resumen, pero conserva sus publicaciones.
+Municipalidad en Instagram
+Instagram
+Municipio
+[Cuenta activa: Municipalidad en Instagram]
+Eliminar
+Intendente en Facebook
+Facebook
+Intendente
+[Cuenta activa: Intendente en Facebook]
+Eliminar
+[Metas de los indicadores clave]
+Metas de los indicadores clave
+Una meta por indicador y año. Se cumple al llegar o superarla cuando más alto es mejor, y al no pasarse cuando más bajo es mejor. Para quitar una meta, dejala vacía y guardá.
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Indicador
+[Qué significa Indicador]
+Uno de los indicadores clave del resumen del tablero. Debajo dice si conviene que suba o que baje.
+Hoy
+[Qué significa Hoy]
+Cómo está el indicador hoy. Solo se muestra para el año en curso.
+Meta 2026
+[Qué significa Meta 2026]
+El valor que el municipio se propone para ese año. Los porcentajes se cargan como porcentaje, por ejemplo 60.
+Avance
+[Qué significa Avance]
+Cuánto del camino a la meta ya se recorrió con el valor de hoy."
+`;
+
+exports[`the parameters page adds an account and shows the server error on a duplicate > screen at the start 1`] = `
+"Comunicación
+Resumen
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`without accounts, an editor is not sent to the parameters > screen at the end 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Todavía no hay cuentas para seguir. Las cuentas se agregan en Parámetros."
+`;
+
+exports[`without accounts, an editor is not sent to the parameters > screen at the start 1`] = `
+"Comunicación
+Resumen
+[Estado mensual]
+Estado mensual 2026
+El color lo asigna quien administra el tablero.
+[Enero: Sin estado]
+Ene
+[Febrero: Sin estado]
+Feb
+[Marzo: Sin estado]
+Mar
+[Abril: Sin estado]
+Abr
+[Mayo: Sin estado]
+May
+[Junio: Sin estado]
+Jun
+[Julio: Sin estado]
+Jul
+[Agosto: Sin estado]
+Ago
+[Septiembre: Sin estado]
+Sep
+[Octubre: Sin estado]
+Oct
+[Noviembre: Sin estado]
+Nov
+[Diciembre: Sin estado]
+Dic
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;

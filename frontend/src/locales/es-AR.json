@@ -200,7 +200,12 @@
     "assistant_limit": "Se alcanzó el límite del asistente por hoy.",
     "report_not_ready": "Todavía no hay un informe de hoy para consultar.",
     "conversation_outdated": "El informe cambió: empezá una conversación nueva.",
-    "answer_pending": "El asistente todavía está respondiendo la última pregunta."
+    "answer_pending": "El asistente todavía está respondiendo la última pregunta.",
+    "communication_url_taken": "Esa publicación ya está cargada.",
+    "communication_personal_data": "El texto nombra a alguien del registro o del personal: escribí solo qué se contó.",
+    "achievement_unknown": "Ese logro ya no existe.",
+    "achievement_dismissed": "Ese logro está descartado: restauralo para poder contarlo.",
+    "achievement_told": "Ese logro ya se contó en una publicación: no se puede eliminar."
   },
   "login": {
     "title": "Ingresar a la plataforma",
@@ -4358,6 +4363,15 @@
           "En Configuración, la solapa \"Asistente IA\" activa o apaga el asistente para tu municipio y guarda las indicaciones propias, por ejemplo qué prioridades mirar o qué tono usar. Las indicaciones no cambian las reglas: el asistente siempre responde solo con los datos de los tableros.",
           "Si el operador de la plataforma todavía no cargó el acceso al proveedor, o cerró el asistente para tu municipio, el interruptor no se puede usar y la solapa lo explica."
         ]
+      },
+      "communication": {
+        "title": "Comunicación",
+        "body": [
+          "Sirve para seguir cuánto y cómo comunica el municipio en sus redes y en las del intendente, y qué logros de la gestión todavía no se contaron.",
+          "En «Parámetros» el administrador agrega las cuentas. Cada publicación se carga a mano o desde una planilla, con sus cifras agregadas (alcance, me gusta, comentarios...). Nunca se guardan los comentarios ni quiénes reaccionaron.",
+          "Los logros salen solos de los otros tableros (proyectos terminados, metas cumplidas) y también se pueden agregar a mano. Un logro está contado cuando se lo vincula a una publicación; si no corresponde contarlo, se descarta.",
+          "Nada de este tablero se publica ni se manda al asistente: solo lo ven quienes tienen acceso."
+        ]
       }
     }
   },
@@ -5732,6 +5746,67 @@
         "indicators": "¿Qué indicadores están lejos de la meta?",
         "changes": "¿Qué cambió este mes?",
         "summary": "Resumilo en tres líneas"
+      }
+    }
+  },
+  "communication": {
+    "title": "Comunicación",
+    "tabs": {
+      "summary": "Resumen",
+      "posts": "Publicaciones",
+      "achievements": "Logros",
+      "load": "Cargar",
+      "parameters": "Parámetros"
+    },
+    "networks": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "x": "X",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "other": "Otra red"
+    },
+    "kinds": {
+      "municipality": "Municipio",
+      "mayor": "Intendente"
+    },
+    "summary": {
+      "weekly": "Publicaciones por semana",
+      "week": "Semana",
+      "posts": "Publicaciones",
+      "weekOf": "Semana del {{date}}",
+      "lastPost": "Última publicación: {{date}}",
+      "neverPosted": "Todavía no hay publicaciones cargadas.",
+      "silent": "Sin publicar hace {{count}} días",
+      "silentNever": "Sin publicaciones",
+      "empty": "Todavía no hay cuentas para seguir. Las cuentas se agregan en Parámetros.",
+      "goToParameters": "Ir a Parámetros"
+    },
+    "parameters": {
+      "accounts": "Cuentas",
+      "accountsHint": "Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.",
+      "label": "Nombre",
+      "labelHint": "Cómo se reconoce, por ejemplo «Municipalidad en Instagram».",
+      "network": "Red",
+      "kind": "De quién es",
+      "active": "Activa",
+      "activeOf": "Cuenta activa: {{name}}",
+      "add": "Agregar cuenta",
+      "none": "Todavía no hay cuentas.",
+      "inUse": "Tiene publicaciones: se puede dejar inactiva.",
+      "deleteTitle": "Eliminar cuenta",
+      "deleteMessage": "Se elimina la cuenta «{{name}}». No se puede deshacer."
+    },
+    "help": {
+      "weekly": {
+        "week": "Lunes en que empieza la semana.",
+        "posts": "Publicaciones de esa cuenta en esa semana."
+      },
+      "accounts": {
+        "label": "Nombre con el que se reconoce la cuenta.",
+        "network": "Red social donde está la cuenta.",
+        "kind": "Si es de la municipalidad o del intendente.",
+        "active": "Una cuenta inactiva deja de mostrarse en el resumen, pero conserva sus publicaciones."
       }
     }
   }
