@@ -9,9 +9,36 @@ from gobernar360.dashboards.communication.models import (
     Post,
     PostAchievement,
 )
-from tests.factories import admin_session
+from gobernar360.platform.clock import get_today
+from tests.factories import (
+    admin_session,
+    enable_dashboards,
+    login,
+    make_membership,
+    make_municipality,
+    make_user,
+)
 
 BASE = "/api/dashboards/communication"
+TODAY = date(2026, 6, 15)
+EDITOR = "paula@noetinger.test"
+
+
+def pin(client, day: date = TODAY) -> None:
+    client.app.dependency_overrides[get_today] = lambda: day
+
+
+def member(client, level="editor", email=EDITOR, municipality=None, grants=None, name="Noetinger"):
+    """Sign in somebody with that level; return their municipality."""
+    pin(client)
+    municipality = municipality or make_municipality(name)
+    enable_dashboards(municipality, ["communication", "projects"])
+    make_membership(
+        make_user(email), municipality, grants={"communication": level} | (grants or {})
+    )
+    client.post("/api/auth/logout")
+    login(client, email)
+    return municipality
 
 
 def _add(entity):

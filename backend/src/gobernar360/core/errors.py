@@ -214,6 +214,18 @@ def dashboard_not_published() -> ApiError:
     return ApiError(422, "dashboard_not_published", "Publish the dashboard before its indicators.")
 
 
+def communication_url_taken() -> ApiError:
+    return ApiError(409, "communication_url_taken", "A post with that address is already loaded.")
+
+
+def communication_personal_data() -> ApiError:
+    return ApiError(
+        422,
+        "communication_personal_data",
+        "The summary of a post names a person of the registry or a document number.",
+    )
+
+
 def personal_data() -> ApiError:
     return ApiError(
         422,
