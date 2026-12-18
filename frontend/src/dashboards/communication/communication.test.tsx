@@ -164,9 +164,9 @@ it('reports accounts that cannot be loaded', async () => {
 // Sections
 
 it.each([
-  ['viewer', ['summary']],
-  ['editor', ['summary']],
-  ['admin', ['summary', 'parameters']],
+  ['viewer', ['summary', 'posts']],
+  ['editor', ['summary', 'posts']],
+  ['admin', ['summary', 'posts', 'parameters']],
 ] as const)('a %s has its sections and no others', async (level, sections) => {
   mockApi('get', `${API}/summary`, SUMMARY)
   open('/nowhere', level)

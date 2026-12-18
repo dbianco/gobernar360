@@ -3,6 +3,7 @@
 exports[`a admin has its sections and no others > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 Parámetros
 [Estado mensual]
 Estado mensual 2026
@@ -70,6 +71,7 @@ Ver como tabla"
 exports[`a admin has its sections and no others > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -116,6 +118,7 @@ Año
 exports[`a editor has its sections and no others > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -182,6 +185,7 @@ Ver como tabla"
 exports[`a editor has its sections and no others > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -228,6 +232,7 @@ Año
 exports[`a viewer has its sections and no others > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -294,6 +299,7 @@ Ver como tabla"
 exports[`a viewer has its sections and no others > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -340,6 +346,7 @@ Año
 exports[`a viewer who types the address of the parameters is not let in > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -347,6 +354,7 @@ Pedile al administrador de tu municipio que te habilite."
 exports[`a viewer who types the address of the parameters is not let in > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -354,6 +362,7 @@ Pedile al administrador de tu municipio que te habilite."
 exports[`a year is chosen > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2025
 El color lo asigna quien administra el tablero.
@@ -420,6 +429,7 @@ Ver como tabla"
 exports[`a year is chosen > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -466,6 +476,7 @@ Año
 exports[`an account is made inactive and one with no posts is deleted after confirming > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 Parámetros
 Cuentas
 Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
@@ -538,6 +549,7 @@ Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 exports[`an account is made inactive and one with no posts is deleted after confirming > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -545,6 +557,7 @@ Pedile al administrador de tu municipio que te habilite."
 exports[`an account that never posted is flagged > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -597,6 +610,7 @@ Sin publicaciones"
 exports[`an account that never posted is flagged > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -643,6 +657,7 @@ Año
 exports[`cancelling the confirmation keeps the account > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 Parámetros
 Cuentas
 Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
@@ -710,6 +725,7 @@ Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 exports[`cancelling the confirmation keeps the account > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -717,6 +733,7 @@ Pedile al administrador de tu municipio que te habilite."
 exports[`goes from one section to another > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 Parámetros
 [Estado mensual]
 Estado mensual 2026
@@ -784,6 +801,7 @@ Ver como tabla"
 exports[`goes from one section to another > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -830,6 +848,7 @@ Año
 exports[`renders the summary with the weekly posts by account and who went quiet > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -909,6 +928,7 @@ Publicaciones de esa cuenta en esa semana.
 exports[`renders the summary with the weekly posts by account and who went quiet > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -955,6 +975,7 @@ Año
 exports[`reports accounts that cannot be loaded > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 Parámetros
 Cuentas
 Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
@@ -992,6 +1013,7 @@ Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 exports[`reports accounts that cannot be loaded > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -999,6 +1021,7 @@ Pedile al administrador de tu municipio que te habilite."
 exports[`shows the empty state when there are no accounts yet and links to the parameters > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 Parámetros
 [Estado mensual]
 Estado mensual 2026
@@ -1047,6 +1070,7 @@ Ir a Parámetros"
 exports[`shows the empty state when there are no accounts yet and links to the parameters > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -1093,6 +1117,7 @@ Año
 exports[`shows the error alert when the summary fails > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -1139,6 +1164,7 @@ Ocurrió un error. Intentá de nuevo."
 exports[`shows the error alert when the summary fails > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -1185,6 +1211,7 @@ Año
 exports[`the network and the owner of a new account are chosen > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 Parámetros
 Cuentas
 Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
@@ -1235,6 +1262,7 @@ Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 exports[`the network and the owner of a new account are chosen > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -1242,6 +1270,7 @@ Pedile al administrador de tu municipio que te habilite."
 exports[`the parameters page adds an account and shows the server error on a duplicate > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 Parámetros
 Cuentas
 Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.
@@ -1315,6 +1344,7 @@ Cuánto del camino a la meta ya se recorrió con el valor de hoy."
 exports[`the parameters page adds an account and shows the server error on a duplicate > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
 `;
@@ -1322,6 +1352,7 @@ Pedile al administrador de tu municipio que te habilite."
 exports[`without accounts, an editor is not sent to the parameters > screen at the end 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.
@@ -1368,6 +1399,7 @@ Todavía no hay cuentas para seguir. Las cuentas se agregan en Parámetros."
 exports[`without accounts, an editor is not sent to the parameters > screen at the start 1`] = `
 "Comunicación
 Resumen
+Publicaciones
 [Estado mensual]
 Estado mensual 2026
 El color lo asigna quien administra el tablero.

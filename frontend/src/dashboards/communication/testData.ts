@@ -1,4 +1,4 @@
-import type { Account, Summary } from './types'
+import type { Account, Achievement, Post, Summary } from './types'
 
 export const MUNICIPALITY: Account = {
   id: 'ac-1',
@@ -43,3 +43,37 @@ export const SUMMARY: Summary = {
     },
   ],
 }
+
+export const makePost = (overrides: Partial<Post> = {}): Post => ({
+  id: 'po-1',
+  account_id: 'ac-1',
+  account_label: MUNICIPALITY.label,
+  published_on: '2026-11-20',
+  url: 'https://instagram.com/p/uno',
+  format: 'photo',
+  summary: 'Se inauguró la plaza',
+  reach: 1500,
+  impressions: null,
+  likes: 100,
+  comments: 8,
+  shares: 2,
+  saves: 0,
+  link_clicks: null,
+  metrics_as_of: '2026-11-22',
+  interactions: 110,
+  achievement_ids: [],
+  ...overrides,
+})
+
+export const makeAchievement = (overrides: Partial<Achievement> = {}): Achievement => ({
+  id: 'an-1',
+  source_kind: 'project_finished',
+  ref: 'pr-1',
+  title: 'Plaza terminada',
+  occurred_on: '2026-11-10',
+  dashboard_key: 'projects',
+  state: 'untold',
+  dismissed_reason: null,
+  posts: [],
+  ...overrides,
+})

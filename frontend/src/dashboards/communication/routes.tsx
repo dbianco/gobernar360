@@ -8,6 +8,8 @@ import { PageHead } from '../../platform/PageHead'
 import { RequireDashboard } from '../../platform/RequireDashboard'
 import { BASE_PATH, KEY } from './api'
 import { ParametersPage } from './ParametersPage'
+import { PostPage } from './PostPage'
+import { PostsPage } from './PostsPage'
 import { SummaryPage } from './SummaryPage'
 
 export default function CommunicationRoutes() {
@@ -26,6 +28,7 @@ export default function CommunicationRoutes() {
         >
           <Tabs.List>
             <Tabs.Tab value="summary">{t('communication.tabs.summary')}</Tabs.Tab>
+            <Tabs.Tab value="posts">{t('communication.tabs.posts')}</Tabs.Tab>
             {hasLevel(me, KEY, 'admin') && (
               <Tabs.Tab value="parameters">{t('communication.tabs.parameters')}</Tabs.Tab>
             )}
@@ -34,6 +37,8 @@ export default function CommunicationRoutes() {
       </PageHead>
       <Routes>
         <Route index element={<SummaryPage />} />
+        <Route path="posts" element={<PostsPage />} />
+        <Route path="posts/:id" element={<PostPage />} />
         <Route
           path="parameters"
           element={

@@ -5807,7 +5807,79 @@
         "network": "Red social donde está la cuenta.",
         "kind": "Si es de la municipalidad o del intendente.",
         "active": "Una cuenta inactiva deja de mostrarse en el resumen, pero conserva sus publicaciones."
+      },
+      "posts": {
+        "publishedOn": "Día en que salió la publicación.",
+        "account": "Cuenta de la red donde salió.",
+        "format": "Tipo de publicación.",
+        "summary": "De qué trata, en una línea.",
+        "reach": "Cuentas distintas que la vieron, según las estadísticas de la red. Un guion: no se cargó.",
+        "interactions": "Me gusta, comentarios, compartidos y guardados sumados. Un guion: no se cargó ninguno."
       }
+    },
+    "formats": {
+      "text": "Texto",
+      "photo": "Foto",
+      "video": "Video",
+      "reel": "Reel",
+      "story": "Historia",
+      "other": "Otro"
+    },
+    "figures": {
+      "reach": "Alcance",
+      "impressions": "Impresiones",
+      "likes": "Me gusta",
+      "comments": "Comentarios",
+      "shares": "Compartidos",
+      "saves": "Guardados",
+      "link_clicks": "Clics en enlaces"
+    },
+    "posts": {
+      "searchHint": "Buscar por texto o enlace",
+      "account": "Cuenta",
+      "allAccounts": "Todas las cuentas",
+      "format": "Formato",
+      "allFormats": "Todos los formatos",
+      "allYears": "Todos los años",
+      "create": "Cargar publicación",
+      "empty": "Todavía no hay publicaciones cargadas.",
+      "noMatches": "Ninguna publicación coincide con la búsqueda.",
+      "tableLabel": "Publicaciones",
+      "publishedOn": "Fecha",
+      "summary": "De qué trata",
+      "reach": "Alcance",
+      "interactions": "Interacciones"
+    },
+    "postForm": {
+      "account": "Cuenta",
+      "noAccounts": "No hay cuentas activas: el administrador las agrega en Parámetros.",
+      "publishedOn": "Fecha de publicación",
+      "url": "Enlace",
+      "urlHint": "La dirección de la publicación en la red. Dos veces la misma no se carga.",
+      "format": "Formato",
+      "summary": "De qué trata",
+      "summaryHint": "Una línea, sin nombres de personas.",
+      "figures": "Cifras",
+      "figuresHint": "Las que muestran las estadísticas de la red. Solo totales: nunca comentarios ni quién reaccionó.",
+      "asOf": "Cifras al"
+    },
+    "post": {
+      "back": "Volver a las publicaciones",
+      "format": "Formato",
+      "url": "Enlace",
+      "asOf": "Cifras al",
+      "summary": "De qué trata",
+      "interactions": "Interacciones",
+      "achievements": "Logros que cuenta",
+      "tellsCount": "Cantidad de logros",
+      "deleteConfirm": "Se elimina la publicación y sus vínculos con logros. No se puede deshacer."
+    },
+    "picker": {
+      "title": "Logros que cuenta esta publicación",
+      "none": "No hay logros de ese año.",
+      "toldElsewhere": "Ya se contó en otra publicación.",
+      "save": "Guardar logros",
+      "saved": "Logros guardados."
     }
   }
 }

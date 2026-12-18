@@ -14,3 +14,9 @@ export const usePosts = (query: Query) => useGet<Page<Post>>('posts', '/posts', 
 export const usePost = (id: string) => useGet<Post>('post', `/posts/${id}`)
 export const useAchievements = (year: number) =>
   useGet<Achievement[]>('achievements', '/achievements', { year })
+
+/** For what answers nothing: says that it was done. */
+export const done = async (method: 'PUT' | 'DELETE', path: string) => {
+  await send(method, path)
+  return true
+}

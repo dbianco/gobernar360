@@ -1,0 +1,1428 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a duplicate address stays in the form with the server's message > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Municipalidad en Instagram
+Intendente en Facebook
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Cargar publicación
+[Publicaciones]
+Fecha
+[Qué significa Fecha]
+Día en que salió la publicación.
+Cuenta
+[Qué significa Cuenta]
+Cuenta de la red donde salió.
+Formato
+[Qué significa Formato]
+Tipo de publicación.
+De qué trata
+[Qué significa De qué trata]
+De qué trata, en una línea.
+Alcance
+[Qué significa Alcance]
+Cuentas distintas que la vieron, según las estadísticas de la red. Un guion: no se cargó.
+Interacciones
+[Qué significa Interacciones]
+Me gusta, comentarios, compartidos y guardados sumados. Un guion: no se cargó ninguno.
+20/11/2026
+Municipalidad en Instagram
+Foto
+Se inauguró la plaza
+1.500
+110
+20/11/2026
+Intendente en Facebook
+Foto
+Reunión
+—
+—
+Cargar publicación
+Esa publicación ya está cargada.
+Cuenta
+Municipalidad en Instagram
+Intendente en Facebook
+Fecha de publicación
+(dd/mm/aaaa)
+[Abrir calendario]
+Enlace
+*
+La dirección de la publicación en la red. Dos veces la misma no se carga.
+Formato
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+De qué trata
+Una línea, sin nombres de personas.
+Plaza
+Cifras
+Las que muestran las estadísticas de la red. Solo totales: nunca comentarios ni quién reaccionó.
+Alcance
+Impresiones
+Me gusta
+Comentarios
+Compartidos
+Guardados
+Clics en enlaces
+Cifras al
+(dd/mm/aaaa)
+[Abrir calendario]
+Cancelar
+Guardar"
+`;
+
+exports[`a duplicate address stays in the form with the server's message > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a failed deletion shows the error > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Ocurrió un error. Intentá de nuevo.
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+Plaza terminada · 10/11/2026
+Guardar logros"
+`;
+
+exports[`a failed deletion shows the error > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`a failed link shows the error and a year without achievements says so > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+Ese logro está descartado: restauralo para poder contarlo.
+Plaza terminada · 10/11/2026
+Guardar logros"
+`;
+
+exports[`a failed link shows the error and a year without achievements says so > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`a post already linked starts with its achievement checked and can drop it > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+Logros guardados.
+Plaza terminada · 10/11/2026
+Ya se contó en otra publicación.
+Guardar logros"
+`;
+
+exports[`a post already linked starts with its achievement checked and can drop it > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`a post that does not exist reports the error > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+No se encontró el registro."
+`;
+
+exports[`a post that does not exist reports the error > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`a viewer sees no form buttons > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Municipalidad en Instagram
+Intendente en Facebook
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Publicaciones]
+Fecha
+[Qué significa Fecha]
+Día en que salió la publicación.
+Cuenta
+[Qué significa Cuenta]
+Cuenta de la red donde salió.
+Formato
+[Qué significa Formato]
+Tipo de publicación.
+De qué trata
+[Qué significa De qué trata]
+De qué trata, en una línea.
+Alcance
+[Qué significa Alcance]
+Cuentas distintas que la vieron, según las estadísticas de la red. Un guion: no se cargó.
+Interacciones
+[Qué significa Interacciones]
+Me gusta, comentarios, compartidos y guardados sumados. Un guion: no se cargó ninguno.
+20/11/2026
+Municipalidad en Instagram
+Foto
+Se inauguró la plaza
+1.500
+110
+20/11/2026
+Intendente en Facebook
+Foto
+Reunión
+—
+—"
+`;
+
+exports[`a viewer sees no form buttons > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a viewer sees the post without buttons or the picker > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+Cantidad de logros
+2"
+`;
+
+exports[`a viewer sees the post without buttons or the picker > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`creates a post and shows the server's duplicate-url error > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+No hay logros de ese año."
+`;
+
+exports[`creates a post and shows the server's duplicate-url error > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`deleting asks for confirmation and cancel keeps it > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Municipalidad en Instagram
+Intendente en Facebook
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Cargar publicación
+[Publicaciones]
+Fecha
+[Qué significa Fecha]
+Día en que salió la publicación.
+Cuenta
+[Qué significa Cuenta]
+Cuenta de la red donde salió.
+Formato
+[Qué significa Formato]
+Tipo de publicación.
+De qué trata
+[Qué significa De qué trata]
+De qué trata, en una línea.
+Alcance
+[Qué significa Alcance]
+Cuentas distintas que la vieron, según las estadísticas de la red. Un guion: no se cargó.
+Interacciones
+[Qué significa Interacciones]
+Me gusta, comentarios, compartidos y guardados sumados. Un guion: no se cargó ninguno.
+20/11/2026
+Municipalidad en Instagram
+Foto
+Se inauguró la plaza
+1.500
+110
+20/11/2026
+Intendente en Facebook
+Foto
+Reunión
+—
+—"
+`;
+
+exports[`deleting asks for confirmation and cancel keeps it > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`editing keeps what was typed when the save fails > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+Plaza terminada · 10/11/2026
+Guardar logros
+Editar
+Esa publicación ya está cargada.
+Cuenta
+Municipalidad en Instagram
+Intendente en Facebook
+Fecha de publicación
+(dd/mm/aaaa)
+[Abrir calendario]
+Enlace
+*
+La dirección de la publicación en la red. Dos veces la misma no se carga.
+Formato
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+De qué trata
+Una línea, sin nombres de personas.
+Se inauguró la plaza
+Cifras
+Las que muestran las estadísticas de la red. Solo totales: nunca comentarios ni quién reaccionó.
+Alcance
+Impresiones
+Me gusta
+Comentarios
+Compartidos
+Guardados
+Clics en enlaces
+Cifras al
+(dd/mm/aaaa)
+[Abrir calendario]
+Cancelar
+Guardar"
+`;
+
+exports[`editing keeps what was typed when the save fails > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`editing saves and closes the form > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+Plaza terminada · 10/11/2026
+Guardar logros"
+`;
+
+exports[`editing saves and closes the form > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`links a post to an achievement and shows it as told > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+Logros guardados.
+Plaza terminada · 10/11/2026
+Meta de empleo · 10/11/2026
+Ya se contó en otra publicación.
+Guardar logros"
+`;
+
+exports[`links a post to an achievement and shows it as told > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`lists posts with their account and interactions > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Municipalidad en Instagram
+Intendente en Facebook
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Cargar publicación
+[Publicaciones]
+Fecha
+[Qué significa Fecha]
+Día en que salió la publicación.
+Cuenta
+[Qué significa Cuenta]
+Cuenta de la red donde salió.
+Formato
+[Qué significa Formato]
+Tipo de publicación.
+De qué trata
+[Qué significa De qué trata]
+De qué trata, en una línea.
+Alcance
+[Qué significa Alcance]
+Cuentas distintas que la vieron, según las estadísticas de la red. Un guion: no se cargó.
+Interacciones
+[Qué significa Interacciones]
+Me gusta, comentarios, compartidos y guardados sumados. Un guion: no se cargó ninguno.
+20/11/2026
+Municipalidad en Instagram
+Foto
+Se inauguró la plaza
+1.500
+110
+20/11/2026
+Intendente en Facebook
+Foto
+Reunión
+—
+—"
+`;
+
+exports[`lists posts with their account and interactions > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`reports achievements that cannot be loaded > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`reports achievements that cannot be loaded > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`reports posts that cannot be loaded > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Municipalidad en Instagram
+Intendente en Facebook
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Cargar publicación
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`reports posts that cannot be loaded > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`says when there are no posts, and when the search finds none > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+[Borrar la búsqueda]
+Cuenta
+Todas las cuentas
+Municipalidad en Instagram
+Intendente en Facebook
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Cargar publicación
+Ninguna publicación coincide con la búsqueda."
+`;
+
+exports[`says when there are no posts, and when the search finds none > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`searches and pages > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+[Borrar la búsqueda]
+Cuenta
+Todas las cuentas
+Municipalidad en Instagram
+Intendente en Facebook
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Cargar publicación
+[Publicaciones]
+Fecha
+[Qué significa Fecha]
+Día en que salió la publicación.
+Cuenta
+[Qué significa Cuenta]
+Cuenta de la red donde salió.
+Formato
+[Qué significa Formato]
+Tipo de publicación.
+De qué trata
+[Qué significa De qué trata]
+De qué trata, en una línea.
+Alcance
+[Qué significa Alcance]
+Cuentas distintas que la vieron, según las estadísticas de la red. Un guion: no se cargó.
+Interacciones
+[Qué significa Interacciones]
+Me gusta, comentarios, compartidos y guardados sumados. Un guion: no se cargó ninguno.
+20/11/2026
+Municipalidad en Instagram
+Foto
+Se inauguró la plaza
+1.500
+110
+20/11/2026
+Intendente en Facebook
+Foto
+Reunión
+—
+—"
+`;
+
+exports[`searches and pages > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`shows the post, its figures and the achievements of its year > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+Plaza terminada · 10/11/2026
+Guardar logros"
+`;
+
+exports[`shows the post, its figures and the achievements of its year > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`the form says when there is no account to choose > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Municipalidad en Instagram
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Cargar publicación
+[Publicaciones]
+Fecha
+[Qué significa Fecha]
+Día en que salió la publicación.
+Cuenta
+[Qué significa Cuenta]
+Cuenta de la red donde salió.
+Formato
+[Qué significa Formato]
+Tipo de publicación.
+De qué trata
+[Qué significa De qué trata]
+De qué trata, en una línea.
+Alcance
+[Qué significa Alcance]
+Cuentas distintas que la vieron, según las estadísticas de la red. Un guion: no se cargó.
+Interacciones
+[Qué significa Interacciones]
+Me gusta, comentarios, compartidos y guardados sumados. Un guion: no se cargó ninguno.
+20/11/2026
+Municipalidad en Instagram
+Foto
+Se inauguró la plaza
+1.500
+110
+20/11/2026
+Intendente en Facebook
+Foto
+Reunión
+—
+—
+Cargar publicación
+No hay cuentas activas: el administrador las agrega en Parámetros.
+Cuenta
+Fecha de publicación
+(dd/mm/aaaa)
+[Abrir calendario]
+Enlace
+*
+La dirección de la publicación en la red. Dos veces la misma no se carga.
+Formato
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+De qué trata
+Una línea, sin nombres de personas.
+Cifras
+Las que muestran las estadísticas de la red. Solo totales: nunca comentarios ni quién reaccionó.
+Alcance
+Impresiones
+Me gusta
+Comentarios
+Compartidos
+Guardados
+Clics en enlaces
+Cifras al
+(dd/mm/aaaa)
+[Abrir calendario]
+Cancelar
+Guardar"
+`;
+
+exports[`the form says when there is no account to choose > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`without achievements the picker says so > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+No hay logros de ese año."
+`;
+
+exports[`without achievements the picker says so > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+[Cargando…]"
+`;
+
+exports[`without figures no date for them is sent, and a post can be cancelled > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Volver a las publicaciones
+Municipalidad en Instagram · 20/11/2026
+Editar
+Eliminar
+Formato
+Foto
+Enlace
+https://instagram.com/p/uno
+Cifras al
+22/11/2026
+De qué trata
+Se inauguró la plaza
+Alcance
+1.500
+Impresiones
+—
+Me gusta
+100
+Comentarios
+8
+Compartidos
+2
+Guardados
+0
+Clics en enlaces
+—
+Interacciones
+110
+Logros que cuenta
+[Logros que cuenta esta publicación]
+No hay logros de ese año."
+`;
+
+exports[`without figures no date for them is sent, and a post can be cancelled > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Buscar
+(Buscar por texto o enlace)
+Cuenta
+Todas las cuentas
+Formato
+Todos los formatos
+Texto
+Foto
+Video
+Reel
+Historia
+Otro
+Año
+Todos los años
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
