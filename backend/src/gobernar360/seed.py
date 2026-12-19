@@ -108,6 +108,7 @@ from gobernar360.platform.subjects import Subject, month_ref
 from gobernar360.platform.tenant_crud import create_entity
 from gobernar360.platform.transparency.models import Official, SalaryScale
 from gobernar360.seed_budget import CHARGED_PROJECT, seed_budget
+from gobernar360.seed_communication import seed_communication
 from gobernar360.seed_complaints import seed_commune_complaints, seed_complaints, seed_intake
 from gobernar360.seed_jobs import seed_jobs
 from gobernar360.seed_procurement import seed_procurement
@@ -129,6 +130,7 @@ PROCUREMENT = "procurement"
 SURVEYS = "surveys"
 TRAFFIC = "traffic"
 JOBS = "jobs"
+COMMUNICATION = "communication"
 
 # Status lights of the current month and the five before it, newest first.
 STATUS_LIGHTS = {
@@ -144,6 +146,7 @@ STATUS_LIGHTS = {
     SURVEYS: ("green", "green", "yellow", "yellow", "green", "yellow"),
     TRAFFIC: ("green", "green", "yellow", "green", "yellow", "yellow"),
     JOBS: ("green", "green", "green", "yellow", "yellow", "green"),
+    COMMUNICATION: ("green", "yellow", "green", "green", "yellow", "green"),
 }
 # Dashboards whose lights were added to existing demo databases in one go.
 FIRST_LIT_DASHBOARDS = (PROJECTS, ENVIRONMENT, ECONOMIC, SOCIAL)
@@ -1770,6 +1773,13 @@ def _seed_noetinger_jobs(municipality_id, today: date) -> None:
         _add_lights(db, municipality_id, JOBS, today)
 
 
+def _seed_noetinger_communication(municipality_id, today: date) -> None:
+    """A year of posts of the municipality's and the mayor's accounts."""
+    with tenant_session(municipality_id) as db:
+        seed_communication(db, municipality_id, today)
+        _add_lights(db, municipality_id, COMMUNICATION, today)
+
+
 def _past_value(definition: IndicatorDefinition, today_value: Number | None, months_ago: int):
     """A plausible value for a past month: a slow improvement up to today, with some wobble."""
     if today_value is None:
@@ -2425,6 +2435,8 @@ def _seed_newer_dashboards(today: date) -> bool:
         _seed_newer_dashboard(TRAFFIC, _seed_noetinger_traffic, today),
         # After the economic one, whose actors employ.
         _seed_newer_dashboard(JOBS, _seed_noetinger_jobs, today),
+        # After the projects, whose finished ones are what it still has to tell.
+        _seed_newer_dashboard(COMMUNICATION, _seed_noetinger_communication, today),
         # After the dashboards whose indicators measure it.
         _seed_noetinger_plan(),
         # Last: it records what every dashboard above holds.
