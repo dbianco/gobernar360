@@ -73,7 +73,7 @@ test('on a phone, the visit is inspected with a photo and shows once in the reco
 
 test('somebody who was not given anything has an empty list', async ({ page }) => {
   await login(page, 'sinacceso@noetinger.test')
-  await goTo(page, 'Visitas')
+  await page.getByRole('link', { name: /^Visitas pendientes:/ }).click()
 
   await expect(page.getByText('No tenés visitas pendientes.')).toBeVisible()
   await logout(page)

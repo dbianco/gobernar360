@@ -254,7 +254,7 @@ def test_another_municipality_s_are_not_found_even_for_a_shared_account(client, 
 
     assert error(get(client, given)) == NOT_FOUND
     assert listed(client) == []
-    assert client.get("/api/notifications").json() == {"mine": [], "others": []}
+    assert client.get("/api/notifications").json() == {"mine": [], "others": [], "recent": []}
 
 
 def test_a_meeting_s_one_is_seen_without_its_meeting_by_whoever_owes_it_or_is_attached(client):

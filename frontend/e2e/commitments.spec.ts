@@ -19,8 +19,7 @@ const newsIcon = (page: Page) => page.getByRole('link', { name: /^Notificaciones
 const section = (page: Page, name: string) => page.getByRole('region', { name })
 const people = (page: Page) =>
   page.getByRole('listbox', { name: 'Responsable' }).getByRole('option')
-const MINE = 'Compromisos a mi cargo'
-const OTHERS = 'Compromisos de otros que sigo'
+const NEWS = 'Novedades'
 
 async function openNotifications(page: Page) {
   await newsIcon(page).click()
@@ -86,21 +85,29 @@ test('whoever is given one sees it beside their name, without any dashboard', as
   await newsIcon(page).hover()
   await expect(page.getByText('Carla Carga te lo asignó')).toBeVisible()
   await openNotifications(page)
-  const row = section(page, MINE).getByRole('row', { name: new RegExp(TASK) })
-  await expect(row).toContainText('Pendiente')
-  await expect(row).toContainText(inDays(5))
+  const row = section(page, NEWS).getByRole('row', { name: new RegExp(TASK) })
+  await expect(row).toContainText('Carla Carga te lo asignó')
   await row.getByRole('link', { name: TASK }).click()
 
   await expect(page.getByRole('heading', { name: TASK })).toBeVisible()
-  // Opening it is reading about it.
+  // Opening it is reading about it, and what was read does not disappear.
   await expect(newsIcon(page)).toHaveAccessibleName('Notificaciones: 0 novedades')
   await expect(mineIcon(page)).toHaveAccessibleName(/1 pendiente$/)
+  await openNotifications(page)
+  await expect(section(page, NEWS).getByRole('row', { name: new RegExp(TASK) })).toContainText(
+    'Leída',
+  )
+  // The bell is for what is new; what one owes is with the commitments.
+  await mineIcon(page).click()
+  await expect(page.getByRole('heading', { name: 'Compromisos', level: 2 })).toBeVisible()
+  await expect(page.getByRole('link', { name: TASK })).toBeVisible()
 })
 
 test('those attached follow it and are told when it is done', async ({ page }) => {
   await login(page, 'admin@noetinger.test')
-  await openNotifications(page)
-  const row = section(page, OTHERS).getByRole('row', { name: new RegExp(TASK) })
+  await goTo(page, 'Compromisos')
+  await page.getByRole('tab', { name: 'Los que sigo' }).click()
+  const row = page.getByRole('row', { name: new RegExp(TASK) })
   await expect(row).toContainText('Pendiente')
   await row.getByRole('link', { name: TASK }).click()
   // They read it; it is not theirs to change.
@@ -120,10 +127,11 @@ test('those attached follow it and are told when it is done', async ({ page }) =
   for (const name of ['admin', 'carga']) {
     await signInAs(page, name)
     await openNotifications(page)
-    const done = section(page, OTHERS).getByRole('row', { name: new RegExp(TASK) })
+    const done = section(page, NEWS).getByRole('row', { name: new RegExp(TASK) })
     await expect(done).toContainText('Sofía Sin Acceso lo cumplió')
     await page.getByRole('button', { name: `Marcar como leída: ${TASK}` }).click()
-    await expect(done).toHaveCount(0)
+    // It stays on the list, as read.
+    await expect(done).toContainText('Leída')
   }
 })
 
@@ -173,7 +181,7 @@ test('whoever owes one changes its date and passes it on', async ({ page }) => {
 
   await signInAs(page, 'sinacceso')
   await openNotifications(page)
-  await expect(section(page, MINE).getByRole('row', { name: new RegExp(PASSED_ON) })).toContainText(
+  await expect(section(page, NEWS).getByRole('row', { name: new RegExp(PASSED_ON) })).toContainText(
     'Leo Lectura te lo asignó',
   )
 })
@@ -190,6 +198,7 @@ test('anyone gives themselves one and closes it', async ({ page }) => {
   await page.getByRole('dialog').getByRole('button', { name: 'Guardar' }).click()
   await expect(page.getByText('Cumplido', { exact: true })).toBeVisible()
   await openNotifications(page)
+  // Nobody told them anything: they did it themselves.
   await expect(page.getByText(OWN)).toHaveCount(0)
 })
 
@@ -198,10 +207,7 @@ test('the other municipality sees none of it', async ({ page }) => {
 
   await openNotifications(page)
 
-  await expect(page.getByText('No tenés compromisos pendientes.')).toBeVisible()
-  await expect(
-    page.getByText('No seguís compromisos pendientes de otras personas.'),
-  ).toBeVisible()
+  await expect(page.getByText('No hay novedades.')).toBeVisible()
   await goTo(page, 'Compromisos')
   await page.getByRole('button', { name: 'Nuevo compromiso' }).click()
   await page.getByRole('dialog').getByRole('combobox', { name: 'Responsable' }).click()

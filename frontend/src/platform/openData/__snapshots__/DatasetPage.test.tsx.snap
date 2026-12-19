@@ -5,6 +5,7 @@ exports[`corrects the definition, the themes and how often it is updated > scree
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -13,7 +14,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -113,6 +113,7 @@ exports[`corrects what the dataset says of itself > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -121,7 +122,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -221,6 +221,7 @@ exports[`deletes a dataset of the municipality, once confirmed, and goes back to
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -229,7 +230,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Datos abiertos
@@ -275,6 +275,7 @@ exports[`goes back to what the platform brings, once confirmed > screen at the e
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -283,7 +284,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -382,6 +382,7 @@ exports[`has nothing to upload of what comes out of the dashboards > screen at t
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -390,7 +391,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -463,6 +463,7 @@ exports[`leads to the screen where the data of transparencia activa is kept > sc
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -471,7 +472,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -568,6 +568,7 @@ exports[`leaves the day of the data alone when nobody changed it, and says why i
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -576,7 +577,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -675,6 +675,7 @@ exports[`opens the upload of a new version, which can be left or published > scr
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -683,7 +684,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -782,6 +782,7 @@ exports[`says that nobody sees it while the page is off > screen at the end 1`] 
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -790,7 +791,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -889,6 +889,7 @@ exports[`says when the dataset does not exist > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -897,7 +898,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -911,6 +911,7 @@ exports[`says where the data of the platform comes from > screen at the end 1`] 
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -919,7 +920,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -1017,6 +1017,7 @@ exports[`shows the dataset and hides it > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -1025,7 +1026,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -1124,6 +1124,7 @@ exports[`shows the log of changes as the public reads it > screen at the end 1`]
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -1132,7 +1133,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -1231,6 +1231,7 @@ exports[`shows what the dataset is, what it has and the version the public sees 
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -1239,7 +1240,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -1338,6 +1338,7 @@ exports[`stays on the dataset when it could not be deleted > screen at the end 1
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -1346,7 +1347,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos
@@ -1446,6 +1446,7 @@ exports[`takes out the files of an old version, once confirmed > screen at the e
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -1454,7 +1455,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos

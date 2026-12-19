@@ -5,6 +5,7 @@ exports[`clears the filters when the term changes > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -13,7 +14,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Proyectos
@@ -122,6 +122,7 @@ exports[`moves between the sections with the tabs > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -130,7 +131,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Proyectos

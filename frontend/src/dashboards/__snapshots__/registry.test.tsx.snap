@@ -5,6 +5,7 @@ exports[`opens the jobs dashboard at its address > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -13,7 +14,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Empleo
 Ayuda
 Empleo
@@ -70,6 +70,7 @@ exports[`opens the maps dashboard at its address > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -78,7 +79,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Mapas
 Ayuda
 Mapas
@@ -107,6 +107,7 @@ exports[`opens the surveys dashboard at its address > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -115,7 +116,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Encuestas
 Ayuda
 Encuestas
@@ -158,6 +158,7 @@ exports[`opens the traffic dashboard at its address > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -166,7 +167,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Tránsito
 Ayuda
 Tránsito

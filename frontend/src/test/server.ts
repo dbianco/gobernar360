@@ -52,7 +52,8 @@ export const server = setupServer(
   // What can be linked to: the project form asks whether there is a budget to charge it to.
   http.get('*/api/subjects/kinds', () => HttpResponse.json([])),
   // The header asks what one owes and follows; pages offer the people of the municipality.
-  http.get('*/api/notifications', () => HttpResponse.json({ mine: [], others: [] })),
+  http.get('*/api/field/visits', () => HttpResponse.json([])),
+  http.get('*/api/notifications', () => HttpResponse.json({ mine: [], others: [], recent: [] })),
   http.get('*/api/members', () => HttpResponse.json([])),
   http.get('*/api/admin/left-commitments', () =>
     HttpResponse.json({ commitments: [], hidden: 0 }),

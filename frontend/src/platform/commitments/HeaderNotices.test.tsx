@@ -17,22 +17,22 @@ function renderHeader(notifications: Notifications) {
   return userEvent.setup()
 }
 
-it('counts what one owes and the news, and each leads to its list', async () => {
+it('counts what one owes and the news, and each leads to its own page', async () => {
   renderHeader(NOTIFICATIONS)
 
   const mine = await screen.findByRole('link', {
     name: label('mineOverdueLabel', { count: 2, overdue: 1 }),
   })
-  expect(mine).toHaveAttribute('href', '/notifications')
+  expect(mine).toHaveAttribute('href', '/commitments')
   expect(screen.getByRole('link', { name: label('newsLabel', { count: 2 }) })).toHaveAttribute(
     'href',
-    '/notifications#others',
+    '/notifications',
   )
   expect(screen.getAllByText('2')).toHaveLength(2)
 })
 
 it('shows what one owes on hover', async () => {
-  const user = renderHeader({ mine: [makeRow()], others: [] })
+  const user = renderHeader({ mine: [makeRow()], others: [], recent: [] })
 
   await user.hover(await screen.findByRole('link', { name: label('mineLabel', { count: 1 }) }))
 
@@ -46,7 +46,7 @@ it('shows what one owes on hover', async () => {
   expect(card.getByText(t('commitments.states.open'))).toBeInTheDocument()
   expect(card.getByRole('link', { name: label('seeAll') })).toHaveAttribute(
     'href',
-    '/notifications',
+    '/commitments',
   )
 })
 
@@ -63,7 +63,7 @@ it('shows the news on hover, of one\'s own and of others\'', async () => {
 })
 
 it('says when there is nothing', async () => {
-  const user = renderHeader({ mine: [], others: [] })
+  const user = renderHeader({ mine: [], others: [], recent: [] })
 
   await user.hover(await screen.findByRole('link', { name: label('mineLabel', { count: 0 }) }))
   expect(await screen.findByText(label('empty.mine'))).toBeInTheDocument()
@@ -77,7 +77,7 @@ it('previews five and says how many more there are', async () => {
   const rows = Array.from({ length: 120 }, (_, index) =>
     makeRow({ id: `co-${index}`, description: `Tarea ${index}`, news: [ASSIGNED] }),
   )
-  const user = renderHeader({ mine: rows, others: [] })
+  const user = renderHeader({ mine: rows, others: [], recent: [] })
 
   await user.hover(await screen.findByRole('link', { name: label('mineLabel', { count: 120 }) }))
   expect(await screen.findByText(label('more', { count: 115 }))).toBeInTheDocument()
@@ -86,7 +86,7 @@ it('previews five and says how many more there are', async () => {
 })
 
 it('looks again for news without reloading', async () => {
-  const requests = mockApi('get', '/notifications', { mine: [], others: [] })
+  const requests = mockApi('get', '/notifications', { mine: [], others: [], recent: [] })
   renderCommitments(<HeaderNotices />)
   await screen.findByRole('link', { name: label('newsLabel', { count: 0 }) })
   await waitFor(() => expect(requests).toHaveLength(1))

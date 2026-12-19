@@ -477,6 +477,22 @@ def unread_notices(ctx: RequestContext) -> dict[uuid.UUID, list[tuple[Commitment
     return found
 
 
+RECENT_NOTICES = 50
+
+
+def recent_notices(ctx: RequestContext) -> list[tuple[CommitmentNotice, User | None, Commitment]]:
+    """What the member was told, read or not, of the commitments they may see; newest first."""
+    rows = ctx.db.execute(
+        select(CommitmentNotice, User, Commitment)
+        .join(Commitment, Commitment.id == CommitmentNotice.commitment_id)
+        .outerjoin(User, User.id == CommitmentNotice.created_by)
+        .where(CommitmentNotice.user_id == ctx.user.id, visible(ctx))
+        .order_by(CommitmentNotice.created_at.desc(), CommitmentNotice.id)
+        .limit(RECENT_NOTICES)
+    )
+    return [(notice, actor, commitment) for notice, actor, commitment in rows]
+
+
 def mark_read(ctx: RequestContext, commitment_id: uuid.UUID | None = None) -> None:
     query = update(CommitmentNotice).where(
         CommitmentNotice.user_id == ctx.user.id, CommitmentNotice.read_at.is_(None)

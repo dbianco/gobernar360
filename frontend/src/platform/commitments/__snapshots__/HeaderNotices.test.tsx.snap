@@ -1,13 +1,13 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`counts what one owes and the news, and each leads to its list > screen at the end 1`] = `
+exports[`counts what one owes and the news, and each leads to its own page > screen at the end 1`] = `
 "2
 [Compromisos a mi cargo: 2 pendientes (vencidos: 1)]
 2
 [Notificaciones: 2 novedades]"
 `;
 
-exports[`counts what one owes and the news, and each leads to its list > screen at the start 1`] = `
+exports[`counts what one owes and the news, and each leads to its own page > screen at the start 1`] = `
 "[Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]"
 `;

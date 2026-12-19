@@ -107,9 +107,22 @@ export interface LeftCommitments {
   hidden: number
 }
 
+/** Something one was told about a commitment, read or not. */
+export interface Notice {
+  id: string
+  commitment_id: string
+  description: string
+  kind: News['kind']
+  actor: string | null
+  at: string
+  read: boolean
+}
+
 export interface Notifications {
   /** Open ones whoever is signed in owes. */
   mine: NotificationRow[]
   /** Other people's they gave or are attached to. */
   others: NotificationRow[]
+  /** Everything one was told, newest first: what was read stays. */
+  recent: Notice[]
 }

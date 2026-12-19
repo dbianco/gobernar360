@@ -5,6 +5,7 @@ exports[`does not open the parameters to an editor who types the address > scree
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -13,7 +14,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Producción
 Ayuda
 Producción
@@ -35,6 +35,7 @@ exports[`keeps the parameters from an editor > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -43,7 +44,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Producción
 Ayuda
 Producción
@@ -144,6 +144,7 @@ exports[`lists the dashboard in the navigation > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -152,7 +153,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Producción
 Ayuda
 Producción
@@ -252,6 +252,7 @@ exports[`moves between the sections with the tabs > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -260,7 +261,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Producción
 Ayuda
 Producción
@@ -362,6 +362,7 @@ exports[`shows a dashboard admin the parameters > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -370,7 +371,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Producción
 Ayuda
 Producción
@@ -472,6 +472,7 @@ exports[`shows a viewer every section except the parameters > screen at the end 
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -480,7 +481,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Producción
 Ayuda
 Producción

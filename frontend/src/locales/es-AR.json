@@ -3441,7 +3441,9 @@
       "assignee": "A quién",
       "note": "Qué mirar",
       "save": "Dar visita"
-    }
+    },
+    "headerLabel_one": "Visitas pendientes: {{count}}",
+    "headerLabel_other": "Visitas pendientes: {{count}}"
   },
   "commitments": {
     "title": "Compromisos pendientes",
@@ -3790,19 +3792,20 @@
     "searchHint": "Compromiso o responsable",
     "news": "Novedad",
     "help": {
-      "news": "Lo que pasó desde la última vez que lo viste."
+      "news": "Lo que pasó desde la última vez que lo viste.",
+      "commitment": "El compromiso del que se trata. Un clic lo abre.",
+      "when": "El día en que pasó."
     },
     "sections": {
       "mine": "Compromisos a mi cargo",
-      "others": "Compromisos de otros que sigo"
+      "news": "Novedades"
     },
     "hints": {
-      "mine": "Los que tenés pendientes.",
-      "others": "Los que asignaste o en los que te agregaron. Los cumplidos quedan hasta que los marques como leídos."
+      "news": "Lo que pasó en los compromisos que tenés a cargo o que seguís. Lo que ya leíste queda acá, en gris."
     },
     "empty": {
       "mine": "No tenés compromisos pendientes.",
-      "others": "No seguís compromisos pendientes de otras personas."
+      "news": "No hay novedades."
     },
     "kinds": {
       "assigned": "{{actor}} te lo asignó",
@@ -3818,7 +3821,10 @@
     "newsLabel_one": "Notificaciones: {{count}} novedad",
     "newsLabel_other": "Notificaciones: {{count}} novedades",
     "more_one": "y {{count}} más",
-    "more_other": "y {{count}} más"
+    "more_other": "y {{count}} más",
+    "commitment": "Compromiso",
+    "when": "Cuándo",
+    "wasRead": "Leída"
   },
   "geo": {
     "tab": "Mapa",
@@ -4186,7 +4192,7 @@
       "visits": {
         "title": "Visitas e inspecciones",
         "body": [
-          "Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón \"Dar visita\" de su pantalla. \"Visitas\" en el menú muestra las que te dieron, en el orden que elijas.",
+          "Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón \"Dar visita\" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.",
           "Al visitar el lugar, tocá \"Inspeccionar\": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.",
           "Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.",
           "Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican."

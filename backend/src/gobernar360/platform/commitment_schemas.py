@@ -133,11 +133,26 @@ class NotificationRow(BaseModel):
     news: list[NewsOut]
 
 
+class NoticeOut(BaseModel):
+    """Something the member was told about a commitment, read or not."""
+
+    id: uuid.UUID
+    commitment_id: uuid.UUID
+    description: str
+    kind: Literal["assigned", "done", "owner_left"]
+    # None when the account of whoever did it no longer exists.
+    actor: str | None
+    at: dt.datetime
+    read: bool
+
+
 class NotificationsOut(BaseModel):
     # Open ones the member owes.
     mine: list[NotificationRow]
     # Other people's they gave or are attached to: open, or delivered and not read about.
     others: list[NotificationRow]
+    # Everything the member was told, newest first: what was read stays here.
+    recent: list[NoticeOut]
 
 
 class LeftCommitment(BaseModel):

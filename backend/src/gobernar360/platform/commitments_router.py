@@ -24,6 +24,7 @@ from gobernar360.platform.commitment_schemas import (
     LeftCommitmentsOut,
     NewsOut,
     NoteIn,
+    NoticeOut,
     NotificationRow,
     NotificationsOut,
     OriginOut,
@@ -246,6 +247,18 @@ def list_notifications(ctx: Context, today: Today) -> NotificationsOut:
         others=sorted(
             (row(c) for c in rows if c.owner_id != ctx.user.id), key=lambda r: not r.news
         ),
+        recent=[
+            NoticeOut(
+                id=notice.id,
+                commitment_id=commitment.id,
+                description=commitment.description,
+                kind=notice.kind,
+                actor=actor and actor.full_name,
+                at=notice.created_at,
+                read=notice.read_at is not None,
+            )
+            for notice, actor, commitment in commitments.recent_notices(ctx)
+        ],
     )
 
 

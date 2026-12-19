@@ -36,6 +36,7 @@ def news(client, name: str) -> dict[str, list]:
             for row in rows
         ]
         for section, rows in response.json().items()
+        if section != "recent"
     }
 
 
@@ -363,3 +364,36 @@ def test_the_routes_that_change_one_ask_for_that_lock(client, people, monkeypatc
         patch(client, given, due_date="2026-04-01")
 
     assert asked == [True]
+
+
+def test_what_was_read_stays_in_the_recent_list_marked_as_read(client, people):
+    as_(client, "ana")
+    first = give(client, people["leo"], description="Primero")
+    second = give(client, people["leo"], description="Segundo")
+    as_(client, "leo")
+    for commitment in (first, second):
+        set_state(client, commitment, "done")
+    as_(client, "ana")
+    read(client, first)
+
+    recent = client.get("/api/notifications").json()["recent"]
+
+    assert [
+        (item["description"], item["kind"], item["actor"], item["read"]) for item in recent
+    ] == [
+        ("Segundo", "done", "Leo", False),
+        ("Primero", "done", "Leo", True),
+    ]
+    assert recent[0]["commitment_id"] == second["id"]
+    # The list that counts what is new is not the history.
+    assert [row[0] for row in news(client, "ana")["others"]] == ["Segundo"]
+
+
+def test_the_recent_list_is_of_each_member_and_has_at_most_fifty(client, people):
+    as_(client, "ana")
+    for number in range(52):
+        give(client, people["leo"], description=f"Tarea {number}")
+    as_(client, "leo")
+    assert len(client.get("/api/notifications").json()["recent"]) == 50
+    as_(client, "zoe")
+    assert client.get("/api/notifications").json()["recent"] == []

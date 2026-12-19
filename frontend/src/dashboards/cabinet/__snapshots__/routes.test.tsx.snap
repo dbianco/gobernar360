@@ -6,6 +6,7 @@ exports[`is reached from the app at its own address > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -14,7 +15,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Gabinete
 Ayuda
 Gabinete
@@ -157,6 +157,7 @@ exports[`leads the addresses commitments had while they were the cabinet's to th
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -165,7 +166,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Gabinete
 Ayuda
 Volver a compromisos

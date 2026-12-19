@@ -8,7 +8,6 @@ import {
   IconHelp,
   IconSparkles,
   IconLayoutDashboard,
-  IconMapPin,
   IconSettings,
   IconWorld,
 } from '@tabler/icons-react'
@@ -22,6 +21,7 @@ import { useAssistantStatus } from './assistant/api'
 import { useAuth } from './authContext'
 import { BottomMenu } from './BottomMenu'
 import { HeaderNotices } from './commitments/HeaderNotices'
+import { HeaderVisits } from './field/HeaderVisits'
 import { DisplayTools } from './display/DisplayTools'
 import {
   MunicipalityChooser,
@@ -67,7 +67,6 @@ function menuOf(me: Me, t: Translate, assistant: boolean) {
     commitments: membership
       ? [
           item('/commitments', t('commitments.section'), IconChecklist),
-          item('/visits', t('nav.visits'), IconMapPin),
         ]
       : [],
     groups,
@@ -132,6 +131,7 @@ export function AppShell() {
         </Group>
         <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
           <DisplayTools />
+          {membership && <HeaderVisits />}
           {membership && <HeaderNotices />}
           <AccountMenu more={onPhone ? [...menu.assistant, ...menu.commitments, ...menu.last] : []} />
         </Group>

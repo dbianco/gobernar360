@@ -190,7 +190,7 @@ Any member gives one to any other, with or without a meeting; `platform/commitme
 - `agreed_due_date` is the date a commitment was given for; only a cabinet editor, while its meeting is open, changes it with the date (`reschedule(..., agreed=True)`). The cabinet's summary and indicators judge by it (`summary._judged`); lists and minutes by `due_date`.
 - An owner who left (`commitments.left`, `left_behind`): removing a member answers what they still owed and whoever removes them may see, plus a count of the rest; the platform operator only gets the count. Whoever gave an informal one gets an `owner_left` notice.
 - `times_postponed` reaches whoever owes a commitment even without access to its source: decided on purpose.
-- Notices (`commitment_notices`) are in-app only; do not confuse them with `platform/notifications.py`, the emails. A notice that stops being true is deleted while unread (`_forget_unread`).
+- Notices (`commitment_notices`) are in-app only; do not confuse them with `platform/notifications.py`, the emails. A notice that stops being true is deleted while unread (`_forget_unread`). `GET /notifications` has `recent`, the last 50 notices of the member (read or not, of commitments they may still see): the bell's page lists them and keeps what was read; opening a commitment marks it read, it never deletes it. In the header, the checklist icon leads to the commitments, the bell to that page and the map pin to the member's visits (`platform/HeaderIcon.tsx`), which are not in the side menu.
 
 ### API conventions
 

@@ -9,6 +9,7 @@ Saira
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -16,7 +17,6 @@ Ana Gómez
 gobernar360
 Resumen general
 Compromisos
-Visitas
 Ayuda
 Resumen general
 Noviembre 2026
@@ -31,6 +31,7 @@ exports[`blocks direct navigation to a dashboard the user cannot see > screen at
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -39,7 +40,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ayuda
 No tenés acceso a este tablero
 Pedile al administrador de tu municipio que te habilite."
@@ -56,6 +56,7 @@ Saira
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -63,7 +64,6 @@ Ana Gómez
 gobernar360
 Resumen general
 Compromisos
-Visitas
 Ayuda
 Resumen general
 Noviembre 2026
@@ -78,6 +78,7 @@ exports[`does not list dashboards the user has no access to > screen at the end 
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -86,7 +87,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ayuda
 Resumen general
 Noviembre 2026
@@ -116,6 +116,7 @@ exports[`gives every navigation link an icon > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -124,7 +125,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Social
 Territorio
@@ -152,6 +152,7 @@ exports[`has no assistant in the menu for a member who cannot open any dashboard
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -160,7 +161,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ayuda
 Resumen general
 Noviembre 2026
@@ -175,6 +175,7 @@ exports[`has no assistant in the menu when the municipality did not turn it on >
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -183,7 +184,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Resumen general
@@ -209,11 +209,13 @@ Pedile al administrador de tu municipio que te agregue como usuario."
 
 exports[`has no notices without a municipality to have them in > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`hides the users link from non-admin members > screen at the end 1`] = `
+exports[`has the visits as an icon of the header, with how many are pending > screen at the end 1`] = `
 "[Tamaño de letra]
 A
 a
 [Pasar al tema oscuro]
+1
+[Visitas pendientes: 1]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -222,7 +224,30 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
+Proyectos
+Ayuda
+Resumen general
+Noviembre 2026
+No tenés tableros habilitados
+Pedile al administrador de tu municipio que te dé acceso a un tablero."
+`;
+
+exports[`has the visits as an icon of the header, with how many are pending > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`hides the users link from non-admin members > screen at the end 1`] = `
+"[Tamaño de letra]
+A
+a
+[Pasar al tema oscuro]
+[Visitas pendientes: 0]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
 Ayuda
 Resumen general
 Noviembre 2026
@@ -237,6 +262,7 @@ exports[`lists only the dashboards granted to the user > screen at the end 1`] =
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -245,7 +271,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Resumen general
@@ -261,6 +286,7 @@ exports[`offers reports and the public page to municipality admins only > screen
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -269,7 +295,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Resumen general
@@ -285,6 +310,7 @@ exports[`offers the assistant only where the municipality turned it on > screen 
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -294,7 +320,6 @@ Noetinger
 Resumen general
 Asistente IA
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Resumen general
@@ -310,6 +335,7 @@ exports[`opens /admin/publication for a municipality administrator > screen at t
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -318,7 +344,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -354,6 +379,7 @@ exports[`opens /admin/reports for a municipality administrator > screen at the e
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -362,7 +388,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -444,6 +469,7 @@ exports[`opens the configuration at /admin, and the old addresses of users and z
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -452,7 +478,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -519,6 +544,7 @@ exports[`opens the open data for whoever was given them, and for nobody else > s
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -527,7 +553,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Datos abiertos
@@ -588,6 +613,7 @@ exports[`sends a member who is not an administrator from /admin/publication to t
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -596,7 +622,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Resumen general
@@ -612,6 +637,7 @@ exports[`sends a member who is not an administrator from /admin/reports to the o
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -620,7 +646,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Resumen general
@@ -636,6 +661,7 @@ exports[`sends a member without the permission from /open-data to the overview >
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -644,7 +670,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Resumen general
@@ -660,6 +685,7 @@ exports[`sends a member without the permission from /open-data/compras to the ov
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -668,7 +694,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Resumen general
@@ -684,6 +709,7 @@ exports[`sends a member without the permission from /open-data/transparency/staf
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -692,7 +718,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Resumen general
@@ -718,6 +743,7 @@ exports[`shows the configuration link to municipality admins, with the users and
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -726,7 +752,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -750,6 +775,7 @@ Saira
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -757,7 +783,6 @@ Ana Gómez
 gobernar360
 Resumen general
 Compromisos
-Visitas
 Ayuda
 Resumen general
 Noviembre 2026
@@ -772,6 +797,7 @@ exports[`shows what one owes and follows beside the name, and their pages > scre
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -780,7 +806,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ayuda
 Compromisos
 Nuevo compromiso
@@ -837,6 +862,7 @@ exports[`the groups of the menu > are at the bottom on a phone, with the rest in
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -871,6 +897,7 @@ exports[`the groups of the menu > are closed on the overview and open one at a t
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -879,7 +906,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Gestión
 Proyectos
 Gabinete
@@ -904,6 +930,7 @@ exports[`the groups of the menu > are not there for a single thing: it is in the
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -912,7 +939,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Gestión
 Proyectos
 Gabinete
@@ -938,6 +964,7 @@ exports[`the groups of the menu > leave the municipality over the page on a phon
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -961,6 +988,7 @@ exports[`the groups of the menu > mark on a phone the page that is open > screen
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -1050,6 +1078,7 @@ exports[`the groups of the menu > start with the one of the page open, and mark 
 A
 a
 [Pasar al tema oscuro]
+[Visitas pendientes: 0]
 [Compromisos a mi cargo: 0 pendientes]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
@@ -1058,7 +1087,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Gestión
 Proyectos
 Gabinete
