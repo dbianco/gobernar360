@@ -24,6 +24,7 @@ const SECTIONS: { key: string; audience?: Audience; dashboard?: string }[] = [
   { key: 'surveys', dashboard: 'surveys' },
   { key: 'traffic', dashboard: 'traffic' },
   { key: 'jobs', dashboard: 'jobs' },
+  { key: 'communication', dashboard: 'communication' },
   { key: 'notifications' },
   { key: 'assistant' },
   { key: 'settings', audience: 'admin' },

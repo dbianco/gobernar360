@@ -1,0 +1,2915 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a dismissed one with no reason shows a dash, and posts without text show their address > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 1 logros, 7 publicaciones, 1 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+1
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+1
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: —
+Restaurar
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Vincular a una publicación
+Plaza terminada
+Buscar
+(Buscar la publicación)
+20/11/2026 · Municipalidad en Instagram · https://instagram.com/p/uno
+[Vincular a https://instagram.com/p/uno]
+Elegir
+Crear una publicación nueva"
+`;
+
+exports[`a dismissed one with no reason shows a dash, and posts without text show their address > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a failed link shows the error in the dialog > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Vincular a una publicación
+Plaza terminada
+Ese logro está descartado: restauralo para poder contarlo.
+Buscar
+(Buscar la publicación)
+20/11/2026 · Municipalidad en Instagram · Se inauguró la plaza
+[Vincular a Se inauguró la plaza]
+Elegir
+Crear una publicación nueva"
+`;
+
+exports[`a failed link shows the error in the dialog > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a failed restore is shown > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+Ocurrió un error. Intentá de nuevo.
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`a failed restore is shown > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a manual achievement that fails stays in the form, and cancel closes it > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`a manual achievement that fails stays in the form, and cancel closes it > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a viewer has no load tab and is not let into it > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`a viewer has no load tab and is not let into it > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`a viewer sees the lanes and the list without actions > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar"
+`;
+
+exports[`a viewer sees the lanes and the list without actions > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`a year is chosen > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`a year is chosen > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`creates a manual achievement > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`creates a manual achievement > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`creates the post right there and links it > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`creates the post right there and links it > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`dismissing asks for a reason and cancel keeps it > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`dismissing asks for a reason and cancel keeps it > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`dismissing without a reason sends none, and a failure is shown > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Descartar
+Ese logro ya no existe.
+Plaza terminada
+Motivo
+Opcional: por qué no hace falta contarlo.
+Cancelar
+Descartar"
+`;
+
+exports[`dismissing without a reason sends none, and a failure is shown > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`going back from the new post form returns to the list of posts > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Vincular a una publicación
+Plaza terminada
+Buscar
+(Buscar la publicación)
+No hay publicaciones que coincidan.
+Crear una publicación nueva"
+`;
+
+exports[`going back from the new post form returns to the list of posts > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`links an untold achievement to a post and it leaves the list > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`links an untold achievement to a post and it leaves the list > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`lists untold achievements with their source, and what was set aside > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`lists untold achievements with their source, and what was set aside > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`restoring a dismissed one > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`restoring a dismissed one > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`says so when nothing is pending > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 1 logros, 7 publicaciones, 0 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+1
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+No hay logros pendientes: todo lo que pasó este año ya se contó o se descartó."
+`;
+
+exports[`says so when nothing is pending > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`searches the posts, and says when none matches > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Vincular a una publicación
+Plaza terminada
+Buscar
+(Buscar la publicación)
+No hay publicaciones que coincidan.
+Crear una publicación nueva"
+`;
+
+exports[`searches the posts, and says when none matches > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`shows the error alert when the list fails > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+Ocurrió un error. Intentá de nuevo."
+`;
+
+exports[`shows the error alert when the list fails > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`shows the three lanes with the counts of each month > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`shows the three lanes with the counts of each month > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`the dialogs of an achievement close with Escape > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`the dialogs of an achievement close with Escape > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`the lanes are drawn even when the posts of the year cannot be counted > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 0 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar"
+`;
+
+exports[`the lanes are drawn even when the posts of the year cannot be counted > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;
+
+exports[`the load tab explains the file and offers the template > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Cargar desde una planilla
+Subí la planilla que ya usa el municipio (.xlsx o .csv). Primero se revisa y se muestra qué pasaría con cada fila; recién se carga cuando lo confirmás, y se puede deshacer.
+[Publicaciones]
+Publicaciones
+Una fila por publicación.
+[Descargar planilla modelo: Publicaciones]
+Descargar planilla modelo
+[Archivo de Publicaciones]
+Elegir archivo…
+[Revisar archivo de Publicaciones]
+Revisar
+[Archivos cargados]
+Archivos cargados
+Todavía no se cargó ningún archivo."
+`;
+
+exports[`the load tab explains the file and offers the template > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+No tenés acceso a este tablero
+Pedile al administrador de tu municipio que te habilite."
+`;
+
+exports[`the posts that cannot be loaded are reported in the dialog > screen at the end 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Cargar archivos
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+Registrar un logro
+[El año en tres carriles]
+El año en tres carriles
+[enero: 0 logros, 0 publicaciones, 0 sin contar]
+Ene
+[febrero: 0 logros, 0 publicaciones, 0 sin contar]
+Feb
+[marzo: 0 logros, 0 publicaciones, 0 sin contar]
+Mar
+[abril: 0 logros, 0 publicaciones, 0 sin contar]
+Abr
+[mayo: 0 logros, 0 publicaciones, 0 sin contar]
+May
+[junio: 0 logros, 0 publicaciones, 0 sin contar]
+Jun
+[julio: 0 logros, 0 publicaciones, 0 sin contar]
+Jul
+[agosto: 0 logros, 0 publicaciones, 0 sin contar]
+Ago
+[septiembre: 0 logros, 0 publicaciones, 0 sin contar]
+Sep
+[octubre: 0 logros, 0 publicaciones, 0 sin contar]
+Oct
+[noviembre: 3 logros, 7 publicaciones, 2 sin contar]
+Nov
+[diciembre: 0 logros, 0 publicaciones, 0 sin contar]
+Dic
+Logros
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+3
+·
+Publicaciones
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+7
+·
+Sin contar
+·
+·
+·
+·
+·
+·
+·
+·
+·
+·
+2
+·
+Logros por contar
+Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.
+[Logros por contar]
+[Logros por contar]
+Logro
+[Qué significa Logro]
+Qué se logró.
+De dónde sale
+[Qué significa De dónde sale]
+El tablero del que sale, o a mano si lo registró una persona.
+Fecha
+[Qué significa Fecha]
+Día en que ocurrió.
+Estado
+[Qué significa Estado]
+Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo.
+Plaza terminada
+Proyectos
+10/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Cordón cuneta
+Proyectos
+05/10/2026
+Descartado: No es noticia
+Restaurar
+Visita del gobernador
+Registrado a mano
+02/11/2026
+Sin contar
+Vincular a una publicación
+Descartar
+Vincular a una publicación
+Plaza terminada
+Buscar
+(Buscar la publicación)
+Ocurrió un error. Intentá de nuevo.
+Crear una publicación nueva"
+`;
+
+exports[`the posts that cannot be loaded are reported in the dialog > screen at the start 1`] = `
+"Comunicación
+Resumen
+Publicaciones
+Logros
+Año
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+[Cargando…]"
+`;

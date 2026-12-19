@@ -200,7 +200,12 @@
     "assistant_limit": "Se alcanzó el límite del asistente por hoy.",
     "report_not_ready": "Todavía no hay un informe de hoy para consultar.",
     "conversation_outdated": "El informe cambió: empezá una conversación nueva.",
-    "answer_pending": "El asistente todavía está respondiendo la última pregunta."
+    "answer_pending": "El asistente todavía está respondiendo la última pregunta.",
+    "communication_url_taken": "Esa publicación ya está cargada.",
+    "communication_personal_data": "El texto nombra a alguien del registro o del personal: escribí solo qué se contó.",
+    "achievement_unknown": "Ese logro ya no existe.",
+    "achievement_dismissed": "Ese logro está descartado: restauralo para poder contarlo.",
+    "achievement_told": "Ese logro ya se contó en una publicación: no se puede eliminar."
   },
   "login": {
     "title": "Ingresar a la plataforma",
@@ -355,7 +360,11 @@
       "traffic.fines_month": "Multas del último mes cargado",
       "jobs.open_offers": "Ofertas de empleo abiertas",
       "jobs.applications_year": "Postulaciones del año",
-      "jobs.hired_year": "Personas contratadas en el año"
+      "jobs.hired_year": "Personas contratadas en el año",
+      "communication.posts_month": "Publicaciones del mes",
+      "communication.interactions_month": "Interacciones del mes",
+      "communication.engagement_rate": "Tasa de interacción del mes",
+      "communication.achievements_told": "Logros contados"
     },
     "descriptions": {
       "projects.active": "Proyectos de la gestión más reciente que no están finalizados: sin iniciar, en implementación o retrasados.",
@@ -418,7 +427,11 @@
       "traffic.fines_month": "Multas de tránsito de todos los tipos en el último mes que se cargó. Más multas no es mejor ni peor: puede haber más controles o más infracciones.",
       "jobs.open_offers": "Ofertas de la bolsa de empleo a las que hoy alguien se puede postular.",
       "jobs.applications_year": "Cuántas veces alguien se postuló a una oferta desde el 1 de enero. Más no es mejor ni peor: puede haber más ofertas o más gente que busca trabajo.",
-      "jobs.hired_year": "Cuántas personas fueron contratadas por medio de la bolsa de empleo desde el 1 de enero."
+      "jobs.hired_year": "Cuántas personas fueron contratadas por medio de la bolsa de empleo desde el 1 de enero.",
+      "communication.posts_month": "Publicaciones de las cuentas del municipio y del intendente en el mes, hasta hoy.",
+      "communication.interactions_month": "Me gusta, comentarios, compartidos y guardados de las publicaciones del mes, según las cifras cargadas.",
+      "communication.engagement_rate": "Interacciones sobre alcance de las publicaciones del mes que tienen las dos cifras cargadas.",
+      "communication.achievements_told": "De los logros de los últimos 90 días que no se descartaron, qué parte ya tiene al menos una publicación."
     },
     "lights": "Estado de los tableros",
     "combined": {
@@ -4350,6 +4363,15 @@
           "En Configuración, la solapa \"Asistente IA\" activa o apaga el asistente para tu municipio y guarda las indicaciones propias, por ejemplo qué prioridades mirar o qué tono usar. Las indicaciones no cambian las reglas: el asistente siempre responde solo con los datos de los tableros.",
           "Si el operador de la plataforma todavía no cargó el acceso al proveedor, o cerró el asistente para tu municipio, el interruptor no se puede usar y la solapa lo explica."
         ]
+      },
+      "communication": {
+        "title": "Comunicación",
+        "body": [
+          "Sirve para seguir cuánto y cómo comunica el municipio en sus redes y en las del intendente, y qué logros de la gestión todavía no se contaron.",
+          "En «Parámetros» el administrador agrega las cuentas. Cada publicación se carga a mano o desde una planilla, con sus cifras agregadas (alcance, me gusta, comentarios...). Nunca se guardan los comentarios ni quiénes reaccionaron.",
+          "Los logros salen solos de los otros tableros (proyectos terminados, metas cumplidas) y también se pueden agregar a mano. Un logro está contado cuando se lo vincula a una publicación; si no corresponde contarlo, se descarta.",
+          "Nada de este tablero se publica ni se manda al asistente: solo lo ven quienes tienen acceso."
+        ]
       }
     }
   },
@@ -5725,6 +5747,182 @@
         "changes": "¿Qué cambió este mes?",
         "summary": "Resumilo en tres líneas"
       }
+    }
+  },
+  "communication": {
+    "title": "Comunicación",
+    "tabs": {
+      "summary": "Resumen",
+      "posts": "Publicaciones",
+      "achievements": "Logros",
+      "load": "Cargar",
+      "parameters": "Parámetros"
+    },
+    "networks": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "x": "X",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "other": "Otra red"
+    },
+    "kinds": {
+      "municipality": "Municipio",
+      "mayor": "Intendente"
+    },
+    "summary": {
+      "weekly": "Publicaciones por semana",
+      "week": "Semana",
+      "posts": "Publicaciones",
+      "weekOf": "Semana del {{date}}",
+      "lastPost": "Última publicación: {{date}}",
+      "neverPosted": "Todavía no hay publicaciones cargadas.",
+      "silent": "Sin publicar hace {{count}} días",
+      "silentNever": "Sin publicaciones",
+      "empty": "Todavía no hay cuentas para seguir. Las cuentas se agregan en Parámetros.",
+      "goToParameters": "Ir a Parámetros"
+    },
+    "parameters": {
+      "accounts": "Cuentas",
+      "accountsHint": "Las cuentas del municipio y del intendente cuyas publicaciones se siguen. Una cuenta con publicaciones no se puede eliminar: se puede dejar inactiva.",
+      "label": "Nombre",
+      "labelHint": "Cómo se reconoce, por ejemplo «Municipalidad en Instagram».",
+      "network": "Red",
+      "kind": "De quién es",
+      "active": "Activa",
+      "activeOf": "Cuenta activa: {{name}}",
+      "add": "Agregar cuenta",
+      "none": "Todavía no hay cuentas.",
+      "inUse": "Tiene publicaciones: se puede dejar inactiva.",
+      "deleteTitle": "Eliminar cuenta",
+      "deleteMessage": "Se elimina la cuenta «{{name}}». No se puede deshacer."
+    },
+    "help": {
+      "weekly": {
+        "week": "Lunes en que empieza la semana.",
+        "posts": "Publicaciones de esa cuenta en esa semana."
+      },
+      "accounts": {
+        "label": "Nombre con el que se reconoce la cuenta.",
+        "network": "Red social donde está la cuenta.",
+        "kind": "Si es de la municipalidad o del intendente.",
+        "active": "Una cuenta inactiva deja de mostrarse en el resumen, pero conserva sus publicaciones."
+      },
+      "posts": {
+        "publishedOn": "Día en que salió la publicación.",
+        "account": "Cuenta de la red donde salió.",
+        "format": "Tipo de publicación.",
+        "summary": "De qué trata, en una línea.",
+        "reach": "Cuentas distintas que la vieron, según las estadísticas de la red. Un guion: no se cargó.",
+        "interactions": "Me gusta, comentarios, compartidos y guardados sumados. Un guion: no se cargó ninguno."
+      },
+      "achievements": {
+        "title": "Qué se logró.",
+        "source": "El tablero del que sale, o a mano si lo registró una persona.",
+        "date": "Día en que ocurrió.",
+        "state": "Sin contar: ninguna publicación lo cuenta. Descartado: se decidió no contarlo."
+      }
+    },
+    "formats": {
+      "text": "Texto",
+      "photo": "Foto",
+      "video": "Video",
+      "reel": "Reel",
+      "story": "Historia",
+      "other": "Otro"
+    },
+    "figures": {
+      "reach": "Alcance",
+      "impressions": "Impresiones",
+      "likes": "Me gusta",
+      "comments": "Comentarios",
+      "shares": "Compartidos",
+      "saves": "Guardados",
+      "link_clicks": "Clics en enlaces"
+    },
+    "posts": {
+      "searchHint": "Buscar por texto o enlace",
+      "account": "Cuenta",
+      "allAccounts": "Todas las cuentas",
+      "format": "Formato",
+      "allFormats": "Todos los formatos",
+      "allYears": "Todos los años",
+      "create": "Cargar publicación",
+      "empty": "Todavía no hay publicaciones cargadas.",
+      "noMatches": "Ninguna publicación coincide con la búsqueda.",
+      "tableLabel": "Publicaciones",
+      "publishedOn": "Fecha",
+      "summary": "De qué trata",
+      "reach": "Alcance",
+      "interactions": "Interacciones"
+    },
+    "postForm": {
+      "account": "Cuenta",
+      "noAccounts": "No hay cuentas activas: el administrador las agrega en Parámetros.",
+      "publishedOn": "Fecha de publicación",
+      "url": "Enlace",
+      "urlHint": "La dirección de la publicación en la red. Dos veces la misma no se carga.",
+      "format": "Formato",
+      "summary": "De qué trata",
+      "summaryHint": "Una línea, sin nombres de personas.",
+      "figures": "Cifras",
+      "figuresHint": "Las que muestran las estadísticas de la red. Solo totales: nunca comentarios ni quién reaccionó.",
+      "asOf": "Cifras al"
+    },
+    "post": {
+      "back": "Volver a las publicaciones",
+      "format": "Formato",
+      "url": "Enlace",
+      "asOf": "Cifras al",
+      "summary": "De qué trata",
+      "interactions": "Interacciones",
+      "achievements": "Logros que cuenta",
+      "tellsCount": "Cantidad de logros",
+      "deleteConfirm": "Se elimina la publicación y sus vínculos con logros. No se puede deshacer."
+    },
+    "picker": {
+      "title": "Logros que cuenta esta publicación",
+      "none": "No hay logros de ese año.",
+      "toldElsewhere": "Ya se contó en otra publicación.",
+      "save": "Guardar logros",
+      "saved": "Logros guardados."
+    },
+    "timeline": {
+      "title": "El año en tres carriles",
+      "lanes": {
+        "achievements": "Logros",
+        "posts": "Publicaciones",
+        "untold": "Sin contar"
+      },
+      "month": "{{month}}: {{achievements}} logros, {{posts}} publicaciones, {{untold}} sin contar"
+    },
+    "achievements": {
+      "year": "Año",
+      "pending": "Logros por contar",
+      "pendingHint": "Lo que hizo la gestión y todavía no tiene una publicación. Se arma solo con los otros tableros; también se puede registrar a mano.",
+      "nothingPending": "No hay logros pendientes: todo lo que pasó este año ya se contó o se descartó.",
+      "title": "Logro",
+      "source": "De dónde sale",
+      "date": "Fecha",
+      "state": "Estado",
+      "manual": "Registrado a mano",
+      "untoldState": "Sin contar",
+      "dismissedState": "Descartado: {{reason}}",
+      "link": "Vincular a una publicación",
+      "dismiss": "Descartar",
+      "restore": "Restaurar",
+      "reason": "Motivo",
+      "reasonHint": "Opcional: por qué no hace falta contarlo.",
+      "searchPost": "Buscar la publicación",
+      "noPosts": "No hay publicaciones que coincidan.",
+      "choose": "Elegir",
+      "linkTo": "Vincular a {{post}}",
+      "createPost": "Crear una publicación nueva",
+      "register": "Registrar un logro",
+      "registerTitle": "Registrar un logro",
+      "titleField": "Qué se logró",
+      "titleHint": "Una línea, sin nombres de personas.",
+      "dateField": "Fecha"
     }
   }
 }

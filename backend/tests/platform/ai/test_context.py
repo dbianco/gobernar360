@@ -11,6 +11,7 @@ from gobernar360.core.security import normalize_email
 from gobernar360.platform.access import RequestContext
 from gobernar360.platform.ai import context
 from gobernar360.platform.models import DashboardStatus, IndicatorTarget, Membership, User
+from tests.communication.factories import make_account, make_post
 from tests.complaints import factories as complaints
 from tests.economic.factories import make_actor
 from tests.factories import admin_session, make_membership, make_municipality, make_user
@@ -111,6 +112,29 @@ def test_the_context_holds_no_personal_data():
         assert personal not in built.text
     # Nor any document number, whatever it was called.
     assert not re.search(r"\b\d{7,8}\b", built.text)
+
+
+def test_the_context_has_the_indicators_of_communication_but_no_post_text():
+    municipality = make_municipality()
+    _member(municipality, "com@noetinger.test", communication="admin")
+    account = make_account(municipality, label="Cuenta QX2201")
+    make_post(
+        municipality,
+        account,
+        published_on=date(2026, 12, 10),
+        url="https://example.test/p/qx2202",
+        summary="Marcador QX2203",
+        reach=1000,
+        likes=50,
+        metrics_as_of=date(2026, 12, 12),
+    )
+
+    with _ctx(municipality, "com@noetinger.test") as ctx:
+        built = context.build(ctx, TODAY)
+
+    assert "Publicaciones del mes" in built.text
+    for secret in ("QX2201", "qx2202", "QX2203", "example.test"):
+        assert secret not in built.text
 
 
 def test_a_dashboard_without_records_is_still_in_the_scope():
