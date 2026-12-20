@@ -21,7 +21,6 @@ import { useAssistantStatus } from './assistant/api'
 import { useAuth } from './authContext'
 import { BottomMenu } from './BottomMenu'
 import { HeaderNotices } from './commitments/HeaderNotices'
-import { HeaderVisits } from './field/HeaderVisits'
 import { DisplayTools } from './display/DisplayTools'
 import {
   MunicipalityChooser,
@@ -131,7 +130,6 @@ export function AppShell() {
         </Group>
         <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
           <DisplayTools />
-          {membership && <HeaderVisits />}
           {membership && <HeaderNotices />}
           <AccountMenu more={onPhone ? [...menu.assistant, ...menu.commitments, ...menu.last] : []} />
         </Group>

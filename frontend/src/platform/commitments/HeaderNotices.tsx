@@ -5,10 +5,13 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { formatDate } from '../format'
+import { useVisits } from '../field/api'
 import { HeaderIcon } from '../HeaderIcon'
+import { SubjectLabel } from '../subjects/SubjectLabel'
 import { NOTIFICATIONS_PATH, PATH, useNotifications } from './api'
 import { newsText } from './news'
 import { StateBadge } from './StateBadge'
+import type { Visit } from '../field/types'
 import type { NotificationRow } from './types'
 
 const SHOWN = 5
@@ -35,12 +38,39 @@ function Preview(props: { rows: NotificationRow[]; line: (row: NotificationRow) 
   )
 }
 
-/** Beside the user's name: what they owe, and what changed in what they follow. */
+function VisitsPreview(props: { visits: Visit[] }) {
+  const { t } = useTranslation()
+  const more = props.visits.length - SHOWN
+  return (
+    <>
+      {props.visits.slice(0, SHOWN).map((visit) => (
+        <Stack key={visit.id} gap={0}>
+          <SubjectLabel subject={visit.subject} />
+          {visit.note && (
+            <Text size="xs" c="dimmed" lineClamp={1}>
+              {visit.note}
+            </Text>
+          )}
+        </Stack>
+      ))}
+      {more > 0 && (
+        <Text size="xs" c="dimmed">
+          {t('notices.more', { count: more })}
+        </Text>
+      )}
+    </>
+  )
+}
+
+/** Beside the user's name: what they owe and the visits they were given, and what changed in what they follow. */
 export function HeaderNotices() {
   const { t } = useTranslation()
   const { data } = useNotifications()
+  const visits = (useVisits().data ?? []).filter((visit) => visit.state === 'open')
   const mine = data?.mine ?? []
   const overdue = mine.filter((row) => row.state === 'overdue').length
+  const counts = { count: mine.length + visits.length, commitments: mine.length, visits: visits.length }
+  const total = counts.count
   const news = [...mine, ...(data?.others ?? [])].filter((row) => row.news.length > 0)
   const label = (key: string, options = {}) => t(`notices.${key}`, options)
 
@@ -49,27 +79,42 @@ export function HeaderNotices() {
       <HeaderIcon
         icon={IconChecklist}
         to={PATH}
-        title={label('sections.mine')}
+        title={label('sections.pending')}
         label={
           overdue > 0
-            ? label('mineOverdueLabel', { count: mine.length, overdue })
-            : label('mineLabel', { count: mine.length })
+            ? label('pendingOverdueLabel', { ...counts, overdue })
+            : label('pendingLabel', counts)
         }
-        count={mine.length}
+        count={total}
         color={overdue > 0 ? 'red' : 'blue'}
       >
-        {mine.length === 0 && <Text size="sm">{label('empty.mine')}</Text>}
-        <Preview
-          rows={mine}
-          line={(row) => (
-            <Group gap="xs">
-              <StateBadge state={row.state} />
-              <Text size="xs" c="dimmed">
-                {formatDate(row.due_date)}
-              </Text>
-            </Group>
-          )}
-        />
+        {total === 0 && <Text size="sm">{label('empty.pending')}</Text>}
+        {mine.length > 0 && (
+          <>
+            <Text size="xs" fw={600} c="dimmed">
+              {label('sections.mine')}
+            </Text>
+            <Preview
+              rows={mine}
+              line={(row) => (
+                <Group gap="xs">
+                  <StateBadge state={row.state} />
+                  <Text size="xs" c="dimmed">
+                    {formatDate(row.due_date)}
+                  </Text>
+                </Group>
+              )}
+            />
+          </>
+        )}
+        {visits.length > 0 && (
+          <>
+            <Text size="xs" fw={600} c="dimmed">
+              {label('sections.visits')}
+            </Text>
+            <VisitsPreview visits={visits} />
+          </>
+        )}
       </HeaderIcon>
       <HeaderIcon
         icon={IconBell}

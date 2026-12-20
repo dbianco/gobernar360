@@ -5,8 +5,7 @@ exports[`asks to present the catalogue before anything is shown > screen at the 
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -66,8 +65,7 @@ exports[`goes to the overview from an address that is not of any tab > screen at
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -125,8 +123,7 @@ exports[`has a tab for each thing that is kept, with an address of its own > scr
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -184,8 +181,7 @@ exports[`offers neither while the public page is off > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -244,8 +240,7 @@ exports[`offers the package for the Province and the public page once something 
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -304,8 +299,7 @@ exports[`says of each of the four what is missing and where to keep it > screen 
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -365,8 +359,7 @@ exports[`says why the overview cannot be shown > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -393,8 +386,7 @@ exports[`shows a dataset to the public, and says why it could not > screen at th
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez

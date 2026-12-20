@@ -9,8 +9,7 @@ Saira
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -31,8 +30,7 @@ exports[`blocks direct navigation to a dashboard the user cannot see > screen at
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -56,8 +54,7 @@ Saira
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -78,8 +75,7 @@ exports[`does not list dashboards the user has no access to > screen at the end 
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -116,8 +112,7 @@ exports[`gives every navigation link an icon > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -152,8 +147,7 @@ exports[`has no assistant in the menu for a member who cannot open any dashboard
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -175,8 +169,7 @@ exports[`has no assistant in the menu when the municipality did not turn it on >
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -214,8 +207,7 @@ exports[`hides the users link from non-admin members > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -237,8 +229,7 @@ exports[`lists only the dashboards granted to the user > screen at the end 1`] =
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -261,8 +252,7 @@ exports[`offers reports and the public page to municipality admins only > screen
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -285,8 +275,7 @@ exports[`offers the assistant only where the municipality turned it on > screen 
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -310,8 +299,7 @@ exports[`opens /admin/publication for a municipality administrator > screen at t
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -354,8 +342,7 @@ exports[`opens /admin/reports for a municipality administrator > screen at the e
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -444,8 +431,7 @@ exports[`opens the configuration at /admin, and the old addresses of users and z
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -519,8 +505,7 @@ exports[`opens the open data for whoever was given them, and for nobody else > s
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -588,8 +573,7 @@ exports[`sends a member who is not an administrator from /admin/publication to t
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -612,8 +596,7 @@ exports[`sends a member who is not an administrator from /admin/reports to the o
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -636,8 +619,7 @@ exports[`sends a member without the permission from /open-data to the overview >
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -660,8 +642,7 @@ exports[`sends a member without the permission from /open-data/compras to the ov
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -684,8 +665,7 @@ exports[`sends a member without the permission from /open-data/transparency/staf
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -709,8 +689,7 @@ A
 a
 [Pasar al tema oscuro]
 1
-[Visitas pendientes: 1]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 1 (compromisos: 0, visitas: 1)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -753,8 +732,7 @@ exports[`shows the configuration link to municipality admins, with the users and
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -785,8 +763,7 @@ Saira
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -807,8 +784,7 @@ exports[`shows what one owes and follows beside the name, and their pages > scre
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -873,8 +849,7 @@ exports[`the groups of the menu > are at the bottom on a phone, with the rest in
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -909,8 +884,7 @@ exports[`the groups of the menu > are closed on the overview and open one at a t
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -942,8 +916,7 @@ exports[`the groups of the menu > are not there for a single thing: it is in the
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -976,8 +949,7 @@ exports[`the groups of the menu > leave the municipality over the page on a phon
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1000,8 +972,7 @@ exports[`the groups of the menu > mark on a phone the page that is open > screen
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1090,8 +1061,7 @@ exports[`the groups of the menu > start with the one of the page open, and mark 
 A
 a
 [Pasar al tema oscuro]
-[Visitas pendientes: 0]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez

@@ -3441,9 +3441,7 @@
       "assignee": "A quién",
       "note": "Qué mirar",
       "save": "Dar visita"
-    },
-    "headerLabel_one": "Visitas pendientes: {{count}}",
-    "headerLabel_other": "Visitas pendientes: {{count}}"
+    }
   },
   "commitments": {
     "title": "Compromisos pendientes",
@@ -3798,14 +3796,16 @@
       "when": "El día en que pasó."
     },
     "sections": {
+      "pending": "Pendientes",
       "mine": "Compromisos a mi cargo",
+      "visits": "Visitas",
       "news": "Novedades"
     },
     "hints": {
       "news": "Lo que pasó en los compromisos que tenés a cargo o que seguís. Lo que ya leíste queda acá, en gris."
     },
     "empty": {
-      "mine": "No tenés compromisos pendientes.",
+      "pending": "No tenés compromisos ni visitas pendientes.",
       "news": "No hay novedades."
     },
     "kinds": {
@@ -3815,10 +3815,10 @@
     },
     "someone": "Alguien sin cuenta",
     "noNews": "No hay novedades.",
-    "mineLabel_one": "Compromisos a mi cargo: {{count}} pendiente",
-    "mineLabel_other": "Compromisos a mi cargo: {{count}} pendientes",
-    "mineOverdueLabel_one": "Compromisos a mi cargo: {{count}} pendiente (vencidos: {{overdue}})",
-    "mineOverdueLabel_other": "Compromisos a mi cargo: {{count}} pendientes (vencidos: {{overdue}})",
+    "pendingLabel_one": "Pendientes: {{count}} (compromisos: {{commitments}}, visitas: {{visits}})",
+    "pendingLabel_other": "Pendientes: {{count}} (compromisos: {{commitments}}, visitas: {{visits}})",
+    "pendingOverdueLabel_one": "Pendientes: {{count}} (compromisos: {{commitments}}, visitas: {{visits}}, vencidos: {{overdue}})",
+    "pendingOverdueLabel_other": "Pendientes: {{count}} (compromisos: {{commitments}}, visitas: {{visits}}, vencidos: {{overdue}})",
     "newsLabel_one": "Notificaciones: {{count}} novedad",
     "newsLabel_other": "Notificaciones: {{count}} novedades",
     "more_one": "y {{count}} más",
