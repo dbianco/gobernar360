@@ -36,12 +36,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -104,12 +104,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -167,12 +167,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -271,12 +271,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -334,12 +334,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -397,12 +397,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -460,12 +460,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -534,12 +534,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -597,12 +597,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -668,12 +668,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -731,12 +731,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -809,12 +809,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -872,12 +872,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -945,12 +945,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -1008,12 +1008,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.
@@ -1071,12 +1071,12 @@ En cada tabla, pasá el cursor por el signo de pregunta del encabezado para sabe
 En «Parámetros», las listas cortas se ven como etiquetas con un número: cuántos registros usan cada una. Las que están en uso no se pueden quitar. Las metas de los indicadores se editan todas juntas y se guardan con un botón; al lado de cada una se ve cómo está hoy el indicador.
 Los importes grandes de los resúmenes se muestran en millones (por ejemplo $ 4.779 M). Pasá el cursor por encima para ver el monto completo.
 Compromisos
-Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos y los que diste.
+Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. "Compromisos" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.
 Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.
 Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.
 La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina.
 Visitas e inspecciones
-Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. El ícono del mapa de arriba, junto a los compromisos y la campana, cuenta las que te dieron y abre la lista, en el orden que elijas.
+Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón "Dar visita" de su pantalla. Las que te dieron están en la pestaña "Visitas" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.
 Al visitar el lugar, tocá "Inspeccionar": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.
 Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.
 Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican.

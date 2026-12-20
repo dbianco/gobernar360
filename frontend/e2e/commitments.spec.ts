@@ -14,7 +14,7 @@ function inDays(days: number): string {
   return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`
 }
 
-const mineIcon = (page: Page) => page.getByRole('link', { name: /^Compromisos a mi cargo:/ })
+const mineIcon = (page: Page) => page.getByRole('link', { name: /^Pendientes:/ })
 const newsIcon = (page: Page) => page.getByRole('link', { name: /^Notificaciones:/ })
 const section = (page: Page, name: string) => page.getByRole('region', { name })
 const people = (page: Page) =>
@@ -92,7 +92,7 @@ test('whoever is given one sees it beside their name, without any dashboard', as
   await expect(page.getByRole('heading', { name: TASK })).toBeVisible()
   // Opening it is reading about it, and what was read does not disappear.
   await expect(newsIcon(page)).toHaveAccessibleName('Notificaciones: 0 novedades')
-  await expect(mineIcon(page)).toHaveAccessibleName(/1 pendiente$/)
+  await expect(mineIcon(page)).toHaveAccessibleName(/compromisos: 1,/)
   await openNotifications(page)
   await expect(section(page, NEWS).getByRole('row', { name: new RegExp(TASK) })).toContainText(
     'Leída',
