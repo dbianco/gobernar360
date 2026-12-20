@@ -72,6 +72,8 @@ export interface CommitmentDetail extends Commitment {
 
 export const RELATIONS = ['mine', 'given', 'following'] as const
 export type Relation = (typeof RELATIONS)[number]
+/** The tabs of the commitments screen: each relation, and the visits the member was given. */
+export const TABS = [...RELATIONS, 'visits'] as const
 
 /** Something a person was told and has not read. */
 export interface News {

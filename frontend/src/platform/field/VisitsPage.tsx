@@ -10,7 +10,7 @@ import type { Visit } from './types'
 import { VisitCard } from './VisitCard'
 
 /** The day's list: what the signed-in member was given to visit, in the order they chose. */
-export function VisitsPage() {
+export function VisitsList() {
   const { t } = useTranslation()
   const visits = useVisits()
   const action = useFieldAction()
@@ -41,7 +41,6 @@ export function VisitsPage() {
 
   return (
     <Stack gap="md">
-      <Title order={2}>{t('field.title')}</Title>
       {action.error && (
         <Alert color="red" withCloseButton onClose={action.clearError}>
           {action.error}

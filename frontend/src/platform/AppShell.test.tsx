@@ -56,18 +56,15 @@ it('lists only the dashboards granted to the user', async () => {
   expect(nav.getAllByRole('link')).toHaveLength(5)
 })
 
-it('has the visits as an icon of the header, with how many are pending', async () => {
+it('sends the old address of the visits to their tab of the commitments', async () => {
   mockApi('get', '/overview', [])
-  mockApi('get', '/field/visits', [
-    { ...FIRST, id: 'v-1' },
-    { ...FIRST, id: 'v-2', state: 'done' },
-  ])
-  renderApp(<App />, { me: makeMe({ dashboards: { projects: 'viewer' } }) })
+  mockApi('get', '/field/visits', [{ ...FIRST, id: 'v-1' }])
+  renderApp(<App />, { me: makeMe({ dashboards: { projects: 'viewer' } }), route: '/visits' })
 
-  const icon = await screen.findByRole('link', { name: t('field.headerLabel', { count: 1 }) })
-
-  expect(icon).toHaveAttribute('href', '/visits')
-  expect((await navigation()).queryByRole('link', { name: t('field.title') })).toBeNull()
+  expect(
+    await screen.findByRole('tab', { name: t('commitments.relations.visits'), selected: true }),
+  ).toBeInTheDocument()
+  expect(await screen.findAllByRole('article')).toHaveLength(1)
 })
 
 it('offers the assistant only where the municipality turned it on', async () => {

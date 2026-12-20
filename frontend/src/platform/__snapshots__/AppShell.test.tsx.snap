@@ -209,31 +209,6 @@ Pedile al administrador de tu municipio que te agregue como usuario."
 
 exports[`has no notices without a municipality to have them in > screen at the start 1`] = `"[Cargando…]"`;
 
-exports[`has the visits as an icon of the header, with how many are pending > screen at the end 1`] = `
-"[Tamaño de letra]
-A
-a
-[Pasar al tema oscuro]
-1
-[Visitas pendientes: 1]
-[Compromisos a mi cargo: 0 pendientes]
-[Notificaciones: 0 novedades]
-[Ana Gómez: cuenta y cierre de sesión]
-Ana Gómez
-gobernar360
-Noetinger
-Resumen general
-Compromisos
-Proyectos
-Ayuda
-Resumen general
-Noviembre 2026
-No tenés tableros habilitados
-Pedile al administrador de tu municipio que te dé acceso a un tablero."
-`;
-
-exports[`has the visits as an icon of the header, with how many are pending > screen at the start 1`] = `"[Cargando…]"`;
-
 exports[`hides the users link from non-admin members > screen at the end 1`] = `
 "[Tamaño de letra]
 A
@@ -728,6 +703,41 @@ Pedile al administrador de tu municipio que te dé acceso a un tablero."
 
 exports[`sends a member without the permission from /open-data/transparency/staff to the overview > screen at the start 1`] = `"[Cargando…]"`;
 
+exports[`sends the old address of the visits to their tab of the commitments > screen at the end 1`] = `
+"[Tamaño de letra]
+A
+a
+[Pasar al tema oscuro]
+1
+[Visitas pendientes: 1]
+[Compromisos a mi cargo: 0 pendientes]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Proyectos
+Ayuda
+Compromisos
+Nuevo compromiso
+A mi cargo
+Los que asigné
+Los que sigo
+Visitas
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Inspeccionar
+Cómo llegar
+Descartar"
+`;
+
+exports[`sends the old address of the visits to their tab of the commitments > screen at the start 1`] = `"[Cargando…]"`;
+
 exports[`shows nothing of the frame to whoever is signed out > screen at the end 1`] = `
 "[: cuenta y cierre de sesión]
 signed out"
@@ -812,6 +822,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -873,6 +884,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado

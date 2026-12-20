@@ -3463,7 +3463,8 @@
     "relations": {
       "mine": "A mi cargo",
       "given": "Los que asigné",
-      "following": "Los que sigo"
+      "following": "Los que sigo",
+      "visits": "Visitas"
     },
     "form": {
       "description": "Qué hay que hacer",
