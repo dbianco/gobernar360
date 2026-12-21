@@ -6,6 +6,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -24,6 +25,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -42,6 +44,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -60,6 +63,53 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
+Buscar
+(Compromiso o responsable)
+Estado
+Pendientes y vencidos
+Vencido
+Pendiente
+Cumplido
+Descartado
+Todos los estados
+[Cargando…]"
+`;
+
+exports[`has the visits as a tab: the list the member was given, not a table of commitments > screen at the end 1`] = `
+"Compromisos
+Nuevo compromiso
+A mi cargo
+Los que asigné
+Los que sigo
+Visitas
+Por visitar
+2
+1
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Inspeccionar
+Cómo llegar
+Descartar
+2
+Cordón cuneta
+[Subir]
+[Bajar]
+La dio Leo Paz
+Inspeccionar
+Descartar"
+`;
+
+exports[`has the visits as a tab: the list the member was given, not a table of commitments > screen at the start 1`] = `
+"Compromisos
+Nuevo compromiso
+A mi cargo
+Los que asigné
+Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -78,6 +128,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -96,6 +147,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -114,6 +166,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -132,6 +185,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -150,6 +204,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -206,6 +261,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -224,6 +280,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -262,6 +319,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -280,6 +338,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -298,6 +357,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -310,12 +370,42 @@ Todos los estados
 [Cargando…]"
 `;
 
+exports[`opens on the visits when the address says so > screen at the end 1`] = `
+"Compromisos
+Nuevo compromiso
+A mi cargo
+Los que asigné
+Los que sigo
+Visitas
+Por visitar
+1
+1
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: Mirar el cordón
+La dio Leo Paz
+Inspeccionar
+Cómo llegar
+Descartar"
+`;
+
+exports[`opens on the visits when the address says so > screen at the start 1`] = `
+"Compromisos
+Nuevo compromiso
+A mi cargo
+Los que asigné
+Los que sigo
+Visitas"
+`;
+
 exports[`says when the list cannot be loaded > screen at the end 1`] = `
 "Compromisos
 Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -334,6 +424,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -352,6 +443,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -370,6 +462,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -388,6 +481,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -406,6 +500,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -424,6 +519,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -442,6 +538,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado
@@ -460,6 +557,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 [Borrar la búsqueda]
@@ -506,6 +604,7 @@ Nuevo compromiso
 A mi cargo
 Los que asigné
 Los que sigo
+Visitas
 Buscar
 (Compromiso o responsable)
 Estado

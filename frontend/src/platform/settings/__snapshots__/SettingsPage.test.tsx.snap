@@ -6,7 +6,7 @@ exports[`asks before leaving an email with unsaved changes > screen at the end 1
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -14,7 +14,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -91,7 +90,7 @@ exports[`explains that single sign-on needs a provider the platform does not hav
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -99,7 +98,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -132,7 +130,7 @@ exports[`finishes saving when the server stores the text it already had > screen
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -140,7 +138,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -216,7 +213,7 @@ exports[`goes back to the default text after confirming > screen at the end 1`] 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -224,7 +221,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -300,7 +296,7 @@ exports[`has no tab of layers without the Maps dashboard > screen at the end 1`]
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -308,7 +304,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -389,7 +384,7 @@ exports[`has the stored layers in a tab when Maps is enabled > screen at the end
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -397,7 +392,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Mapas
 Transparencia
 Informes
@@ -447,7 +441,7 @@ exports[`has the users of the municipality in a tab > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -455,7 +449,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -539,7 +532,7 @@ exports[`inserts a variable in the body by default, and saves it > screen at the
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -547,7 +540,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -628,7 +620,7 @@ exports[`inserts a variable in the subject and saves the text > screen at the en
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -636,7 +628,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -718,7 +709,7 @@ exports[`is not reachable for members who are not administrators > screen at the
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -726,7 +717,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ayuda
 Resumen general
 Noviembre 2026
@@ -745,7 +735,7 @@ exports[`keeps the text when going back to the default is not confirmed > screen
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -753,7 +743,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -829,7 +818,7 @@ exports[`keeps what was being typed in a tab while another is looked at > screen
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -837,7 +826,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -961,7 +949,7 @@ exports[`lets members or residents sign in with CiDi, each apart > screen at the
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -969,7 +957,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1041,7 +1028,7 @@ exports[`lets the notice and the error of an email be closed > screen at the end
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1049,7 +1036,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1130,7 +1116,7 @@ exports[`names every address that is not one > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1138,7 +1124,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1220,7 +1205,7 @@ exports[`names no variable when the server does not say which ones a text lacks 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1228,7 +1213,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1311,7 +1295,7 @@ exports[`never puts the list of alerts in the subject > screen at the end 1`] = 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1319,7 +1303,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1398,7 +1381,7 @@ exports[`offers the formatting tools of the editor > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1406,7 +1389,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1487,7 +1469,7 @@ exports[`opens the assistant's settings in a tab of its own > screen at the end 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1495,7 +1477,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1584,7 +1565,7 @@ exports[`opens the tab of the address "" > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1592,7 +1573,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1672,7 +1652,7 @@ exports[`opens the tab of the address "/" > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1680,7 +1660,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1760,7 +1739,7 @@ exports[`opens the tab of the address "/access" > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1768,7 +1747,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1800,7 +1778,7 @@ exports[`opens the tab of the address "/emails" > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1808,7 +1786,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1888,7 +1865,7 @@ exports[`opens the tab of the address "/maps" > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1896,7 +1873,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -1967,7 +1943,7 @@ exports[`opens the tab of the address "/maps/more" > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -1975,7 +1951,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2055,7 +2030,7 @@ exports[`opens the tab of the address "/nothing" > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2063,7 +2038,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2143,7 +2117,7 @@ exports[`orders what can be configured in tabs, each with its own address > scre
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2151,7 +2125,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2277,7 +2250,7 @@ exports[`points out malformed addresses without saving > screen at the end 1`] =
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2285,7 +2258,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2367,7 +2339,7 @@ exports[`saves the list of recipients typed with commas > screen at the end 1`] 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2375,7 +2347,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2457,7 +2428,7 @@ exports[`saves who receives the weekly digest > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2465,7 +2436,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2548,7 +2518,7 @@ exports[`says in every tab why the settings cannot be loaded > screen at the end
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2556,7 +2526,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2586,7 +2555,7 @@ exports[`says that the municipality must adhere to CiDi first > screen at the en
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2594,7 +2563,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2667,7 +2635,7 @@ exports[`says which required variable a text lost > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2675,7 +2643,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2758,7 +2725,7 @@ exports[`says why it could not be changed > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2766,7 +2733,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2799,7 +2765,7 @@ exports[`says why single sign-on could not be changed, and leaves it as it was >
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2807,7 +2773,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2840,7 +2805,7 @@ exports[`says why the recipients could not be saved > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2848,7 +2813,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -2930,7 +2894,7 @@ exports[`says why the recipients of the digest could not be saved > screen at th
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -2938,7 +2902,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3021,7 +2984,7 @@ exports[`says why the settings cannot be loaded > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3029,7 +2992,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3099,7 +3061,7 @@ exports[`sends the administrator a test of the text being edited > screen at the
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3107,7 +3069,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3189,7 +3150,7 @@ exports[`shows an error when the texts cannot be loaded > screen at the end 1`] 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3197,7 +3158,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3240,7 +3200,7 @@ exports[`shows an example of addresses from the texts of the app > screen at the
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3248,7 +3208,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3329,7 +3288,7 @@ exports[`shows each email with its text, and whether it is the default > screen 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3337,7 +3296,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3414,7 +3372,7 @@ exports[`shows nothing of CiDi but its switch while the municipality does not us
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3422,7 +3380,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3494,7 +3451,7 @@ exports[`shows other errors of saving or testing as they come > screen at the en
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3502,7 +3459,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3584,7 +3540,7 @@ exports[`stays on the email already shown when it is chosen again > screen at th
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3592,7 +3548,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3674,7 +3629,7 @@ exports[`stops using CiDi only after confirming what that means > screen at the 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3682,7 +3637,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3714,7 +3668,7 @@ exports[`takes @noetinger.test for an address: false > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3722,7 +3676,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3804,7 +3757,7 @@ exports[`takes a@b.c for an address: true > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3812,7 +3765,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3894,7 +3846,7 @@ exports[`takes ana for an address: false > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3902,7 +3854,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -3984,7 +3935,7 @@ exports[`takes ana.g+avisos@noetinger.gob.ar for an address: true > screen at th
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -3992,7 +3943,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -4074,7 +4024,7 @@ exports[`takes ana@.test for an address: false > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -4082,7 +4032,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -4164,7 +4113,7 @@ exports[`takes ana@@noetinger.test for an address: false > screen at the end 1`]
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -4172,7 +4121,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -4254,7 +4202,7 @@ exports[`takes ana@noetinger for an address: false > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -4262,7 +4210,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -4344,7 +4291,7 @@ exports[`takes ana@noetinger. for an address: false > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -4352,7 +4299,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -4434,7 +4380,7 @@ exports[`takes ana@noetinger.test for an address: true > screen at the end 1`] =
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -4442,7 +4388,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -4524,7 +4469,7 @@ exports[`takes ana@noetinger@x.test for an address: false > screen at the end 1`
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -4532,7 +4477,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -4614,7 +4558,7 @@ exports[`turns single sign-on on for the municipality > screen at the end 1`] = 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -4622,7 +4566,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -4654,7 +4597,7 @@ exports[`where CiDi cannot be used it can only be turned off > screen at the end
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -4662,7 +4605,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública

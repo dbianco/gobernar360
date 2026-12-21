@@ -107,7 +107,7 @@ exports[`creates a dataset and goes on to its file > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -115,7 +115,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Datos abiertos
 Ayuda
 Volver a Datos abiertos

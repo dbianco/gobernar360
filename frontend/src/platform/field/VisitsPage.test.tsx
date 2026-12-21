@@ -8,9 +8,9 @@ import { renderApp, t } from '../../test/render'
 import { http, HttpResponse } from 'msw'
 import { mockApi, mockApiError, server } from '../../test/server'
 import { FIRST, HIDDEN, MADE, SECOND } from './testData'
-import { VisitsPage } from './VisitsPage'
+import { VisitsList } from './VisitsPage'
 
-const show = () => renderApp(<VisitsPage />, { me: makeMe(), route: '/visits' })
+const show = () => renderApp(<VisitsList />, { me: makeMe(), route: '/visits' })
 
 test('the day is a list in the order the member chose, with the way only where there is a place', async () => {
   mockApi('get', '/field/visits', [FIRST, SECOND])
@@ -170,4 +170,44 @@ test('the form can be closed without sending anything', async () => {
   await user.keyboard('{Escape}')
 
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+const many = (count: number, state: 'open' | 'done') =>
+  Array.from({ length: count }, (_, index) => ({
+    ...FIRST,
+    id: `${state}-${index}`,
+    state,
+    position: index,
+    done_on: state === 'done' ? '2026-03-10' : null,
+    note: `${state} ${index + 1}`,
+  }))
+
+test('more than ten to visit go in pages, and the order is the whole list\'s', async () => {
+  mockApi('get', '/field/visits', many(12, 'open'))
+  const sent = mockApi('put', '/field/visits/order', null, 204)
+  const user = userEvent.setup()
+  show()
+
+  expect(await screen.findAllByRole('article')).toHaveLength(10)
+  await user.click(screen.getByRole('button', { name: t('app.pager.next') }))
+  const cards = await screen.findAllByRole('article')
+  expect(cards).toHaveLength(2)
+  expect(within(cards[0]).getByText(t('field.visitNote', { note: 'open 11' }))).toBeInTheDocument()
+
+  // The first of the second page goes up past the end of the first.
+  await user.click(within(cards[0]).getByRole('button', { name: t('field.up') }))
+
+  await waitFor(() => expect(sent).toHaveLength(1))
+  expect((sent[0].body as { ids: string[] }).ids.slice(9, 11)).toEqual(['open-10', 'open-9'])
+})
+
+test('the ones made have their own pages', async () => {
+  mockApi('get', '/field/visits', [...many(1, 'open'), ...many(11, 'done')])
+  const user = userEvent.setup()
+  show()
+
+  expect(await screen.findAllByRole('article')).toHaveLength(11)
+  await user.click(screen.getByRole('button', { name: t('app.pager.next') }))
+
+  expect(await screen.findAllByRole('article')).toHaveLength(2)
 })

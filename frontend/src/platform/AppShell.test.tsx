@@ -8,6 +8,7 @@ import { AppShell } from './AppShell'
 import { MunicipalitySwitcher } from './MunicipalitySwitcher'
 import { makeOpenData } from './openData/testData'
 import { MAP_SETTINGS } from './settings/testData'
+import { FIRST } from './field/testData'
 import { makeMe, NOETINGER, SAIRA } from '../test/fixtures'
 import { renderApp, t } from '../test/render'
 import { mockApi, mockApiError } from '../test/server'
@@ -49,10 +50,21 @@ it('lists only the dashboards granted to the user', async () => {
     'href',
     '/commitments',
   )
-  expect(nav.getByRole('link', { name: t('nav.visits') })).toHaveAttribute('href', '/visits')
-  // Only the name, the overview, the commitments, the visits, the one dashboard this build
-  // knows about, and help.
-  expect(nav.getAllByRole('link')).toHaveLength(6)
+  expect(nav.queryByRole('link', { name: t('field.title') })).toBeNull()
+  // Only the name, the overview, the commitments, the one dashboard this build knows about,
+  // and help: the visits are an icon of the header.
+  expect(nav.getAllByRole('link')).toHaveLength(5)
+})
+
+it('sends the old address of the visits to their tab of the commitments', async () => {
+  mockApi('get', '/overview', [])
+  mockApi('get', '/field/visits', [{ ...FIRST, id: 'v-1' }])
+  renderApp(<App />, { me: makeMe({ dashboards: { projects: 'viewer' } }), route: '/visits' })
+
+  expect(
+    await screen.findByRole('tab', { name: t('commitments.relations.visits'), selected: true }),
+  ).toBeInTheDocument()
+  expect(await screen.findAllByRole('article')).toHaveLength(1)
 })
 
 it('offers the assistant only where the municipality turned it on', async () => {
@@ -201,9 +213,9 @@ it('gives every navigation link an icon', async () => {
 
   const menu = (await navigation()).getAllByRole('link', { hidden: true })
 
-  // The name, overview, commitments, visits, four dashboards, reports, public page, open data,
+  // The name, overview, commitments, four dashboards, reports, public page, open data,
   // settings, platform and help.
-  expect(menu).toHaveLength(14)
+  expect(menu).toHaveLength(13)
   for (const link of menu.slice(1)) expect(link.querySelector('svg')).not.toBeNull()
 })
 
@@ -312,7 +324,7 @@ it('has a help link for everyone, which opens the guide', async () => {
 
 it('shows what one owes and follows beside the name, and their pages', async () => {
   mockApi('get', '/commitments', { items: [], total: 0 })
-  mockApi('get', '/notifications', { mine: [], others: [] })
+  mockApi('get', '/notifications', { mine: [], others: [], recent: [] })
   renderApp(<App />, { me: makeMe() })
   const user = userEvent.setup()
 

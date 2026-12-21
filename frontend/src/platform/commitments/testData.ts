@@ -5,6 +5,7 @@ import type {
   Commitment,
   CommitmentDetail,
   News,
+  Notice,
   NotificationRow,
   Notifications,
   Rights,
@@ -112,6 +113,19 @@ export function makeRow(overrides: Partial<NotificationRow> = {}): NotificationR
   }
 }
 
+export function makeNotice(overrides: Partial<Notice> = {}): Notice {
+  return {
+    id: 'no-1',
+    commitment_id: 'co-1',
+    description: 'Certificar la obra',
+    kind: 'assigned',
+    actor: 'Zoe Ruiz',
+    at: '2026-11-23T12:00:00Z',
+    read: false,
+    ...overrides,
+  }
+}
+
 export const NOTIFICATIONS: Notifications = {
   mine: [
     makeRow({ id: 'co-3', description: 'Señalizar', due_date: '2026-11-10', state: 'overdue' }),
@@ -127,5 +141,22 @@ export const NOTIFICATIONS: Notifications = {
       news: [DONE],
     }),
     makeRow({ id: 'co-4', description: 'Pedir fotos', owner: LEO }),
+  ],
+  recent: [
+    makeNotice(),
+    makeNotice({
+      id: 'no-2',
+      commitment_id: 'co-2',
+      description: 'Enviar la nota',
+      kind: 'done',
+      actor: 'Leo Paz',
+    }),
+    makeNotice({
+      id: 'no-3',
+      commitment_id: 'co-3',
+      description: 'Señalizar',
+      at: '2026-11-20T12:00:00Z',
+      read: true,
+    }),
   ],
 }

@@ -3394,6 +3394,7 @@
     "section": "Visitas",
     "title": "Visitas pendientes",
     "empty": "No tenés visitas pendientes.",
+    "openTitle": "Por visitar",
     "doneTitle": "Hechas",
     "givenBy": "La dio {{name}}",
     "directions": "Cómo llegar",
@@ -3461,7 +3462,8 @@
     "relations": {
       "mine": "A mi cargo",
       "given": "Los que asigné",
-      "following": "Los que sigo"
+      "following": "Los que sigo",
+      "visits": "Visitas"
     },
     "form": {
       "description": "Qué hay que hacer",
@@ -3790,19 +3792,22 @@
     "searchHint": "Compromiso o responsable",
     "news": "Novedad",
     "help": {
-      "news": "Lo que pasó desde la última vez que lo viste."
+      "news": "Lo que pasó desde la última vez que lo viste.",
+      "commitment": "El compromiso del que se trata. Un clic lo abre.",
+      "when": "El día en que pasó."
     },
     "sections": {
+      "pending": "Pendientes",
       "mine": "Compromisos a mi cargo",
-      "others": "Compromisos de otros que sigo"
+      "visits": "Visitas",
+      "news": "Novedades"
     },
     "hints": {
-      "mine": "Los que tenés pendientes.",
-      "others": "Los que asignaste o en los que te agregaron. Los cumplidos quedan hasta que los marques como leídos."
+      "news": "Lo que pasó en los compromisos que tenés a cargo o que seguís. Lo que ya leíste queda acá, en gris."
     },
     "empty": {
-      "mine": "No tenés compromisos pendientes.",
-      "others": "No seguís compromisos pendientes de otras personas."
+      "pending": "No tenés compromisos ni visitas pendientes.",
+      "news": "No hay novedades."
     },
     "kinds": {
       "assigned": "{{actor}} te lo asignó",
@@ -3811,14 +3816,17 @@
     },
     "someone": "Alguien sin cuenta",
     "noNews": "No hay novedades.",
-    "mineLabel_one": "Compromisos a mi cargo: {{count}} pendiente",
-    "mineLabel_other": "Compromisos a mi cargo: {{count}} pendientes",
-    "mineOverdueLabel_one": "Compromisos a mi cargo: {{count}} pendiente (vencidos: {{overdue}})",
-    "mineOverdueLabel_other": "Compromisos a mi cargo: {{count}} pendientes (vencidos: {{overdue}})",
+    "pendingLabel_one": "Pendientes: {{count}} (compromisos: {{commitments}}, visitas: {{visits}})",
+    "pendingLabel_other": "Pendientes: {{count}} (compromisos: {{commitments}}, visitas: {{visits}})",
+    "pendingOverdueLabel_one": "Pendientes: {{count}} (compromisos: {{commitments}}, visitas: {{visits}}, vencidos: {{overdue}})",
+    "pendingOverdueLabel_other": "Pendientes: {{count}} (compromisos: {{commitments}}, visitas: {{visits}}, vencidos: {{overdue}})",
     "newsLabel_one": "Notificaciones: {{count}} novedad",
     "newsLabel_other": "Notificaciones: {{count}} novedades",
     "more_one": "y {{count}} más",
-    "more_other": "y {{count}} más"
+    "more_other": "y {{count}} más",
+    "commitment": "Compromiso",
+    "when": "Cuándo",
+    "wasRead": "Leída"
   },
   "geo": {
     "tab": "Mapa",
@@ -4177,7 +4185,7 @@
       "commitments": {
         "title": "Compromisos",
         "body": [
-          "Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. \"Compromisos\" en el menú muestra los tuyos y los que diste.",
+          "Cualquier persona le puede encargar un compromiso a otra, con o sin reunión. \"Compromisos\" en el menú muestra los tuyos, los que diste, los que seguís y tus visitas. El ícono de la lista de tareas de arriba suma lo que debés y las visitas que te dieron, y se pone rojo si algo está vencido.",
           "Cada compromiso tiene una fecha acordada, un responsable y un historial. El responsable puede pedir una fecha nueva, pero la fecha acordada en la reunión es la que cuenta para medir el cumplimiento.",
           "Un compromiso puede apuntar a un proyecto, a un mes de un tablero o a otro registro. Desde ese registro se ven los compromisos pendientes que lo mencionan.",
           "La campana de arriba avisa cuando te asignan un compromiso o cuando alguien lo termina."
@@ -4186,7 +4194,7 @@
       "visits": {
         "title": "Visitas e inspecciones",
         "body": [
-          "Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón \"Dar visita\" de su pantalla. \"Visitas\" en el menú muestra las que te dieron, en el orden que elijas.",
+          "Quien puede editar una obra o un reclamo le puede dar una visita a cualquier miembro que pueda ver ese registro, desde el botón \"Dar visita\" de su pantalla. Las que te dieron están en la pestaña \"Visitas\" de Compromisos, en el orden que elijas, y se suman al número del ícono de pendientes de arriba.",
           "Al visitar el lugar, tocá \"Inspeccionar\": escribí qué viste, sumá hasta 6 fotos y, si querés, tomá la posición del teléfono. La inspección queda en la historia del registro y no se modifica: si algo estaba mal, otra inspección la corrige.",
           "Se guarda la hora del teléfono junto con la del servidor. Si no coinciden, la historia lo avisa.",
           "Las fotos y las inspecciones las ven solo quienes pueden ver el registro. Nunca se publican."

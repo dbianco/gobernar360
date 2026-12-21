@@ -1,8 +1,10 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`a change that fails says so > screen at the end 1`] = `
-"Visitas pendientes
-Alguno de los datos seleccionados ya no existe.
+"Alguno de los datos seleccionados ya no existe.
+Por visitar
+2
+1
 Plaza central
 [Subir]
 [Bajar]
@@ -11,6 +13,7 @@ La dio Leo Paz
 Inspeccionar
 Cómo llegar
 Descartar
+2
 Cordón cuneta
 [Subir]
 [Bajar]
@@ -23,7 +26,9 @@ exports[`a list that cannot be read shows the error > screen at the end 1`] = `"
 
 exports[`a record the member may no longer know cannot be inspected from the list > screen at the end 1`] = `
 "[autosize measurement]
-Visitas pendientes
+Por visitar
+1
+1
 Un registro de un tablero al que no tenés acceso
 [Subir]
 [Bajar]
@@ -35,7 +40,9 @@ Descartar"
 exports[`a record the member may no longer know cannot be inspected from the list > screen at the start 1`] = `"[autosize measurement]"`;
 
 exports[`dropping one asks first, and does nothing when the answer is no > screen at the end 1`] = `
-"Visitas pendientes
+"Por visitar
+1
+1
 Plaza central
 [Subir]
 [Bajar]
@@ -46,19 +53,50 @@ Cómo llegar
 Descartar"
 `;
 
-exports[`dropping one takes it off the list > screen at the end 1`] = `
-"Visitas pendientes
-No tenés visitas pendientes."
-`;
+exports[`dropping one takes it off the list > screen at the end 1`] = `"No tenés visitas pendientes."`;
 
 exports[`inspecting a visit opens the form for its record and answers that visit > screen at the end 1`] = `
-"Visitas pendientes
-No tenés visitas pendientes.
+"No tenés visitas pendientes.
 [autosize measurement]"
 `;
 
+exports[`more than ten to visit go in pages, and the order is the whole list's > screen at the end 1`] = `
+"[autosize measurement]
+Por visitar
+12
+11
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: open 11
+La dio Leo Paz
+Inspeccionar
+Cómo llegar
+Descartar
+12
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: open 12
+La dio Leo Paz
+Inspeccionar
+Cómo llegar
+Descartar
+[Cantidad por página]
+10 por página
+20 por página
+50 por página
+11–12 de 12
+Anterior
+Siguiente"
+`;
+
+exports[`more than ten to visit go in pages, and the order is the whole list's > screen at the start 1`] = `"[autosize measurement]"`;
+
 exports[`moving one down sends the new order too > screen at the end 1`] = `
-"Visitas pendientes
+"Por visitar
+2
+1
 Plaza central
 [Subir]
 [Bajar]
@@ -67,6 +105,7 @@ La dio Leo Paz
 Inspeccionar
 Cómo llegar
 Descartar
+2
 Cordón cuneta
 [Subir]
 [Bajar]
@@ -76,7 +115,9 @@ Descartar"
 `;
 
 exports[`moving one sends the new order > screen at the end 1`] = `
-"Visitas pendientes
+"Por visitar
+2
+1
 Plaza central
 [Subir]
 [Bajar]
@@ -85,6 +126,7 @@ La dio Leo Paz
 Inspeccionar
 Cómo llegar
 Descartar
+2
 Cordón cuneta
 [Subir]
 [Bajar]
@@ -94,7 +136,9 @@ Descartar"
 `;
 
 exports[`the day is a list in the order the member chose, with the way only where there is a place > screen at the end 1`] = `
-"Visitas pendientes
+"Por visitar
+2
+1
 Plaza central
 [Subir]
 [Bajar]
@@ -103,6 +147,7 @@ La dio Leo Paz
 Inspeccionar
 Cómo llegar
 Descartar
+2
 Cordón cuneta
 [Subir]
 [Bajar]
@@ -112,7 +157,9 @@ Descartar"
 `;
 
 exports[`the first cannot go up and the last cannot go down > screen at the end 1`] = `
-"Visitas pendientes
+"Por visitar
+2
+1
 Plaza central
 [Subir]
 [Bajar]
@@ -121,6 +168,7 @@ La dio Leo Paz
 Inspeccionar
 Cómo llegar
 Descartar
+2
 Cordón cuneta
 [Subir]
 [Bajar]
@@ -131,7 +179,9 @@ Descartar"
 
 exports[`the form can be closed without sending anything > screen at the end 1`] = `
 "[autosize measurement]
-Visitas pendientes
+Por visitar
+1
+1
 Plaza central
 [Subir]
 [Bajar]
@@ -144,8 +194,40 @@ Descartar"
 
 exports[`the form can be closed without sending anything > screen at the start 1`] = `"[autosize measurement]"`;
 
+exports[`the ones made have their own pages > screen at the end 1`] = `
+"[autosize measurement]
+Por visitar
+1
+1
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: open 1
+La dio Leo Paz
+Inspeccionar
+Cómo llegar
+Descartar
+Hechas
+11
+Plaza central
+Qué mirar: done 11
+La dio Leo Paz
+· Hecha el 10/03/2026
+[Cantidad por página]
+10 por página
+20 por página
+50 por página
+11–11 de 11
+Anterior
+Siguiente"
+`;
+
+exports[`the ones made have their own pages > screen at the start 1`] = `"[autosize measurement]"`;
+
 exports[`what was made is listed apart, without buttons > screen at the end 1`] = `
-"Visitas pendientes
+"Por visitar
+1
+1
 Plaza central
 [Subir]
 [Bajar]
@@ -155,13 +237,11 @@ Inspeccionar
 Cómo llegar
 Descartar
 Hechas
+1
 Escuela 12
 Qué mirar: Mirar el cordón
 La dio Leo Paz
 · Hecha el 10/03/2026"
 `;
 
-exports[`with nothing to visit it says so > screen at the end 1`] = `
-"Visitas pendientes
-No tenés visitas pendientes."
-`;
+exports[`with nothing to visit it says so > screen at the end 1`] = `"No tenés visitas pendientes."`;

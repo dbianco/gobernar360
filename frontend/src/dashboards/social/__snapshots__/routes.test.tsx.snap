@@ -5,7 +5,7 @@ exports[`does not open the parameters to an editor who types the address > scree
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -13,7 +13,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Social
 Ayuda
 Social
@@ -36,7 +35,7 @@ exports[`keeps the parameters from an editor > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -44,7 +43,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Social
 Ayuda
 Social
@@ -154,7 +152,7 @@ exports[`lists the dashboard in the navigation > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -162,7 +160,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Social
 Ayuda
 Social
@@ -271,7 +268,7 @@ exports[`moves between the sections with the tabs > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -279,7 +276,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Social
 Ayuda
 Social
@@ -390,7 +386,7 @@ exports[`shows a dashboard admin the parameters > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -398,7 +394,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Social
 Ayuda
 Social
@@ -509,7 +504,7 @@ exports[`shows a viewer every section except the parameters > screen at the end 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -517,7 +512,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Social
 Ayuda
 Social

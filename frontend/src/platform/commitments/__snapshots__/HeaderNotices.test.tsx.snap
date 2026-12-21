@@ -1,30 +1,42 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`counts what one owes and the news, and each leads to its list > screen at the end 1`] = `
-"2
-[Compromisos a mi cargo: 2 pendientes (vencidos: 1)]
+exports[`counts only the commitments while the visits are not known > screen at the end 1`] = `
+"1
+[Pendientes: 1 (compromisos: 1, visitas: 0)]
+[Notificaciones: 0 novedades]"
+`;
+
+exports[`counts only the commitments while the visits are not known > screen at the start 1`] = `
+"[Pendientes: 0 (compromisos: 0, visitas: 0)]
+[Notificaciones: 0 novedades]"
+`;
+
+exports[`counts what one owes and the visits in one icon, and the news in the bell > screen at the end 1`] = `
+"3
+[Pendientes: 3 (compromisos: 2, visitas: 1, vencidos: 1)]
 2
 [Notificaciones: 2 novedades]"
 `;
 
-exports[`counts what one owes and the news, and each leads to its list > screen at the start 1`] = `
-"[Compromisos a mi cargo: 0 pendientes]
+exports[`counts what one owes and the visits in one icon, and the news in the bell > screen at the start 1`] = `
+"[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]"
 `;
 
 exports[`looks again for news without reloading > screen at the end 1`] = `
-"[Compromisos a mi cargo: 0 pendientes]
+"[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]"
 `;
 
 exports[`looks again for news without reloading > screen at the start 1`] = `
-"[Compromisos a mi cargo: 0 pendientes]
+"[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]"
 `;
 
 exports[`previews five and says how many more there are > screen at the end 1`] = `
 "99+
-[Compromisos a mi cargo: 120 pendientes]
+[Pendientes: 120 (compromisos: 120, visitas: 0)]
+Pendientes
 Compromisos a mi cargo
 Tarea 0
 Pendiente
@@ -48,12 +60,36 @@ Ver la lista completa
 `;
 
 exports[`previews five and says how many more there are > screen at the start 1`] = `
-"[Compromisos a mi cargo: 0 pendientes]
+"[Pendientes: 0 (compromisos: 0, visitas: 0)]
+[Notificaciones: 0 novedades]"
+`;
+
+exports[`previews five visits and says how many more there are, with or without a note > screen at the end 1`] = `
+"7
+[Pendientes: 7 (compromisos: 0, visitas: 7)]
+Pendientes
+Visitas
+Plaza central
+Plaza central
+Mirar el cordón
+Plaza central
+Mirar el cordón
+Plaza central
+Mirar el cordón
+Plaza central
+Mirar el cordón
+y 2 más
+Ver la lista completa
+[Notificaciones: 0 novedades]"
+`;
+
+exports[`previews five visits and says how many more there are, with or without a note > screen at the start 1`] = `
+"[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]"
 `;
 
 exports[`says when there is nothing > screen at the end 1`] = `
-"[Compromisos a mi cargo: 0 pendientes]
+"[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 Notificaciones
 No hay novedades.
@@ -61,13 +97,13 @@ Ver la lista completa"
 `;
 
 exports[`says when there is nothing > screen at the start 1`] = `
-"[Compromisos a mi cargo: 0 pendientes]
+"[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]"
 `;
 
 exports[`shows the news on hover, of one's own and of others' > screen at the end 1`] = `
 "2
-[Compromisos a mi cargo: 2 pendientes (vencidos: 1)]
+[Pendientes: 2 (compromisos: 2, visitas: 0, vencidos: 1)]
 2
 [Notificaciones: 2 novedades]
 Notificaciones
@@ -79,22 +115,26 @@ Ver la lista completa"
 `;
 
 exports[`shows the news on hover, of one's own and of others' > screen at the start 1`] = `
-"[Compromisos a mi cargo: 0 pendientes]
+"[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]"
 `;
 
-exports[`shows what one owes on hover > screen at the end 1`] = `
-"1
-[Compromisos a mi cargo: 1 pendiente]
+exports[`shows what one owes and the visits on hover, each in its own block > screen at the end 1`] = `
+"2
+[Pendientes: 2 (compromisos: 1, visitas: 1)]
+Pendientes
 Compromisos a mi cargo
 Certificar la obra
 Pendiente
 30/11/2026
+Visitas
+Plaza central
+Mirar el cordón
 Ver la lista completa
 [Notificaciones: 0 novedades]"
 `;
 
-exports[`shows what one owes on hover > screen at the start 1`] = `
-"[Compromisos a mi cargo: 0 pendientes]
+exports[`shows what one owes and the visits on hover, each in its own block > screen at the start 1`] = `
+"[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]"
 `;

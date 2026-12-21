@@ -8,7 +8,6 @@ import {
   IconHelp,
   IconSparkles,
   IconLayoutDashboard,
-  IconMapPin,
   IconSettings,
   IconWorld,
 } from '@tabler/icons-react'
@@ -67,7 +66,6 @@ function menuOf(me: Me, t: Translate, assistant: boolean) {
     commitments: membership
       ? [
           item('/commitments', t('commitments.section'), IconChecklist),
-          item('/visits', t('nav.visits'), IconMapPin),
         ]
       : [],
     groups,

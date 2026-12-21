@@ -5,7 +5,7 @@ exports[`asks for the key of the provider, and tries the map with it > screen at
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -13,7 +13,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -83,7 +82,7 @@ exports[`keeps a key for other maps of its provider, and no other > screen at th
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -91,7 +90,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -215,7 +213,7 @@ exports[`offers every background of the list, with and without key > screen at t
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -223,7 +221,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -290,7 +287,7 @@ exports[`offers the satellite image where there is one, and says whose servers i
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -298,7 +295,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -366,7 +362,7 @@ exports[`says when the background being tried does not load > screen at the end 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -374,7 +370,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -442,7 +437,7 @@ exports[`says why it was not saved > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -450,7 +445,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -518,7 +512,7 @@ exports[`sends no key with a background that needs none > screen at the end 1`] 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -526,7 +520,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -594,7 +587,7 @@ exports[`sets from how many a zone is shown, within its limits > screen at the e
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -602,7 +595,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -670,7 +662,7 @@ exports[`shows how the map looks before saving it, and saves it > screen at the 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -678,7 +670,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública

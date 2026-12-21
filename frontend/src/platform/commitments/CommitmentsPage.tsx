@@ -22,6 +22,7 @@ import { HelpTh } from '../HelpTh'
 import { Pager } from '../Pager'
 import { fitPage, usePaging } from '../paging'
 import { SearchInput } from '../SearchInput'
+import { VisitsList } from '../field/VisitsPage'
 import { SubjectLabel } from '../subjects/SubjectLabel'
 import { PATH, send, useCommitments } from './api'
 import { CommitmentForm } from './CommitmentForm'
@@ -29,7 +30,7 @@ import { Origin } from './Origin'
 import { OwnerLeftBadge } from './OwnerLeftBadge'
 import { PostponedBadge } from './PostponedBadge'
 import { StateBadge } from './StateBadge'
-import { type Relation, RELATIONS, STATES } from './types'
+import { type Relation, STATES, TABS } from './types'
 
 function CommitmentsList({ relation }: { relation: Relation }) {
   const { t } = useTranslation()
@@ -128,7 +129,7 @@ export function CommitmentsPage() {
   const [params] = useSearchParams()
   const [creating, setCreating] = useState(false)
   const asked = params.get('list')
-  const relation = RELATIONS.find((option) => option === asked) ?? 'mine'
+  const relation = TABS.find((option) => option === asked) ?? 'mine'
 
   return (
     <Stack>
@@ -141,7 +142,7 @@ export function CommitmentsPage() {
         onChange={(value) => navigate(value === 'mine' ? PATH : `${PATH}?list=${value}`)}
       >
         <Tabs.List>
-          {RELATIONS.map((key) => (
+          {TABS.map((key) => (
             <Tabs.Tab key={key} value={key}>
               {t(`commitments.relations.${key}`)}
             </Tabs.Tab>
@@ -149,7 +150,7 @@ export function CommitmentsPage() {
         </Tabs.List>
       </Tabs>
       {/* Each list keeps its own filters and page. */}
-      <CommitmentsList key={relation} relation={relation} />
+      {relation === 'visits' ? <VisitsList /> : <CommitmentsList key={relation} relation={relation} />}
       <Modal
         opened={creating}
         onClose={() => setCreating(false)}

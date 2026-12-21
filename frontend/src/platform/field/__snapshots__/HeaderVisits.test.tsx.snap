@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`counts the visits still to make and leads to the list > screen at the end 1`] = `
+"2
+[Visitas pendientes: 2]"
+`;
+
+exports[`counts the visits still to make and leads to the list > screen at the start 1`] = `"[Visitas pendientes: 0]"`;
+
+exports[`says when there is nothing to visit, without a count > screen at the end 1`] = `
+"[Visitas pendientes: 0]
+Visitas pendientes
+No tenés visitas pendientes.
+Ver la lista completa"
+`;
+
+exports[`says when there is nothing to visit, without a count > screen at the start 1`] = `"[Visitas pendientes: 0]"`;
+
+exports[`shows what to look at on hover, and how many more there are > screen at the end 1`] = `
+"7
+[Visitas pendientes: 7]
+Visitas pendientes
+Plaza central
+Nota 0
+Plaza central
+Nota 1
+Plaza central
+Nota 2
+Plaza central
+Nota 3
+Plaza central
+Nota 4
+y 2 más
+Ver la lista completa"
+`;
+
+exports[`shows what to look at on hover, and how many more there are > screen at the start 1`] = `"[Visitas pendientes: 0]"`;

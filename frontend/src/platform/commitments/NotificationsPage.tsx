@@ -1,48 +1,33 @@
-import { Alert, Anchor, Badge, Button, Group, Loader, Stack, Table, Text, Title } from '@mantine/core'
-import { useEffect } from 'react'
+import { Alert, Anchor, Button, Group, Loader, Stack, Table, Text, Title } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 import { errorMessage } from '../errorMessage'
-import { formatDate } from '../format'
+import { formatTimestampDate } from '../format'
 import { HelpTh } from '../HelpTh'
 import { Pager } from '../Pager'
 import { useLocalTable } from '../paging'
 import { SearchInput } from '../SearchInput'
 import { markRead, PATH, useCommitmentAction, useNotifications } from './api'
 import { newsText } from './news'
-import { StateBadge } from './StateBadge'
-import type { NotificationRow } from './types'
+import type { Notice } from './types'
 
-function Section(props: {
-  id: 'mine' | 'others'
-  rows: NotificationRow[]
-  pending: boolean
-  onRead: (row: NotificationRow) => void
-}) {
+/** Everything one was told, the unread in bold; what was read stays, dimmed. */
+function Feed(props: { rows: Notice[]; pending: boolean; onRead: (row: Notice) => void }) {
   const { t } = useTranslation()
   const label = (key: string, options = {}) => t(`notices.${key}`, options)
-  const help = (key: string) => t(`commitments.help.${key}`)
-  const title = label(`sections.${props.id}`)
-  const others = props.id === 'others'
+  const title = label('sections.news')
   const table = useLocalTable(
-    `notices.${props.id}`,
+    'notices.news',
     props.rows,
-    (row) => `${row.description} ${row.owner.full_name}`,
+    (row) => `${row.description} ${row.actor ?? ''}`,
   )
 
   return (
-    <Stack
-      gap="xs"
-      component="section"
-      aria-label={title}
-      id={props.id}
-      // Clear of the fixed header when the page scrolls to it.
-      style={{ scrollMarginTop: 72 }}
-    >
+    <Stack gap="xs" component="section" aria-label={title}>
       <Title order={3}>{title}</Title>
       <Text size="sm" c="dimmed">
-        {label(`hints.${props.id}`)}
+        {label('hints.news')}
       </Text>
       {table.hasItems ? (
         <SearchInput
@@ -51,7 +36,7 @@ function Section(props: {
           placeholder={label('searchHint')}
         />
       ) : (
-        <Text>{label(`empty.${props.id}`)}</Text>
+        <Text>{label('empty.news')}</Text>
       )}
       {table.hasItems && table.total === 0 && <Text c="dimmed">{t('app.noMatches')}</Text>}
       {table.rows.length > 0 && (
@@ -59,48 +44,37 @@ function Section(props: {
           <Table highlightOnHover aria-label={title}>
             <Table.Thead>
               <Table.Tr>
-                <HelpTh help={help('description')}>{t('commitments.list.description')}</HelpTh>
-                {others && <HelpTh help={help('owner')}>{t('commitments.list.owner')}</HelpTh>}
-                <HelpTh help={help('state')}>{t('commitments.list.state')}</HelpTh>
-                <HelpTh help={help('dueDate')}>{t('commitments.list.dueDate')}</HelpTh>
                 <HelpTh help={label('help.news')}>{label('news')}</HelpTh>
+                <HelpTh help={label('help.commitment')}>{label('commitment')}</HelpTh>
+                <HelpTh help={label('help.when')}>{label('when')}</HelpTh>
+                <Table.Th />
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
               {table.rows.map((row) => (
-                <Table.Tr key={row.id}>
+                <Table.Tr key={row.id} c={row.read ? 'dimmed' : undefined}>
+                  <Table.Td fw={row.read ? undefined : 700}>
+                    {newsText(t, { kind: row.kind, actor: row.actor, at: row.at })}
+                  </Table.Td>
                   <Table.Td>
-                    <Anchor
-                      component={Link}
-                      to={`${PATH}/${row.id}`}
-                      fw={row.news.length > 0 ? 700 : undefined}
-                    >
+                    <Anchor component={Link} to={`${PATH}/${row.commitment_id}`}>
                       {row.description}
                     </Anchor>
                   </Table.Td>
-                  {others && <Table.Td>{row.owner.full_name}</Table.Td>}
-                  <Table.Td>
-                    <StateBadge state={row.state} />
-                  </Table.Td>
-                  <Table.Td>{formatDate(row.due_date)}</Table.Td>
-                  <Table.Td>
-                    {row.news.length > 0 && (
-                      <Group gap="xs">
-                        {row.news.map((news) => (
-                          <Badge key={news.kind} variant="light" tt="none">
-                            {newsText(t, news)}
-                          </Badge>
-                        ))}
-                        <Button
-                          size="compact-xs"
-                          variant="subtle"
-                          disabled={props.pending}
-                          aria-label={label('readNamed', { name: row.description })}
-                          onClick={() => props.onRead(row)}
-                        >
-                          {label('read')}
-                        </Button>
-                      </Group>
+                  <Table.Td>{formatTimestampDate(row.at)}</Table.Td>
+                  <Table.Td ta="right">
+                    {row.read ? (
+                      <Text size="xs">{label('wasRead')}</Text>
+                    ) : (
+                      <Button
+                        size="compact-xs"
+                        variant="subtle"
+                        disabled={props.pending}
+                        aria-label={label('readNamed', { name: row.description })}
+                        onClick={() => props.onRead(row)}
+                      >
+                        {label('read')}
+                      </Button>
                     )}
                   </Table.Td>
                 </Table.Tr>
@@ -114,23 +88,14 @@ function Section(props: {
   )
 }
 
-/** What one owes and follows, and what changed about it since last looked at. */
+/** What changed in the commitments one owes or follows: what was read stays on the list. */
 export function NotificationsPage() {
   const { t } = useTranslation()
-  const { hash } = useLocation()
   const notifications = useNotifications()
   const action = useCommitmentAction()
   const data = notifications.data
-  const loaded = data !== undefined
-  const hasNews = [...(data?.mine ?? []), ...(data?.others ?? [])].some((row) => row.news.length > 0)
-  const read = (row?: NotificationRow) => void action.run(() => markRead(row?.id))
-
-  // Each icon of the header leads to its own list.
-  useEffect(() => {
-    if (!loaded) return
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
-    else window.scrollTo(0, 0)
-  }, [loaded, hash])
+  const hasNews = (data?.recent ?? []).some((row) => !row.read)
+  const read = (row?: Notice) => void action.run(() => markRead(row?.commitment_id))
 
   return (
     <Stack gap="lg">
@@ -145,12 +110,7 @@ export function NotificationsPage() {
       {notifications.isLoading && <Loader aria-label={t('app.loading')} />}
       {notifications.isError && <Alert color="red">{errorMessage(notifications.error)}</Alert>}
       {action.error && <Alert color="red">{action.error}</Alert>}
-      {data && (
-        <>
-          <Section id="mine" rows={data.mine} pending={action.pending} onRead={read} />
-          <Section id="others" rows={data.others} pending={action.pending} onRead={read} />
-        </>
-      )}
+      {data && <Feed rows={data.recent} pending={action.pending} onRead={read} />}
     </Stack>
   )
 }

@@ -12,7 +12,6 @@ import { AppShell } from './platform/AppShell'
 import { useAuth } from './platform/authContext'
 import { AssistantPage } from './platform/assistant/AssistantPage'
 import { CommitmentPage } from './platform/commitments/CommitmentPage'
-import { VisitsPage } from './platform/field/VisitsPage'
 import { CommitmentsPage } from './platform/commitments/CommitmentsPage'
 import { NotificationsPage } from './platform/commitments/NotificationsPage'
 import { ForgotPasswordPage } from './platform/ForgotPasswordPage'
@@ -119,7 +118,7 @@ export default function App() {
         <Route path="assistant" element={<AssistantPage />} />
         <Route path="commitments" element={<CommitmentsPage />} />
         <Route path="commitments/:id" element={<CommitmentPage />} />
-        <Route path="visits" element={<VisitsPage />} />
+        <Route path="visits" element={<Navigate to="/commitments?list=visits" replace />} />
         <Route path="notifications" element={<NotificationsPage />} />
         {/* Where they were while commitments belonged to the cabinet. */}
         <Route path="d/cabinet/mine" element={<Navigate to="/commitments" replace />} />
