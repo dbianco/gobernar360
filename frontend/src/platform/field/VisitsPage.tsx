@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 
 import { useConfirm } from '../confirmContext'
 import { errorMessage } from '../errorMessage'
+import { Pager } from '../Pager'
+import { useLocalTable } from '../paging'
 import { dropVisit, orderVisits, useFieldAction, useVisits } from './api'
 import { InspectionForm } from './InspectionForm'
 import type { Visit } from './types'
@@ -17,11 +19,15 @@ export function VisitsList() {
   const confirm = useConfirm()
   const [inspecting, setInspecting] = useState<Visit | null>(null)
 
+  const open = (visits.data ?? []).filter((visit) => visit.state === 'open')
+  const done = (visits.data ?? []).filter((visit) => visit.state === 'done')
+  // Each list has its own pages; the order is the whole list's, not the page's.
+  const nobody = () => ''
+  const openPage = useLocalTable('field.open', open, nobody)
+  const donePage = useLocalTable('field.done', done, nobody)
+
   if (visits.isPending) return <Loader />
   if (visits.isError) return <Alert color="red">{errorMessage(visits.error)}</Alert>
-
-  const open = visits.data.filter((visit) => visit.state === 'open')
-  const done = visits.data.filter((visit) => visit.state === 'done')
 
   const move = (visit: Visit, by: -1 | 1) => {
     const ids = open.map((one) => one.id)
@@ -55,18 +61,22 @@ export function VisitsList() {
           </Badge>
         </Group>
       )}
-      {open.map((visit, index) => (
-        <VisitCard
-          key={visit.id}
-          visit={visit}
-          number={index + 1}
-          onUp={index > 0 ? () => move(visit, -1) : undefined}
-          onDown={index < open.length - 1 ? () => move(visit, 1) : undefined}
-          // Of a record they may no longer know there is nothing to say.
-          onInspect={visit.subject.access === 'visible' ? () => setInspecting(visit) : undefined}
-          onDrop={() => drop(visit)}
-        />
-      ))}
+      {openPage.rows.map((visit) => {
+        const index = open.indexOf(visit)
+        return (
+          <VisitCard
+            key={visit.id}
+            visit={visit}
+            number={index + 1}
+            onUp={index > 0 ? () => move(visit, -1) : undefined}
+            onDown={index < open.length - 1 ? () => move(visit, 1) : undefined}
+            // Of a record they may no longer know there is nothing to say.
+            onInspect={visit.subject.access === 'visible' ? () => setInspecting(visit) : undefined}
+            onDrop={() => drop(visit)}
+          />
+        )
+      })}
+      <Pager {...openPage.pager} />
       {done.length > 0 && (
         <Stack gap="xs">
           <Group gap="xs">
@@ -75,9 +85,10 @@ export function VisitsList() {
               {done.length}
             </Badge>
           </Group>
-          {done.map((visit) => (
+          {donePage.rows.map((visit) => (
             <VisitCard key={visit.id} visit={visit} />
           ))}
+          <Pager {...donePage.pager} />
         </Stack>
       )}
       <Modal

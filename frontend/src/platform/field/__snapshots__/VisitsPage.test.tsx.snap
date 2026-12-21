@@ -60,6 +60,39 @@ exports[`inspecting a visit opens the form for its record and answers that visit
 [autosize measurement]"
 `;
 
+exports[`more than ten to visit go in pages, and the order is the whole list's > screen at the end 1`] = `
+"[autosize measurement]
+Por visitar
+12
+11
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: open 11
+La dio Leo Paz
+Inspeccionar
+Cómo llegar
+Descartar
+12
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: open 12
+La dio Leo Paz
+Inspeccionar
+Cómo llegar
+Descartar
+[Cantidad por página]
+10 por página
+20 por página
+50 por página
+11–12 de 12
+Anterior
+Siguiente"
+`;
+
+exports[`more than ten to visit go in pages, and the order is the whole list's > screen at the start 1`] = `"[autosize measurement]"`;
+
 exports[`moving one down sends the new order too > screen at the end 1`] = `
 "Por visitar
 2
@@ -160,6 +193,36 @@ Descartar"
 `;
 
 exports[`the form can be closed without sending anything > screen at the start 1`] = `"[autosize measurement]"`;
+
+exports[`the ones made have their own pages > screen at the end 1`] = `
+"[autosize measurement]
+Por visitar
+1
+1
+Plaza central
+[Subir]
+[Bajar]
+Qué mirar: open 1
+La dio Leo Paz
+Inspeccionar
+Cómo llegar
+Descartar
+Hechas
+11
+Plaza central
+Qué mirar: done 11
+La dio Leo Paz
+· Hecha el 10/03/2026
+[Cantidad por página]
+10 por página
+20 por página
+50 por página
+11–11 de 11
+Anterior
+Siguiente"
+`;
+
+exports[`the ones made have their own pages > screen at the start 1`] = `"[autosize measurement]"`;
 
 exports[`what was made is listed apart, without buttons > screen at the end 1`] = `
 "Por visitar
