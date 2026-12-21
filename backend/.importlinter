@@ -20,6 +20,7 @@ modules =
     gobernar360.dashboards.surveys
     gobernar360.dashboards.traffic
     gobernar360.dashboards.jobs
+    gobernar360.dashboards.communication
 
 [importlinter:contract:platform-does-not-depend-on-dashboards]
 name = Core and platform do not depend on any dashboard module
@@ -41,3 +42,4 @@ forbidden_modules =
     gobernar360.dashboards.surveys
     gobernar360.dashboards.traffic
     gobernar360.dashboards.jobs
+    gobernar360.dashboards.communication

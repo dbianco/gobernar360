@@ -7,7 +7,7 @@ communes). Each dashboard is an independent module, enabled per municipality
 and granted per user. Today it ships the platform base (municipalities, users,
 per-dashboard access, people registry, monthly status lights, accounts by email with
 notifications and single sign-on, zones and maps), the Projects, Environment, Economic, Social,
-Procedures, Complaints, Cabinet, Maps, Budget, Purchases, Surveys, Traffic and Jobs dashboards, and a general overview.
+Procedures, Complaints, Cabinet, Maps, Budget, Purchases, Surveys, Traffic, Jobs and Communication dashboards, and a general overview.
 
 - Platform and Projects: design `docs/superpowers/specs/2026-11-18-gobernar360-platform-design.md`,
   plan `docs/superpowers/plans/2026-11-18-platform-base-and-projects-dashboard.md`
@@ -459,6 +459,21 @@ A small job board: what local employers offer, who applies and how it goes.
 - An administrator chooses in *Página pública* which open offers residents read, with how to apply. Nothing of
   the applicants is published, not even how many. Applying from the web is not possible yet. See
   `docs/tasks/26-job-board-and-applicants.md`.
+
+### Communication dashboard
+
+What the municipality and the mayor publish in their networks, and which achievements of the management are still
+to be told.
+
+- Accounts (municipality or mayor, by network) and posts with the figures somebody copies from each network's own
+  statistics: reach, impressions, likes, comments, shares, saves and link clicks. By hand or from a spreadsheet
+  (*Cargar archivos*). Only totals of each post: never a comment nor who reacted.
+- Achievements come from the other dashboards (a project finished, a target met) and can also be written down.
+  Each is told when somebody links it to a post; one that does not deserve a post is dismissed with a reason.
+- The summary has the posts of each week by account, the accounts that went quiet, the year in three lanes (achievements,
+  posts, untold) and four indicators with targets and history.
+- Editors load and link; viewers read; administrators name the accounts and set the targets. Nothing of it is
+  published or given to the assistant. See `docs/tasks/31-communication.md`.
 
 ### Cabinet dashboard
 

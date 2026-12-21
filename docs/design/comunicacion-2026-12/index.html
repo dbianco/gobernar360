@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comunicación externa: 5 propuestas de seguimiento</title>
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--line:#d3dde6;--ink:#14283b;--ink2:#4d6277;--ink3:#8497a7;--accent:#0b629f;--soft:#e1eef7;--series:#0b629f;--series2:#e0701a;--good:#23713a;--warn:#8a6100;--bad:#b42323;--goodbg:#e3f3e7;--warnbg:#fff1c9;--badbg:#fbe4e4;--r:.5rem}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1922;--surface:#16232f;--line:#2b3c4b;--ink:#e8eff5;--ink2:#a3b5c4;--ink3:#74889a;--accent:#6bb4e8;--soft:#1b3347;--series:#6bb4e8;--series2:#f0a060;--good:#7fd09a;--warn:#f0c860;--bad:#f09090;--goodbg:#173325;--warnbg:#3a3015;--badbg:#3a1c1c}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:64rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:1.8rem;margin:.2rem 0}h2{font-size:1.35rem;margin:0 0 .25rem}h3{font-size:1rem;margin:1rem 0 .4rem}
+p{margin:.35rem 0}.lead{color:var(--ink2);max-width:48rem}.muted{color:var(--ink2);font-size:.9rem}
+section.prop{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;margin:1.5rem 0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.1rem .5rem;border-radius:99px;background:var(--soft);color:var(--accent);margin-right:.35rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:44rem){.cols{grid-template-columns:1fr}}
+ul{margin:.3rem 0 .3rem 1.2rem;padding:0}li{margin:.15rem 0}
+.mock{border:1px dashed var(--line);border-radius:var(--r);padding:1rem;margin:.9rem 0;background:var(--bg)}
+.mock .cap{font-size:.75rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.6rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.6rem .75rem}
+.kpi b{display:block;font-size:1.5rem}.kpi span{font-size:.8rem;color:var(--ink2)}
+.pill{display:inline-block;font-size:.75rem;padding:.05rem .5rem;border-radius:99px;font-weight:600}
+.ok{background:var(--goodbg);color:var(--good)}.mid{background:var(--warnbg);color:var(--warn)}.no{background:var(--badbg);color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--surface)}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}th{color:var(--ink2);font-weight:600}
+.bar{height:.7rem;border-radius:.2rem;background:var(--series)}.bar.b{background:var(--series2)}
+.row{display:grid;grid-template-columns:8rem 1fr 3rem;align-items:center;gap:.5rem;margin:.25rem 0;font-size:.85rem}
+.lane{display:grid;grid-template-columns:7rem repeat(12,1fr);gap:3px;align-items:center;margin:3px 0;font-size:.8rem}
+.cell{height:1.5rem;border-radius:3px;background:var(--line)}
+.c1{background:var(--series)}.c2{background:var(--series2)}.gap{background:repeating-linear-gradient(45deg,var(--bad) 0 4px,transparent 4px 8px);border:1px solid var(--bad)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.6rem .75rem;margin:.4rem 0;font-size:.9rem}
+.ai{border-left:4px solid var(--accent)}
+.score{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.6rem;font-size:.85rem}.score span{background:var(--soft);padding:.15rem .6rem;border-radius:99px}
+.note{background:var(--warnbg);color:var(--ink);border-radius:var(--r);padding:.6rem .8rem;font-size:.9rem;margin:.8rem 0}
+</style>
+</head>
+<body>
+<main>
+<p class="muted">gobernar360 · borrador de propuestas · diciembre 2026 · los datos de las maquetas son inventados</p>
+<h1>Seguimiento de la comunicación externa del municipio y del intendente</h1>
+<p class="lead">Cinco formas de saber si lo que se comunica en redes acompaña lo que la gestión logra. Van de la más simple a la más ambiciosa; se pueden combinar, y cada una explica qué datos pide y qué riesgos tiene.</p>
+
+<section class="prop" id="base">
+<h2>Antes de elegir: de dónde salen los datos</h2>
+<div class="cols">
+<div>
+<h3>Cuentas y publicaciones</h3>
+<ul>
+<li><b>Carga manual o planilla</b> (la opción realista hoy): una fila por publicación con fecha, red, cuenta, tema, enlace, y las cifras de interacción copiadas de las estadísticas de la propia red. Se puede usar el importador que ya existe.</li>
+<li><b>Exportaciones de las redes</b>: Meta Business Suite, X y TikTok permiten bajar un CSV; se importa tal cual.</li>
+<li><b>Lectura por API</b>: Meta permite leer páginas e Instagram profesional con permisos y revisión de la app; <b>la cuenta personal del intendente no entra</b>, salvo que sea profesional o de figura pública. Es lo más caro de mantener.</li>
+</ul>
+</div>
+<div>
+<h3>Reglas que conviene fijar desde el principio</h3>
+<ul>
+<li>Solo se guardan <b>cifras agregadas por publicación</b>: nunca comentarios, nombres ni usuarios que reaccionan.</li>
+<li>El tablero mide <b>comunicación</b>, no a personas del equipo.</li>
+<li>Cada publicación puede <b>vincularse a un logro</b> (indicador, proyecto, compromiso del gabinete), igual que hacen hoy los compromisos con sus «sujetos».</li>
+<li>Lo que sale a la página pública sigue las reglas de hoy: sin datos de personas.</li>
+</ul>
+</div>
+</div>
+<div class="note">Pregunta abierta para el equipo del intendente: ¿las cuentas del intendente son profesionales o personales? Eso decide si alguna vez se puede automatizar la lectura.</div>
+</section>
+
+<section class="prop" id="a">
+<span class="tag">A</span><span class="tag">Esfuerzo bajo</span>
+<h2>Pulso de redes</h2>
+<p>Un tablero más del tipo que ya existe: tarjetas con cifras del mes, evolución y metas, y un semáforo mensual puesto por quien administra. Responde «¿estamos publicando y llegando como planeamos?».</p>
+<div class="mock"><div class="cap">Maqueta · Comunicación › Resumen · noviembre</div>
+<div class="kpis">
+<div class="kpi"><b>38</b><span>publicaciones del mes · meta 40</span><br><span class="pill mid">▲ casi en meta</span></div>
+<div class="kpi"><b>12.4 mil</b><span>interacciones · mes anterior 9.8 mil</span><br><span class="pill ok">● +27 %</span></div>
+<div class="kpi"><b>3.1 %</b><span>tasa de interacción · meta 3 %</span><br><span class="pill ok">● en meta</span></div>
+<div class="kpi"><b>7</b><span>días sin publicar en la cuenta del intendente</span><br><span class="pill no">■ fuera de plan</span></div>
+</div>
+<h3>Publicaciones por semana y cuenta</h3>
+<div class="row"><span>Municipalidad</span><div class="bar" style="width:78%"></div><span>26</span></div>
+<div class="row"><span>Intendente</span><div class="bar b" style="width:44%"></div><span>12</span></div>
+<p class="muted">Cada estado lleva su forma además del color, como el resto de los semáforos.</p></div>
+<div class="cols"><div><h3>Qué aporta</h3><ul><li>Encaja en el contrato de tableros: indicadores, metas, historial, informe mensual.</li><li>Se puede construir sin depender de ninguna API.</li></ul></div>
+<div><h3>Qué le falta</h3><ul><li>Mide actividad, no relación con la gestión.</li><li>Quien carga los datos tiene trabajo mensual.</li></ul></div></div>
+</section>
+
+<section class="prop" id="b">
+<span class="tag">B</span><span class="tag">Esfuerzo medio</span>
+<h2>Logros contados y logros sin contar</h2>
+<p>Cruza dos líneas de tiempo: los hitos que muestran los tableros (un proyecto que termina, un indicador que mejora, un compromiso cumplido) y las publicaciones vinculadas. Lo que queda sin publicación aparece como hueco. Responde «¿qué estamos haciendo y no contando?».</p>
+<div class="mock"><div class="cap">Maqueta · Comunicación › Logros y publicaciones · 2026</div>
+<div class="lane"><span></span><span>E</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+<div class="lane"><span>Logros</span><i class="cell c1"></i><i class="cell"></i><i class="cell c1"></i><i class="cell c1"></i><i class="cell"></i><i class="cell c1"></i><i class="cell c1"></i><i class="cell c1"></i><i class="cell"></i><i class="cell c1"></i><i class="cell c1"></i><i class="cell c1"></i></div>
+<div class="lane"><span>Publicaciones</span><i class="cell c2"></i><i class="cell c2"></i><i class="cell c2"></i><i class="cell"></i><i class="cell c2"></i><i class="cell c2"></i><i class="cell"></i><i class="cell c2"></i><i class="cell c2"></i><i class="cell c2"></i><i class="cell"></i><i class="cell c2"></i></div>
+<div class="lane"><span>Sin contar</span><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell gap"></i><i class="cell"></i><i class="cell"></i><i class="cell gap"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell gap"></i><i class="cell"></i></div>
+<h3>Lista de pendientes</h3>
+<table><tr><th>Logro</th><th>Tablero</th><th>Hace</th><th>Estado</th></tr>
+<tr><td>Reclamos resueltos en plazo subió de 43 % a 62 %</td><td>Reclamos</td><td>3 semanas</td><td><span class="pill no">■ sin publicar</span></td></tr>
+<tr><td>Obra de cordón cuneta terminada</td><td>Proyectos</td><td>9 días</td><td><span class="pill mid">▲ borrador</span></td></tr>
+<tr><td>Trámites en línea: 5 de 12</td><td>Trámites</td><td>2 meses</td><td><span class="pill ok">● publicado</span></td></tr></table></div>
+<div class="cols"><div><h3>Qué aporta</h3><ul><li>Es el cruce que ninguna herramienta de redes puede hacer, porque solo nosotros tenemos los datos de gestión.</li><li>Sirve también como lista de ideas para el equipo de prensa.</li></ul></div>
+<div><h3>Qué le falta</h3><ul><li>Hay que vincular cada publicación a un logro (un selector al cargarla).</li><li>Hay que decidir qué cuenta como «logro» (umbral de mejora, tipo de hito).</li></ul></div></div>
+</section>
+
+<section class="prop" id="c">
+<span class="tag">C</span><span class="tag">Esfuerzo medio</span>
+<h2>Lo que se hace frente a lo que se cuenta</h2>
+<p>Compara, por área de gobierno, cuánto pesa en la gestión y cuánto pesa en la comunicación. Muestra desbalances: un área con mucha ejecución y casi ninguna voz, o al revés.</p>
+<div class="mock"><div class="cap">Maqueta · Comunicación › Balance por área · últimos 90 días</div>
+<table><tr><th>Área</th><th>Presupuesto pagado</th><th>Publicaciones</th><th>Lectura</th></tr>
+<tr><td>Obras Públicas</td><td><div class="bar" style="width:46%"></div> 46 %</td><td><div class="bar b" style="width:22%"></div> 22 %</td><td><span class="pill no">■ poco contada</span></td></tr>
+<tr><td>Salud y Medioambiente</td><td><div class="bar" style="width:24%"></div> 24 %</td><td><div class="bar b" style="width:25%"></div> 25 %</td><td><span class="pill ok">● equilibrada</span></td></tr>
+<tr><td>Cultura y eventos</td><td><div class="bar" style="width:4%"></div> 4 %</td><td><div class="bar b" style="width:38%"></div> 38 %</td><td><span class="pill mid">▲ sobre-representada</span></td></tr>
+<tr><td>Modernización</td><td><div class="bar" style="width:3%"></div> 3 %</td><td><div class="bar b" style="width:2%"></div> 2 %</td><td><span class="pill ok">● equilibrada</span></td></tr></table>
+<p class="muted">Azul: peso en la gestión · naranja: peso en las publicaciones. Más publicaciones que gestión no es un error: es una decisión que conviene ver.</p></div>
+<div class="cols"><div><h3>Qué aporta</h3><ul><li>Se arma con datos que ya existen (el presupuesto por área, los proyectos terminados).</li><li>Abre una conversación de estrategia, no de métricas sueltas.</li></ul></div>
+<div><h3>Qué le falta</h3><ul><li>Hay que fijar qué se compara (plata, proyectos, reclamos), y cada elección cuenta una historia distinta.</li><li>Cultura o eventos no tienen un número de gestión equivalente.</li></ul></div></div>
+</section>
+
+<section class="prop" id="d">
+<span class="tag">D</span><span class="tag">Usa la IA que ya existe</span>
+<h2>Plan editorial con asistente</h2>
+<p>El asistente de IA actual lee los tableros. Esta versión le suma un uso nuevo: proponer qué contar esta semana y borradores de texto <b>con cada cifra citada y su tablero de origen</b>. Una persona revisa, edita y aprueba; nada se publica solo.</p>
+<div class="mock"><div class="cap">Maqueta · Comunicación › Plan de la semana</div>
+<div class="card ai"><b>Sugerencia del asistente</b> · basada en Reclamos y Proyectos, diciembre<br>
+«Esta semana: contar la mejora en reclamos. Los resueltos en plazo pasaron de 43 % a 62 % en un año, y la mediana de resolución bajó de 8 a 5 días hábiles.»<br>
+<span class="muted">Fuentes: Reclamos · Resueltos en plazo (dic) · Mediana de resolución (dic). No menciona los 33 reclamos vencidos: decidí si querés incluirlos.</span><br>
+<span class="pill mid">▲ borrador</span> <button>Usar como base</button> <button>Pedir otro tono</button></div>
+<div class="card"><b>Lunes</b> · Municipalidad · Reclamos · <span class="pill mid">▲ borrador</span><br><b>Miércoles</b> · Intendente · Obra de cordón cuneta · <span class="pill ok">● aprobado</span><br><b>Viernes</b> · Municipalidad · Trámites en línea · <span class="pill no">■ sin texto</span></div></div>
+<div class="cols"><div><h3>Qué aporta</h3><ul><li>Convierte el tablero en material de comunicación sin que prensa lea tablas.</li><li>Cualquier cifra del texto se puede rastrear.</li></ul></div>
+<div><h3>Riesgos</h3><ul><li>El texto sale de datos que pueden contener un número desfavorable: la herramienta lo señala, no lo oculta.</li><li>Es comunicación política: siempre con aprobación humana y sin publicar desde la plataforma.</li><li>Se suma al gasto de tokens y a los topes que ya hay.</li></ul></div></div>
+</section>
+
+<section class="prop" id="e">
+<span class="tag">E</span><span class="tag">Se apoya en el informe mensual</span>
+<h2>Informe mensual de comunicación</h2>
+<p>Una página del informe mensual existente: qué se publicó, qué funcionó, qué logros quedaron sin contar y qué conviene hacer el mes siguiente, con una lectura corta escrita por el asistente y editable por la persona responsable.</p>
+<div class="mock"><div class="cap">Maqueta · Informe de noviembre · Comunicación</div>
+<div class="kpis"><div class="kpi"><b>38</b><span>publicaciones</span></div><div class="kpi"><b>12.4 mil</b><span>interacciones</span></div><div class="kpi"><b>5 de 8</b><span>logros del mes contados</span></div></div>
+<h3>Lo que más funcionó</h3>
+<table><tr><th>Publicación</th><th>Red</th><th>Interacciones</th><th>Tema</th></tr>
+<tr><td>Recorrida por la obra de cloacas</td><td>Intendente · Instagram</td><td>2.1 mil</td><td>Obras</td></tr>
+<tr><td>Nuevo trámite en línea</td><td>Municipalidad · Facebook</td><td>1.4 mil</td><td>Trámites</td></tr></table>
+<div class="card ai"><b>Lectura (borrador editable)</b><br>Obras generó la mayor interacción pero es la segunda área en publicaciones. Reclamos tuvo una mejora sostenida sin publicaciones propias.</div>
+<div class="score"><span>Se puede publicar en la página pública</span><span>Sin datos de personas</span></div></div>
+<div class="cols"><div><h3>Qué aporta</h3><ul><li>Reusa el informe, la versión pública y la lógica de «solo lo que se publica».</li><li>Da una rutina mensual clara.</li></ul></div>
+<div><h3>Qué le falta</h3><ul><li>Depende de que haya datos cargados (A) y vínculos (B).</li><li>Sola es un resumen, no una herramienta de trabajo diario.</li></ul></div></div>
+</section>
+
+<section class="prop" id="cmp">
+<h2>Cómo se comparan</h2>
+<table>
+<tr><th></th><th>Responde</th><th>Datos que pide</th><th>Esfuerzo</th><th>Riesgo principal</th></tr>
+<tr><td><b>A</b> Pulso</td><td>¿Publicamos y llegamos?</td><td>Cifras por publicación</td><td>Bajo</td><td>Carga mensual a mano</td></tr>
+<tr><td><b>B</b> Logros sin contar</td><td>¿Qué no estamos contando?</td><td>A + vínculo a un logro</td><td>Medio</td><td>Definir qué es un logro</td></tr>
+<tr><td><b>C</b> Balance por área</td><td>¿Contamos lo que hacemos?</td><td>A + tema de cada publicación</td><td>Medio</td><td>Elegir la vara de comparación</td></tr>
+<tr><td><b>D</b> Plan con asistente</td><td>¿Qué contamos esta semana?</td><td>Tableros + A</td><td>Medio-alto</td><td>Texto político; tokens</td></tr>
+<tr><td><b>E</b> Informe mensual</td><td>¿Cómo nos fue?</td><td>A y B</td><td>Bajo, sobre las otras</td><td>Poco útil por sí sola</td></tr>
+</table>
+<h3>Recomendación</h3>
+<p><b>Empezar por A + B</b>: A da la base de datos y el tablero mínimo; B es el cruce que solo esta plataforma puede ofrecer y es lo que justifica un tablero nuevo en lugar de usar las estadísticas de cada red. Después sumar <b>E</b> (casi gratis) y, con las dos primeras andando, evaluar <b>D</b>. <b>C</b> queda como vista opcional cuando haya temas cargados.</p>
+<p><b>Sobre la pregunta de si hace falta un tablero nuevo:</b> el asistente solo puede ayudar a comunicar mejor (D) si antes se sabe qué se publica; sin A y B, no tiene con qué cruzar. Por eso conviene el tablero.</p>
+</section>
+</main>
+</body>
+</html>

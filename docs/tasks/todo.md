@@ -41,6 +41,12 @@ A daily diagnosis of the dashboards a member can see, and a chat about it: `docs
 Left out on purpose: streaming of answers (the job and polling keep the rule of never holding a connection while the provider answers),
 tools for the model (it reads a pre-built summary only), and any use of records of people or households.
 
+### Communication (built, 2026-12-18)
+
+Posts of the municipality's and the mayor's networks, and the achievements still to be told: `docs/tasks/31-communication.md`.
+Left out on purpose: reading the networks by API, publishing from the platform, writing posts with the AI, a balance by area and a report of its own.
+Nobody has used it yet: ask the press office which figures they really copy before adding more.
+
 ### Small things left out on purpose
 
 - 22: "my complaints" for residents who signed in, and one answer per person in surveys. What they need is there

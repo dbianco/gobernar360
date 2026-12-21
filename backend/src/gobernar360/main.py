@@ -12,6 +12,7 @@ from gobernar360.core.errors import error_response, install_error_handlers
 from gobernar360.dashboards import (
     budget,
     cabinet,
+    communication,
     complaints,
     economic,
     environment,
@@ -81,6 +82,7 @@ def register_dashboards() -> None:
         surveys.module,
         traffic.module,
         jobs.module,
+        communication.module,
     ):
         registry.register(module)
 

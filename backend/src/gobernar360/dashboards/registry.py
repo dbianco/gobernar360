@@ -94,6 +94,24 @@ class Alert:
     params: dict[str, str] = field(default_factory=dict)
 
 
+@dataclass(frozen=True)
+class AchievementCandidate:
+    """Something the administration achieved that Communication may tell.
+
+    Only what anybody could be told: a name and a day, never a record of the dashboard. The
+    reader of Communication may not have access to the dashboard it comes from.
+    """
+
+    # Which rule found it: `project_finished` or `target_met`; a new one needs a place in the
+    # communication table's check.
+    source_kind: str
+    # Stable, so the same thing is never offered twice: a record's id, `indicator:year`.
+    ref: str
+    title: str
+    occurred_on: date
+    dashboard_key: str
+
+
 # The kind of subject every dashboard has without declaring it: one of its months.
 MONTH = "month"
 
@@ -239,6 +257,8 @@ class DashboardModule:
     # What happened in it between two days, for the weekly digest: short sentences with no data of
     # residents. Empty when there is nothing to tell.
     get_digest: Callable[[RequestContext, date, date], list[str]] | None = None
+    # What was achieved between two days (both included) that may be worth telling.
+    achievements: Callable[[RequestContext, date, date], list[AchievementCandidate]] | None = None
     # Kinds of notice to residents the dashboard asks for (`platform.resident_notices`). Each
     # needs its text, `email.templates.notice.<kind>`.
     notice_kinds: tuple[str, ...] = ()

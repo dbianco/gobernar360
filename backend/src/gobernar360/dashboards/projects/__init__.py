@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from gobernar360.dashboards.projects import (
+    achievements,
     alerts,
     digest,
     export,
@@ -38,6 +39,7 @@ module = DashboardModule(
     alert_kinds=(alerts.MILESTONE_OVERDUE,),
     get_alerts=alerts.get_alerts,
     get_digest=digest.get_digest,
+    achievements=achievements.projects_finished,
     linkable=subjects.LINKABLE,
     located=(geography.projects,),
     public_content=public.CONTENT,

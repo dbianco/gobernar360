@@ -12,6 +12,7 @@ import {
   IconMessageReport,
   IconReportMoney,
   IconShoppingCart,
+  IconSpeakerphone,
   type Icon,
 } from '@tabler/icons-react'
 import { type ComponentType, lazy, type LazyExoticComponent } from 'react'
@@ -129,6 +130,15 @@ export const dashboards: DashboardEntry[] = [
     group: 'community',
     headline: 'jobs.open_offers',
     routes: lazy(() => import('./jobs/routes')),
+  },
+  {
+    key: 'communication',
+    labelKey: 'communication.title',
+    icon: IconSpeakerphone,
+    basePath: '/d/communication',
+    group: 'community',
+    headline: 'communication.achievements_told',
+    routes: lazy(() => import('./communication/routes')),
   },
   {
     key: 'cabinet',

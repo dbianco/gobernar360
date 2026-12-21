@@ -121,6 +121,7 @@ def test_seeded_accounts_can_sign_in_with_their_roles(client):
     assert editor["dashboards"] == [
         {"key": "budget", "level": "editor"},
         {"key": "cabinet", "level": "editor"},
+        {"key": "communication", "level": "editor"},
         {"key": "economic", "level": "editor"},
         {"key": "environment", "level": "editor"},
         {"key": "jobs", "level": "editor"},
@@ -429,6 +430,7 @@ def test_seeded_noetinger_has_lights_in_every_dashboard(client):
         "surveys",
         "traffic",
         "jobs",
+        "communication",
     }
     assert all(len(section["status"]) == 6 for section in overview)
     colors = {light["color"] for section in overview for light in section["status"]}
@@ -1385,3 +1387,29 @@ def test_the_traffic_and_the_jobs_of_the_demo_have_something_to_show(client):
     assert jobs_now["open_offers"] == 2 and jobs_now["expired"] == 1
     assert {offer["state"] for offer in offers} == {"open", "expired", "filled", "closed"}
     assert client.get("/api/dashboards/jobs/applicants").json()["total"] == 12
+
+
+def test_the_communication_of_the_demo_has_posts_and_achievements_to_tell(client):
+    seed_demo()
+    login(client, "carga@noetinger.test", DEMO_PASSWORD)
+    base = "/api/dashboards/communication"
+
+    accounts = client.get(f"{base}/accounts").json()
+    posts = client.get(f"{base}/posts", params={"limit": 50}).json()
+    year = client.get(f"{base}/achievements", params={"year": date.today().year}).json()
+    summary = client.get(f"{base}/summary").json()
+
+    assert sorted(account["kind"] for account in accounts) == [
+        "mayor",
+        "municipality",
+        "municipality",
+    ]
+    assert 30 <= posts["total"] <= 60
+    assert all(post["reach"] is not None for post in posts["items"])
+    assert sum(summary["monthly"]) > 0 and len(summary["accounts"]) == 3
+    # Some are told already; the rest wait to be told.
+    assert {item["state"] for item in year} >= {"told"}
+    # The other municipality sees nothing of it.
+    client.post("/api/auth/logout")
+    login(client, "admin@comuna-demo.test", DEMO_PASSWORD)
+    assert client.get(f"{base}/posts").json()["total"] == 0
