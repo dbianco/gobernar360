@@ -77,7 +77,7 @@ exports[`checking again after the operator resumes it brings the member back > s
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -85,7 +85,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Proyectos
 Ayuda
 Resumen general
@@ -169,7 +168,7 @@ exports[`opens the procedures and complaints dashboards from the app > screen at
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -177,7 +176,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Reclamos
 Ayuda
 Reclamos

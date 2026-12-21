@@ -5,7 +5,7 @@ exports[`does not open the parameters to an editor who types the address > scree
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -13,7 +13,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ambiental
 Ayuda
 Ambiental
@@ -32,7 +31,7 @@ exports[`lists the dashboard in the navigation > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -40,7 +39,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ambiental
 Ayuda
 Ambiental
@@ -152,7 +150,7 @@ exports[`moves between the sections with the tabs > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -160,7 +158,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ambiental
 Ayuda
 Ambiental
@@ -275,7 +272,7 @@ exports[`shows a dashboard admin every section > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -283,7 +280,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ambiental
 Ayuda
 Ambiental
@@ -398,7 +394,7 @@ exports[`shows a viewer only the read-only sections > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -406,7 +402,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ambiental
 Ayuda
 Ambiental
@@ -518,7 +513,7 @@ exports[`shows an editor the data entry section but not the parameters > screen 
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -526,7 +521,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ambiental
 Ayuda
 Ambiental

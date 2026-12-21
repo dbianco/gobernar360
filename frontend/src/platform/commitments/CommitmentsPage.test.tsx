@@ -7,6 +7,7 @@ import { t } from '../../test/render'
 import { mockApi, mockApiError } from '../../test/server'
 import { CommitmentsPage } from './CommitmentsPage'
 import { ANA, HIDDEN, LEO, makeCommitment, makeInformal, page, ZOE } from './testData'
+import { FIRST, SECOND } from '../field/testData'
 import { renderCommitments } from './testRender'
 
 const label = (key: string) => t(`commitments.list.${key}`)
@@ -200,4 +201,24 @@ it('keeps the form open and says why it failed, and closes it with Escape', asyn
   expect(await box.findByText(t('errors.generic'))).toBeInTheDocument()
   await user.keyboard('{Escape}')
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+it('has the visits as a tab: the list the member was given, not a table of commitments', async () => {
+  mockApi('get', '/commitments', page([]))
+  mockApi('get', '/field/visits', [FIRST, SECOND])
+  const user = userEvent.setup()
+  renderCommitments(<CommitmentsPage />)
+
+  await user.click(await tab('visits'))
+
+  expect(await screen.findAllByRole('article')).toHaveLength(2)
+  expect(screen.queryByRole('table')).toBeNull()
+  expect(await tab('visits')).toHaveAttribute('aria-selected', 'true')
+})
+
+it('opens on the visits when the address says so', async () => {
+  mockApi('get', '/field/visits', [FIRST])
+  renderCommitments(<CommitmentsPage />, '/commitments?list=visits')
+
+  expect(await screen.findAllByRole('article')).toHaveLength(1)
 })

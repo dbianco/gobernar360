@@ -8,9 +8,9 @@ import { renderApp, t } from '../../test/render'
 import { http, HttpResponse } from 'msw'
 import { mockApi, mockApiError, server } from '../../test/server'
 import { FIRST, HIDDEN, MADE, SECOND } from './testData'
-import { VisitsPage } from './VisitsPage'
+import { VisitsList } from './VisitsPage'
 
-const show = () => renderApp(<VisitsPage />, { me: makeMe(), route: '/visits' })
+const show = () => renderApp(<VisitsList />, { me: makeMe(), route: '/visits' })
 
 test('the day is a list in the order the member chose, with the way only where there is a place', async () => {
   mockApi('get', '/field/visits', [FIRST, SECOND])

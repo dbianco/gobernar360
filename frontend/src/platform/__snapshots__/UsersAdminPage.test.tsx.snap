@@ -225,7 +225,7 @@ exports[`is reachable for municipality admins > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -233,7 +233,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -454,7 +453,7 @@ exports[`redirects non-admin members away > screen at the end 1`] = `
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -462,7 +461,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Ayuda
 Resumen general
 Noviembre 2026

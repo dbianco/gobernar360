@@ -1,89 +1,70 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 
 import { t } from '../../test/render'
 import { mockApi, mockApiError } from '../../test/server'
 import { NotificationsPage } from './NotificationsPage'
-import { DONE, makeRow, NOTIFICATIONS } from './testData'
+import { makeNotice, NOTIFICATIONS } from './testData'
 import { renderCommitments } from './testRender'
+import type { Notifications } from './types'
 
 const label = (key: string, options = {}) => t(`notices.${key}`, options)
-const section = async (key: string) =>
-  within(await screen.findByRole('region', { name: label(`sections.${key}`) }))
+const feed = async () => within(await screen.findByRole('region', { name: label('sections.news') }))
 
-function renderPage(notifications = NOTIFICATIONS, route = '/notifications') {
-  const requests = mockApi('get', '/notifications', notifications)
-  renderCommitments(<NotificationsPage />, route)
-  return { requests, user: userEvent.setup() }
+function renderPage(notifications: Notifications = NOTIFICATIONS) {
+  mockApi('get', '/notifications', notifications)
+  renderCommitments(<NotificationsPage />, '/notifications')
+  return userEvent.setup()
 }
 
-it('lists one\'s open commitments and those of others one follows, with state, date and link', async () => {
+const only = (recent: Notifications['recent']): Notifications => ({ mine: [], others: [], recent })
+
+it('lists what one was told, newest first, and keeps what was read, dimmed', async () => {
   renderPage()
 
-  const mine = await section('mine')
-  const rows = (region: typeof mine) =>
-    region
-      .getAllByRole('row')
-      .slice(1)
-      .map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent))
-  const read = label('read')
-  expect(rows(mine)).toEqual([
-    ['Señalizar', t('commitments.states.overdue'), '10/11/2026', ''],
-    [
-      'Certificar la obra',
-      t('commitments.states.open'),
-      '30/11/2026',
-      `${label('kinds.assigned', { actor: 'Zoe Ruiz' })}${read}`,
-    ],
+  const list = await feed()
+  const rows = list
+    .getAllByRole('row')
+    .slice(1)
+    .map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent))
+  expect(rows).toEqual([
+    [label('kinds.assigned', { actor: 'Zoe Ruiz' }), 'Certificar la obra', '23/11/2026', label('read')],
+    [label('kinds.done', { actor: 'Leo Paz' }), 'Enviar la nota', '23/11/2026', label('read')],
+    [label('kinds.assigned', { actor: 'Zoe Ruiz' }), 'Señalizar', '20/11/2026', label('wasRead')],
   ])
-  const others = await section('others')
-  expect(rows(others)).toEqual([
-    [
-      'Enviar la nota',
-      'Leo Paz',
-      t('commitments.states.done'),
-      '30/11/2026',
-      `${label('kinds.done', { actor: 'Leo Paz' })}${read}`,
-    ],
-    ['Pedir fotos', 'Leo Paz', t('commitments.states.open'), '30/11/2026', ''],
-  ])
-  expect(mine.getByRole('link', { name: 'Señalizar' })).toHaveAttribute('href', '/commitments/co-3')
-  expect(others.getByRole('link', { name: 'Enviar la nota' })).toHaveAttribute(
+  expect(list.getByRole('link', { name: 'Señalizar' })).toHaveAttribute(
     'href',
-    '/commitments/co-2',
+    '/commitments/co-3',
   )
 })
 
 it('says when whoever owes one they gave is no longer a member', async () => {
-  renderPage({
-    mine: [],
-    others: [
-      makeRow({ news: [{ kind: 'owner_left', actor: 'Ana', at: '2026-11-23T12:00:00Z' }] }),
-    ],
-  })
+  renderPage(only([makeNotice({ kind: 'owner_left', actor: null })]))
 
-  expect((await section('others')).getByText(label('kinds.owner_left'))).toBeInTheDocument()
+  expect((await feed()).getByText(label('kinds.owner_left'))).toBeInTheDocument()
 })
 
-it('marks one as read, and the list shows what is left', async () => {
-  const { user } = renderPage()
+it('marks one as read: it stays on the list, as read', async () => {
+  const user = renderPage()
   const posts = mockApi('post', '/notifications/read', null, 204)
-  await section('others')
-  mockApi('get', '/notifications', { mine: [], others: [] })
+  await feed()
+  mockApi('get', '/notifications', {
+    ...NOTIFICATIONS,
+    recent: NOTIFICATIONS.recent.map((row) => ({ ...row, read: row.id === 'no-1' || row.read })),
+  })
 
   await user.click(
-    screen.getByRole('button', { name: label('readNamed', { name: 'Enviar la nota' }) }),
+    screen.getByRole('button', { name: label('readNamed', { name: 'Certificar la obra' }) }),
   )
 
-  await waitFor(() => expect(posts[0]?.body).toEqual({ commitment_id: 'co-2' }))
-  expect(await screen.findByText(label('empty.others'))).toBeInTheDocument()
-  expect(screen.getByText(label('empty.mine'))).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: label('readAll') })).toBeNull()
+  await waitFor(() => expect(posts[0]?.body).toEqual({ commitment_id: 'co-1' }))
+  await waitFor(() => expect(screen.getAllByText(label('wasRead'))).toHaveLength(2))
+  expect(screen.getByText('Certificar la obra')).toBeInTheDocument()
 })
 
 it('marks everything as read', async () => {
-  const { user } = renderPage()
+  const user = renderPage()
   const posts = mockApi('post', '/notifications/read', null, 204)
 
   await user.click(await screen.findByRole('button', { name: label('readAll') }))
@@ -91,8 +72,15 @@ it('marks everything as read', async () => {
   await waitFor(() => expect(posts[0]?.body).toEqual({}))
 })
 
+it('has nothing to mark when everything was read', async () => {
+  renderPage(only([makeNotice({ read: true })]))
+
+  await feed()
+  expect(screen.queryByRole('button', { name: label('readAll') })).toBeNull()
+})
+
 it('says why it could not be marked', async () => {
-  const { user } = renderPage()
+  const user = renderPage()
   mockApiError('post', '/notifications/read', 500, 'boom')
 
   await user.click(await screen.findByRole('button', { name: label('readAll') }))
@@ -100,52 +88,44 @@ it('says why it could not be marked', async () => {
   expect(await screen.findByText(t('errors.generic'))).toBeInTheDocument()
 })
 
-it('searches each list by what and who', async () => {
-  const { user } = renderPage()
-  const others = await section('others')
+it('searches what one was told by the commitment and by who did it', async () => {
+  const user = renderPage(
+    only([
+      makeNotice({ id: 'a', description: 'Enviar la nota', actor: 'Leo Paz' }),
+      makeNotice({ id: 'b', description: 'Pedir fotos', actor: 'Leo Paz' }),
+      ...Array.from({ length: 10 }, (_, index) =>
+        makeNotice({ id: `x-${index}`, description: `Otra ${index}`, actor: 'Zoe Ruiz' }),
+      ),
+    ]),
+  )
+  const list = await feed()
 
-  await user.type(others.getByRole('searchbox'), 'fotos paz')
-  expect(others.queryByText('Enviar la nota')).toBeNull()
-  expect(others.getByText('Pedir fotos')).toBeInTheDocument()
-  await user.type(others.getByRole('searchbox'), 'x')
+  await user.type(list.getByRole('searchbox'), 'fotos paz')
+  expect(list.queryByText('Enviar la nota')).toBeNull()
+  expect(list.getByText('Pedir fotos')).toBeInTheDocument()
+  await user.type(list.getByRole('searchbox'), 'x')
 
-  expect(others.getByText(t('app.noMatches'))).toBeInTheDocument()
-  expect((await section('mine')).getByText('Señalizar')).toBeInTheDocument()
+  expect(list.getByText(t('app.noMatches'))).toBeInTheDocument()
 })
 
 it('says somebody did it when their account is gone', async () => {
-  renderPage({ mine: [], others: [makeRow({ news: [{ ...DONE, actor: null }] })] })
+  renderPage(only([makeNotice({ kind: 'done', actor: null })]))
 
   expect(
     await screen.findByText(label('kinds.done', { actor: label('someone') })),
   ).toBeInTheDocument()
 })
 
-it('goes to the list asked for, or to the top', async () => {
-  const scrolled = vi.spyOn(window.HTMLElement.prototype, 'scrollIntoView')
-  const top = vi.spyOn(window, 'scrollTo')
-  scrolled.mockClear()
-  top.mockClear()
-  renderPage(NOTIFICATIONS, '/notifications#others')
-  await section('others')
+it('says there is nothing new when nothing was ever told', async () => {
+  renderPage(only([]))
 
-  await waitFor(() => expect(scrolled).toHaveBeenCalledTimes(1))
-  expect((scrolled.mock.contexts[0] as HTMLElement).id).toBe('others')
-  expect(top).not.toHaveBeenCalled()
+  expect(await screen.findByText(label('empty.news'))).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: label('readAll') })).toBeNull()
 })
 
-it('starts at the top when no list was asked for', async () => {
-  const top = vi.spyOn(window, 'scrollTo')
-  top.mockClear()
-  renderPage()
-  await section('mine')
-
-  await waitFor(() => expect(top).toHaveBeenCalledWith(0, 0))
-})
-
-it('says when it cannot be loaded', async () => {
+it('reports a list that cannot be loaded', async () => {
   mockApiError('get', '/notifications', 500, 'boom')
-  renderCommitments(<NotificationsPage />)
+  renderCommitments(<NotificationsPage />, '/notifications')
 
   expect(await screen.findByText(t('errors.generic'))).toBeInTheDocument()
 })

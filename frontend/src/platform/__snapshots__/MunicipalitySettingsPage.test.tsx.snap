@@ -80,7 +80,7 @@ exports[`keeps the configuration of a municipality away from non-operators > scr
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -88,7 +88,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Transparencia
 Informes
 Página pública
@@ -222,7 +221,7 @@ exports[`never shows the stored layers to the operator, even with the Maps dashb
 A
 a
 [Pasar al tema oscuro]
-[Compromisos a mi cargo: 0 pendientes]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
 [Notificaciones: 0 novedades]
 [Ana Gómez: cuenta y cierre de sesión]
 Ana Gómez
@@ -230,7 +229,6 @@ gobernar360
 Noetinger
 Resumen general
 Compromisos
-Visitas
 Mapas
 Plataforma
 Ayuda
