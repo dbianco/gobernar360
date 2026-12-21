@@ -3394,6 +3394,7 @@
     "section": "Visitas",
     "title": "Visitas pendientes",
     "empty": "No tenés visitas pendientes.",
+    "openTitle": "Por visitar",
     "doneTitle": "Hechas",
     "givenBy": "La dio {{name}}",
     "directions": "Cómo llegar",

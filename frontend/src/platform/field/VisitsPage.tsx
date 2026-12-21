@@ -1,4 +1,4 @@
-import { Alert, Loader, Modal, Stack, Text, Title } from '@mantine/core'
+import { Alert, Badge, Group, Loader, Modal, Stack, Text, Title } from '@mantine/core'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -47,10 +47,19 @@ export function VisitsList() {
         </Alert>
       )}
       {open.length === 0 && <Text c="dimmed">{t('field.empty')}</Text>}
+      {open.length > 0 && (
+        <Group gap="xs">
+          <Title order={3}>{t('field.openTitle')}</Title>
+          <Badge variant="light" aria-hidden>
+            {open.length}
+          </Badge>
+        </Group>
+      )}
       {open.map((visit, index) => (
         <VisitCard
           key={visit.id}
           visit={visit}
+          number={index + 1}
           onUp={index > 0 ? () => move(visit, -1) : undefined}
           onDown={index < open.length - 1 ? () => move(visit, 1) : undefined}
           // Of a record they may no longer know there is nothing to say.
@@ -60,7 +69,12 @@ export function VisitsList() {
       ))}
       {done.length > 0 && (
         <Stack gap="xs">
-          <Title order={3}>{t('field.doneTitle')}</Title>
+          <Group gap="xs">
+            <Title order={3}>{t('field.doneTitle')}</Title>
+            <Badge variant="light" color="gray" aria-hidden>
+              {done.length}
+            </Badge>
+          </Group>
           {done.map((visit) => (
             <VisitCard key={visit.id} visit={visit} />
           ))}
