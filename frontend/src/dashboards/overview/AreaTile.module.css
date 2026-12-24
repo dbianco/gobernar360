@@ -21,22 +21,22 @@
   color: #fff;
 }
 .strip p + p {
-  color: #b5c7d9;
+  color: #c9d8c3;
 }
 .stripLink {
   margin-inline-start: auto;
   padding: 0.625rem 1.25rem;
-  border-radius: 2rem;
-  background-color: #fff;
-  color: var(--mantine-color-navy-8);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-gold-5);
+  color: #1e2a1a;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
 .stripLink:hover {
-  background-color: #d8e3ee;
+  background-color: var(--mantine-color-gold-4);
 }
 .stripLink:focus-visible {
-  outline: 3px solid var(--mantine-color-amber-3);
+  outline: 3px solid var(--mantine-color-gold-5);
   outline-offset: 2px;
 }

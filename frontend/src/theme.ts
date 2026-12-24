@@ -5,19 +5,19 @@ import {
   virtualColor,
 } from '@mantine/core'
 
-// The navy of the logo's name and the orange of its ring.
-const navy: MantineColorsTuple = [
-  '#eef3f8', '#d8e3ee', '#b0c6dc', '#86a8c9', '#5f8bb6',
-  '#3f6f9d', '#2a5680', '#1c4267', '#12304d', '#0b2136',
+// The forest green of the header and the menu, and the gold of what is selected.
+const forest: MantineColorsTuple = [
+  '#eef4ec', '#dce8d8', '#bcd2b4', '#9bbb90', '#7ca56e',
+  '#5f8c51', '#4a7440', '#375e2d', '#2a4a22', '#1e3718',
 ]
-const amber: MantineColorsTuple = [
-  '#fff3e8', '#fde3cd', '#fac79b', '#f7ae72', '#f59a52',
-  '#f08433', '#e0701a', '#b9570d', '#8f430a', '#6b3208',
+const gold: MantineColorsTuple = [
+  '#fffbe6', '#fcf4c4', '#f9e98c', '#f5dc55', '#f2d22f',
+  '#efcb16', '#d1b00f', '#a88c0a', '#7e6a07', '#564904',
 ]
 // What Mantine paints the dark theme with, from text (0) to the page (8).
 const dark: MantineColorsTuple = [
-  '#eaf1f8', '#c6d5e4', '#a6bbd0', '#7b94ad', '#304a65',
-  '#274059', '#1c3147', '#15273a', '#0c1825', '#08111b',
+  '#f0ebe0', '#d3ccbc', '#b5ad9b', '#8f8878', '#3d4636',
+  '#333b2d', '#293124', '#202719', '#161c11', '#0f130b',
 ]
 
 // Large enough to touch and to read without effort, in every form.
@@ -27,9 +27,9 @@ const FIELDS = [
 ]
 
 export const theme = createTheme({
-  fontFamily: '"Lexend Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
+  fontFamily: '"Nunito Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
   headings: {
-    fontFamily: '"Lexend Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
+    fontFamily: '"Nunito Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
     fontWeight: '600',
     sizes: {
       h1: { fontSize: '2.25rem', lineHeight: '1.2' },
@@ -38,23 +38,23 @@ export const theme = createTheme({
       h4: { fontSize: '1.125rem', lineHeight: '1.35', fontWeight: '500' },
     },
   },
-  black: navy[8],
+  black: '#2c2416',
   colors: {
-    navy,
-    amber,
+    forest,
+    gold,
     dark,
-    primary: virtualColor({ name: 'primary', light: 'navy', dark: 'amber' }),
+    primary: virtualColor({ name: 'primary', light: 'forest', dark: 'gold' }),
   },
   primaryColor: 'primary',
-  primaryShade: { light: 8, dark: 4 },
+  primaryShade: { light: 7, dark: 5 },
   autoContrast: true,
   defaultRadius: 'md',
-  radius: { xs: '0.25rem', sm: '0.5rem', md: '0.75rem', lg: '1.25rem', xl: '2rem' },
+  radius: { xs: '0.25rem', sm: '0.375rem', md: '0.5rem', lg: '0.625rem', xl: '1rem' },
   components: {
-    Button: { defaultProps: { radius: 'xl' } },
+    Button: { defaultProps: { radius: 'md' } },
     Menu: { defaultProps: { shadow: 'md' } },
     Paper: { defaultProps: { radius: 'lg' } },
-    Tabs: { defaultProps: { variant: 'pills', radius: 'xl' } },
+    Tabs: { defaultProps: { variant: 'pills', radius: 'md' } },
     // Square: round ones are for choosing one among several.
     Checkbox: { defaultProps: { radius: 'xs' } },
     // Their texts are states, read whole and as they are written.
@@ -69,23 +69,30 @@ export const cssVariables: CSSVariablesResolver = () => ({
   variables: {},
   light: {
     // Behind the cards, which are the color of `--mantine-color-body`.
-    '--g360-page': '#e9eef4',
-    '--g360-nav': navy[8],
+    '--g360-page': '#faf7f0',
+    '--g360-nav': forest[7],
+    // The band of figures and the headers of tables.
+    '--g360-band': '#f0ebe0',
+    '--g360-zebra': '#faf7f0',
+    '--g360-heading': forest[7],
     // The one series of a chart.
-    '--g360-series': amber[6],
+    '--g360-series': '#6b9a5e',
     // Good and bad news, as text.
     '--g360-better': '#23713a',
     '--g360-worse': '#b42323',
-    '--mantine-color-dimmed': '#4d6680',
-    '--mantine-color-default-border': '#cbd6e2',
-    '--mantine-color-anchor': navy[6],
+    '--mantine-color-dimmed': '#6b6454',
+    '--mantine-color-default-border': '#ddd5c5',
+    '--mantine-color-anchor': forest[7],
   },
   dark: {
     '--g360-page': dark[8],
     '--g360-nav': dark[9],
-    '--g360-series': amber[4],
+    '--g360-band': dark[7],
+    '--g360-zebra': dark[6],
+    '--g360-heading': gold[3],
+    '--g360-series': '#8fbf80',
     '--g360-better': '#7ed196',
     '--g360-worse': '#ff9a94',
-    '--mantine-color-anchor': amber[3],
+    '--mantine-color-anchor': gold[3],
   },
 })

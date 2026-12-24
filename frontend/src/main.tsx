@@ -1,7 +1,7 @@
 import '@mantine/core/styles.css'
 import '@mantine/dates/styles.css'
 import '@mantine/notifications/styles.css'
-import '@fontsource-variable/lexend'
+import '@fontsource-variable/nunito'
 import './global.css'
 import './i18n'
 
