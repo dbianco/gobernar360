@@ -1,13 +1,7 @@
 body {
   background-color: var(--g360-page);
-  font-weight: 400;
+  font-weight: 350;
 }
-
-/* Titles, in the green of the header. */
-.mantine-Title-root {
-  color: var(--g360-heading);
-}
-
 
 /* How large the letters are. Everything is measured in rem, so it all follows. */
 html[data-text-size='small'] {
@@ -44,15 +38,29 @@ html[data-text-size='larger'] {
   overflow: visible;
 }
 
-/* Header with a thick rule, and rows in stripes. */
 .mantine-Table-th {
+  font-weight: 500;
+}
+
+/* ---- Looks that change more than colors ---- */
+
+/* Titles in the color the look gives them; the band behind a row of figures. */
+:root[data-g360-theme='forest'] .mantine-Title-root {
+  color: var(--g360-heading);
+}
+
+/* Tables: header with a thick rule, and rows in stripes. */
+:root[data-g360-theme='forest'] .mantine-Table-th {
   border-bottom: 2px solid var(--mantine-color-default-border);
   background-color: var(--g360-zebra);
   color: var(--g360-heading);
   font-weight: 700;
 }
-.mantine-Table-tbody .mantine-Table-tr:nth-of-type(even) {
+:root[data-g360-theme='forest'] .mantine-Table-tbody .mantine-Table-tr:nth-of-type(even) {
   background-color: var(--g360-zebra);
+}
+:root[data-g360-theme='forest'] body {
+  font-weight: 400;
 }
 
 /* In a table a list is as narrow as its column lets it, and its text has to be read. */
@@ -82,10 +90,13 @@ html[data-text-size='larger'] {
   box-shadow: inset 0 0 0 2px var(--mantine-color-default-border);
 }
 
-/* Dark on the gold of what is selected. */
+/* Dark on the orange of the dark theme; in the forest look, on gold. */
 .mantine-Tabs-tab[data-variant='pills'][data-active] {
-  background-color: var(--mantine-color-gold-5);
-  color: #1e2a1a;
+  color: var(--mantine-primary-color-contrast);
+}
+:root[data-g360-theme='forest'] .mantine-Tabs-tab[data-variant='pills'][data-active] {
+  background-color: var(--g360-nav-select);
+  color: var(--g360-nav-select-ink);
   font-weight: 700;
 }
 

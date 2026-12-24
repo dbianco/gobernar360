@@ -27,6 +27,8 @@ export interface Me {
   dashboards: { key: string; level: AccessLevel }[]
   /** The user's municipalities that the platform operator suspended: nobody works in them. */
   suspended_municipalities: Municipality[]
+  /** The look the active municipality chose for the web app. */
+  theme: string
 }
 
 /** One page of a list the API paginates. */

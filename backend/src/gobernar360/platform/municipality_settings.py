@@ -7,7 +7,11 @@ from sqlalchemy.orm import Session
 
 from gobernar360.platform.geo import backgrounds
 from gobernar360.platform.geo.backgrounds import Background
-from gobernar360.platform.models import DEFAULT_SMALL_ZONE_THRESHOLD, MunicipalitySettings
+from gobernar360.platform.models import (
+    DEFAULT_SMALL_ZONE_THRESHOLD,
+    DEFAULT_UI_THEME,
+    MunicipalitySettings,
+)
 
 
 def find(db: Session, municipality_id: uuid.UUID) -> MunicipalitySettings | None:
@@ -26,6 +30,12 @@ def background_in_use(row: MunicipalitySettings | None) -> Background:
     if row is None:
         return backgrounds.in_use(backgrounds.DEFAULT)
     return backgrounds.in_use(row.map_background, row.conae_layer)
+
+
+def theme_of(db: Session, municipality_id: uuid.UUID | None) -> str:
+    """The look the municipality chose for the web app."""
+    row = find(db, municipality_id) if municipality_id else None
+    return row.ui_theme if row else DEFAULT_UI_THEME
 
 
 def cidi_staff_municipality_ids(db: Session) -> set[uuid.UUID]:

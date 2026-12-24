@@ -26,6 +26,8 @@ export interface MunicipalitySettings {
   conae_layer: string | null
   /** Megabytes the stored map layers may take; null: the platform's default. */
   map_cache_limit_mb: number | null
+  /** The look of the web app, chosen for every member: one of `THEME_NAMES`. */
+  ui_theme: string
 }
 
 export type Geography = Pick<MunicipalitySettings, 'idecor_key' | 'conae_layer'>
