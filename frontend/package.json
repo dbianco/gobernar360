@@ -14,7 +14,8 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource-variable/lexend": "^5.2.0",
+    "@fontsource-variable/lexend": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
     "@mantine/core": "^9.8.1",
     "@mantine/dates": "^9.8.1",
     "@mantine/form": "^9.8.1",

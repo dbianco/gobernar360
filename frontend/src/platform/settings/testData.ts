@@ -41,4 +41,5 @@ export const MAP_SETTINGS = {
   idecor_key: null,
   conae_layer: null,
   map_cache_limit_mb: null,
+  ui_theme: 'classic',
 }

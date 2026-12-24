@@ -17,7 +17,7 @@ from gobernar360.core.errors import (
     validation_error,
 )
 from gobernar360.core.security import new_token, normalize_email, verify_password
-from gobernar360.platform import accounts, login_limit
+from gobernar360.platform import accounts, login_limit, municipality_settings
 from gobernar360.platform.access import (
     PASSWORD,
     SESSION_COOKIE,
@@ -79,6 +79,7 @@ def build_me(db: Session, user: User, session_row: SessionRow) -> Me:
             if m.municipality.is_suspended
         ],
         active_municipality_id=active_id,
+        theme=municipality_settings.theme_of(db, active_id),
         dashboards=[
             DashboardAccessOut(key=key, level=level.name.lower())
             for m in memberships

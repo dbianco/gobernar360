@@ -28,6 +28,7 @@ CiDi
 Usuarios
 Mapas y zonas
 Asistente IA
+Aspecto
 Tipo de mapa
 Cambios guardados.
 Fondo de los mapas
@@ -105,6 +106,7 @@ CiDi
 Usuarios
 Mapas y zonas
 Asistente IA
+Aspecto
 Tipo de mapa
 Fondo de los mapas
 El mapa que se ve detrás de las zonas y los registros, para todas las personas del municipio. Los mapas usan los datos abiertos de OpenStreetMap; la imagen satelital, si la hay, es de la CONAE.
@@ -236,6 +238,7 @@ CiDi
 Usuarios
 Mapas y zonas
 Asistente IA
+Aspecto
 Tipo de mapa
 Fondo de los mapas
 El mapa que se ve detrás de las zonas y los registros, para todas las personas del municipio. Los mapas usan los datos abiertos de OpenStreetMap; la imagen satelital, si la hay, es de la CONAE.
@@ -310,6 +313,7 @@ CiDi
 Usuarios
 Mapas y zonas
 Asistente IA
+Aspecto
 Tipo de mapa
 Cambios guardados.
 Fondo de los mapas
@@ -385,6 +389,7 @@ CiDi
 Usuarios
 Mapas y zonas
 Asistente IA
+Aspecto
 Tipo de mapa
 Fondo de los mapas
 El mapa que se ve detrás de las zonas y los registros, para todas las personas del municipio. Los mapas usan los datos abiertos de OpenStreetMap; la imagen satelital, si la hay, es de la CONAE.
@@ -460,6 +465,7 @@ CiDi
 Usuarios
 Mapas y zonas
 Asistente IA
+Aspecto
 Tipo de mapa
 Ese mapa necesita una clave de su proveedor.
 Fondo de los mapas
@@ -535,6 +541,7 @@ CiDi
 Usuarios
 Mapas y zonas
 Asistente IA
+Aspecto
 Tipo de mapa
 Cambios guardados.
 Fondo de los mapas
@@ -610,6 +617,7 @@ CiDi
 Usuarios
 Mapas y zonas
 Asistente IA
+Aspecto
 Tipo de mapa
 Cambios guardados.
 Fondo de los mapas
@@ -685,6 +693,7 @@ CiDi
 Usuarios
 Mapas y zonas
 Asistente IA
+Aspecto
 Tipo de mapa
 Fondo de los mapas
 El mapa que se ve detrás de las zonas y los registros, para todas las personas del municipio. Los mapas usan los datos abiertos de OpenStreetMap; la imagen satelital, si la hay, es de la CONAE.

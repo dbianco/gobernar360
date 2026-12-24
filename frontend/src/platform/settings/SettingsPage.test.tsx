@@ -577,6 +577,7 @@ it('orders what can be configured in tabs, each with its own address', async () 
     t('settings.tabs.users'),
     t('settings.tabs.maps'),
     t('settings.tabs.ai'),
+    t('settings.tabs.appearance'),
   ])
   expect(tab('emails')).toHaveAttribute('aria-selected', 'true')
   expect(heading('recipients')).toBeVisible()

@@ -123,6 +123,7 @@ it('leaves the users and the zones to the municipality, which has its own screen
     t('settings.tabs.access'),
     t('settings.tabs.cidi'),
     t('settings.tabs.maps'),
+    t('settings.tabs.appearance'),
   ])
   await userEvent.setup().click(screen.getByRole('tab', { name: t('settings.tabs.maps') }))
   expect(await screen.findByRole('heading', { name: t('settings.map.title') })).toBeVisible()
