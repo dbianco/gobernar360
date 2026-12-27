@@ -1,0 +1,126 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`is a tab of its own, and shows the look the municipality has > screen at the end 1`] = `
+"[Tamaño de letra]
+A
+a
+[Pasar al tema oscuro]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Transparencia
+Informes
+Página pública
+Datos abiertos
+Configuración
+Ayuda
+Configuración
+Lo que elijas acá vale para todo el municipio.
+[Configuración]
+Correos
+Acceso
+CiDi
+Usuarios
+Mapas y zonas
+Asistente IA
+Aspecto
+Aspecto de la plataforma
+Es el mismo para todas las personas del municipio: cada una lo ve así al ingresar.
+Aspecto de la plataforma
+Clásico
+Azul marino y naranja, con letra Lexend y esquinas bien redondeadas.
+Bosque
+Verde oscuro y dorado sobre fondo crema, con letra Nunito, tablas con filas alternadas y esquinas más sobrias.
+Guardar"
+`;
+
+exports[`is a tab of its own, and shows the look the municipality has > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`saves the look chosen and says so > screen at the end 1`] = `
+"[Tamaño de letra]
+A
+a
+[Pasar al tema oscuro]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Transparencia
+Informes
+Página pública
+Datos abiertos
+Configuración
+Ayuda
+Configuración
+Lo que elijas acá vale para todo el municipio.
+[Configuración]
+Correos
+Acceso
+CiDi
+Usuarios
+Mapas y zonas
+Asistente IA
+Aspecto
+Aspecto de la plataforma
+Es el mismo para todas las personas del municipio: cada una lo ve así al ingresar.
+Cambios guardados.
+Aspecto de la plataforma
+Clásico
+Azul marino y naranja, con letra Lexend y esquinas bien redondeadas.
+Bosque
+Verde oscuro y dorado sobre fondo crema, con letra Nunito, tablas con filas alternadas y esquinas más sobrias.
+Guardar"
+`;
+
+exports[`saves the look chosen and says so > screen at the start 1`] = `"[Cargando…]"`;
+
+exports[`shows why it could not be saved > screen at the end 1`] = `
+"[Tamaño de letra]
+A
+a
+[Pasar al tema oscuro]
+[Pendientes: 0 (compromisos: 0, visitas: 0)]
+[Notificaciones: 0 novedades]
+[Ana Gómez: cuenta y cierre de sesión]
+Ana Gómez
+gobernar360
+Noetinger
+Resumen general
+Compromisos
+Transparencia
+Informes
+Página pública
+Datos abiertos
+Configuración
+Ayuda
+Configuración
+Lo que elijas acá vale para todo el municipio.
+[Configuración]
+Correos
+Acceso
+CiDi
+Usuarios
+Mapas y zonas
+Asistente IA
+Aspecto
+Aspecto de la plataforma
+Es el mismo para todas las personas del municipio: cada una lo ve así al ingresar.
+Ocurrió un error. Intentá de nuevo.
+Aspecto de la plataforma
+Clásico
+Azul marino y naranja, con letra Lexend y esquinas bien redondeadas.
+Bosque
+Verde oscuro y dorado sobre fondo crema, con letra Nunito, tablas con filas alternadas y esquinas más sobrias.
+Guardar"
+`;
+
+exports[`shows why it could not be saved > screen at the start 1`] = `"[Cargando…]"`;

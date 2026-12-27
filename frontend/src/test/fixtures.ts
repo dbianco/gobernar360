@@ -14,6 +14,7 @@ export function makeMe(
     active?: string | null
     suspended?: (typeof NOETINGER)[]
     hasPassword?: boolean
+    theme?: string
   } = {},
 ): Me {
   const municipalities = options.municipalities ?? [NOETINGER]
@@ -35,6 +36,7 @@ export function makeMe(
       options.active === undefined ? (municipalities[0]?.id ?? null) : options.active,
     dashboards: Object.entries(options.dashboards ?? {}).map(([key, level]) => ({ key, level })),
     suspended_municipalities: options.suspended ?? [],
+    theme: options.theme ?? 'classic',
   }
 }
 

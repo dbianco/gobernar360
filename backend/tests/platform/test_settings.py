@@ -62,6 +62,7 @@ def test_settings_start_empty_with_single_sign_on_off(admin_client):
         "idecor_key": None,
         "conae_layer": None,
         "map_cache_limit_mb": None,
+        "ui_theme": "classic",
     }
 
 
@@ -402,6 +403,7 @@ def test_the_operator_reads_and_changes_the_configuration_of_a_municipality(
         "idecor_key": None,
         "conae_layer": None,
         "map_cache_limit_mb": None,
+        "ui_theme": "classic",
     }
     theirs = {t["key"]: t for t in operator_client.get(f"{url}/email-templates").json()}
     assert theirs["invitation"]["subject"] == INVITATION["subject"]

@@ -10,7 +10,7 @@ members).
 import html
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import HTMLResponse
@@ -36,6 +36,7 @@ from gobernar360.platform.geo import backgrounds
 from gobernar360.platform.geo.background_router import BackgroundOut
 from gobernar360.platform.models import (
     DEFAULT_SMALL_ZONE_THRESHOLD,
+    DEFAULT_UI_THEME,
     MAX_SMALL_ZONE_THRESHOLD,
     MIN_SMALL_ZONE_THRESHOLD,
     EmailTemplate,
@@ -73,6 +74,14 @@ class SettingsOut(BaseModel):
     conae_layer: str | None
     # How much stored map layers may take, in megabytes; null: the platform's default.
     map_cache_limit_mb: int | None
+    # How the web app looks to every member: one of `models.UI_THEMES`.
+    ui_theme: str
+
+
+class ThemeSettingsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    ui_theme: Literal["classic", "forest"]
 
 
 class MapSettingsIn(BaseModel):
@@ -132,6 +141,7 @@ def settings_out(row: MunicipalitySettings | None) -> SettingsOut:
         idecor_key=row.idecor_key if row else None,
         conae_layer=conae_layer,
         map_cache_limit_mb=row.map_cache_limit_mb if row else None,
+        ui_theme=row.ui_theme if row else DEFAULT_UI_THEME,
     )
 
 
@@ -287,6 +297,13 @@ def build_router(context: Callable[..., RequestContext]) -> APIRouter:
         row = own_row(ctx)
         row.map_cache_limit_mb = payload.map_cache_limit_mb
         return save_settings(ctx, row, {"map_cache_limit_mb": row.map_cache_limit_mb})
+
+    @router.put("/settings/theme")
+    def update_theme_settings(payload: ThemeSettingsIn, ctx: SettingsContext) -> SettingsOut:
+        """The look of the web app for the whole municipality."""
+        row = own_row(ctx)
+        row.ui_theme = payload.ui_theme
+        return save_settings(ctx, row, {"ui_theme": row.ui_theme})
 
     @router.get("/settings/notices")
     def read_notice_settings(ctx: SettingsContext) -> NoticeSettingsOut:

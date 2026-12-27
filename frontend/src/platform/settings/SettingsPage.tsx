@@ -11,6 +11,7 @@ import { errorMessage } from '../errorMessage'
 import { MapLoader } from '../geo/MapLoader'
 import { UsersAdminPage } from '../UsersAdminPage'
 import { AiForm } from './AiForm'
+import { AppearanceForm } from './AppearanceForm'
 import { CidiPanel } from './CidiPanel'
 import { EmailTemplatesPanel } from './EmailTemplatesPanel'
 import { GeographyForm } from './GeographyForm'
@@ -26,7 +27,7 @@ import type { MunicipalitySettings } from './types'
  * first, which is the address of the screen. Something that fits none goes in a "general"
  * tab, to be added before the rest when there is such a thing.
  */
-const ALL_TABS = ['emails', 'access', 'cidi', 'users', 'maps', 'layers', 'ai'] as const
+const ALL_TABS = ['emails', 'access', 'cidi', 'users', 'maps', 'layers', 'ai', 'appearance'] as const
 type Tab = (typeof ALL_TABS)[number]
 
 /**
@@ -65,6 +66,13 @@ function TabContent({
   if (tab === 'users') return <UsersAdminPage />
   if (tab === 'layers') return <LayersCacheForm />
   if (tab === 'ai') return <AiForm />
+  if (tab === 'appearance') {
+    return settings ? (
+      <Section>
+        <AppearanceForm settings={settings} />
+      </Section>
+    ) : null
+  }
   if (tab === 'emails') {
     return (
       <>

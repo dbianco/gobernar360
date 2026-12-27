@@ -42,6 +42,27 @@ html[data-text-size='larger'] {
   font-weight: 500;
 }
 
+/* ---- Looks that change more than colors ---- */
+
+/* Titles in the color the look gives them; the band behind a row of figures. */
+:root[data-g360-theme='forest'] .mantine-Title-root {
+  color: var(--g360-heading);
+}
+
+/* Tables: header with a thick rule, and rows in stripes. */
+:root[data-g360-theme='forest'] .mantine-Table-th {
+  border-bottom: 2px solid var(--mantine-color-default-border);
+  background-color: var(--g360-zebra);
+  color: var(--g360-heading);
+  font-weight: 700;
+}
+:root[data-g360-theme='forest'] .mantine-Table-tbody .mantine-Table-tr:nth-of-type(even) {
+  background-color: var(--g360-zebra);
+}
+:root[data-g360-theme='forest'] body {
+  font-weight: 400;
+}
+
 /* In a table a list is as narrow as its column lets it, and its text has to be read. */
 .mantine-Table-td .mantine-NativeSelect-root {
   min-width: 10rem;
@@ -69,9 +90,14 @@ html[data-text-size='larger'] {
   box-shadow: inset 0 0 0 2px var(--mantine-color-default-border);
 }
 
-/* Dark on the orange of the dark theme. */
+/* Dark on the orange of the dark theme; in the forest look, on gold. */
 .mantine-Tabs-tab[data-variant='pills'][data-active] {
   color: var(--mantine-primary-color-contrast);
+}
+:root[data-g360-theme='forest'] .mantine-Tabs-tab[data-variant='pills'][data-active] {
+  background-color: var(--g360-nav-select);
+  color: var(--g360-nav-select-ink);
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {

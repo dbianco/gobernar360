@@ -410,6 +410,11 @@ MAX_SMALL_ZONE_THRESHOLD = 100
 EMAIL_ONLY, CIDI_THEN_EMAIL, CIDI_ONLY = "email", "cidi_then_email", "cidi"
 RESIDENT_NOTICE_CHANNELS = (EMAIL_ONLY, CIDI_THEN_EMAIL, CIDI_ONLY)
 
+# The look of the web app, chosen by each municipality (never by the member): the first
+# one is what a municipality has until it chooses.
+UI_THEMES = ("classic", "forest")
+DEFAULT_UI_THEME = UI_THEMES[0]
+
 
 class MunicipalitySettings(Base):
     """What a municipality's administrators configure for it.
@@ -430,6 +435,7 @@ class MunicipalitySettings(Base):
             name="resident_notice_channel_valid",
         ),
         CheckConstraint("map_cache_limit_mb >= 0", name="map_cache_limit_not_negative"),
+        CheckConstraint(_in("ui_theme", UI_THEMES), name="ui_theme_valid"),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
@@ -477,6 +483,10 @@ class MunicipalitySettings(Base):
     conae_layer: Mapped[str | None] = mapped_column(String(100), nullable=True)
     # How much stored layers may take, in megabytes. None: the platform's default.
     map_cache_limit_mb: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # One of UI_THEMES: how the web app looks to every member of the municipality.
+    ui_theme: Mapped[str] = mapped_column(
+        String(20), nullable=False, default=DEFAULT_UI_THEME, server_default=DEFAULT_UI_THEME
+    )
     resident_notice_channel: Mapped[str] = mapped_column(
         String(20), nullable=False, default=EMAIL_ONLY, server_default=EMAIL_ONLY
     )

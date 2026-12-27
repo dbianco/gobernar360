@@ -31,7 +31,7 @@
 }
 .side *:focus-visible,
 .bottom *:focus-visible {
-  outline: 3px solid var(--mantine-color-amber-3);
+  outline: 3px solid var(--g360-nav-focus);
   outline-offset: 2px;
 }
 
@@ -56,7 +56,7 @@
 
 .municipality {
   padding: 0.25rem 0.625rem 1.25rem 3.625rem;
-  color: #b5c7d9;
+  color: var(--g360-nav-muted);
 }
 
 .link {
@@ -74,9 +74,9 @@
   background-color: rgb(255 255 255 / 10%);
 }
 .link[aria-current] {
-  background-color: #fff;
-  color: var(--mantine-color-navy-8);
-  font-weight: 600;
+  background-color: var(--g360-nav-select);
+  color: var(--g360-nav-select-ink);
+  font-weight: var(--g360-nav-weight);
 }
 .link svg {
   flex: none;

@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`falls back to the classic look for one it does not know > screen at the end 1`] = `"contenido"`;
+
+exports[`falls back to the classic look for one it does not know > screen at the start 1`] = `"contenido"`;
+
+exports[`keeps the look of the last visit while nobody is signed in > screen at the end 1`] = `"contenido"`;
+
+exports[`keeps the look of the last visit while nobody is signed in > screen at the start 1`] = `"contenido"`;
+
+exports[`paints with the look the active municipality chose > screen at the end 1`] = `"contenido"`;
+
+exports[`paints with the look the active municipality chose > screen at the start 1`] = `"contenido"`;

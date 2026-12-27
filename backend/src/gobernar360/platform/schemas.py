@@ -67,3 +67,5 @@ class Me(BaseModel):
     active_municipality_id: uuid.UUID | None
     dashboards: list[DashboardAccessOut]
     suspended_municipalities: list[MunicipalityOut]
+    # The look the active municipality chose; the default one when there is no active one.
+    theme: str
