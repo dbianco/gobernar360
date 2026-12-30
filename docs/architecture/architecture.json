@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "gobernar360 in production",
+    "locale": "en",
+    "output": "architecture.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Browser",
+      "sublabel": "Staff and residents",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "web (Caddy)",
+      "sublabel": "HTTPS + React app",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "api (FastAPI)",
+      "sublabel": "Platform + dashboards",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "PostGIS, row-level security",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "work",
+      "type": "backend",
+      "label": "work",
+      "sublabel": "Emails, notices, daily jobs",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "backup",
+      "type": "backend",
+      "label": "backup",
+      "sublabel": "Encrypted, daily",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "id": "smtp",
+      "type": "external",
+      "label": "SMTP server",
+      "sublabel": "Outgoing email",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "ext",
+      "type": "external",
+      "label": "External services",
+      "sublabel": "IDECOR, OIDC, AI provider",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "store",
+      "type": "cloud",
+      "label": "Backup storage",
+      "sublabel": "Volume and optional S3",
+      "row": 2,
+      "col": 3
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Docker Compose",
+      "wraps": [
+        "web",
+        "api",
+        "db",
+        "work",
+        "backup"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "https",
+      "from": "users",
+      "to": "web",
+      "variant": "emphasis",
+      "label": "HTTPS"
+    },
+    {
+      "id": "proxy",
+      "from": "web",
+      "to": "api",
+      "variant": "emphasis",
+      "label": "/api"
+    },
+    {
+      "id": "sql",
+      "from": "api",
+      "to": "db",
+      "variant": "emphasis",
+      "label": "SQL"
+    },
+    {
+      "id": "jobs",
+      "from": "work",
+      "to": "db",
+      "label": "Outbox"
+    },
+    {
+      "id": "mail",
+      "from": "work",
+      "to": "smtp",
+      "label": "SMTP"
+    },
+    {
+      "id": "dump",
+      "from": "backup",
+      "to": "db",
+      "label": "pg_dump"
+    },
+    {
+      "id": "keep",
+      "from": "backup",
+      "to": "store",
+      "label": "Copies"
+    },
+    {
+      "id": "out",
+      "from": "api",
+      "to": "ext",
+      "variant": "dashed",
+      "label": "HTTPS"
+    }
+  ]
+}

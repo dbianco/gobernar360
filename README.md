@@ -6,8 +6,42 @@ Workspace of management dashboards for local governments (municipalities and
 communes). Each dashboard is an independent module, enabled per municipality
 and granted per user. Today it ships the platform base (municipalities, users,
 per-dashboard access, people registry, monthly status lights, accounts by email with
-notifications and single sign-on, zones and maps), the Projects, Environment, Economic, Social,
+notifications and single sign-on, zones and maps, commitments, field inspections, an AI
+assistant), the Projects, Environment, Economic, Social,
 Procedures, Complaints, Cabinet, Maps, Budget, Purchases, Surveys, Traffic, Jobs and Communication dashboards, and a general overview.
+
+## Screenshots
+
+With the demo data of Noetinger (the interface is in Spanish).
+
+| General overview (*classic* look) | The same in the *forest* look |
+|---|---|
+| ![General overview, classic look](docs/screenshots/overview.png) | ![General overview, forest look](docs/screenshots/overview-forest.png) |
+| **Projects** | **Budget** |
+| ![Projects dashboard with its status lights and indicators](docs/screenshots/projects.png) | ![Budget dashboard](docs/screenshots/budget.png) |
+| **Maps** | **Commitments** |
+| ![Map of the municipality with its zones](docs/screenshots/maps.png) | ![List of commitments](docs/screenshots/commitments.png) |
+| **Public page** | |
+| ![Public transparency page](docs/screenshots/public-page.png) | |
+
+## Architecture
+
+An installation, as `docker-compose.prod.yml` runs it (`migrate` and the settings check, which
+run once before the rest, are left out):
+
+![Production architecture](docs/architecture/architecture.svg)
+
+The diagram is made with [Archify](https://github.com/tt-a1i/archify) from
+`docs/architecture/architecture.json`. To change it, edit that file and, with Archify cloned
+(Node.js and Chrome needed), from the root of this repository:
+
+```bash
+node <archify>/archify/bin/archify.mjs finalize architecture docs/architecture/architecture.json /tmp/architecture.html
+rm docs/architecture/architecture.svg   # the export does not overwrite
+node <archify>/archify/bin/export-svg.mjs /tmp/architecture.html docs/architecture/architecture.svg light
+```
+
+## Design and plan of each feature
 
 - Platform and Projects: design `docs/superpowers/specs/2026-11-18-gobernar360-platform-design.md`,
   plan `docs/superpowers/plans/2026-11-18-platform-base-and-projects-dashboard.md`
@@ -64,6 +98,13 @@ Procedures, Complaints, Cabinet, Maps, Budget, Purchases, Surveys, Traffic, Jobs
   `docs/design/propuestas-2026-12/index.html`
 - Production deployment, backups and restore: task `docs/tasks/09-production-deployment.md`, guide
   `docs/instalacion.md`
+- Field inspections: design `docs/superpowers/specs/2026-12-09-field-inspections-design.md`,
+  task `docs/tasks/16-field-inspections.md`
+- AI assistant: design `docs/superpowers/specs/2026-12-15-ai-assistant-design.md`
+- Communication: design `docs/superpowers/specs/2026-12-18-communication-design.md`, task
+  `docs/tasks/31-communication.md`
+- Visits as a tab of the commitments: design
+  `docs/superpowers/specs/2026-12-20-pendientes-juntos-design.md`
 - Functional reference: `tableros-de-gestion-portal-ril.md`
 
 To install it on a server, with HTTPS and backups: `docs/instalacion.md` (in Spanish).
@@ -178,11 +219,13 @@ name and phone without being asked for one, and gets a password only through the
   dashboard data, unless added as a user of that municipality.
 - A **municipality administrator** manages a subset of that for their own municipality:
   its users and their permissions, its zones and its configuration, all in
-  *Configuración* (in the menu), in tabs by kind: *Usuarios*, *Mapas y zonas* (the kind of map and, below it, the zones) and *Correos* (who receives notification
-  emails, how residents are told about their complaints and the connection to CiDi, and the text
-  of every email it sends), *Acceso* (whether members may use single
-  sign-on) and *Mapas y zonas* (the background of its maps, and how small a count per zone
-  viewers see). They cannot rename it, enable dashboards or change passwords.
+  *Configuración* (in the menu), in tabs by kind: *Correos* (who receives notification emails and
+  the weekly digest, and the text of every email), *Acceso* (whether members may use single
+  sign-on), *CiDi* (whether it is used, the connection, how residents are told and who may sign in
+  with it), *Usuarios*, *Mapas y zonas* (the background of its maps, how small a count per zone
+  viewers see and, below, the zones), *Capas* (the stored map layers, where Mapas is enabled),
+  *Asistente IA* and *Aspecto* (the look, *Clásico* or *Bosque*, the same for all its members).
+  They cannot rename it, enable dashboards or change passwords.
 
 Every list in the app (users, dashboard tables, parameter catalogs, the operator's
 municipalities) has a search by name or its main field and shows 10, 20 or 50 rows per
@@ -508,11 +551,32 @@ Every member of a municipality has *Compromisos* in the menu, whatever their das
   administrators or the cabinet. One of a meeting is seen by the cabinet's members too.
 - Whoever owes it says it is done and changes its date or its owner. Whoever gave an informal
   one corrects, drops or reopens it. Those attached only read it.
-- Two icons beside the user's name count what they owe and what is new; hovering previews them
-  and clicking opens *Notificaciones*, with the status and target date of each. Delivered ones
-  stay there until they are read. Nothing is emailed.
+- Two icons beside the user's name: the checklist counts what they owe plus their open visits
+  (red when something is overdue) and leads to the commitments; the bell counts what is new and
+  leads to *Notificaciones*, which keeps the latest 50 notices, read or not. Notices are only in
+  the app; the emails about commitments are those of `notify`.
 - Informal ones do not count in the cabinet's figures, agenda or postponements. They show beside
   a project or a month only to those who may see them.
+
+### Visits and inspections
+
+- Whoever can edit a project or a complaint gives a visit to it (*Dar visita*) to any member who
+  can see that record. One's own visits are the tab *Visitas* of *Compromisos*.
+- An inspection says what was seen, with up to 6 photos and, if wanted, the phone's position. It
+  stays in the record's history and never changes: another one corrects it.
+- Inspections and photos are seen only by those who can see the record, and are never published.
+- It needs a connection: installing the app and working without signal are still to be built
+  (`docs/tasks/16-field-inspections.md`).
+
+### AI assistant
+
+- *Asistente IA* writes once a day a diagnosis of the dashboards a member can see, and answers
+  questions about it. Members with the same dashboards read the same report; each conversation is
+  its author's.
+- It is off until the operator loads a provider's token and allows it for the municipality, and
+  its administrators turn it on. Only aggregate figures are sent, never data of a person or a
+  household.
+- `GOBERNAR360_AI_MODE=fake` answers canned text, with no provider; production refuses it.
 
 ### Linkable subjects
 
@@ -790,8 +854,7 @@ file. `dashboards/tableHeaders.test.ts` fails when a dashboard table uses a plai
 What a resident is told about what they asked for (`platform/resident_notices.py`); today, that
 their complaint was resolved or rejected.
 
-- **Channel.** Each municipality chooses it in *Configuración*, tab *Correos*, section *Avisos a
-  vecinos*: only email (the default), CiDi and otherwise email, or only CiDi. CiDi is the
+- **Channel.** Each municipality chooses it in *Configuración*, tab *CiDi*: only email (the default), CiDi and otherwise email, or only CiDi. CiDi is the
   provincial account; its user name is the person's CUIL. Whoever has neither an account nor an
   address is shown as such to the editors, so they know that nobody was told.
 - **Adhesion.** Each municipality adheres to CiDi by itself. The same section prints the request,
